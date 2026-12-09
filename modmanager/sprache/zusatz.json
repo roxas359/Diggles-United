@@ -35,7 +35,8 @@
    "Original (7–22)": "Original (7–22)",
    "nach Welt (Original-Kampagne)": "by world (original campaign)",
    "nach Zivilisationsstufe": "by civilisation level",
-   "immer an": "always on"
+   "immer an": "always on",
+   "(ohne Spielstand):": "(without savegame):"
   },
   "pl": {
    "aus": "wył.",
@@ -74,7 +75,8 @@
    "nach Zivilisationsstufe": "wg poziomu cywilizacji",
    "immer an": "zawsze wł.",
    "Gold": "Złoto",
-   "Hamster": "Chomiki"
+   "Hamster": "Chomiki",
+   "(ohne Spielstand):": "(bez zapisu gry):"
   }
  },
  "muster": {
@@ -236,8 +238,8 @@
     "$1 custom"
    ],
    [
-    "^\\(Spielstand (.+)\\)$",
-    "(savegame $1)"
+    "^\\(Spielstand (.+)\\)(:?)$",
+    "(savegame $1)$2"
    ],
    [
     "^Du hast die neueste Version \\((.+)\\)\\.$",
@@ -430,8 +432,8 @@
     "$1 własnych"
    ],
    [
-    "^\\(Spielstand (.+)\\)$",
-    "(zapis gry $1)"
+    "^\\(Spielstand (.+)\\)(:?)$",
+    "(zapis gry $1)$2"
    ],
    [
     "^Du hast die neueste Version \\((.+)\\)\\.$",
