@@ -6,7 +6,7 @@ The host opens a game: New game -> Multiplayer -> Host game. The others: New gam
 
 Way 1 – Home network (everyone on the same Wi-Fi/router)
   - Usually the game search finds the host by itself; it is listed with "(LAN)".
-  - If not: the host looks up their home-network address in the mod manager under "Play over the network" (e.g. 192.168.178.20)
+  - If not: the host looks up their home-network address in the mod manager under "Play over the network" (e.g. 192.168.1.20)
     and tells the others. They add it to the host list -> "Save list". The game search then shows the host right away.
   - "Test connection" tells you in plain words whether the host can be reached.
 

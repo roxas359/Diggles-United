@@ -10,7 +10,7 @@ import re, json, os, subprocess, sys, threading, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 HIER = os.path.dirname(os.path.abspath(__file__))
-MM_VERSION = "1.0.2"   # B8/B10 (09.12.): Version des Modmanagers (Anzeige oben, 5 Klicks = Entwicklermodus; Update-Knopf vergleicht damit)
+MM_VERSION = "1.0.3"   # B8/B10 (09.12.): Version des Modmanagers (Anzeige oben, 5 Klicks = Entwicklermodus; Update-Knopf vergleicht damit)
 sys.path.insert(0, os.path.join(HIER, "..", "testmods"))
 import dre_pack  # noqa: E402
 

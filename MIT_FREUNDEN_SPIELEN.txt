@@ -6,7 +6,7 @@ Der Host eröffnet: New game -> Multiplayer -> Host game. Die anderen: New game 
 
 Weg 1 – Heimnetz (alle im selben WLAN/Router)
   - Meist findet die Spielsuche den Host von selbst; er steht dort mit "(Heimnetz)".
-  - Findet sie ihn nicht: Der Host liest im Modmanager unter "Mitspielen übers Netz" seine Heimnetz-Adresse ab (z. B. 192.168.178.20)
+  - Findet sie ihn nicht: Der Host liest im Modmanager unter "Mitspielen übers Netz" seine Heimnetz-Adresse ab (z. B. 192.168.1.20)
     und sagt sie den anderen. Die tragen sie in die Host-Liste ein -> "Liste speichern". Die Spielsuche zeigt den Host dann sofort.
   - "Verbindung prüfen" sagt im Klartext, ob der Host erreichbar ist.
 
