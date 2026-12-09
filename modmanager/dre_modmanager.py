@@ -10,7 +10,7 @@ import re, json, os, subprocess, sys, threading, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 HIER = os.path.dirname(os.path.abspath(__file__))
-MM_VERSION = "1.0.1"   # B8/B10 (09.12.): Version des Modmanagers (Anzeige oben, 5 Klicks = Entwicklermodus; Update-Knopf vergleicht damit)
+MM_VERSION = "1.0.2"   # B8/B10 (09.12.): Version des Modmanagers (Anzeige oben, 5 Klicks = Entwicklermodus; Update-Knopf vergleicht damit)
 sys.path.insert(0, os.path.join(HIER, "..", "testmods"))
 import dre_pack  # noqa: E402
 
@@ -913,6 +913,24 @@ def ladelobby_stand(sp):
     return {"ok": True, "liste": liste, "vorgemerkt": vor.replace("\\", "/").split("/")[-1] if vor else ""}
 
 
+def _unkenntlich(t):
+    """09.12. (W2500): Text für den Fehlerbericht entschärfen – IP-Adressen, Rechnernamen (eigener und aus gethostbyname(...)-Zeilen,
+    z. B. Tailscale-Gerätenamen der Mitspieler) und Benutzernamen in Pfaden (C:\\Users\\<name>, /home/<name>) unkenntlich machen."""
+    import re, socket, platform
+    t = re.sub(r"\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b", "x.x.x.x", t)
+    namen = set()
+    for f in (socket.gethostname, platform.node, lambda: os.environ.get("COMPUTERNAME", "")):
+        try: n = (f() or "").strip()
+        except Exception: n = ""
+        if len(n) >= 3: namen.add(n); namen.add(n.split(".")[0])
+    for n in re.findall(r"gethostbyname\(([^)\s]+)\)", t):
+        if n.lower() != "localhost" and len(n) >= 3: namen.add(n)
+    for n in sorted(namen, key=len, reverse=True):
+        if len(n) >= 3 and n.lower() != "localhost": t = re.sub(re.escape(n), "PC-NAME", t, flags=re.I)
+    t = re.sub(r"(?i)([\\/](?:users|benutzer|home|documents and settings)[\\/])[^\\/\r\n\t\"']+", r"\1BENUTZER", t)
+    return t
+
+
 def bericht_packen(sp, notiz, save):
     import zipfile, time, re, platform
     gs = os.path.join(sp, "data", "Gamesave")
@@ -926,7 +944,7 @@ def bericht_packen(sp, notiz, save):
             z.write(os.path.join(gs, save), "spielstand/" + save)
             if os.path.isfile(os.path.join(gs, save + ".mp")): z.write(os.path.join(gs, save + ".mp"), "spielstand/" + save + ".mp")   # 04.12.: Platzliste der Lade-Lobby
         for f in (dre_pack.stand_datei(sp), os.path.join(sp, "diggles_re_parteien.txt"), os.path.join(sp, "dre_pack.log"), os.path.join(sp, "diggles_re_spielername.txt")):   # 01.12. (MM): + Anwenden-Protokoll; A9 (08.12.): + Spielername
-            if os.path.isfile(f): z.write(f, os.path.basename(f))
+            if os.path.isfile(f): z.writestr(os.path.basename(f), _unkenntlich(open(f, encoding="latin-1", errors="replace").read()))   # 09.12.: Text entschärft
         lp = os.path.join(sp, "diggles_re_net.log")
         if os.path.isfile(lp):
             t = open(lp, encoding="latin-1", errors="replace").read()[-3000000:]
@@ -934,14 +952,14 @@ def bericht_packen(sp, notiz, save):
             la = lp + ".alt"
             if len(t) < 3000000 and os.path.isfile(la):
                 t = open(la, encoding="latin-1", errors="replace").read()[-(3000000 - len(t)):] + "\n(--- Fortsetzung in diggles_re_net.log ---)\n" + t
-            t = re.sub(r"\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b", "x.x.x.x", t)     # IP-Adressen der Mitspieler unkenntlich
+            t = _unkenntlich(t)     # IP-Adressen, Rechnernamen, Benutzernamen in Pfaden unkenntlich (09.12.: + Rechnernamen, W2500)
             z.writestr("diggles_re_net.log", t)
         # 05.12. (Bestandsliste M9): Tcl-Fehler der Engine (Datei tclerrors.txt im Spielordner, nur vorhanden, wenn ein Fehler auftrat) mitnehmen,
         # mit Änderungszeit, damit man sie dem Hüllen-Log zuordnen kann
         for te in (os.path.join(sp, "tclerrors.txt"), os.path.join(sp, "data", "tclerrors.txt")):
             if os.path.isfile(te):
                 t = open(te, encoding="latin-1", errors="replace").read()[-500000:]
-                t = re.sub(r"\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b", "x.x.x.x", t)
+                t = _unkenntlich(t)
                 kopf = "(tclerrors.txt, zuletzt geändert %s)\n" % time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(os.path.getmtime(te)))
                 z.writestr("tclerrors.txt" if te.endswith(os.sep + "tclerrors.txt") and os.path.dirname(te) == sp else "data_tclerrors.txt", kopf + t)
         z.writestr("notiz.txt", notiz or "")
@@ -1756,7 +1774,7 @@ Pakete je Startzwerg – <b>Werkzeug</b>: <i>einfach</i> = Holzkiepe + Reithamst
 <div class="karte" style="margin-top:16px"><h2>Fehlerbericht</h2>
 <div class="reihe" title="Welcher Spielstand in den Bericht soll – am besten direkt nach dem Fehler im Spiel speichern"><label for="bsave">Spielstand</label><select id="bsave" style="flex:1" onfocus="spielstaendeLaden()"><option value="">neuester</option></select></div>
 <textarea id="bnotiz" placeholder="Was ist passiert? (Spielzeit, welcher Zwerg/Platz, was erwartet)" style="width:100%;height:60px;background:#2a2e36;color:var(--text);border:1px solid var(--rand);border-radius:6px;padding:6px"></textarea>
-<div class="reihe"><button title="ZIP mit Spielstand, aktivem Pack + Prüfsumme, Parteien, Hüllen-Log (IP-Adressen werden unkenntlich gemacht) und deiner Notiz – zum Verschicken an uns" onclick="berichtPacken()">Fehlerbericht packen</button>
+<div class="reihe"><button title="ZIP mit Spielstand, aktivem Pack + Prüfsumme, Parteien, Hüllen-Log (IP-Adressen, PC- und Benutzernamen werden unkenntlich gemacht) und deiner Notiz – zum Verschicken an uns" onclick="berichtPacken()">Fehlerbericht packen</button>
 <button class="nur-entwickler" title="Fehlerbericht eines Mitspielers einlesen: Spielstand erscheint im Lade-Menü als „Bericht-…“; zeigt Pack, Prüfsumme und fehlende Mods" onclick="$('bdatei').click()">Fehlerbericht laden</button>
 <input type="file" id="bdatei" accept=".zip" style="display:none" onchange="berichtLaden(this.files[0])">
 <label class="klein nur-entwickler" title="Beim Laden auch die Parteien-Einstellungen des Berichts übernehmen (überschreibt deine)"><input type="checkbox" id="bpart"> mit Parteien</label></div>
@@ -1847,7 +1865,7 @@ async function berichtPacken(){$('erg').innerHTML='Packe Fehlerbericht …';cons
  $('erg').innerHTML='<span class="ok">Fehlerbericht gepackt</span>'+(r.spielstand?' (Spielstand '+esc(r.spielstand)+')':' (ohne Spielstand)')+':<br><span class="summe">'+esc(r.datei)+'</span>'
   +'<br><button class="haupt" style="margin:6px 6px 6px 0" title="Schickt diese ZIP-Datei an den Fehler-Kanal der Entwickler (Discord). Höchstens ein Bericht je 5 Minuten." onclick="berichtSenden(this)" data-datei="'+esc(r.datei)+'">Bericht senden</button><button style="margin:6px 0" onclick="ordner(\'fehlerberichte\')">Ordner öffnen</button><span id="bsend" class="klein"></span>'
   +'<br><b>So geht es weiter:</b> „Bericht senden“ drücken – oder schick diese ZIP-Datei selbst '+(K.discord?'in unseren <a href="'+esc(K.discord)+'" target="_blank" rel="noopener">Discord</a> (Kanal für Fehler)':'per Discord '+esc(K.text||''))+'.'
-  +'<br>Drin sind: dein Spielstand, Pack-Name und Prüfsumme, deine Parteien-Einstellungen, das Hüllen-Protokoll (IP-Adressen unkenntlich), Tcl-Fehlermeldungen, dein Spielername und deine Notiz. Keine Passwörter, keine Konten.'}
+  +'<br>Drin sind: dein Spielstand, Pack-Name und Prüfsumme, deine Parteien-Einstellungen, das Hüllen-Protokoll (IP-Adressen, PC- und Benutzernamen unkenntlich), Tcl-Fehlermeldungen, dein Spielername und deine Notiz. Keine Passwörter, keine Konten.'}
 async function berichtSenden(b){b.disabled=true;$('bsend').textContent=' Sende …';const r=await api('/api/bericht_senden',{datei:b.dataset.datei});
  if(r.ok)$('bsend').innerHTML=' <span class="ok">Bericht gesendet – danke!</span>';else{$('bsend').innerHTML=' <span class="fehler">'+esc(r.fehler)+'</span>';b.disabled=false}}
 async function berichtLaden(f){if(!f)return;$('erg').innerHTML='Lese '+esc(f.name)+' …';const b=new Uint8Array(await f.arrayBuffer());let t='';for(let i=0;i<b.length;i+=0x8000)t+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));
@@ -2021,7 +2039,9 @@ async function updatePruefen(erlaubt){let r=await api('/api/update',{aktion:'pru
 async function updateJetzt(b){b.disabled=true;$('erg').innerHTML='Lade das Update herunter …';const r=await api('/api/update',{aktion:'ausfuehren'});
  if(!r.ok){$('erg').innerHTML='<span class="fehler">'+esc(r.fehler)+'</span>';return}
  $('erg').innerHTML='<span class="ok">Aktualisiert auf '+esc(r.version)+'</span> ('+r.dateien+' Dateien; alte Fassung in '+esc(r.sicherung)+'). Der Modmanager startet neu …<br>Danach bitte „Empfohlen“ bzw. dein Pack wieder <b>anwenden</b> (Spiel vorher schließen).';
- let n=0;const t=setInterval(async()=>{n++;try{const x=await fetch('/api/stand');if(x.ok&&n>3){clearInterval(t);location.reload()}}catch(e){}if(n>40)clearInterval(t)},1000)}
+ try{localStorage.setItem('dre_upd_msg',$('erg').innerHTML.replace(' Der Modmanager startet neu …',''))}catch(e){}   // 09.12. (W2500): Meldung nach dem Neuladen wieder zeigen
+ let n=0;const t=setInterval(async()=>{n++;try{const x=await fetch('/');if(x.ok&&(await x.text()).includes(r.version)){clearInterval(t);location.reload()}}catch(e){}if(n>60){clearInterval(t);location.reload()}},1000)}
+setTimeout(()=>{try{const m=localStorage.getItem('dre_upd_msg');if(m){localStorage.removeItem('dre_upd_msg');$('erg').innerHTML=m}}catch(e){}},1500);
 function entwFrei(){try{return localStorage.getItem('dre_entw_frei')=='1'}catch(e){return false}}
 let ANSICHT=(()=>{try{const a=localStorage.getItem('dre_ansicht')||'einfach';return (a=='entwickler'&&!entwFrei())?'einfach':a}catch(e){return 'einfach'}})();
 let VK=[];function versionKlick(){const t=Date.now();VK=VK.filter(x=>t-x<3000);VK.push(t);if(VK.length<5)return;VK=[];const frei=!entwFrei();try{localStorage.setItem('dre_entw_frei',frei?'1':'0')}catch(e){}$('erg').innerHTML='<span class="ok">'+(frei?'Entwicklermodus freigeschaltet':'Entwicklermodus wieder versteckt')+'</span>';ansicht(frei?'entwickler':'einfach')}

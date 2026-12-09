@@ -34,7 +34,8 @@
    "welt": "world",
    "Original (7–22)": "Original (7–22)",
    "nach Welt (Original-Kampagne)": "by world (original campaign)",
-   "nach Zivilisationsstufe": "by civilisation level"
+   "nach Zivilisationsstufe": "by civilisation level",
+   "immer an": "always on"
   },
   "pl": {
    "aus": "wył.",
@@ -70,11 +71,26 @@
    "welt": "świat",
    "Original (7–22)": "Oryginał (7–22)",
    "nach Welt (Original-Kampagne)": "wg świata (oryginalna kampania)",
-   "nach Zivilisationsstufe": "wg poziomu cywilizacji"
+   "nach Zivilisationsstufe": "wg poziomu cywilizacji",
+   "immer an": "zawsze wł.",
+   "Gold": "Złoto",
+   "Hamster": "Chomiki"
   }
  },
  "muster": {
   "en": [
+   [
+    "^einfach\\.json – Basis-Pack (\\S+)$",
+    "einfach.json – base pack $1"
+   ],
+   [
+    "^Entwickler-Auswahl \\((\\d+) Mods\\) – siehe links\\.$",
+    "Developer selection ($1 mods) – see left."
+   ],
+   [
+    "^\\((\\d+) Mods, anderer Pack, andere Fassungen oder Reihenfolge\\)\\. Die Haken unten zeigen nur an\\.$",
+    "($1 mods, different pack, other versions or order). The ticks below are for display only."
+   ],
    [
     "^(\\d+(?:,\\d)?)× – (\\d+) Felder \\(Maximum\\)$",
     "$1× – $2 fields (maximum)"
@@ -257,6 +273,18 @@
    ]
   ],
   "pl": [
+   [
+    "^einfach\\.json – Basis-Pack (\\S+)$",
+    "einfach.json – pakiet bazowy $1"
+   ],
+   [
+    "^Entwickler-Auswahl \\((\\d+) Mods\\) – siehe links\\.$",
+    "Wybór dewelopera ($1 modów) – zobacz po lewej."
+   ],
+   [
+    "^\\((\\d+) Mods, anderer Pack, andere Fassungen oder Reihenfolge\\)\\. Die Haken unten zeigen nur an\\.$",
+    "($1 modów, inny pakiet, inne wersje lub kolejność). Zaznaczenia poniżej są tylko do podglądu."
+   ],
    [
     "^(\\d+(?:,\\d)?)× – (\\d+) Felder \\(Maximum\\)$",
     "$1× – $2 pól (maksimum)"

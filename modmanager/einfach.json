@@ -1219,6 +1219,24 @@
    "art": "fest",
    "titel": "Gehirn-Grundwert Original",
    "info": "Start 100 %, Grenze 200 % wie im Original; mehr nur über Parteien (Spieler 100/400, KI 300/600, Kampagne 200/600). Zivilisationsstufe und Laune unverändert, alte Spielstände werden nicht gekappt."
+  },
+  "cw_geisel": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Counter Wiggles Geiselmodus: Geiseln werden nie angegriffen, Klick = mitnehmen"
+  },
+  "cw_rundenzeit": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Counter Wiggles Geiselmodus: Rundenzeit – läuft sie ab, gewinnen die Geiselnehmer (Minuten: rechte Spalte „Mehrspieler“)"
+  },
+  "fass_befehl": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Fässer öffnen Zwerge nur auf Befehl, nie von selbst (überall, wie im Original bei eigenen Zwergen)"
   }
  }
 }

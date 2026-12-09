@@ -163,7 +163,6 @@
  "Drachenbaby (DreDrachenbaby)": "Baby dragon (DreDrachenbaby)",
  "Drachenbaby schneller/folgt/beißt (12 Einst.)": "Baby dragon faster/follows/bites (12 settings)",
  "Drachenbabys blockieren keine Bauten": "Baby dragons don’t block buildings",
- "Drin sind: dein Spielstand, Pack-Name und Prüfsumme, deine Parteien-Einstellungen, das Hüllen-Protokoll (IP-Adressen unkenntlich), Tcl-Fehlermeldungen, dein Spielername und deine Notiz. Keine Passwörter, keine Konten.": "Included: your savegame, pack name and checksum, your party settings, the wrapper log (IP addresses masked), Tcl error messages, your player name and your note. No passwords, no accounts.",
  "Eigene Mehrspieler-Karten aus Bausteinen zusammenstellen (öffnet sich in einem neuen Tab)": "Build your own multiplayer maps from building blocks (opens in a new tab)",
  "Ein Pack speichert nur Auswahl und Reihenfolge der Mods. Mod-Einstellungen (z. B. Monsterwerte) und Parteien gelten für alle Packs; Parteien wirken ohne Anwenden.": "A pack only stores the selection and order of mods. Mod settings (e.g. monster values) and parties apply to all packs; parties take effect without Apply.",
  "Einbauen": "Install",
@@ -527,7 +526,6 @@
  "Werte von „Schwer“ und „Brutal“ ansehen (fest)": "View values of “Hard” and “Brutal” (fixed)",
  "Wird automatisch mit eingebaut": "Is installed automatically along with it",
  "Wracks versperren nicht": "Wrecks don’t block",
- "ZIP mit Spielstand, aktivem Pack + Prüfsumme, Parteien, Hüllen-Log (IP-Adressen werden unkenntlich gemacht) und deiner Notiz – zum Verschicken an uns": "ZIP with savegame, active pack + checksum, parties, wrapper log (IP addresses are masked) and your note – to send to us",
  "Zeigt, welcher Pack im Code steckt und welche Mod-Einstellungen sich ändern würden (ändert nichts)": "Shows which pack is in the code and which mod settings would change (changes nothing)",
  "Zeitraffer mit Numpad +/−: im Original ist die Kamera im Turbo fest. An = Kamera lässt sich im Turbo bewegen (nur dieser PC, wirkt nach ~2 s, Hülle ab nacht43)": "Time-lapse with numpad +/−: in the original the camera is fixed in turbo. On = camera can be moved in turbo (this PC only, takes effect after ~2 s, wrapper from nacht43)",
  "Ziel (Ausrüstung)": "Target (equipment)",
@@ -1153,5 +1151,15 @@
  "Darf der Modmanager im Internet nach einer neuen Version suchen? Er fragt nur GitHub und schickt nichts von dir.": "May the mod manager look for a new version on the internet? It only asks GitHub and sends nothing about you.",
  "Jetzt aktualisieren": "Update now",
  "Lade das Update herunter …": "Downloading the update …",
- "Es ist noch keine Version veröffentlicht.": "No version has been published yet."
+ "Es ist noch keine Version veröffentlicht.": "No version has been published yet.",
+ "Drin sind: dein Spielstand, Pack-Name und Prüfsumme, deine Parteien-Einstellungen, das Hüllen-Protokoll (IP-Adressen, PC- und Benutzernamen unkenntlich), Tcl-Fehlermeldungen, dein Spielername und deine Notiz. Keine Passwörter, keine Konten.": "Included: your savegame, pack name and checksum, your party settings, the wrapper log (IP addresses, PC and user names masked), Tcl error messages, your player name and your note. No passwords, no accounts.",
+ "ZIP mit Spielstand, aktivem Pack + Prüfsumme, Parteien, Hüllen-Log (IP-Adressen, PC- und Benutzernamen werden unkenntlich gemacht) und deiner Notiz – zum Verschicken an uns": "ZIP with savegame, active pack + checksum, parties, wrapper log (IP addresses, PC and user names are masked) and your note – to send to us",
+ "Counter Wiggles Geiselmodus: Geiseln werden nie angegriffen, Klick = mitnehmen": "Counter Wiggles hostage mode: hostages are never attacked, click = take along",
+ "Counter Wiggles Geiselmodus: Rundenzeit – läuft sie ab, gewinnen die Geiselnehmer (Minuten: rechte Spalte „Mehrspieler“)": "Counter Wiggles hostage mode: round time – when it runs out, the hostage-takers win (minutes: right column “Multiplayer”)",
+ "Fässer öffnen Zwerge nur auf Befehl, nie von selbst (überall, wie im Original bei eigenen Zwergen)": "Dwarves open barrels only on command, never by themselves (everywhere, as in the original for your own dwarves)",
+ "Nach dem Laden eines Mehrspieler-Stands keine Laufschriften über fremde Zwerge": "No ticker messages about other players' dwarves right after loading a multiplayer save",
+ "– Counter Wiggles Geiselmodus: Geiseln werden nie angegriffen, Klick = mitnehmen": "– Counter Wiggles hostage mode: hostages are never attacked, click = take along",
+ "– Counter Wiggles Geiselmodus: Rundenzeit – läuft sie ab, gewinnen die Geiselnehmer (Minuten: rechte Spalte „Mehrspieler“)": "– Counter Wiggles hostage mode: round time – when it runs out, the hostage-takers win (minutes: right column “Multiplayer”)",
+ "– Fässer öffnen Zwerge nur auf Befehl, nie von selbst (überall, wie im Original bei eigenen Zwergen)": "– Dwarves open barrels only on command, never by themselves (everywhere, as in the original for your own dwarves)",
+ "– Nach dem Laden eines Mehrspieler-Stands keine Laufschriften über fremde Zwerge": "– No ticker messages about other players' dwarves right after loading a multiplayer save"
 }

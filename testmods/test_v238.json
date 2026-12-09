@@ -1,9 +1,9 @@
 {
  "name": "test_v238",
  "version": "238",
- "beschreibung": "V238 (Solo 09.12., in Arbeit): V237h-Standard (6d89e9df) + hirn_original v1 (Gehirn-Grundwert Original, Zivilisation fest 3/6).",
+ "beschreibung": "V238 (Solo 09.12.): V237h-Standard + hirn_original, freizeit_symbole v3 (Schalter), Counter Wiggles (Geiseln nie angreifen, Rundenzeit, Bombenplätze auf der Minikarte), Fässer nur auf Befehl, F3 nach Alter, Hilfe v4, Troll-Bilder v5, Hülle nacht108h (Laufschrift nach MP-Laden leer).",
  "mods": [
-  "mp_huelle_v205",
+  "mp_huelle_v207",
   "tuerfix_an_v2",
   "mp_playerlost",
   "mp_pflanzen",

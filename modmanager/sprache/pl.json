@@ -162,7 +162,6 @@
  "Drachenbaby (DreDrachenbaby)": "Smocze młode (DreDrachenbaby)",
  "Drachenbaby schneller/folgt/beißt (12 Einst.)": "Smocze młode szybsze/podąża/gryzie (12 ust.)",
  "Drachenbabys blockieren keine Bauten": "Smocze młode nie blokują budowli",
- "Drin sind: dein Spielstand, Pack-Name und Prüfsumme, deine Parteien-Einstellungen, das Hüllen-Protokoll (IP-Adressen unkenntlich), Tcl-Fehlermeldungen, dein Spielername und deine Notiz. Keine Passwörter, keine Konten.": "W środku: twój zapis gry, nazwa pakietu i suma kontrolna, twoje ustawienia frakcji, dziennik nakładki (adresy IP zamaskowane), komunikaty błędów Tcl, twoja nazwa gracza i twoja notatka. Bez haseł, bez kont.",
  "Eigene Mehrspieler-Karten aus Bausteinen zusammenstellen (öffnet sich in einem neuen Tab)": "Składaj własne mapy do gry wieloosobowej z klocków (otwiera się w nowej karcie)",
  "Ein Pack speichert nur Auswahl und Reihenfolge der Mods. Mod-Einstellungen (z. B. Monsterwerte) und Parteien gelten für alle Packs; Parteien wirken ohne Anwenden.": "Pakiet zapisuje tylko wybór i kolejność modów. Ustawienia modów (np. wartości potworów) i frakcje obowiązują dla wszystkich pakietów; frakcje działają bez „Zastosuj”.",
  "Einbauen": "Zainstaluj",
@@ -529,7 +528,6 @@
  "Werte von „Schwer“ und „Brutal“ ansehen (fest)": "Pokaż wartości poziomów „Trudny” i „Brutalny” (stałe)",
  "Wird automatisch mit eingebaut": "Instalowany automatycznie razem",
  "Wracks versperren nicht": "Wraki nie blokują",
- "ZIP mit Spielstand, aktivem Pack + Prüfsumme, Parteien, Hüllen-Log (IP-Adressen werden unkenntlich gemacht) und deiner Notiz – zum Verschicken an uns": "ZIP z zapisem gry, aktywnym pakietem + sumą kontrolną, frakcjami, dziennikiem nakładki (adresy IP są maskowane) i twoją notatką – do wysłania do nas",
  "Zeigt, welcher Pack im Code steckt und welche Mod-Einstellungen sich ändern würden (ändert nichts)": "Pokazuje, jaki pakiet jest w kodzie i które ustawienia modów by się zmieniły (niczego nie zmienia)",
  "Zeitraffer mit Numpad +/−: im Original ist die Kamera im Turbo fest. An = Kamera lässt sich im Turbo bewegen (nur dieser PC, wirkt nach ~2 s, Hülle ab nacht43)": "Przyspieszenie czasu Numpad +/−: w oryginale kamera w turbo jest nieruchoma. Wł. = kamerą można ruszać w turbo (tylko ten komputer, działa po ~2 s, nakładka od nacht43)",
  "Ziel (Ausrüstung)": "Cel (wyposażenie)",
@@ -1160,5 +1158,15 @@
  "Darf der Modmanager im Internet nach einer neuen Version suchen? Er fragt nur GitHub und schickt nichts von dir.": "Czy menedżer modów może poszukać nowej wersji w internecie? Pyta tylko GitHub i nic o tobie nie wysyła.",
  "Jetzt aktualisieren": "Aktualizuj teraz",
  "Lade das Update herunter …": "Pobieranie aktualizacji …",
- "Es ist noch keine Version veröffentlicht.": "Nie opublikowano jeszcze żadnej wersji."
+ "Es ist noch keine Version veröffentlicht.": "Nie opublikowano jeszcze żadnej wersji.",
+ "Drin sind: dein Spielstand, Pack-Name und Prüfsumme, deine Parteien-Einstellungen, das Hüllen-Protokoll (IP-Adressen, PC- und Benutzernamen unkenntlich), Tcl-Fehlermeldungen, dein Spielername und deine Notiz. Keine Passwörter, keine Konten.": "W środku: twój zapis gry, nazwa pakietu i suma kontrolna, twoje ustawienia frakcji, dziennik nakładki (adresy IP, nazwy komputera i użytkownika zamaskowane), komunikaty błędów Tcl, twoja nazwa gracza i twoja notatka. Bez haseł, bez kont.",
+ "ZIP mit Spielstand, aktivem Pack + Prüfsumme, Parteien, Hüllen-Log (IP-Adressen, PC- und Benutzernamen werden unkenntlich gemacht) und deiner Notiz – zum Verschicken an uns": "ZIP z zapisem gry, aktywnym pakietem + sumą kontrolną, frakcjami, dziennikiem nakładki (adresy IP, nazwy komputera i użytkownika są maskowane) i twoją notatką – do wysłania do nas",
+ "Counter Wiggles Geiselmodus: Geiseln werden nie angegriffen, Klick = mitnehmen": "Counter Wiggles, tryb zakładników: zakładnicy nigdy nie są atakowani, kliknięcie = zabierz ze sobą",
+ "Counter Wiggles Geiselmodus: Rundenzeit – läuft sie ab, gewinnen die Geiselnehmer (Minuten: rechte Spalte „Mehrspieler“)": "Counter Wiggles, tryb zakładników: czas rundy – gdy minie, wygrywają porywacze (minuty: prawa kolumna „Multiplayer”)",
+ "Fässer öffnen Zwerge nur auf Befehl, nie von selbst (überall, wie im Original bei eigenen Zwergen)": "Krasnoludy otwierają beczki tylko na rozkaz, nigdy same (wszędzie, jak w oryginale przy własnych krasnoludach)",
+ "Nach dem Laden eines Mehrspieler-Stands keine Laufschriften über fremde Zwerge": "Brak komunikatów na pasku o cudzych krasnoludach zaraz po wczytaniu zapisu gry wieloosobowej",
+ "– Counter Wiggles Geiselmodus: Geiseln werden nie angegriffen, Klick = mitnehmen": "– Counter Wiggles, tryb zakładników: zakładnicy nigdy nie są atakowani, kliknięcie = zabierz ze sobą",
+ "– Counter Wiggles Geiselmodus: Rundenzeit – läuft sie ab, gewinnen die Geiselnehmer (Minuten: rechte Spalte „Mehrspieler“)": "– Counter Wiggles, tryb zakładników: czas rundy – gdy minie, wygrywają porywacze (minuty: prawa kolumna „Multiplayer”)",
+ "– Fässer öffnen Zwerge nur auf Befehl, nie von selbst (überall, wie im Original bei eigenen Zwergen)": "– Krasnoludy otwierają beczki tylko na rozkaz, nigdy same (wszędzie, jak w oryginale przy własnych krasnoludach)",
+ "– Nach dem Laden eines Mehrspieler-Stands keine Laufschriften über fremde Zwerge": "– Brak komunikatów na pasku o cudzych krasnoludach zaraz po wczytaniu zapisu gry wieloosobowej"
 }
