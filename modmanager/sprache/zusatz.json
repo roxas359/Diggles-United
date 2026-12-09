@@ -262,6 +262,10 @@
     "($1 files; old version in $2). The mod manager restarts …"
    ],
    [
+    "^\\((\\d+) Dateien; alte Fassung in (.+)\\)\\.$",
+    "($1 files; old version in $2)."
+   ],
+   [
     "^Danach bitte „Empfohlen“ bzw\\. dein Pack wieder$",
     "Afterwards please"
    ],
@@ -454,6 +458,10 @@
    [
     "^\\((\\d+) Dateien; alte Fassung in (.+)\\)\\. Der Modmanager startet neu …$",
     "($1 plików; stara wersja w $2). Menedżer modów uruchamia się ponownie …"
+   ],
+   [
+    "^\\((\\d+) Dateien; alte Fassung in (.+)\\)\\.$",
+    "($1 plików; stara wersja w $2)."
    ],
    [
     "^Danach bitte „Empfohlen“ bzw\\. dein Pack wieder$",
