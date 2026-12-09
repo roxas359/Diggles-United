@@ -1,14 +1,14 @@
 textwin clear
 call /scripts/misc/onlinehelputils.tcl
 ohlp_initstyle
-textwin print "/(is10)/(ildata/gui/icons/Trollschild_3.tga)"
+textwin print "/(is10)/(ildata/gui/icons/Lanze_1.tga)"
 
 // ---- text starts here - do not change anything above this line ---
 
 ohlp_ttheadlinestyle
-textwin print "Trollschild"
+textwin print "Small lance"
 ohlp_tttextbodystyle
-textwin print "Der Stachelschild der Trollhäuptlinge."
+textwin print "A simple troll lance. Long, but not very forceful."
 
 // ---- do not change anything below this line ---
 

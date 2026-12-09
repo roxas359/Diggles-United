@@ -1,9 +1,9 @@
 {
- "name": "test_v238",
- "version": "238",
- "beschreibung": "V238 (Solo 09.12.): V237h-Standard + hirn_original, freizeit_symbole v3 (Schalter), Counter Wiggles (Geiseln nie angreifen, Rundenzeit, Bombenplätze auf der Minikarte), Fässer nur auf Befehl, F3 nach Alter, Hilfe v4, Troll-Bilder v5, Hülle nacht108h (Laufschrift nach MP-Laden leer).",
+ "name": "test_v239",
+ "version": "239",
+ "beschreibung": "V239 (Solo 09.12., in Arbeit): V238 + Hülle nacht110 (Ersatz-Takt, Koop-Kampagne als Lobby-Modus, Kampagne im Hauptmenü Original), mp_koop v49 (Lichtungs-Merker), kampagne_start v4 (Startzwerge aus der Lobby).",
  "mods": [
-  "mp_huelle_v207",
+  "mp_huelle_v213",
   "tuerfix_an_v2",
   "mp_playerlost",
   "mp_pflanzen",
@@ -18,7 +18,7 @@
   "mp_schatzbuch_v69",
   "mp_karten",
   "mp_ctf",
-  "mp_koop_v48",
+  "mp_koop_v50",
   "mp_material_v52",
   "../out/community/BugFix_01_alter",
   "../out/community/BugFixText_en",
@@ -159,10 +159,10 @@
   "koop_inv_host_v1",
   "lager_erreichbar_v1",
   "lager_klassen_v1",
-  "kampagne_start_v3",
+  "kampagne_start_v4",
   "vampirdorf_dunkel_v1",
   "f3_inventar_v2",
-  "namen_sprachen_v1",
+  "namen_sprachen_v3",
   "krankenhaus_fix_v1",
   "../out/community/BugFix_25_krankenhaus_anim",
   "../out/community/BugFix_26_leerlauf",
@@ -187,7 +187,7 @@
   "koop_sicht_v3",
   "krug_hinweis_v1",
   "koenig_muetze_v1",
-  "namen_laden_v1",
+  "namen_laden_v3",
   "objaction_gast_v1",
   "waffen_hinweis_v1",
   "marken_alle_v2",
@@ -218,6 +218,7 @@
   "hirn_original_v1",
   "cw_geisel_v1",
   "fass_befehl_v1",
-  "cw_rundenzeit_v1"
+  "cw_rundenzeit_v2",
+  "cw_startzwerge_v1"
  ]
 }

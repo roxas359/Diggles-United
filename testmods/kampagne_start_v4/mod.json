@@ -1,10 +1,10 @@
 {
- "name": "kampagne_start",
- "version": "3",
+ "name": "kampagne_start_v4",
+ "version": "4",
  "kategorie": "Koop-Kampagne",
  "herkunft": "Diggles-RE (eigener Code)",
  "mp": "getestet",
- "beschreibung": "Startausstattung für die Kampagne: Beim Start einer NEUEN Kampagne bekommen Host und Gast einmal +Zwerge, Werkzeug- und Waffenpaket, Erfahrung und Gehirngröße aus dem Modmanager (Parteien → Kampagne). Nur in der ersten Welt in den ersten 15 Spielminuten, nie nachträglich. v2 (01.12., Hostwechsel-Test): Die Startausstattungs-Werte gehen als eigene Zeile dre_koop_kparteien_ks an den Gast. v1 hatte sie an die Kampagnen-Zeile gehängt, die dadurch 408 Zeichen lang wurde; die Hülle lässt nur Zeilen unter 400 Zeichen durch und verwarf sie ganz. Der Gast bekam dann auch Lebensdauer, Geburten usw. nicht mehr (seit V232k). v3: Die Fertig-Meldung des Gasts kommt beim Host an (vorher lief sie im Zwerg-Interpreter ohne dre_koop_senden ins Leere).",
+ "beschreibung": "Startausstattung für die Kampagne: Beim Start einer NEUEN Kampagne bekommen Host und Gast einmal Startzwerge (v4: aus der Lobby-Zeile „Zwerge“, je Spieler), Werkzeug- und Waffenpaket, Erfahrung und Gehirngröße aus dem Modmanager (Parteien → Kampagne). Nur in der ersten Welt in den ersten 15 Spielminuten, nie nachträglich. v2 (01.12., Hostwechsel-Test): Die Startausstattungs-Werte gehen als eigene Zeile dre_koop_kparteien_ks an den Gast. v1 hatte sie an die Kampagnen-Zeile gehängt, die dadurch 408 Zeichen lang wurde; die Hülle lässt nur Zeilen unter 400 Zeichen durch und verwarf sie ganz. Der Gast bekam dann auch Lebensdauer, Geburten usw. nicht mehr (seit V232k). v3: Die Fertig-Meldung des Gasts kommt beim Host an (vorher lief sie im Zwerg-Interpreter ohne dre_koop_senden ins Leere). v4 (09.12.): Koop-Kampagne als Lobby-Modus – die Startzwerge je Spieler kommen aus der Lobby (5–10), nicht mehr aus dem Modmanager; beim Vorbau der frischen Kampagne wird nichts ausgestattet.",
  "dateien": [
   {
    "datei": "data/Scripts/misc/dre_kstart.tcl",
@@ -25,7 +25,7 @@
   {
    "datei": "data/Scripts/misc/dre_koop.tcl",
    "alt": "\t\tdre_koop_senden $l\n\t}\n}\nproc dre_koop_kparteien {platz args} {\n",
-   "neu": "\t\tdre_koop_senden $l\n\t\t;# DRE kampagne_start v2: Startausstattung als eigene Zeile (Laenge < 400)\n\t\tif {[info exists ::dre_kp_ks_schluessel]} {\n\t\t\tset l2 \"dre_koop_kparteien_ks $p\"\n\t\t\tforeach k $::dre_kp_ks_schluessel { set i [lsearch -exact $e $k]; set v original; if {$i >= 0 && $i % 2 == 0} { set v [lindex $e [expr {$i + 1}]] }; if {![regexp {^[A-Za-z0-9_.]+$} $v]} { set v original }; append l2 \" $k $v\" }\n\t\t\tdre_koop_senden $l2\n\t\t}\n\t}\n}\nproc dre_koop_kparteien {platz args} {\n"
+   "neu": "\t\tdre_koop_senden $l\n\t\t;# DRE kampagne_start v2: Startausstattung als eigene Zeile (Laenge < 400)\n\t\tif {[info exists ::dre_kp_ks_schluessel]} {\n\t\t\tset l2 \"dre_koop_kparteien_ks $p\"\n\t\t\tforeach k $::dre_kp_ks_schluessel { set i [lsearch -exact $e $k]; set v original; if {$i >= 0 && $i % 2 == 0} { set v [lindex $e [expr {$i + 1}]] }; if {$k == \"zwerge\"} { set v 0; catch { set f [open diggles_re_koop_zwerge.txt r]; set zz [string trim [read $f]]; close $f; if {[string is integer -strict $zz] && $zz > 5 && $zz <= 10} { set v [expr {$zz - 5}] } } }; if {![regexp {^[A-Za-z0-9_.]+$} $v]} { set v original }; append l2 \" $k $v\" }\n\t\t\tdre_koop_senden $l2\n\t\t}\n\t}\n}\nproc dre_koop_kparteien {platz args} {\n"
   },
   {
    "datei": "data/Scripts/misc/dre_koop.tcl",

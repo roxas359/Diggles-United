@@ -451,10 +451,12 @@ proc dre_koop_myref_heilen {} {
 #    Ist die Geburt 600 s ueberfaellig (Zeitgeber evt_zwerg_birth/_forced beim Laden verloren), stellt der steuernde PC sie neu
 #    (bear_child prueft reprod_pregnancy und partner_info selbst - doppelt kann es nicht kommen).
 proc dre_koop_partner_heilen {} {
-	set n 0; set ich [net localid]; set jetzt [gettime]
+	set n 0; set ich [net localid]; set jetzt [gettime]; set jetzt_s [clock seconds]
 	set l [obj_query 0 -class Zwerg -limit 500 -cloaked 1]; if {$l == 0} { set l {} }
 	foreach z $l {
-		if {[catch {obj_eval $z {list [expr {[info exists ::reprod_partner] ? $::reprod_partner : 0}] [expr {[info exists ::reprod_pregnancy] ? $::reprod_pregnancy : 0}] [expr {[info exists ::dre_geburt_t] ? $::dre_geburt_t : -1}]}} v] || [llength $v] != 3} { continue }
+		if {[info exists ::dre_ph_ohne($z)] && $jetzt_s - $::dre_ph_ohne($z) < 300 && $jetzt_s >= $::dre_ph_ohne($z)} { continue }   ;# v50: Zwerg ohne Interpreter (z. B. Gast-Zwerg beim Host) 5 min nicht abfragen
+		if {[catch {obj_eval $z {list [expr {[info exists ::reprod_partner] ? $::reprod_partner : 0}] [expr {[info exists ::reprod_pregnancy] ? $::reprod_pregnancy : 0}] [expr {[info exists ::dre_geburt_t] ? $::dre_geburt_t : -1}]}} v] || [llength $v] != 3} { if {[string match "*missing tcl interpreter*" $v]} { catch { set ::dre_ph_ohne($z) $jetzt_s } }; continue }
+		catch { unset ::dre_ph_ohne($z) }
 		foreach {p s gt} $v break
 		set eigen [expr {![catch {dre_steuerung $z} st] && int($st) == $ich}]
 		if {[string is integer -strict $p] && $p != 0 && ![catch {obj_valid $p} ok] && $ok && [get_objclass $p] == "Zwerg"} {
@@ -560,6 +562,7 @@ proc dre_koop_nach_laden {} {
 	catch { dre_koop_volk_host }   ;# v16y (nur Host)
 	catch { def_hp_ratio Zwerg 5 2.0 0.15 }
 	;# v7 (Nutzer 11.11.): Kampagnen-KI wie im Einzelspieler - keine Parteien-Werte aus dem Mehrspieler (KI-Mod v16 prueft ::dre_kampagne)
+	catch { unset ::dre_kt_ohne }; catch { unset ::dre_ph_ohne }   ;# v50: KI-Plaetze/Zwerge ohne Interpreter nach jedem Laden neu bestimmen
 	for {set i 1} {$i < 8} {incr i} { if {$i != 5} { catch { ai exec $i {set ::dre_kampagne 1; catch {unset ::dre_mp}} } } }
 	set ::dre_koop_geladen [gettime]
 	catch { unset ::dre_kp_gast }   ;# v16zk (Review W2): nach jedem Laden die Kampagnen-Werte des Hosts neu schreiben
@@ -796,14 +799,27 @@ proc dre_koop_inv_rem {c i x y z} {
 	log "DRE KOOP v16ze: $i aus Behaelter $c genommen (war drin: $drin)"
 }
 proc dre_gb_merker {ich} {
-	set l [obj_query 0 -class FogRemover -owner $ich -limit 1]
+	;# v49 (09.12., W2534): Nicht jedes FogRemover des Gasts ist der Lichtungs-Merker. Die Kamera-Sicht (koop_sicht, ::dre_kamfr, z 10) und
+	;# gespiegelte Story-Aufdeckungen (dre_koop_sicht) gehoeren ebenfalls Platz 5 - bei einer frisch gebauten Kampagne entstanden sie waehrend
+	;# des Intros, der Gast hielt sie fuer seine Lichtung und bat nie darum (keine Zwerge, keine Lichtung). Jetzt zaehlt nur das benannte
+	;# Merker-FogRemover (DreGastLichtung) bzw. bei aelteren Staenden ein unbenanntes von dre_gb_sicht (z genau 15, nicht die Kamera-Sicht).
+	set l [obj_query 0 -class FogRemover -owner $ich -cloaked 1]
 	if {$l == 0 || $l == ""} { return "" }
-	return [lindex $l 0]
+	set alt ""
+	foreach fr $l {
+		set n ""; catch { set n [get_objname $fr] }
+		if {$n == "DreGastLichtung"} { return $fr }
+		if {[info exists ::dre_kamfr] && $fr == $::dre_kamfr} { continue }
+		set z 0; catch { set z [lindex [get_pos $fr] 2] }
+		if {$alt == "" && [string is double -strict $z] && abs($z - 15.0) < 0.001} { set alt $fr }
+	}
+	return $alt
 }
 proc dre_gb_sicht {ich pos} {
 	set fr [new FogRemover]
 	set_undeletable $fr 1
 	set_pos $fr $pos
+	catch { set_objname $fr DreGastLichtung }   ;# v49: eindeutiger Lichtungs-Merker (dre_gb_merker)
 	call_method $fr fog_remove $ich 46 22         ;# wie Campaign.tcl:205-209 fuer Spieler 0
 	return $fr
 }
@@ -1792,9 +1808,16 @@ proc dre_koop_dieb_host {ki kiste x y z} {
 	log "DRE KOOP v16zg: Diebstahl des Gasts bei Clan $ki fuer das Team gezaehlt (Kiste $kiste)"
 }
 proc dre_koop_kt_weiter {} {
+	;# v50 (Solo 09.12., Punkt 5 "missing tcl interpreter!"): nur beim Host (die Kampagnen-KI laeuft nur dort) und nur fuer KI-Plaetze mit
+	;# Interpreter - bisher fragte jeder Takt alle 7 Plaetze ab, leere Plaetze antworteten mit "missing tcl interpreter!" (Host bis 46/min).
+	;# Plaetze ohne Interpreter merkt sich ::dre_kt_ohne (Zeitpunkt) und fragt sie erst nach 5 min wieder (ein Clan kann mitten im Spiel
+	;# starten); der Lade-Haken setzt alles zurueck.
+	if {[net localid] != 0} { return }
 	for {set k 1} {$k < 8} {incr k} {
 		if {$k == 5} { continue }
-		if {[catch {ai exec $k {if {[info exists dre_kt_liste]} {set dre_l $dre_kt_liste; set dre_kt_liste {}; set dre_l} else {list}}} l]} { continue }
+		if {[info exists ::dre_kt_ohne($k)] && [clock seconds] - $::dre_kt_ohne($k) < 300 && [clock seconds] >= $::dre_kt_ohne($k)} { continue }
+		if {[catch {ai exec $k {if {[info exists dre_kt_liste]} {set dre_l $dre_kt_liste; set dre_kt_liste {}; set dre_l} else {list}}} l]} { if {[string match "*missing tcl interpreter*" $l]} { catch { set ::dre_kt_ohne($k) [clock seconds] } }; continue }
+		catch { unset ::dre_kt_ohne($k) }
 		foreach e $l {
 			foreach {st rasse x y} $e break
 			if {![string is integer -strict $st] || ![string is integer -strict $rasse]} { continue }

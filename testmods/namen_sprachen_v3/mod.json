@@ -1,15 +1,60 @@
 {
- "name": "namen_sprachen",
- "version": "1",
+ "name": "namen_sprachen_v3",
+ "version": "3",
  "kategorie": "Extras",
  "herkunft": "Diggles-RE (eigener Mod)",
- "beschreibung": "Namen und Hilfeseiten für die neuen Gegenstände (Waffenkammer, Troll-Ausrüstung, Spaß-Waffen). Bisher fehlten die Namen für Dolch, Kleiner Trollschild und die Counter-Strike-Waffen ganz (das Spiel zeigte den Klassennamen und schrieb ihn in msgmisses.txt). Jetzt stehen sie in allen 9 Sprachen in messages.txt (Tschechisch und Polnisch ohne Sonderzeichen, Russisch englisch wie bei den übrigen Mod-Texten). Dazu für 41 Gegenstände eine kurze Hilfeseite (tt_<Klasse>.tcl) auf Deutsch und Englisch, die z. B. ein Klick auf die Erfindungsmeldung öffnet. Nur Anzeige.",
+ "beschreibung": "Namen und Hilfeseiten für die neuen Gegenstände (Waffenkammer, Troll-Ausrüstung, Spaß-Waffen). Bisher fehlten die Namen für Dolch, Kleiner Trollschild und die Counter-Strike-Waffen ganz (das Spiel zeigte den Klassennamen und schrieb ihn in msgmisses.txt). Jetzt stehen sie in allen 9 Sprachen in messages.txt (Tschechisch und Polnisch ohne Sonderzeichen, Russisch englisch wie bei den übrigen Mod-Texten). Dazu für 41 Gegenstände eine kurze Hilfeseite (tt_<Klasse>.tcl) auf Deutsch und Englisch, die z. B. ein Klick auf die Erfindungsmeldung öffnet. Nur Anzeige. v2 (Nutzer 09.12.): Lanze 1 heißt „Kleine Lanze“ (Zweihänder 0, im Steinmetz herstellbar), Trollschild 3 (Stachelschild, Verteidigung 12) heißt „Großer Trollschild“ – Reihenfolge klein/normal/groß passt zur nötigen Fertigkeit (fight.tcl: Trollschild 1/2/3 = 0/6/12, Lanze 1/2 = 0/8). v3 (09.12., Schicht-Punkt 2): eindeutige Tippfehler der Original-Waffennamen berichtigt – en „smal Axe“/„big Axe“/„twohand Axe“ → Small battle axe/Large battle axe/Two-handed axe, Verzierter Metallschild en „Decorated metal shield“ (vorher wie Metallschild), Smaragd-Stücke en „Emerald …“; de „Buechse“ → Büchse, „Grosse Streitaxt“ → Große Streitaxt.",
  "mp": "getestet",
  "aenderungen": [
   {
    "datei": "data/messages.txt",
    "alt": "## \"Schwert\"\r\n",
    "neu": "## \"Dolch_1\"\r\nen \"Dagger\"\r\ncz \"Dyka\"\r\nde \"Dolch\"\r\nfr \"Dague\"\r\nit \"Pugnale\"\r\nnl \"Dolk\"\r\nes \"Daga\"\r\npl \"Sztylet\"\r\nru \"Dagger\"\r\n\r\n## \"Trollschild_1\"\r\nen \"Small troll shield\"\r\ncz \"Maly trolli stit\"\r\nde \"Kleiner Trollschild\"\r\nfr \"Petit bouclier de troll\"\r\nit \"Piccolo scudo del troll\"\r\nnl \"Klein trollenschild\"\r\nes \"Escudo de trol pequeno\"\r\npl \"Mala tarcza trolla\"\r\nru \"Small troll shield\"\r\n\r\n## \"MP5\"\r\nen \"MP5\"\r\ncz \"MP5\"\r\nde \"MP5\"\r\nfr \"MP5\"\r\nit \"MP5\"\r\nnl \"MP5\"\r\nes \"MP5\"\r\npl \"MP5\"\r\nru \"MP5\"\r\n\r\n## \"M4\"\r\nen \"M4\"\r\ncz \"M4\"\r\nde \"M4\"\r\nfr \"M4\"\r\nit \"M4\"\r\nnl \"M4\"\r\nes \"M4\"\r\npl \"M4\"\r\nru \"M4\"\r\n\r\n## \"Deagle\"\r\nen \"Deagle\"\r\ncz \"Deagle\"\r\nde \"Deagle\"\r\nfr \"Deagle\"\r\nit \"Deagle\"\r\nnl \"Deagle\"\r\nes \"Deagle\"\r\npl \"Deagle\"\r\nru \"Deagle\"\r\n\r\n## \"Para\"\r\nen \"Para\"\r\ncz \"Para\"\r\nde \"Para\"\r\nfr \"Para\"\r\nit \"Para\"\r\nnl \"Para\"\r\nes \"Para\"\r\npl \"Para\"\r\nru \"Para\"\r\n\r\n## \"Awp\"\r\nen \"AWP\"\r\ncz \"AWP\"\r\nde \"AWP\"\r\nfr \"AWP\"\r\nit \"AWP\"\r\nnl \"AWP\"\r\nes \"AWP\"\r\npl \"AWP\"\r\nru \"AWP\"\r\n\r\n## \"AK47\"\r\nen \"AK-47\"\r\ncz \"AK-47\"\r\nde \"AK-47\"\r\nfr \"AK-47\"\r\nit \"AK-47\"\r\nnl \"AK-47\"\r\nes \"AK-47\"\r\npl \"AK-47\"\r\nru \"AK-47\"\r\n\r\n## \"M3_super_90\"\r\nen \"M3 Super 90\"\r\ncz \"M3 Super 90\"\r\nde \"M3 Super 90\"\r\nfr \"M3 Super 90\"\r\nit \"M3 Super 90\"\r\nnl \"M3 Super 90\"\r\nes \"M3 Super 90\"\r\npl \"M3 Super 90\"\r\nru \"M3 Super 90\"\r\n\r\n## \"Duals\"\r\nen \"Dual pistols\"\r\ncz \"Dvojite pistole\"\r\nde \"Doppelpistolen\"\r\nfr \"Pistolets jumeaux\"\r\nit \"Pistole doppie\"\r\nnl \"Dubbele pistolen\"\r\nes \"Pistolas dobles\"\r\npl \"Podwojne pistolety\"\r\nru \"Dual pistols\"\r\n\r\n## \"Schwert\"\r\n"
+  },
+  {
+   "datei": "data/messages.txt",
+   "alt": "## \"Lanze_1\"\r\nen \"Lance\"\r\nde \"Lanze\"\r\nfr \"Lance\"\r\nit \"Lancia\"\r\nnl \"lans\"\r\nes \"lanza\"\r\n",
+   "neu": "## \"Lanze_1\"\r\nen \"Small lance\"\r\ncz \"Mala kopi\"\r\nde \"Kleine Lanze\"\r\nfr \"Petite lance\"\r\nit \"Lancia piccola\"\r\nnl \"Kleine lans\"\r\nes \"Lanza pequena\"\r\npl \"Mala lanca\"\r\nru \"Small lance\"\r\n"
+  },
+  {
+   "datei": "data/messages.txt",
+   "alt": "## \"Trollschild_3\"\r\nen \"Troll shield\"\r\nde \"Trollschild\"\r\nfr \"Bouclier troll\"\r\nit \"Scudo troll\"\r\nnl \"Trollenschild\"\r\nes \"Escudo de trol\"\r\n",
+   "neu": "## \"Trollschild_3\"\r\nen \"Large troll shield\"\r\ncz \"Velky trolli stit\"\r\nde \"Großer Trollschild\"\r\nfr \"Grand bouclier de troll\"\r\nit \"Grande scudo del troll\"\r\nnl \"Groot trollenschild\"\r\nes \"Escudo de trol grande\"\r\npl \"Duza tarcza trolla\"\r\nru \"Large troll shield\"\r\n"
+  },
+  {
+   "datei": "data/messages.txt",
+   "alt": "## \"Axt_1\"\r\nen \"smal Axe\"\r\n",
+   "neu": "## \"Axt_1\"\r\nen \"Small battle axe\"\r\n"
+  },
+  {
+   "datei": "data/messages.txt",
+   "alt": "## \"Axt_3\"\r\nen \"big Axe\"\r\nde \"Grosse Streitaxt\"\r\n",
+   "neu": "## \"Axt_3\"\r\nen \"Large battle axe\"\r\nde \"Große Streitaxt\"\r\n"
+  },
+  {
+   "datei": "data/messages.txt",
+   "alt": "## \"Streitaxt\"\r\nen \"twohand Axe\"\r\n",
+   "neu": "## \"Streitaxt\"\r\nen \"Two-handed axe\"\r\n"
+  },
+  {
+   "datei": "data/messages.txt",
+   "alt": "## \"Schild_3\"\r\nen \"Metal shield\"\r\n",
+   "neu": "## \"Schild_3\"\r\nen \"Decorated metal shield\"\r\n"
+  },
+  {
+   "datei": "data/messages.txt",
+   "alt": "## \"Buechse\"\r\nen \"Rifle\"\r\nde \"Buechse\"\r\n",
+   "neu": "## \"Buechse\"\r\nen \"Rifle\"\r\nde \"Büchse\"\r\n"
+  },
+  {
+   "datei": "data/messages.txt",
+   "alt": "## \"Schild_unq_2\"\r\nen \"Smaragd shield\"\r\n",
+   "neu": "## \"Schild_unq_2\"\r\nen \"Emerald shield\"\r\n"
+  },
+  {
+   "datei": "data/messages.txt",
+   "alt": "## \"Axt_unq_1\"\r\nen \"Smaragdaxe\"\r\n",
+   "neu": "## \"Axt_unq_1\"\r\nen \"Emerald axe\"\r\n"
   }
  ],
  "dateien": [

@@ -6,9 +6,9 @@ textwin print "/(is10)/(ildata/gui/icons/Lanze_1.tga)"
 // ---- text starts here - do not change anything above this line ---
 
 ohlp_ttheadlinestyle
-textwin print "Lance"
+textwin print "Kleine Lanze"
 ohlp_tttextbodystyle
-textwin print "A simple troll lance. Long, but not very forceful."
+textwin print "Eine einfache Lanze der Trolle. Lang, aber nicht besonders wuchtig."
 
 // ---- do not change anything below this line ---
 

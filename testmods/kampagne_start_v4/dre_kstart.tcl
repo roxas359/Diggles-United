@@ -1,4 +1,4 @@
-# DRE kampagne_start v1 (Diggles-RE, eigener Code, Schicht 01.12., M1 - Nutzer 30.11. 21:40: "+Zwerge, Werkzeug, Waffen, Erfahrung wirksam machen")
+# DRE kampagne_start v4 (Diggles-RE, eigener Code, Schicht 01.12., M1 - Nutzer 30.11. 21:40: "+Zwerge, Werkzeug, Waffen, Erfahrung wirksam machen")
 # Beim Start einer NEUEN Kampagne bekommen Host (Zeile k0) und Gast (Zeile k5) aus dem Modmanager (Parteien -> Kampagne) einmal ihre
 # Startausstattung: +Zwerge, Werkzeug- und Waffenpaket, Erfahrung (alle +%, einzelne Fertigkeiten e_*), Gehirngroesse - wie im freien
 # Mehrspieler (mpinfoobjs.tcl dre_partei_ausstatten). Nur in der ersten Welt (Kartenversatz 0 0), in den ersten 15 Spielminuten und
@@ -18,6 +18,19 @@ proc dre_kstart_wert {ich k std} {
 	}
 	if {$w == "original" || $w == ""} { return $std }
 	return $w
+}
+# v4 (09.12., Nutzer: Koop-Kampagne als Lobby-Modus): Startzwerge JE SPIELER kommen aus der Lobby-Zeile "Zwerge" (5..10). Die Huelle schreibt
+# sie bei Go in diggles_re_koop_zwerge.txt (nur fuer diesen Start). Host = Zahl - 5 dazu; der Gast bekommt denselben Zuschlag mit der
+# Startausstattungs-Zeile des Hosts (dre_koop_kparteien_ks, Schluessel zwerge). Die Kampagnen-Einstellung "+Zwerge" im Modmanager gibt es nicht mehr.
+proc dre_kstart_zwerge {ich} {
+	if {[net localid] == 0} {
+		set n 0; catch { set f [open diggles_re_koop_zwerge.txt r]; set n [string trim [read $f]]; close $f }
+		if {[string is integer -strict $n] && $n > 5 && $n <= 10} { return [expr {$n - 5}] }
+		return 0
+	}
+	set n [dre_kstart_wert $ich zwerge 0]
+	if {[string is integer -strict $n] && $n > 0 && $n <= 5} { return $n }
+	return 0
 }
 proc dre_kstart_ausstatten {g ich} {
 	set wz [dre_kstart_wert $ich werkzeug keine]; set wf [dre_kstart_wert $ich waffen keine]
@@ -62,6 +75,7 @@ proc dre_kstart_ausstatten {g ich} {
 }
 proc dre_kstart_pruefen {ich} {
 	if {[catch {is_storymgr} dre_sm] || !$dre_sm} { return }          ;# nur Kampagne
+	if {[file exists diggles_re_koop_vorbau.txt]} { return }          ;# v4: Huelle baut gerade den frischen Kampagnen-Start fuer die Mehrspieler-Lobby
 	if {$ich != 0 && $ich != 5} { return }
 	if {[gettime] > 900 || [gettime] < 0} { return }
 	set ofs {1 1}; catch { set ofs [map getoffset] }
@@ -76,7 +90,7 @@ proc dre_kstart_pruefen {ich} {
 	;# v3 (01.12., Koop-Test M1): Diese Datei laeuft im Interpreter des Zwergs (call aus z_spare_main) - dort gibt es dre_koop_senden nicht,
 	;# der catch verschluckte das, der Host bekam die Meldung nie. Direkt in die Sende-Datei schreiben (wie dre_koop_senden).
 	if {[net localid] != 0} { catch { set f [open diggles_re_netz_aus.txt a]; puts $f "dre_koop_kstart_fertig $ich"; close $f } }
-	set n [dre_kstart_wert $ich zwerge 0]
+	set n [dre_kstart_zwerge $ich]
 	set neu {}
 	if {[string is integer -strict $n] && $n > 0} {
 		set p [get_pos [lindex $zl 0]]

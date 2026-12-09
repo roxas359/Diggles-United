@@ -1168,5 +1168,12 @@
  "– Counter Wiggles Geiselmodus: Geiseln werden nie angegriffen, Klick = mitnehmen": "– Counter Wiggles, tryb zakładników: zakładnicy nigdy nie są atakowani, kliknięcie = zabierz ze sobą",
  "– Counter Wiggles Geiselmodus: Rundenzeit – läuft sie ab, gewinnen die Geiselnehmer (Minuten: rechte Spalte „Mehrspieler“)": "– Counter Wiggles, tryb zakładników: czas rundy – gdy minie, wygrywają porywacze (minuty: prawa kolumna „Multiplayer”)",
  "– Fässer öffnen Zwerge nur auf Befehl, nie von selbst (überall, wie im Original bei eigenen Zwergen)": "– Krasnoludy otwierają beczki tylko na rozkaz, nigdy same (wszędzie, jak w oryginale przy własnych krasnoludach)",
- "– Nach dem Laden eines Mehrspieler-Stands keine Laufschriften über fremde Zwerge": "– Brak komunikatów na pasku o cudzych krasnoludach zaraz po wczytaniu zapisu gry wieloosobowej"
+ "– Nach dem Laden eines Mehrspieler-Stands keine Laufschriften über fremde Zwerge": "– Brak komunikatów na pasku o cudzych krasnoludach zaraz po wczytaniu zapisu gry wieloosobowej",
+ "(Werkzeug, Waffen, Erfahrung, Gehirngröße) bekommen Host und Gast einmal beim": "(Narzędzia, Broń, Doświadczenie, Rozmiar mózgu) host i gość otrzymują jednorazowo przy",
+ "(erste Welt, erste 15 Spielminuten; nie nachträglich in einer laufenden Kampagne). Die": "(pierwszy świat, pierwsze 15 minut gry; nigdy później w trwającej kampanii).",
+ "Startzwerge je Spieler": "Startowe krasnoludy na gracza",
+ "stellst du in der Mehrspieler-Lobby ein (Modus „Koop-Kampagne“, Zeile „Zwerge“). Der Host schickt die Werte dem Gast (Mods mp_parteien ab v41, mp_koop ab v16zj).": "ustawiasz w lobby gry wieloosobowej (tryb „Kampania kooperacyjna”, wiersz „Krasnoludy”). Host wysyła wartości gościowi (mody mp_parteien od v41, mp_koop od v16zj).",
+ "Entwickler-Fassung – Updates gibt es nur im Paket „Diggles United“.": "Wersja deweloperska – aktualizacje są dostępne tylko w pakiecie „Diggles United”.",
+ "Counter Wiggles: Startzwerge wie in der Lobby eingestellt (Standard 5) plus Partei-Zuschlag „Zwerge“": "Counter Wiggles: krasnoludy startowe jak ustawiono w lobby (domyślnie 5) plus dodatek frakcji „Krasnoludy”",
+ "– Counter Wiggles: Startzwerge wie in der Lobby eingestellt (Standard 5) plus Partei-Zuschlag „Zwerge“": "– Counter Wiggles: krasnoludy startowe jak ustawiono w lobby (domyślnie 5) plus dodatek frakcji „Krasnoludy”"
 }

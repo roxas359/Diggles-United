@@ -1161,5 +1161,12 @@
  "– Counter Wiggles Geiselmodus: Geiseln werden nie angegriffen, Klick = mitnehmen": "– Counter Wiggles hostage mode: hostages are never attacked, click = take along",
  "– Counter Wiggles Geiselmodus: Rundenzeit – läuft sie ab, gewinnen die Geiselnehmer (Minuten: rechte Spalte „Mehrspieler“)": "– Counter Wiggles hostage mode: round time – when it runs out, the hostage-takers win (minutes: right column “Multiplayer”)",
  "– Fässer öffnen Zwerge nur auf Befehl, nie von selbst (überall, wie im Original bei eigenen Zwergen)": "– Dwarves open barrels only on command, never by themselves (everywhere, as in the original for your own dwarves)",
- "– Nach dem Laden eines Mehrspieler-Stands keine Laufschriften über fremde Zwerge": "– No ticker messages about other players' dwarves right after loading a multiplayer save"
+ "– Nach dem Laden eines Mehrspieler-Stands keine Laufschriften über fremde Zwerge": "– No ticker messages about other players' dwarves right after loading a multiplayer save",
+ "(Werkzeug, Waffen, Erfahrung, Gehirngröße) bekommen Host und Gast einmal beim": "(tools, weapons, experience, brain size) are given to host and guest once at the",
+ "(erste Welt, erste 15 Spielminuten; nie nachträglich in einer laufenden Kampagne). Die": "(first world, first 15 game minutes; never later in a running campaign). The",
+ "Startzwerge je Spieler": "starting dwarves per player",
+ "stellst du in der Mehrspieler-Lobby ein (Modus „Koop-Kampagne“, Zeile „Zwerge“). Der Host schickt die Werte dem Gast (Mods mp_parteien ab v41, mp_koop ab v16zj).": "are set in the multiplayer lobby (mode “Coop campaign”, row “Dwarves”). The host sends the values to the guest (mods mp_parteien from v41, mp_koop from v16zj).",
+ "Entwickler-Fassung – Updates gibt es nur im Paket „Diggles United“.": "Developer edition – updates are only available in the “Diggles United” package.",
+ "Counter Wiggles: Startzwerge wie in der Lobby eingestellt (Standard 5) plus Partei-Zuschlag „Zwerge“": "Counter Wiggles: starting dwarves as set in the lobby (default 5) plus the party bonus “Dwarves”",
+ "– Counter Wiggles: Startzwerge wie in der Lobby eingestellt (Standard 5) plus Partei-Zuschlag „Zwerge“": "– Counter Wiggles: starting dwarves as set in the lobby (default 5) plus the party bonus “Dwarves”"
 }

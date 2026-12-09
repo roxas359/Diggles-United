@@ -10,7 +10,7 @@ import re, json, os, subprocess, sys, threading, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 HIER = os.path.dirname(os.path.abspath(__file__))
-MM_VERSION = "1.0.5"   # B8/B10 (09.12.): Version des Modmanagers (Anzeige oben, 5 Klicks = Entwicklermodus; Update-Knopf vergleicht damit)
+MM_VERSION = "1.0.6"   # B8/B10 (09.12.): Version des Modmanagers (Anzeige oben, 5 Klicks = Entwicklermodus; Update-Knopf vergleicht damit)
 sys.path.insert(0, os.path.join(HIER, "..", "testmods"))
 import dre_pack  # noqa: E402
 
@@ -1070,7 +1070,7 @@ def _hole(url, roh=False):
 
 def update_pruefen():
     pi = paket_info()
-    if not pi: return {"ok": False, "fehler": "Updates gibt es nur im heruntergeladenen Paket „Diggles United“ (hier fehlt version.json)."}
+    if not pi: return {"ok": False, "hinweis": "Entwickler-Fassung – Updates gibt es nur im Paket „Diggles United“."}   # 09.12. (Nutzer, Testliste 15): freundlicher; Spieler-Paket hat immer version.json
     if not re.match(r"^[\w.-]+/[\w.-]+$", pi["repo"]): return {"ok": False, "fehler": "version.json: ungültiger Ort"}
     try: r = _hole(f"https://api.github.com/repos/{pi['repo']}/releases/latest")
     except Exception as ex:
@@ -1201,7 +1201,7 @@ def stand_klein():
         except Exception: return std
     return {"koop": lies("diggles_re_koop.txt", lambda t: t.strip() == "1", False),
             "autosave": lies("diggles_re_autosave.txt", lambda t: int(t.split()[0]), 0),
-            "cw_zeit": lies("diggles_re_cw_zeit.txt", lambda t: int(t.split()[0]), 30),
+            "cw_zeit": lies("diggles_re_cw_zeit.txt", lambda t: int(t.split()[0]), 60),
             "abstand": lies("diggles_re_karte.txt", lambda t: t.split()[0], "1.0"),
             "volle_sicht": lies("diggles_re_volle_sicht.txt", lambda t: t.strip() == "1", False),
             "glaetten": lies("diggles_re_glaetten.txt", lambda t: t.strip() != "0", True),
@@ -1411,7 +1411,7 @@ class H(BaseHTTPRequestHandler):
                 elif os.path.exists(pfn): os.remove(pfn)
                 return self.antwort(stand())
             if self.path == "/api/cw_zeit":        # 09.12. (Mod cw_rundenzeit): Rundenzeit Geiselmodus in Minuten (0 = aus), gilt beim Host
-                spiel_einst_schreiben(sp, {"cw_zeit": d.get("minuten", 30)}); return self.antwort(stand())
+                spiel_einst_schreiben(sp, {"cw_zeit": d.get("minuten", 60)}); return self.antwort(stand())
             if self.path == "/api/autosave":       # Hülle ab nacht28 liest die Minuten alle 30 s (nur Host im Netzspiel)
                 m = max(0, min(10, int(d.get("minuten", 0))))
                 open(os.path.join(sp, "diggles_re_autosave.txt"), "w").write(f"{m}\n"); return self.antwort(stand())
@@ -1705,13 +1705,13 @@ body.einfach .nur-entwickler{display:none!important}body:not(.einfach) .nur-einf
 details.einst{margin-top:4px}details.einst>summary{cursor:pointer;color:var(--grau);font-size:13px}details.eliste>summary{cursor:pointer;color:var(--grau);font-size:13px;padding:6px 0}
 .eliste ul{margin:4px 0 8px;padding-left:20px;columns:2;column-gap:24px}.eliste li{font-size:13px;break-inside:avoid}
 </style></head><body><div id="busy"></div><div id="toast" role="status"></div>
-<header><h1>Diggles Modmanager</h1><span class="ansicht" title="Einfach = Mods nach Gruppen, nur Ein/Aus-Schalter, Reihenfolge fest aus dem Basis-Pack. Entwickler = alle Mods einzeln, Reihenfolge, Packs, Testhilfen."><button id="ans_einfach" onclick="ansicht('einfach')">Einfach</button><button id="ans_entw" onclick="ansicht('entwickler')">Entwickler</button></span><span class="klein" id="mmversion" style="cursor:default;user-select:none;margin-left:8px;opacity:.7" title="Version des Modmanagers" onclick="versionKlick()">v@@MM_VERSION@@</span><button class="klein" id="updknopf" style="margin-left:6px;padding:2px 8px" title="Fragt bei GitHub nach einer neuen Version von Diggles United (schickt nichts von dir)" onclick="updatePruefen()">Nach Update suchen</button><span class="klein" id="spiel"></span>
+<header><h1>Diggles Modmanager</h1><span class="ansicht" id="ansichtwahl" style="display:none" title="Einfach = Mods nach Gruppen, nur Ein/Aus-Schalter, Reihenfolge fest aus dem Basis-Pack. Entwickler = alle Mods einzeln, Reihenfolge, Packs, Testhilfen."><button id="ans_einfach" onclick="ansicht('einfach')">Einfach</button><button id="ans_entw" onclick="ansicht('entwickler')">Entwickler</button></span><span class="klein" id="mmversion" style="cursor:default;user-select:none;margin-left:8px;opacity:.7" title="Version des Modmanagers" onclick="versionKlick()">v@@MM_VERSION@@</span><button class="klein" id="updknopf" style="margin-left:6px;padding:2px 8px" title="Fragt bei GitHub nach einer neuen Version von Diggles United (schickt nichts von dir)" onclick="updatePruefen()">Nach Update suchen</button><span class="klein" id="spiel"></span>
 <span class="klein">Aktiv: <span id="aktiv">–</span></span>
 <span style="margin-left:auto"></span><select id="sprwahl" title="Sprache / Language / Język" onchange="spracheSetzen(this.value)" style="padding:2px 4px"><option value="de">Deutsch</option><option value="en">English</option><option value="pl">Polski (niesprawdzone)</option></select><button class="nur-entwickler" onclick="window.open('/inspektor','_blank')" title="Werte und Inventar aller Zwerge aller Völker ansehen (Testhilfe, nur lesend)">Zwerg-Inspektor</button><button title="Eigene Mehrspieler-Karten aus Bausteinen zusammenstellen (öffnet sich in einem neuen Tab)" onclick="api('/api/karteneditor',{}).then(r=>{if(r.ok)window.open(r.url,'_blank')})">Karteneditor</button><button title="Ordner mit den Spielständen (data/Gamesave) im Dateimanager öffnen.&#10;&#10;WICHTIG beim Weitergeben von Mehrspieler-Spielständen: Zu jedem Spielstand gehört eine Begleitdatei mit demselben Namen und der Endung .mp (z. B. save_Koop.sav und save_Koop.sav.mp). Sie liegt im selben Ordner direkt daneben. Darin steht, wer auf welchem Platz saß. Immer beide Dateien zusammen verschicken – sonst bekommt beim Laden eventuell jeder die Zwerge des anderen." onclick="ordner('spielstaende')">Spielstände-Ordner ⓘ</button><button title="Ordner mit den Karten des Karteneditors im Dateimanager öffnen" onclick="ordner('karten')">Karten-Ordner</button></header>
 <main><div><details class="karte" id="parteienbox" style="margin-bottom:16px"><summary><h2 style="display:inline">Parteien (gilt beim Host) – Startbedingungen und KI je Lobby-Platz</h2></summary>
 <h3 style="margin:10px 0 4px">Spieler-Parteien (gilt, wenn ein Mensch auf dem Platz sitzt)</h3><div id="parteien" style="overflow-x:auto"></div><h3 style="margin:14px 0 4px">KI-Parteien (gilt, wenn der Host eine KI auf den Platz legt – auch im Gefecht allein)</h3><div id="kiparteien" style="overflow-x:auto"></div>
 <h3 style="margin:14px 0 4px">Kampagne (gilt NUR in der Kampagne, auch zu zweit)</h3>
-<p class="klein" style="margin:0 0 6px">Die Werte oben gelten nur im freien Mehrspieler. Hier stellst du dieselben Werte für die Kampagne ein: <b>Host</b> = dein Volk (Platz 0), <b>Gast</b> = Volk des Mitspielers. Im laufenden Spiel wirken <b>Lebensdauer, Geburten, Höchstzahl, Mindest-Laune/-Wachheit/-Nahrung, Gehirn-Höchstwert, Training und Geklaute Babys</b> (auch rückwirkend für schon lebende Zwerge, ab dem nächsten Laden). Die <b>Startausstattung</b> (+Zwerge, Werkzeug, Waffen, Erfahrung, Gehirngröße) bekommen Host und Gast einmal beim <b>Start einer neuen Kampagne</b> (erste Welt, erste 15 Spielminuten; nie nachträglich in einer laufenden Kampagne). Der Host schickt die Werte dem Gast (Mods mp_parteien ab v41, mp_koop ab v16zj).</p>
+<p class="klein" style="margin:0 0 6px">Die Werte oben gelten nur im freien Mehrspieler. Hier stellst du dieselben Werte für die Kampagne ein: <b>Host</b> = dein Volk (Platz 0), <b>Gast</b> = Volk des Mitspielers. Im laufenden Spiel wirken <b>Lebensdauer, Geburten, Höchstzahl, Mindest-Laune/-Wachheit/-Nahrung, Gehirn-Höchstwert, Training und Geklaute Babys</b> (auch rückwirkend für schon lebende Zwerge, ab dem nächsten Laden). Die <b>Startausstattung</b> (Werkzeug, Waffen, Erfahrung, Gehirngröße) bekommen Host und Gast einmal beim <b>Start einer neuen Kampagne</b> (erste Welt, erste 15 Spielminuten; nie nachträglich in einer laufenden Kampagne). Die <b>Startzwerge je Spieler</b> stellst du in der Mehrspieler-Lobby ein (Modus „Koop-Kampagne“, Zeile „Zwerge“). Der Host schickt die Werte dem Gast (Mods mp_parteien ab v41, mp_koop ab v16zj).</p>
 <div id="kparteien" style="overflow-x:auto"></div>
 <h3 style="margin:14px 0 4px">KI-Völker der Kampagne</h3>
 <p class="klein" style="margin:0 0 6px">Gilt NUR in der Kampagne, für die Völker der Story (KI). <b>Geburten</b> = neue Zwerge je Spielstunde (Babys zählen mit), <b>Höchstzahl</b> = feste Obergrenze (Zwerge + Babys + Schwangere; danach keine Kinder mehr). <i>original</i> = wie das Spiel (Ziel je nach Entwicklung, mit DreKampagne „Bevölkerungsziel %“). In derselben Tabelle: Ausrüstung, Erfahrung, Mindestwerte, Bevölkerungsziel, Höchstalter und Angriffe je Volk (technisch im Mod <b>DreKampagne</b>; Änderungen wirken nach „Anwenden“, Geburten/Höchstzahl sofort ab dem nächsten Laden). Diese Werte gelten in der Lobby-Stufe <b>Custom</b>. Wirkt nach dem nächsten Laden des Spielstands (jeder Zwerg liest seine Werte einmal je Sitzung).</p>
@@ -1897,7 +1897,7 @@ async function api(p,d){busyN++;$('busy').classList.add('an');const t0=Date.now(
 function toast(h,fehler){const t=$('toast');t.innerHTML=h;t.classList.toggle('fehler',!!fehler);t.classList.add('an');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('an'),fehler?8000:4000)}
 function esc(t){return String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function autoFuellen(){const a=$('auto');if(a.options.length<2)for(let m=2;m<=10;m++)a.add(new Option(m+' min',m));a.value=String(S.autosave||0)
- const c=$('cwzeit');if(c){if(c.options.length<2)for(const m of [10,15,20,30,45,60,90])c.add(new Option(m+' min',m));c.value=String(S.cw_zeit==null?30:S.cw_zeit)}}
+ const c=$('cwzeit');if(c){if(c.options.length<2)for(const m of [10,15,20,30,45,60,90])c.add(new Option(m+' min',m));c.value=String(S.cw_zeit==null?60:S.cw_zeit)}}
 async function laufStufe(s){S=await api('/api/laufzeitstufe',{stufe:s});zeichne();$('erg').innerHTML='<span class="ok">Stufe zur Laufzeit: '+(s||'wie die Mod-Einstellungen')+'</span>'}
 async function swAnsicht(){const r=await api('/api/schwierigkeit',{aktion:'laden'});if(!r.ok){$('swbrutal').innerHTML=esc(r.fehler||'Fehler');return}let H='';for(const sn of ['schwer','brutal']){if(!(r.stufen||{})[sn])continue;const b=r.stufen[sn];const M=b.mods||{};let h='<h4 style="margin:6px 0 2px">'+(sn=='schwer'?'Schwer':'Brutal')+'</h4><p>'+esc((r.stufen||{})[sn+'_stand']||'')+'</p>';
  const dm=M.DreMonster||{};h+='<table style="border-collapse:collapse;margin-bottom:6px"><tr><th style="text-align:left;padding:2px 6px">Monster</th>'+Object.keys(dm).map(k=>'<th style="text-align:left;padding:2px 6px">'+esc(k.replace(/_/g,' ').toLowerCase())+'</th>').join('')+'</tr><tr><td style="padding:2px 6px">DreMonster</td>'+Object.values(dm).map(v=>'<td style="padding:2px 6px">'+esc(v)+' %</td>').join('')+'</tr></table>';
@@ -1992,7 +1992,7 @@ function kiVoelkerTabelle(){const m=S.mods.find(x=>x.name=='DreKampagne'&&wahl.i
  return h+'</table><p class="klein">(DreKampagne ist nicht im Pack – nur Geburten und Höchstzahl.)</p>'}
 // M1 (Nutzer 30.11. 21:40): Kampagne Host/Gast zeigt nur, was in der Kampagne wirkt - Startausstattung (+Zwerge, Werkzeug, Waffen, Erfahrung; wirkt beim
 // Start einer NEUEN Kampagne, Mod kampagne_start), Training und unter "Erfahrung & Volk" die Volk-Werte; keine KI-Spalten, kein Kampftrupp.
-const KAMP_F=['zwerge','werkzeug','waffen','ki_training'];
+const KAMP_F=['werkzeug','waffen','ki_training'];   /* 09.12. (Nutzer): Startzwerge der Koop-Kampagne kommen aus der Lobby (Hülle nacht110, kampagne_start v4) */
 function parteiTabelle(KEYS,LAB,kamp,spieler){const P=S.parteien||{};const F=Object.keys(PF).filter(k=>k!='erfahrung'&&k!='ki_mindest'&&!VOLK.includes(k)&&!KAMPF.includes(k)&&(!kamp||KAMP_F.includes(k))&&!(spieler&&KI_NUR.includes(k)));
  let h='<table class="klein" style="width:100%;border-collapse:collapse"><tr><th style="text-align:left">Platz</th>'+F.map(k=>'<th style="text-align:left"'+(PT[k]?' title="'+esc(PT[k])+'"':'')+'>'+PN[k]+(PT[k]?' ⓘ':'')+'</th>').join('')+'<th style="text-align:left">Erfahrung &amp; Volk</th></tr>';
  for(let ii=0;ii<KEYS.length;ii++){const i=KEYS[ii];const e=P[i]||{};const HO={gehirn:'100',gehirn_max:'200'};const n=PZ.flatMap(g=>g[1]).filter(([k])=>(e[k]??'')!==''&&!(HO[k]&&String(e[k])==HO[k])).length+VOLK.filter(k=>(e[k]||pstd(k))!=pstd(k)).length+KAMPF.filter(k=>(e[k]||pstd(k))!=pstd(k)).length;
@@ -2033,6 +2033,7 @@ function einfachAus(E,w){const s=new Set(w||[]);return E.mods.filter(m=>EINFACH_
    (localStorage dre_entw_frei; nochmal 5 Klicks sperrt wieder). Standard für neue Nutzer: Einfach. Reine Anzeige-Wahl. */
 async function updatePruefen(erlaubt){let r=await api('/api/update',{aktion:'pruefen',erlaubt:!!erlaubt});
  if(r.frage){if(confirm(txt('Darf der Modmanager im Internet nach einer neuen Version suchen? Er fragt nur GitHub und schickt nichts von dir.')))return updatePruefen(true);return}
+ if(r.hinweis){$('erg').innerHTML='<span class="klein">'+esc(txt(r.hinweis))+'</span>';return}
  if(!r.ok){$('erg').innerHTML='<span class="fehler">'+esc(r.fehler)+'</span>';return}
  if(!r.neu){$('erg').innerHTML='<span class="ok">Du hast die neueste Version ('+esc(r.eigene)+').</span>';return}
  $('erg').innerHTML='<b>Neue Version '+esc(r.neueste)+'</b> (du hast '+esc(r.eigene)+')<br><span class="klein">'+esc(r.text).replace(/\n/g,'<br>')+'</span><br><button class="haupt" style="margin:6px 0" onclick="updateJetzt(this)">Jetzt aktualisieren</button>'}
@@ -2047,7 +2048,7 @@ let ANSICHT=(()=>{try{const a=localStorage.getItem('dre_ansicht')||'einfach';ret
 let VK=[];function versionKlick(){const t=Date.now();VK=VK.filter(x=>t-x<3000);VK.push(t);if(VK.length<5)return;VK=[];const frei=!entwFrei();try{localStorage.setItem('dre_entw_frei',frei?'1':'0')}catch(e){}$('erg').innerHTML='<span class="ok">'+(frei?'Entwicklermodus freigeschaltet':'Entwicklermodus wieder versteckt')+'</span>';ansicht(frei?'entwickler':'einfach')}
 const EIN_AUF=lsLesen('dre_einfach_auf');
 function ansicht(a){ANSICHT=a;try{localStorage.setItem('dre_ansicht',a)}catch(e){}zeichne()}
-function ansichtZeichnen(){const ein=ANSICHT=='einfach';$('ans_entw').style.display=entwFrei()?'':'none';document.body.classList.toggle('einfach',ein);$('ans_einfach').classList.toggle('an',ein);$('ans_entw').classList.toggle('an',!ein);if(ein)zeichneEinfach()}
+function ansichtZeichnen(){const ein=ANSICHT=='einfach';$('ansichtwahl').style.display=entwFrei()?'':'none';   /* 09.12. (Nutzer, Testliste 13): Umschalter erst nach den 5 Klicks sichtbar */document.body.classList.toggle('einfach',ein);$('ans_einfach').classList.toggle('an',ein);$('ans_entw').classList.toggle('an',!ein);if(ein)zeichneEinfach()}
 function einfachOK(){return S.einfach&&S.einfach.ok}
 function einfachPasst(){const E=S.einfach;return einfachWahl(E,einfachAus(E,wahl)).join('|')==wahl.join('|')}
 function einfachPackName(aus){const E=S.einfach;return aus.length?E.basis_name+' – Einfach ohne '+aus.map(i=>{const m=E.mods.find(x=>x.id==i);return m?m.schluessel:i}).join(', '):E.basis_name}
@@ -2068,7 +2069,7 @@ function zeichneEinfach(){const el=$('einfach');if(!el)return;
  if(!einfachOK()){el.innerHTML='<div class="ewarn">Einfach-Ansicht nicht verfügbar: '+esc((S.einfach&&S.einfach.fehler)||'keine Daten')+'<br>Bitte die Entwickler-Ansicht benutzen oder decomp/modmanager/einfach.json prüfen.</div>';$('einfachaktiv').innerHTML='';return}
  const E=S.einfach,km=id=>S.mods.find(x=>x.id==id),passt=einfachPasst(),aus=einfachAus(E,wahl),w=new Set(wahl);
  const nSch=E.mods.filter(m=>EINFACH_SCHALTER.includes(m.art)).length;
- let h='<div class="estart"><div><b>Basis-Pack:</b> '+esc(E.basis_name)+' v'+esc(E.basis_version)+' ('+E.mods.length+' Mods, davon '+nSch+' zum Ein-/Ausschalten) · Zuordnung <span class="klein">'+esc(E.datei)+(E.stand?' – '+esc(E.stand):'')+'</span></div>'
+ let h='<div class="estart"><div><b>Basis-Pack:</b> '+esc(E.basis_name)+' v'+esc(E.basis_version)+' ('+E.mods.length+' Mods, davon '+nSch+' zum Ein-/Ausschalten) · Zuordnung <span class="klein" title="'+esc(E.datei)+'">'+(E.stand?esc(E.stand):'')+'</span></div>'
   +'<div style="margin-top:4px"><b>Eingebaut:</b> '+(S.aktiv&&S.aktiv.pack?esc(S.aktiv.pack)+' · Prüfsumme <span class="summe">'+esc(S.aktiv.pruefsumme)+'</span>':'–')+' <span class="klein">– diese Zahl muss beim Mitspieler gleich sein.</span></div>'
   +(passt?'<div style="margin-top:4px" class="ok">Auswahl: '+(aus.length?esc(E.basis_name)+' ohne '+aus.length+' Schalter':'genau das Basis-Pack (alle Schalter an)')+' – '+wahl.length+' Mods.</div>'
    :'<div class="ewarn"><b>Die aktuelle Auswahl ist eine Entwickler-Auswahl</b> ('+wahl.length+' Mods, anderer Pack, andere Fassungen oder Reihenfolge). Die Haken unten zeigen nur an. <button class="klein" style="padding:2px 10px" onclick="einfachUebernehmen()">Auf das Basis-Pack umstellen (Haken wie angezeigt)</button></div>')

@@ -1,0 +1,30 @@
+{
+ "name": "cw_rundenzeit_v2",
+ "version": "2",
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "Counter Wiggles, Geiselmodus: Rundenzeit (Standard 60 Minuten Spielzeit, im Modmanager beim Host einstellbar, 0 = aus). Sind bis dahin nicht alle Geiseln gerettet, gewinnen die Terrors. Laufschrift beim Start und bei 10, 5 und 1 Minute Rest. v2 (09.12.): Standard 60 statt 30 Minuten; das Regelfenster zu Spielbeginn nennt die beim Host eingestellte Rundenzeit.",
+ "braucht": [
+  "mp_cw_cf_meldung"
+ ],
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "\t\tCheckHostages\r\n\t\tCheckBomb\r\n\r\n\t\tCWWinCondition\r\n",
+   "neu": "\t\tCheckHostages\r\n\t\t;# DRE cw_rundenzeit v1 (Diggles-RE, eigener Code, Nutzer 09.12.): Geiselmodus - Rundenzeit (Host-Datei diggles_re_cw_zeit.txt, Minuten,\r\n\t\t;# Standard 60 (v2; v1: 30), 0 = aus; Modmanager). Laeuft sie ab, bevor alle Geiseln gerettet sind, gewinnen die Terrors (vorher nur, wenn alle Counters\r\n\t\t;# tot waren - Geiseln koennen nicht sterben). Spielzeit (gettime) beim Host: Pause und Tempo zaehlen richtig. Laufschrift bei 10/5/1 min.\r\n\t\tcatch {\r\n\t\t\tglobal HostageList WinStatus\r\n\t\t\tif {[info exists HostageList] && [llength $HostageList] > 0 && [lcount $HostageList \"-1\"] < [llength $HostageList] && $WinStatus < 0} {\r\n\t\t\t\tif {![info exists ::dre_cwz_t0]} {\r\n\t\t\t\t\tset ::dre_cwz_t0 [gettime]; set ::dre_cwz_min 60\r\n\t\t\t\t\tcatch { set f [open diggles_re_cw_zeit.txt r]; set v [string trim [read $f]]; close $f; if {[string is integer -strict $v] && $v >= 0 && $v <= 600} { set ::dre_cwz_min $v } }\r\n\t\t\t\t\tset ::dre_cwz_gemeldet {}\r\n\t\t\t\t\tif {$::dre_cwz_min > 0} { call_method this ExecuteAll \"if {\\[get_owner this\\] == \\[net localid\\]} { if {!\\[catch {locale} dre_l\\] && \\$dre_l == \\\"de\\\"} { newsticker new \\[net localid\\] -text \\\"Rundenzeit $::dre_cwz_min min - danach gewinnen die Terrors\\\" } else { newsticker new \\[net localid\\] -text \\\"Round time $::dre_cwz_min min - after that the Terrors win\\\" } }\" }\r\n\t\t\t\t}\r\n\t\t\t\tif {$::dre_cwz_min > 0} {\r\n\t\t\t\t\tset rest [expr {$::dre_cwz_min * 60 - ([gettime] - $::dre_cwz_t0)}]\r\n\t\t\t\t\tforeach m {10 5 1} {\r\n\t\t\t\t\t\tif {$rest <= $m * 60 && $::dre_cwz_min > $m && [lsearch -exact $::dre_cwz_gemeldet $m] < 0} {\r\n\t\t\t\t\t\t\tlappend ::dre_cwz_gemeldet $m\r\n\t\t\t\t\t\t\tcall_method this ExecuteAll \"if {\\[get_owner this\\] == \\[net localid\\]} { if {!\\[catch {locale} dre_l\\] && \\$dre_l == \\\"de\\\"} { newsticker new \\[net localid\\] -text \\\"Noch $m min Rundenzeit\\\" } else { newsticker new \\[net localid\\] -text \\\"$m min of round time left\\\" } }\"\r\n\t\t\t\t\t\t}\r\n\t\t\t\t\t}\r\n\t\t\t\t\tif {$rest <= 0} { log \"DRE cw_rundenzeit: Zeit abgelaufen - Terrors gewinnen\"; set WinStatus 1 }\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t}\r\n\t\tCheckBomb\r\n\r\n\t\tCWWinCondition\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "call_method this ExecuteAll \"loadtextwin Start_CW\" }",
+   "neu": "set dre_m 60; catch { set dre_f [open diggles_re_cw_zeit.txt r]; set dre_v [string trim [read $dre_f]]; close $dre_f; if {[string is integer -strict $dre_v] && $dre_v >= 0 && $dre_v <= 600} { set dre_m $dre_v } }; call_method this ExecuteAll \"catch { set dre_f \\[open diggles_re_cw_zeit_anzeige.txt w\\]; puts \\$dre_f $dre_m; close \\$dre_f }; loadtextwin Start_CW\" }   ;# DRE cw_rundenzeit v2: Rundenzeit des Hosts fuers Regelfenster"
+  },
+  {
+   "datei": "data/Scripts/text/multiplayer/Start_CW_de.tcl",
+   "alt": "Geiseln kann man ansprechen und zum Folgen bzw. Stehenbleiben auffordern.\"\r\n",
+   "neu": "Geiseln kann man ansprechen und zum Folgen bzw. Stehenbleiben auffordern.\"\r\nset dre_cwz 60; catch { set dre_f [open diggles_re_cw_zeit_anzeige.txt r]; set dre_cwz [string trim [read $dre_f]]; close $dre_f }   ;# DRE cw_rundenzeit v2\r\nif {[catch {expr {$dre_cwz > 0}} dre_an] || $dre_an} { paragraph \"Rundenzeit (nur Geiselmissionen): Sind nach $dre_cwz Minuten Spielzeit nicht alle Geiseln befreit, gewinnen die Terroristen. Die Rundenzeit stellt der Host im Modmanager ein.\" } else { paragraph \"Rundenzeit (nur Geiselmissionen): aus (der Host kann sie im Modmanager einstellen) - die Terroristen gewinnen dann nur, wenn alle Counterwiggles besiegt sind.\" }\r\n"
+  }
+ ],
+ "dateien": []
+}

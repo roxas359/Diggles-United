@@ -1,6 +1,6 @@
 {
  "version": 1,
- "stand": "Basis-Pack V238",
+ "stand": "Basis-Pack V239",
  "hinweis": [
   "Zuordnung für die Einfach-Ansicht des Modmanagers. Ändern = diese Datei bearbeiten und die Seite neu laden (F5); der Modmanager muss nicht neu starten.",
   "basis_pack: Pack-Datei im Pack-Ordner (decomp/testmods). Seine Mods, Fassungen und REIHENFOLGE gelten in der Einfach-Ansicht immer – ein Haken nimmt einen Mod nur heraus oder setzt ihn an seinen festen Platz zurück, nie ans Ende (die Prüfsumme hängt an der Reihenfolge).",
@@ -9,7 +9,7 @@
   "Weitere Felder: gruppe (id aus gruppen), titel (Anzeigename, sonst Mod-Name), info (kurze Erklärung), mp_pflicht (ohne ihn laufen Mehrspieler/Koop fehlerhaft – nur Anzeige).",
   "Mods des Basis-Packs ohne Eintrag erscheinen im Kasten „Neu, noch nicht eingeordnet“ mit Haken. Prüfen: python3 decomp/tools/einfach_pruefen.py"
  ],
- "basis_pack": "test_v238.json",
+ "basis_pack": "test_v239.json",
  "gruppen": [
   {
    "id": "fehler",
@@ -1237,6 +1237,12 @@
    "art": "fest",
    "mp_pflicht": true,
    "info": "Fässer öffnen Zwerge nur auf Befehl, nie von selbst (überall, wie im Original bei eigenen Zwergen)"
+  },
+  "cw_startzwerge": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Counter Wiggles: Startzwerge wie in der Lobby eingestellt (Standard 5) plus Partei-Zuschlag „Zwerge“"
   }
  }
 }
