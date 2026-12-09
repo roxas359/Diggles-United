@@ -1,0 +1,15 @@
+{
+ "name": "farm_eltern",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "ungetestet",
+ "beschreibung": "Farm-Hamsterzucht blieb haengen (Nutzer 24.11., Nastjenka: \"macht Hamster @farm\", nichts passiert): Zwei Hamster lagen im Inventar der Farm, einer davon mit einer alten Sperre (get_lock 1) ohne Zwerg dazu. actualize_parents (farm.tcl) zaehlte nur ungesperrte Hamster als Eltern -> 1 Elternteil -> die Tiere blieben im Inventar, die Farm forderte immer wieder Material an. Jetzt zaehlen Hamster im eigenen Farm-Inventar auch mit Sperre als Eltern.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/work/farm.tcl",
+   "alt": "\t\t\t\tif {[get_lock $ham]==0} {\r\n\t\t\t\t\tset_lock $ham 1\r\n\t\t\t\t\tlappend parents $ham\r\n",
+   "neu": "\t\t\t\t;# DRE farm_eltern v1 (Diggles-RE, Nachtschicht 24.11., N8): Ein Hamster im EIGENEN Inventar der Farm gehoert der Farm - eine alte Sperre\r\n\t\t\t\t;# (z. B. vom Traeger, dessen Auftrag beim Einliefern abbrach) blockierte sonst die Zucht: nur 1 Elternteil -> beide blieben im Inventar.\r\n\t\t\t\tif {[get_lock $ham]==0 || [lsearch -exact $ilst $ham] >= 0} {\r\n\t\t\t\t\tset_lock $ham 1\r\n\t\t\t\t\tlappend parents $ham\r\n"
+  }
+ ]
+}

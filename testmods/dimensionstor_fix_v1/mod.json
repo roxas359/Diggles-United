@@ -1,0 +1,26 @@
+{
+ "name": "dimensionstor_fix",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "Koop (Gast-Zwerge im Dimensionstor)",
+ "voraussetzung": "mp_koop (Dimensionstor-Parken dre_gast_im_tor)",
+ "beschreibung": "Gast-Zwerge im Dimensionstor sind nicht mehr anwaehlbar (set_selectable/set_hoverable 0) und werden beim Endkampf wieder anwaehlbar.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/story/Lavawelt.tcl",
+   "alt": "dre_bei_zwerg $gnome \"set_visibility this 0; set_activegameplay this 0; set_pos this -100 -100 0\"",
+   "neu": "dre_bei_zwerg $gnome \"set_visibility this 0; set_activegameplay this 0; set_pos this -100 -100 0; catch {set_selectable this 0}; catch {set_hoverable this 0}\"   ;# DRE dimensionstor_fix v1 (Review 5): geparkte Gast-Zwerge nicht mehr anwaehlbar (Zwergliste)"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Urwald.tcl",
+   "alt": "set_pos this \\{$dre_p\\}; set_visibility this 1; set_activegameplay this 1$dre_k\"",
+   "neu": "set_pos this \\{$dre_p\\}; set_visibility this 1; set_activegameplay this 1; catch \\{set_selectable this 1\\}; catch \\{set_hoverable this 1\\}$dre_k\""
+  }
+ ],
+ "dateien": [],
+ "kopien": [],
+ "braucht": [
+  "mp_koop"
+ ]
+}

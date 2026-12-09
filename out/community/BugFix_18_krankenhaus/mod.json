@@ -1,0 +1,19 @@
+{
+ "name": "BugFix 18: Krankenhaus hängt",
+ "version": "1.5",
+ "beschreibung": "Behandlung hängt nicht mehr, wenn der Patient stirbt.",
+ "herkunft": "Community-Mod BugFix von cech12 (DigglesMods, GPL-3), umgewandelt mit dre_import.py",
+ "lizenz": "GPL-3.0",
+ "kategorie": "BugFix",
+ "gruppe": "BugFix",
+ "mp": "ungetestet",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_work_prod.tcl",
+   "alt": "proc prod_heilen {artzt khaus_ref} {\r\n\tset patient [call_method $khaus_ref get_patient]\r\n\tif {$patient == 0} {",
+   "neu": "proc prod_heilen {artzt khaus_ref} {\r\n\tset patient [call_method $khaus_ref get_patient]\r\n\tif {($patient == 0) || ![obj_valid $patient]} {",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_work_prod.tcl:62"
+  }
+ ]
+}

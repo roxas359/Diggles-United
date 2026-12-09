@@ -1,0 +1,50 @@
+{
+ "name": "farm_planer",
+ "version": "3",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "ungetestet",
+ "beschreibung": "K66: Eine Farm sperrt ihre Elterntiere (Hamster) bzw. ihre Zucht-Raupe mit set_lock, damit niemand sie wegträgt. Der Engine-Planer prüft set_lock aber nicht und wählte sie als Material (z. B. Grillhamster für eine Feuerstelle daneben); die Werkstatt lehnt gesperrte Gegenstände ab (genericprod.tcl evt_prodplace_transferprod) → die Werkstatt hing endlos. Jetzt setzt die Farm zu jeder Sperre/Freigabe der Eltern bzw. der Zucht-Raupe auch die Planer-Sperre (set_prodalloclock, Verteiler-Bit 1, von der Materialsuche geprüft). Wirkt auch für alte Spielstände (actualize_parents/actualize_worm laufen regelmäßig; der Verteiler wird beim Laden geleert). v2: Verlässt die Zucht-Raupe den Farmbereich, gibt die Farm sie frei (Original ließ sie gesperrt). | v3 (Review 26.11.): nur entsperren, wenn die Nummer noch eine Raupe ist (wiederverwendete Nummer).",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/work/farm.tcl",
+   "alt": "\t\t\tforeach ham $parenthamsters {\r\n\t\t\t\tset_lock $ham 0\r\n",
+   "neu": "\t\t\tforeach ham $parenthamsters {\r\n\t\t\t\tset_lock $ham 0 ;# DRE farm_planer v1 (K66)\r\n\t\t\t\tcatch { set_prodalloclock $ham 0 }\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/work/farm.tcl",
+   "alt": "\t\t\tglobal originalworm\r\n\t\t\tset_lock $originalworm 0\r\n",
+   "neu": "\t\t\tglobal originalworm\r\n\t\t\tset_lock $originalworm 0 ;# DRE farm_planer v1 (K66)\r\n\t\t\tcatch { set_prodalloclock $originalworm 0 }\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/work/farm.tcl",
+   "alt": "\t\t\t\t\t\tset hlst [lnand $ham $hlst]\r\n\t\t\t\t\t\tset_lock $ham 1\r\n",
+   "neu": "\t\t\t\t\t\tset hlst [lnand $ham $hlst]\r\n\t\t\t\t\t\tset_lock $ham 1 ;# DRE farm_planer v1 (K66)\r\n\t\t\t\t\t\tcatch { set_prodalloclock $ham 1 }\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/work/farm.tcl",
+   "alt": "\t\t\t\t\t\tif {![is_contained $ham]} {\r\n\t\t\t\t\t\t\tset_lock $ham 0\r\n",
+   "neu": "\t\t\t\t\t\tif {![is_contained $ham]} {\r\n\t\t\t\t\t\t\tset_lock $ham 0 ;# DRE farm_planer v1 (K66)\r\n\t\t\t\t\t\t\tcatch { set_prodalloclock $ham 0 }\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/work/farm.tcl",
+   "alt": "\t\t\t\tif {[get_lock $ham]==0 || [lsearch -exact $ilst $ham] >= 0} {\r\n\t\t\t\t\tset_lock $ham 1\r\n",
+   "neu": "\t\t\t\tif {[get_lock $ham]==0 || [lsearch -exact $ilst $ham] >= 0} {\r\n\t\t\t\t\tset_lock $ham 1 ;# DRE farm_planer v1 (K66)\r\n\t\t\t\t\tcatch { set_prodalloclock $ham 1 }\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/work/farm.tcl",
+   "alt": "\t\t\t\tforeach item $parents {\r\n\t\t\t\t\tset_lock $item 0\r\n",
+   "neu": "\t\t\t\tforeach item $parents {\r\n\t\t\t\t\tset_lock $item 0 ;# DRE farm_planer v1 (K66)\r\n\t\t\t\t\tcatch { set_prodalloclock $item 0 }\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/work/farm.tcl",
+   "alt": "\t\t\t\tif {[get_lock $r]==0} {\r\n\t\t\t\t\tset_lock $r 1\r\n",
+   "neu": "\t\t\t\tif {[get_lock $r]==0} {\r\n\t\t\t\t\tset_lock $r 1 ;# DRE farm_planer v1 (K66)\r\n\t\t\t\t\tcatch { set_prodalloclock $r 1 }\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/work/farm.tcl",
+   "alt": "\t\t\tif {[lsearch $rlst $originalworm]!=-1} {set_lock $originalworm 1;return}\r\n",
+   "neu": "\t\t\tif {[lsearch $rlst $originalworm]!=-1} {set_lock $originalworm 1; catch { set_prodalloclock $originalworm 1 }; return} ;# DRE farm_planer v1 (K66)\r\n\t\t\t;# DRE farm_planer v2 (Solo 25.11.): Original liess die alte Zucht-Raupe beim Verlassen des Farmbereichs gesperrt (verwaiste Sperre)\r\n\t\t\tif {$originalworm != 0 && [obj_valid $originalworm] && [get_objclass $originalworm] == \"Raupe\" && ![is_contained $originalworm]} { catch { set_lock $originalworm 0; set_prodalloclock $originalworm 0 } }\r\n"
+  }
+ ]
+}

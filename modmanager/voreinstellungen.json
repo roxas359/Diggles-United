@@ -1,0 +1,69 @@
+{
+ "version": 1,
+ "stand": "08.12.2026 – Basis-Pack V237g; „Empfohlen“ setzt die Mod-Werte aus vorgaben.json (N7, Nutzer 07./08.12.). Alle Schalter an außer Freizeit-Symbole (Nutzer 08.12.). Parteien bleiben (dafür „Standardwerte wiederherstellen“).",
+ "hinweis": [
+  "Knopf „Empfohlen“ in der Einfach-Ansicht. basis_pack muss zu einfach.json passen.",
+  "aus: Schalter-Schlüssel (wie in einfach.json), die bei „Empfohlen“ aus sind; alle anderen Schalter sind an. Reihenfolge immer aus dem Basis-Pack.",
+  "einstellungen: {\"drelaune\": {\"KRANKENHAUS_AB\": 30}, …} – nur Werte, die gesetzt werden sollen; ändert die Mod-Einstellungen (neue Prüfsumme, auch beim Mitspieler).",
+  "spiel: Spiel-Schalter wie im Pack-Code (z. B. {\"autosave\": 5, \"glaetten\": true}); Parteien werden nie verändert.",
+  "Leere Listen/Objekte = nichts ändern."
+ ],
+ "empfohlen": {
+  "basis_pack": "test_v237h.json",
+  "aus": [
+   "freizeit_symbole"
+  ],
+  "einstellungen": {
+   "changegamesettings": {
+    "MIN_EXP": 2,
+    "MAX_EXP": 6
+   },
+   "dredrachenbaby": {
+    "LAUF_TEMPO": 20,
+    "BISS_STAERKE": 300
+   },
+   "drefehler": {
+    "VERWANDTSCHAFT": true
+   },
+   "dregrenzstein": {
+    "SICHTWEITE": 24,
+    "DURCH_FELS": false
+   },
+   "dreleiter": {
+    "LEITER_STUFE": 21
+   },
+   "dremonster": {
+    "MONSTER_SCHADEN": 125,
+    "MONSTER_ZAEHIGKEIT": 125,
+    "KAMPAGNE_SCHADEN": 125,
+    "KAMPAGNE_ZAEHIGKEIT": 125,
+    "BOSS_SCHADEN": 125,
+    "BOSS_ZAEHIGKEIT": 125
+   },
+   "drewaffenkammer": {
+    "AN_LANZE_1": true
+   },
+   "drelaune": {
+    "ENTTAEUSCHUNG": 95,
+    "TOLERANZ": -30,
+    "QUALITAETS_STRAFE": 175,
+    "KRANKENHAUS_AB": 30,
+    "ERFAHRUNG_ANTEIL": 90,
+    "START_ERFAHRUNG_ABZIEHEN": true,
+    "ALTE_NICHT_INS_KRANKENHAUS": true,
+    "ANSPRUCH_DECKEL": true,
+    "ORTSWAHL_NAH": true,
+    "HUNGER_VORRANG": 20,
+    "SCHLAF_AB": 92,
+    "ESSEN_SATT": true,
+    "SCHONZEIT_JUNG": 1800,
+    "WOHNZIMMER_BESTES": true,
+    "BIER_GEWINN": 80
+   },
+   "commandf9": {
+    "FOOD": false
+   }
+  },
+  "spiel": {}
+ }
+}

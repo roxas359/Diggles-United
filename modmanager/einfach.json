@@ -1,0 +1,1224 @@
+{
+ "version": 1,
+ "stand": "Basis-Pack V238",
+ "hinweis": [
+  "Zuordnung für die Einfach-Ansicht des Modmanagers. Ändern = diese Datei bearbeiten und die Seite neu laden (F5); der Modmanager muss nicht neu starten.",
+  "basis_pack: Pack-Datei im Pack-Ordner (decomp/testmods). Seine Mods, Fassungen und REIHENFOLGE gelten in der Einfach-Ansicht immer – ein Haken nimmt einen Mod nur heraus oder setzt ihn an seinen festen Platz zurück, nie ans Ende (die Prüfsumme hängt an der Reihenfolge).",
+  "Schlüssel unter mods = Ordnername ohne Fassung, klein (wie dre_pack.grundname: erdblock_v9 -> erdblock, community/DreLaune_v145 -> drelaune, BugFix_01_alter -> bugfix_01_alter).",
+  "art: fest = immer eingebaut, unsichtbar (nur in der Liste „Was ist alles drin?“) · fest_einst = immer eingebaut, Einstellungen sichtbar (eingeklappt) · schalter = Ein/Aus-Haken · schalter_einst = Haken + Einstellungen (eingeklappt) · anhaengsel = folgt dem Mod unter „von“.",
+  "Weitere Felder: gruppe (id aus gruppen), titel (Anzeigename, sonst Mod-Name), info (kurze Erklärung), mp_pflicht (ohne ihn laufen Mehrspieler/Koop fehlerhaft – nur Anzeige).",
+  "Mods des Basis-Packs ohne Eintrag erscheinen im Kasten „Neu, noch nicht eingeordnet“ mit Haken. Prüfen: python3 decomp/tools/einfach_pruefen.py"
+ ],
+ "basis_pack": "test_v238.json",
+ "gruppen": [
+  {
+   "id": "fehler",
+   "name": "Fehlerbehebungen",
+   "text": "Korrekturen an Fehlern des Originalspiels und der Community-Mods. Immer an."
+  },
+  {
+   "id": "mp",
+   "name": "Mehrspieler",
+   "text": "Abgleich zwischen den PCs, Koop-Kampagne, Spielarten. Die Grundlagen sind immer an."
+  },
+  {
+   "id": "komfort",
+   "name": "Komfort",
+   "text": "Bedienung und Anzeige."
+  },
+  {
+   "id": "werte",
+   "name": "Spielwerte",
+   "text": "Balancing: Laune, Monster, Vererbung, Pilze, Waffen …"
+  },
+  {
+   "id": "extras",
+   "name": "Extras",
+   "text": "Neue Gegenstände, Bauteile und Spielregeln."
+  }
+ ],
+ "mods": {
+  "mp_huelle": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Grundlage (Hülle tcl83.dll): Netz, Menü, Laden; viele Mods brauchen sie"
+  },
+  "tuerfix_an": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "schaltet nur den Tür-Warteliste-Fix der Hülle ein"
+  },
+  "mp_playerlost": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "kein falsches „verloren“ beim MP-Start"
+  },
+  "mp_pflanzen": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Abgleich Gift-/Fresspflanzen"
+  },
+  "mp_ki_nur_host": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "KI nur beim Host"
+  },
+  "mp_ki_nahrung": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "KI-Verhalten; Einstellungen über „Parteien“ (Stil, Haltung …)",
+   "einst_verbergen": true
+  },
+  "mp_parteien": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Startbedingungen; Einstellungen über „Parteien“",
+   "einst_verbergen": true
+  },
+  "mp_dm_ende": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Spielart Deathmatch"
+  },
+  "mp_cw_cf_meldung": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Spielarten CW/CTF"
+  },
+  "mp_ernte": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Abgleich Pilzernte"
+  },
+  "mp_teams": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Teams/Verbündete"
+  },
+  "mp_fallen": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Abgleich Fallen"
+  },
+  "mp_schatzbuch": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Abgleich Bücher/Fässer"
+  },
+  "mp_karten": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Zufallskarten; Startabstand liegt bei den Spiel-Einstellungen"
+  },
+  "mp_ctf": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Spielart CTF"
+  },
+  "mp_koop": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Kampagne zu zweit; ein/aus über den Koop-Schalter (Datei), nicht über den Mod"
+  },
+  "mp_material": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Material-Besitz im MP; viele Mods brauchen ihn"
+  },
+  "bugfix_01_alter": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Community-BugFix"
+  },
+  "bugfixtext_en": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "nur Anzeige, Sprachfassung (nicht in der Prüfsumme)"
+  },
+  "bugfix_05_schwanger": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Community-BugFix"
+  },
+  "bugfix_09_anfuehrung": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Community-BugFix"
+  },
+  "bugfix_11_ablegen": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Community-BugFix"
+  },
+  "bugfix_13_bar": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Community-BugFix"
+  },
+  "bugfix_14_bowling": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Community-BugFix"
+  },
+  "bugfix_15_disco": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Community-BugFix"
+  },
+  "bugfix_16_bordell": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Community-BugFix"
+  },
+  "bugfix_17_energie": {
+   "gruppe": "werte",
+   "art": "schalter",
+   "titel": "Fitnessstudio und Krankenhaus ohne Strom",
+   "info": "kein Fehler, sondern Regeländerung (kein Strom nötig)"
+  },
+  "bugfix_18_krankenhaus": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Community-BugFix"
+  },
+  "bugfix_19_essensrest": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Community-BugFix"
+  },
+  "bugfix_20_stimmung": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Community-BugFix"
+  },
+  "bugfix_21_saegewerk": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Community-BugFix"
+  },
+  "bugfix_22_fenris": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Community-BugFix"
+  },
+  "bugfix_23_raupen": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Community-BugFix"
+  },
+  "commandf9": {
+   "gruppe": "komfort",
+   "art": "schalter_einst",
+   "titel": "F9-Befehle erweitert (CommandF9)",
+   "info": "F9-Verhalten, 7 Haken"
+  },
+  "rimless": {
+   "gruppe": "komfort",
+   "art": "schalter",
+   "titel": "Ohne Bildschirmrahmen (Rimless)",
+   "info": "rein optisch (Rahmen)"
+  },
+  "stonedoor": {
+   "gruppe": "extras",
+   "art": "schalter",
+   "titel": "Steintür (neues Bauteil)",
+   "info": "neues Bauteil Steintür"
+  },
+  "dwarfstatistics": {
+   "gruppe": "komfort",
+   "art": "schalter",
+   "titel": "Zwergen-Übersicht (DwarfStatistics)",
+   "info": "Zwergen-Menü"
+  },
+  "drefehler": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "titel": "Einzel-Fixes (DreFehler)",
+   "info": "5 Einzel-Fixes (alle an; einzeln schaltbar nur im Entwickler-Modus)",
+   "einst_verbergen": true
+  },
+  "drelaune": {
+   "gruppe": "werte",
+   "art": "schalter_einst",
+   "titel": "Laune und Freizeit (DreLaune)",
+   "info": "Laune, Freizeit, Krankenhaus, Fruchtbarkeit, Mindest-Laune"
+  },
+  "drekampagne": {
+   "gruppe": "werte",
+   "art": "fest",
+   "titel": "KI-Völker der Kampagne (DreKampagne)",
+   "info": "KI-Völker der Kampagne – Werte kommen aus Schwierigkeit und Kampagnen-Parteien (Einzelwerte nur im Entwickler-Modus)",
+   "einst_verbergen": true
+  },
+  "dremonster": {
+   "gruppe": "werte",
+   "art": "schalter_einst",
+   "titel": "Monster- und Boss-Stärke (DreMonster)",
+   "info": "Monster-/Boss-Stärke (7 Einst.), Teil der Schwierigkeit"
+  },
+  "drevererbung": {
+   "gruppe": "werte",
+   "art": "schalter_einst",
+   "titel": "Vererbung und Schule (DreVererbung)",
+   "info": "Vererbung/Schule (3 Einst.)"
+  },
+  "droppingresources": {
+   "gruppe": "werte",
+   "art": "fest_einst",
+   "titel": "Funde beim Graben (DroppingResources)",
+   "info": "Fundrate (2 Einst.)"
+  },
+  "changegamesettings": {
+   "gruppe": "werte",
+   "art": "fest",
+   "einst_verbergen": true,
+   "titel": "Alter, Bevölkerung, Gehirn (ChangeGameSettings)",
+   "info": "immer an, Werte fest: Alter 24, Bevölkerung 22 und Gehirn 100/200 wie das Original (09.12.). Gehirn je Platz: Parteien; die Zivilisationsstufe rechnet fest wie bisher (hirn_original)."
+  },
+  "recycling_mp": {
+   "gruppe": "komfort",
+   "art": "schalter_einst",
+   "titel": "Recyceln mit Alt-Klick (Recycling)",
+   "info": "Recyceln mit Alt-Klick (3 Einst.); abwählbar seit 08.12. (M4), review8_recycling geht mit"
+  },
+  "productionstatistics_mp": {
+   "gruppe": "komfort",
+   "art": "schalter",
+   "titel": "Produktions-Übersicht (ProductionStatistics)",
+   "info": "Produktions-Menü"
+  },
+  "powerpotion": {
+   "gruppe": "extras",
+   "art": "schalter_einst",
+   "titel": "Kraft-Trank (PowerPotion)",
+   "info": "neuer Trank (7 Einst.)"
+  },
+  "rareresources": {
+   "gruppe": "extras",
+   "art": "schalter",
+   "titel": "Rezepte für seltene Rohstoffe (RareResources)",
+   "info": "neue Rezepte für Rohstoffe"
+  },
+  "betterstorage": {
+   "gruppe": "komfort",
+   "art": "fest_einst",
+   "titel": "Größeres Lager (BetterStorage)",
+   "info": "größeres Lager (2 Einst.); bleibt fest an: 8 andere Mods (Lager, Koop-Lager, Kiepen, Recycling, DreLager …) bauen auf seinen Zeilen auf (M4, 08.12.)"
+  },
+  "barrow": {
+   "gruppe": "extras",
+   "art": "schalter",
+   "titel": "Schubkarre (Barrow)",
+   "info": "neues Gerät Schubkarre"
+  },
+  "steine_fix": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Funde im Fels; review8/steine_fremd brauchen ihn"
+  },
+  "grab_weiter": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Graben; review8 braucht ihn"
+  },
+  "del_sicher": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Absturzschutz Löschen"
+  },
+  "bau_fix": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Gebäude im Fels"
+  },
+  "aufzug_bauplatz": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Aufzug an die Decke"
+  },
+  "koop_baulage": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Abgleich Gebäudelage"
+  },
+  "koop_lager": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Koop-Weltwechsel Lager (setzt BetterStorage-Text voraus)"
+  },
+  "aufzug_kabine": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "doppelte Aufzugskabinen"
+  },
+  "koop_pilze": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Koop Pilze herrenlos"
+  },
+  "drezoom": {
+   "gruppe": "komfort",
+   "art": "schalter_einst",
+   "titel": "Weiter herauszoomen (DreZoom)",
+   "info": "weiter herauszoomen (1 Auswahl)"
+  },
+  "dredrachenbaby": {
+   "gruppe": "extras",
+   "art": "schalter_einst",
+   "titel": "Drachenbaby (DreDrachenbaby)",
+   "info": "Drachenbaby schneller/folgt/beißt (12 Einst.)"
+  },
+  "dreiqtrank": {
+   "gruppe": "extras",
+   "art": "schalter_einst",
+   "titel": "IQ-Trank (DreIQTrank)",
+   "info": "neuer IQ-Trank (4 Einst.); zieht iqtrank_blau mit"
+  },
+  "mushroomsettings": {
+   "gruppe": "werte",
+   "art": "schalter_einst",
+   "titel": "Pilz-Wachstum (MushroomSettings)",
+   "info": "Pilz-Wachstum/Ausbeute (8 Einst.)"
+  },
+  "erdblock": {
+   "gruppe": "komfort",
+   "art": "schalter",
+   "titel": "Erde aufschütten (Alt-Klick)",
+   "info": "neue Funktion Erde aufschütten (Alt-Klick)"
+  },
+  "dreleiter": {
+   "gruppe": "extras",
+   "art": "schalter_einst",
+   "titel": "Lange Kristallleiter (DreLeiter)",
+   "info": "lange Kristallleiter (1 Auswahl)"
+  },
+  "dreleuchtblume": {
+   "gruppe": "komfort",
+   "art": "schalter",
+   "titel": "Leuchtblume (DreLeuchtblume)",
+   "info": "rein optisch (Leuchtblume)"
+  },
+  "bugfix_24_texte": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "nur Anzeige, Sprachdatei"
+  },
+  "ziel_sperre": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Wegsperre"
+  },
+  "gespraech_fix": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Skriptfehler Gespräch"
+  },
+  "switchergeneratordungeon_mp": {
+   "gruppe": "extras",
+   "art": "schalter",
+   "titel": "Gebietserzeugung umschaltbar, F1 (SwitcherGeneratorDungeon)",
+   "info": "F1: Gebietserzeugung an/aus, Baustile"
+  },
+  "schild_fix": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Schilde wirken wieder (verändert Kampfbalance → Frage 2)"
+  },
+  "farm_eltern": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Farm-Zucht"
+  },
+  "brocken_frei": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Brocken versperren keine Gänge"
+  },
+  "saat_partikel": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Partikel-Fehler"
+  },
+  "wrack_frei": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Wracks versperren nicht"
+  },
+  "tuer_schuss": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Schützen vor Türen"
+  },
+  "drachen_frei": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Drachenbabys blockieren keine Bauten"
+  },
+  "fund_stufe": {
+   "gruppe": "werte",
+   "art": "fest_einst",
+   "info": "Funde je Volk; Einstellung über Parteien („Funde beim Graben“)"
+  },
+  "kiepe_klasse": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Kiepen im Lager"
+  },
+  "gen_schutz": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Gebietserzeugung nur ungegraben"
+  },
+  "farm_planer": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Farm-Sperren"
+  },
+  "nummern_schutz": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Absturz-/Nummernschutz"
+  },
+  "tuer_logik": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Tür-Kiste aufbaubar"
+  },
+  "sperre_heilen": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "verwaiste Sperren"
+  },
+  "koop_behaelter": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Abgleich Behälter"
+  },
+  "lorelei_inventar": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Lorelei-Inventar"
+  },
+  "koop_ei": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Koop Drachenei"
+  },
+  "kampftrupp_tuer": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "KI greift Türen an"
+  },
+  "ki_ziel": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "KI-Überfallziel"
+  },
+  "koop_ablage": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Abgleich Ablage"
+  },
+  "verweis_schutz": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Absturzschutz Verweise"
+  },
+  "ring_einmal": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "kein zweiter Ring"
+  },
+  "koop_inv_lage": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Abgleich Inventar"
+  },
+  "material_wache": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Material im Fels; mehrere Mods brauchen ihn"
+  },
+  "vorrat_schutz": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Vorrat im Inventar; werkstatt_wechsel braucht ihn"
+  },
+  "lager_baustelle": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Lager im Aufbau"
+  },
+  "werkstatt_wechsel": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Werkstatt-Rückholung"
+  },
+  "erfindung_log": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "nur Diagnose-Zeile im Log (→ Frage 6)"
+  },
+  "lorelei_gast": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Koop-Story Lorelei"
+  },
+  "pilz_frei": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Pilze wachsen nach"
+  },
+  "koop_betaeubt": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Abgleich betäubte Hamster"
+  },
+  "myzel_wecker": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Myzel-Zeitgeber"
+  },
+  "alter_fix": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Alter nach Lebensdauer-Änderung"
+  },
+  "geister_schutz": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Koop doppelte Deko"
+  },
+  "gast_darsteller": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Koop-Zwischensequenzen"
+  },
+  "familie_sync": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Abgleich Stammbaum"
+  },
+  "muetzen_abgleich": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Abgleich Mützen"
+  },
+  "verweis_objekte": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Verweis-Prüfung"
+  },
+  "koop_review4": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Koop-Härtungen"
+  },
+  "story_review5": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Koop-Story-Härtungen"
+  },
+  "parteien_review6": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Parteien-Härtungen"
+  },
+  "ki_review7": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "KI-Härtungen"
+  },
+  "review8": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Härtungen Graben/Funde (Recyceln-Teil jetzt in review8_recycling)"
+  },
+  "hilfsobjekt_besitz": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Besitz Hilfsobjekte"
+  },
+  "hoechstzahl_entfuehrt": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Höchstzahl zählt Entführte"
+  },
+  "fernschuss_abwehr": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Spinnen wehren sich (verändert Kampf leicht → Frage 2)"
+  },
+  "lorelei_fix": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Lorelei-Fehler"
+  },
+  "drelager": {
+   "gruppe": "komfort",
+   "art": "schalter_einst",
+   "titel": "Bücher nach Fertigkeit (DreLager)",
+   "info": "Bücher nach Fertigkeit stapeln (1 Haken); abwählbar seit 08.12. (M4)"
+  },
+  "dimensionstor_fix": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Koop Dimensionstor"
+  },
+  "steine_fremd": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Funde des anderen PCs"
+  },
+  "koop_netz": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Koop-Netzzeilen"
+  },
+  "koop_nur_sitzung": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Koop nur mit Sitzung (Beschreibung sagt noch „VORSCHLAG, nicht im Pack“)"
+  },
+  "volk_fix": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Koop Volk beim Laden"
+  },
+  "ki_kampagne": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "KI-Fehler Kampagne"
+  },
+  "koop_gruppen": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Koop Auswahlgruppen"
+  },
+  "elfe_beam": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Elfe nach dem Laden"
+  },
+  "lager_teilen": {
+   "gruppe": "mp",
+   "art": "fest",
+   "titel": "Aus verbündeten Lagern essen",
+   "info": "Aus verbündeten Lagern essen (Nutzer 08.12.: immer an; abschaltbar nur im Entwickler-Modus)",
+   "einst_verbergen": true
+  },
+  "mp_verbuendete": {
+   "gruppe": "mp",
+   "art": "fest",
+   "titel": "Koop-Hilfen auch im freien Mehrspieler",
+   "info": "Koop-Hilfen auch im freien Mehrspieler (Nutzer 08.12.: immer an; abschaltbar nur im Entwickler-Modus)",
+   "einst_verbergen": true
+  },
+  "koop_stufe": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Koop Schwierigkeit des Hosts"
+  },
+  "koop_klein": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Koop-Härtungen"
+  },
+  "bad_wahl": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Bad-Wahl"
+  },
+  "freizeit_symbole": {
+   "gruppe": "komfort",
+   "art": "lokal",
+   "schalter_datei": "diggles_re_freizeit_symbole.txt",
+   "titel": "Freizeit-Symbole",
+   "info": "Symbole über Zwergen in der Freizeit (Bett, Bad, Kneipe …) – auch über den Zwergen des Mitspielers. Nur Anzeige, nur auf diesem PC."
+  },
+  "fenris_haken": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Koop Fenris-Kampf"
+  },
+  "pilzhut_frist": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Pilzhüte verrotten nicht sofort"
+  },
+  "funde_boden": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Funde auf dem Boden"
+  },
+  "volk_muetze": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Koop Volk-Mütze"
+  },
+  "bau_fortsetzen": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Aufbau fortsetzen"
+  },
+  "lager_liste": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Lager-Aufträge"
+  },
+  "seq_beam": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Sequenz-Wege"
+  },
+  "dregrenzstein": {
+   "gruppe": "werte",
+   "art": "fest_einst",
+   "titel": "Grenzstein-Sicht (DreGrenzstein)",
+   "info": "Grenzstein-Sicht (2 Einst.; 24 = Original)"
+  },
+  "iqtrank_blau": {
+   "gruppe": "extras",
+   "art": "anhaengsel",
+   "titel": "Blauer IQ-Trank (gehört zum IQ-Trank)",
+   "von": "dreiqtrank",
+   "info": "gehört zu DreIQTrank (wird automatisch mitgenommen)"
+  },
+  "lager_sofort": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Lager nimmt sofort an"
+  },
+  "gast_baby_ww": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Koop Drachenbaby Weltwechsel"
+  },
+  "drachenmama_gastbaby": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Koop Drachenmama"
+  },
+  "drache_blick": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Drachen drehen sich"
+  },
+  "troll_waffen": {
+   "gruppe": "extras",
+   "art": "schalter",
+   "titel": "Trolle lassen Waffen fallen",
+   "info": "Trolle lassen Waffen fallen (Spielregel)"
+  },
+  "troll_bilder": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "fehlende Inventarbilder (Original rosa)"
+  },
+  "drewaffenkammer": {
+   "gruppe": "werte",
+   "art": "schalter_einst",
+   "titel": "Waffenkammer (Waffen-Tabelle)",
+   "info": "Waffen-Tabelle (553 Werte, eigene Tabellenansicht)"
+  },
+  "lager_ausgang": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Zwerge stecken nicht im Lager"
+  },
+  "essen_sperre": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Essen ohne Weg"
+  },
+  "farm_eltern_nah": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Farm-Eltern"
+  },
+  "notessen": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Notessen (vom Nutzer gewollt)"
+  },
+  "koop_inv_host": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Koop Inventar"
+  },
+  "lager_erreichbar": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Lager nur Erreichbares"
+  },
+  "lager_klassen": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Lager kennt neue Gegenstände"
+  },
+  "kampagne_start": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Startausstattung Kampagne; Werte über Parteien → Kampagne"
+  },
+  "vampirdorf_dunkel": {
+   "gruppe": "werte",
+   "art": "schalter",
+   "titel": "Lavawelt: Vampirdorf bleibt dunkel",
+   "info": "Spielregel Lavawelt-Aufdeckung"
+  },
+  "f3_inventar": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "F3-Anzeige"
+  },
+  "namen_sprachen": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Namen/Hilfeseiten neuer Gegenstände"
+  },
+  "krankenhaus_fix": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Krankenhaus hängt"
+  },
+  "bugfix_25_krankenhaus_anim": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Community-BugFix 1.6.1"
+  },
+  "bugfix_26_leerlauf": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Community-BugFix 1.6.1"
+  },
+  "bugfix_27_reservierung": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Community-BugFix 1.6.1"
+  },
+  "bugfix_28_fitness": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Community-BugFix 1.6.1"
+  },
+  "bugfix_29_texte2": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "nur Anzeige"
+  },
+  "bugfix_30_hilfeseiten": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "nur Anzeige"
+  },
+  "bugfix_31_kisten": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Community-BugFix 1.6.1"
+  },
+  "ki_besiegt": {
+   "gruppe": "werte",
+   "art": "fest",
+   "info": "Spielregel KI-Volk besiegt; tuer_modus braucht ihn (→ Frage 3)"
+  },
+  "f3_mitspieler": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "F3: Zwerge des Mitspielers"
+  },
+  "f3_kinder_kurz": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "F3: lange Kinderlisten gekürzt (Darstellungsfehler des Originals)"
+  },
+  "bordell_reset": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Bordell-Merker"
+  },
+  "tuer_modus": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Abgleich Türmodus"
+  },
+  "zwerg_fest": {
+   "gruppe": "komfort",
+   "art": "schalter",
+   "info": "Laufschrift, wenn ein Zwerg keinen Weg mehr zu anderen eigenen Zwergen findet",
+   "titel": "Meldung „Zwerg ist abgeschnitten“"
+  },
+  "ki_tuer_weg": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "KI-Trupps zerstören Türen im Weg (braucht kampftrupp_tuer)"
+  },
+  "disco_fix": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "zwei Original-Fehler in der Disco (Tanzplatz-Auslosung)"
+  },
+  "pt_wall": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Friedenswand für eigene Karten (braucht mp_karten, mp_huelle)"
+  },
+  "gespraech_gruppe": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Original-Fehler: Gesprächsgruppe löste sich auf, wenn der Wortführer ging"
+  },
+  "koop_ende": {
+   "gruppe": "mp",
+   "art": "fest",
+   "info": "Koop: Spielende beim Gast wie beim Host",
+   "mp_pflicht": true
+  },
+  "koop_symbole": {
+   "gruppe": "mp",
+   "art": "fest",
+   "info": "Koop: Arbeits- und Warnsymbole über den Zwergen des Mitspielers",
+   "mp_pflicht": true
+  },
+  "kueche_drehung": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Original-Fehler: Sitzrichtung beim Essen in Küchen"
+  },
+  "heim_ort": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Original-Fehler: Freizeit „zu Hause“, wenn der Ort schon weg ist"
+  },
+  "koop_sicht": {
+   "gruppe": "mp",
+   "art": "fest",
+   "info": "Koop-Kampagne: Gast sieht Elfenwelt, Walhalla und Abspann",
+   "mp_pflicht": true
+  },
+  "krug_hinweis": {
+   "gruppe": "komfort",
+   "art": "fest",
+   "info": "Fenris’ Krug zeigt beim Darüberfahren „mit Pilzschnaps vergiften“"
+  },
+  "koenig_muetze": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Zwergenkönig trägt nur die Krone, keine Mütze"
+  },
+  "namen_laden": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Gegenstände heißen nach Sprachwechsel wieder in der Spielsprache"
+  },
+  "objaction_gast": {
+   "gruppe": "mp",
+   "art": "fest",
+   "info": "Koop: Gast-Zwerge benutzen Host-Objekte (z. B. Dimensionstor)",
+   "mp_pflicht": true
+  },
+  "waffen_hinweis": {
+   "gruppe": "komfort",
+   "art": "fest",
+   "info": "Hinweis, wenn ein Zwerg seine Waffe noch nicht führen kann"
+  },
+  "marken_alle": {
+   "gruppe": "komfort",
+   "art": "schalter",
+   "info": "ALT + „Löschen“ entfernt alle eigenen Grabmarkierungen; abwählbar seit 08.12. (M4, Hülle ab nacht108)",
+   "titel": "Alle Grabmarken löschen (ALT + Löschen)"
+  },
+  "f3_genau": {
+   "gruppe": "komfort",
+   "art": "fest",
+   "info": "F3-Seite aufgeräumt"
+  },
+  "storymgr_wahl": {
+   "gruppe": "mp",
+   "art": "fest",
+   "info": "Koop: Story-Zeilen nur über den eigenen StoryMgr",
+   "mp_pflicht": true
+  },
+  "ll_merker": {
+   "gruppe": "mp",
+   "art": "fest",
+   "info": "Mehrspieler: kein Ladebild-Hänger nach einer Lade-Lobby",
+   "mp_pflicht": true
+  },
+  "koop_fx": {
+   "gruppe": "mp",
+   "art": "fest",
+   "info": "Koop: Gast sieht Funken, Partikel und Blitze der Zwischensequenzen",
+   "mp_pflicht": true
+  },
+  "volk_merken": {
+   "gruppe": "mp",
+   "art": "fest",
+   "info": "Koop: gemerkte Völker richtig speichern",
+   "mp_pflicht": true
+  },
+  "startkamera": {
+   "gruppe": "mp",
+   "art": "fest",
+   "info": "Mehrspieler: Startkamera des Gasts auf Zufallskarten",
+   "mp_pflicht": true
+  },
+  "hilfe_alt": {
+   "gruppe": "komfort",
+   "art": "fest",
+   "info": "Hilfe-Seite „Tastaturbelegung“: alle ALT-Funktionen und ALT+1/2/4/8 (Tempo)"
+  },
+  "koenig_ragnar": {
+   "gruppe": "extras",
+   "art": "schalter",
+   "info": "Ragnar IV. und Lagertha IV. aus zwei Schatztonnen der Kristallwelt; ihre Kinder tragen Kronen"
+  },
+  "mp_sieg_ohne_weiter": {
+   "gruppe": "mp",
+   "art": "fest",
+   "info": "CTF/CW: Gewinnerfenster ohne „Weiter“ (Absturz N9)",
+   "mp_pflicht": true
+  },
+  "tod_partner": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Original-Fehler: Tod bei ungültigem Partner-Verweis (endlose Mützen)"
+  },
+  "fog_aufdecker": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Original-Fehler: Nebel-Aufdecker alter Spielstände („bbox“)"
+  },
+  "review8_recycling": {
+   "gruppe": "komfort",
+   "art": "anhaengsel",
+   "von": "recycling_mp",
+   "info": "Härtungen beim Recyceln im Mehrspieler (gehört zu Recycling)"
+  },
+  "mp_cw_seiten": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Counter Wiggles: Seiten automatisch verteilen"
+  },
+  "cw_bombenplatz": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Counter Wiggles: Bombenplätze überall sichtbar"
+  },
+  "cw_bombe": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Counter Wiggles: Bombe entscheidet die Runde"
+  },
+  "ctf_gast_flut": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Capture the Flag: keine Fehlerflut beim Gast"
+  },
+  "pilz_holz": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Pilz-Umfallen ohne Tcl-Fehler"
+  },
+  "ueberfall_abstand": {
+   "gruppe": "werte",
+   "art": "fest",
+   "info": "KI-Überfall-Pause zählt ab Ende des letzten Überfalls"
+  },
+  "gefecht_mod": {
+   "gruppe": "mp",
+   "art": "fest",
+   "info": "Gefecht allein: KI nimmt die Parteien-Werte (Anzeige „Mod“)"
+  },
+  "parteien_ki": {
+   "gruppe": "mp",
+   "art": "fest",
+   "info": "Spieler- und KI-Parteien getrennt"
+  },
+  "zwergliste_alter": {
+   "gruppe": "komfort",
+   "art": "schalter",
+   "titel": "Zwergenliste nach Alter",
+   "info": "Älteste oben, Babys unten (nur Anzeige)"
+  },
+  "ll_regelfenster": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Lade-Lobby: kein falsches Regelfenster nach dem Laden"
+  },
+  "koop_symbole_ablauf": {
+   "gruppe": "mp",
+   "art": "fest",
+   "mp_pflicht": true,
+   "info": "Koop: Symbole des Mitspielers laufen nach 45 s ab"
+  },
+  "gefecht_karten": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Gefecht allein: eigene Karten starten mit Welt"
+  },
+  "hirn_original": {
+   "gruppe": "werte",
+   "art": "fest",
+   "titel": "Gehirn-Grundwert Original",
+   "info": "Start 100 %, Grenze 200 % wie im Original; mehr nur über Parteien (Spieler 100/400, KI 300/600, Kampagne 200/600). Zivilisationsstufe und Laune unverändert, alte Spielstände werden nicht gekappt."
+  }
+ }
+}

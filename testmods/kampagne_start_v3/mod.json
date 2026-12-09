@@ -1,0 +1,41 @@
+{
+ "name": "kampagne_start",
+ "version": "3",
+ "kategorie": "Koop-Kampagne",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "getestet",
+ "beschreibung": "Startausstattung für die Kampagne: Beim Start einer NEUEN Kampagne bekommen Host und Gast einmal +Zwerge, Werkzeug- und Waffenpaket, Erfahrung und Gehirngröße aus dem Modmanager (Parteien → Kampagne). Nur in der ersten Welt in den ersten 15 Spielminuten, nie nachträglich. v2 (01.12., Hostwechsel-Test): Die Startausstattungs-Werte gehen als eigene Zeile dre_koop_kparteien_ks an den Gast. v1 hatte sie an die Kampagnen-Zeile gehängt, die dadurch 408 Zeichen lang wurde; die Hülle lässt nur Zeilen unter 400 Zeichen durch und verwarf sie ganz. Der Gast bekam dann auch Lebensdauer, Geburten usw. nicht mehr (seit V232k). v3: Die Fertig-Meldung des Gasts kommt beim Host an (vorher lief sie im Zwerg-Interpreter ohne dre_koop_senden ins Leere).",
+ "dateien": [
+  {
+   "datei": "data/Scripts/misc/dre_kstart.tcl",
+   "quelle": "dre_kstart.tcl"
+  }
+ ],
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_main.tcl",
+   "alt": "\t\tglobal dre_gs_t\r\n",
+   "neu": "\t\t;# DRE kampagne_start v1 (M1): Startausstattung beim Start einer neuen Kampagne (einmal je Spieler, Merker im StoryMgr; nur erste Welt, erste 15 Spielminuten)\r\n\t\tglobal dre_ks_t\r\n\t\tif {[gettime] < 900 && (![info exists dre_ks_t] || [gettime] - $dre_ks_t > 15 || [gettime] < $dre_ks_t)} { set dre_ks_t [gettime]; catch { if {[info commands dre_kstart_pruefen] == \"\"} { call scripts/misc/dre_kstart.tcl }; dre_kstart_pruefen $own } }\r\n\t\tglobal dre_gs_t\r\n"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "set ::dre_kp_schluessel {lebensdauer geburten hoechstzahl mindest_laune mindest_wach mindest_nahrung gehirn_max ki_training baby_klau funde fund_kristall} ;# v16zm: baby_klau (Geklaute Babys, mp_parteien v44); fund_stufe v1: funde, fund_kristall\n",
+   "neu": "set ::dre_kp_schluessel {lebensdauer geburten hoechstzahl mindest_laune mindest_wach mindest_nahrung gehirn_max ki_training baby_klau funde fund_kristall} ;# v16zm: baby_klau (Geklaute Babys, mp_parteien v44); fund_stufe v1: funde, fund_kristall\nset ::dre_kp_ks_schluessel {zwerge werkzeug waffen erfahrung gehirn e_holz e_stein e_metall e_nahrung e_energie e_service e_transport e_faust e_schwert e_zweihand e_fern e_abwehr}   ;# DRE kampagne_start v2 (M1): Startausstattung an den Gast - eigene Zeile dre_koop_kparteien_ks (v1 haengte sie an dre_kp_schluessel: Zeile 408 Zeichen > 400, die Huelle verwarf dann die ganze Kampagnen-Zeile, Hostwechsel-Test 01.12.)\nproc dre_koop_kp_datei {} {   ;# DRE kampagne_start v2: Gast-Datei aus beiden Zeilen (dre_kp_gast + dre_kp_ks) schreiben; 1 = geschrieben\n\tset z \"\"; set ps [lsort -unique [concat [array names ::dre_kp_gast] [array names ::dre_kp_ks]]]\n\tforeach p $ps { set w {}; if {[info exists ::dre_kp_gast($p)]} { set w $::dre_kp_gast($p) }; if {[info exists ::dre_kp_ks($p)]} { set w [concat $w $::dre_kp_ks($p)] }; append z \"k$p [list $w]\\n\" }\n\tif {[catch { set f [open diggles_re_kparteien_gast.neu w]; puts -nonewline $f $z; close $f; file rename -force diggles_re_kparteien_gast.neu diggles_re_kparteien_gast.txt } e]} { log \"DRE kampagne_start v2: Gast-Datei nicht geschrieben ($e)\"; return 0 }\n\treturn 1\n}\nproc dre_koop_kparteien_ks {platz args} {   ;# DRE kampagne_start v2: Startausstattungs-Werte vom Host (Gast)\n\tif {[net localid] == 0 || ![string is integer -strict $platz]} { return }\n\tif {[info exists ::dre_kp_ks($platz)] && $::dre_kp_ks($platz) == $args} { return }\n\tset alt {}; if {[info exists ::dre_kp_ks($platz)]} { set alt $::dre_kp_ks($platz) }\n\tset ::dre_kp_ks($platz) $args\n\tif {![dre_koop_kp_datei]} { if {$alt == {}} { unset ::dre_kp_ks($platz) } else { set ::dre_kp_ks($platz) $alt } } else { log \"DRE kampagne_start v2: Startausstattung vom Host fuer Platz $platz: $args\" }\n}\nproc dre_koop_kstart_fertig {platz} {   ;# DRE kampagne_start v1: Gast meldet \"Startausstattung vergeben\" -> Merker im StoryMgr des Hosts (steht im Spielstand)\n\tif {[net localid] != 0 || ![string is integer -strict $platz]} { return }\n\tset smo [lindex [obj_query 0 -class StoryMgr -limit 1] 0]\n\tif {$smo != \"\" && $smo != 0} { catch { obj_eval $smo [list set ::dre_kstart_$platz [gettime]] }; log \"DRE kampagne_start: Gast (Platz $platz) hat seine Startausstattung vergeben\" }\n}\n"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\t\tdre_koop_senden $l\n\t}\n}\nproc dre_koop_kparteien {platz args} {\n",
+   "neu": "\t\tdre_koop_senden $l\n\t\t;# DRE kampagne_start v2: Startausstattung als eigene Zeile (Laenge < 400)\n\t\tif {[info exists ::dre_kp_ks_schluessel]} {\n\t\t\tset l2 \"dre_koop_kparteien_ks $p\"\n\t\t\tforeach k $::dre_kp_ks_schluessel { set i [lsearch -exact $e $k]; set v original; if {$i >= 0 && $i % 2 == 0} { set v [lindex $e [expr {$i + 1}]] }; if {![regexp {^[A-Za-z0-9_.]+$} $v]} { set v original }; append l2 \" $k $v\" }\n\t\t\tdre_koop_senden $l2\n\t\t}\n\t}\n}\nproc dre_koop_kparteien {platz args} {\n"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\t\tset z \"\"; foreach p [lsort [array names ::dre_kp_gast]] { append z \"k$p [list $::dre_kp_gast($p)]\\n\" }\n\t\tif {[catch { set f [open diggles_re_kparteien_gast.neu w]; puts -nonewline $f $z; close $f; file rename -force diggles_re_kparteien_gast.neu diggles_re_kparteien_gast.txt } e]} {\n",
+   "neu": "\t\tset z \"\"; foreach p [lsort [array names ::dre_kp_gast]] { set w $::dre_kp_gast($p); if {[info exists ::dre_kp_ks($p)]} { set w [concat $w $::dre_kp_ks($p)] }; append z \"k$p [list $w]\\n\" }   ;# DRE kampagne_start v2: mit Startausstattung\n\t\tif {[catch { set f [open diggles_re_kparteien_gast.neu w]; puts -nonewline $f $z; close $f; file rename -force diggles_re_kparteien_gast.neu diggles_re_kparteien_gast.txt } e]} {\n"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "proc dre_koop_senden {zeile} {\n\tcatch { set f [open diggles_re_netz_aus.txt a]; puts $f $zeile; close $f }\n}\n",
+   "neu": "proc dre_koop_senden {zeile} {\n\tif {[string length $zeile] >= 400} { catch { dre_log \"DRE KOOP: Zeile zu lang ([string length $zeile] Zeichen, die Huelle verwirft ab 400): [string range $zeile 0 60]\" } }   ;# DRE kampagne_start v2\n\tcatch { set f [open diggles_re_netz_aus.txt a]; puts $f $zeile; close $f }\n}\n"
+  }
+ ]
+}

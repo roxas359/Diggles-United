@@ -1,0 +1,16 @@
+{
+ "name": "BugFix 27: Reservierung/Enttäuschung in der Freizeit",
+ "version": "1.6.1",
+ "kategorie": "BugFix",
+ "herkunft": "BugFix 1.6.1 (DigglesMods, GPL-3), auf den Diggles-RE-Stand angepasst",
+ "lizenz": "GPL-3.0",
+ "beschreibung": "Beim direkten Einchecken ohne Reservierung wurden zwei Werte nur lokal gesetzt, danach galten alte Werte. Jetzt gelten sie für den Zwerg (wirkt mit DreLaune „Enttäuschung“ zusammen). Aus BugFix 1.6.1 übernommen (Prüfung N-a, decomp/N_A_MODS_0112.md).",
+ "mp": "ungetestet",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_fun.tcl",
+   "alt": "\t\t\t\tset spt_fun_ignore 0\r\n\t\t\t\tif {[lindex $qplace 3]} {\r\n\t\t\t\t\tglobal sparetime_current_place_ref sparetime_reservation sparetime_disappointment\r\n\t\t\t\t\tglobal sparetime_current_place\r\n",
+   "neu": "\t\t\t\tset spt_fun_ignore 0\r\n\t\t\t\tglobal sparetime_reservation sparetime_disappointment   ;# BugFix #43 (GPL-3)\r\n\t\t\t\tif {[lindex $qplace 3]} {\r\n\t\t\t\t\tglobal sparetime_current_place_ref sparetime_current_place\r\n"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "name": "koop_pilze",
+ "version": "1",
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "Koop-Test 22.11.",
+ "beschreibung": "Koop: Pilze bleiben herrenlos. Bisher bekam ein herrenloser Pilz beim Ernten durch einen Host-Zwerg den Besitzer des Hosts, Myzel und Nachwuchs erbten ihn – danach durfte der Planer des Gasts diese Pilze nie wählen (die Engine gibt Gegenständen mit Besitzer nur dessen Partei frei). Folge: Gast-Zwerge liefen weit zu fremden Pilzen oder verhungerten (Nutzertest 21.11. Raymond, W1085: alle Pilze an der Gast-Feuerstelle gehörten dem Host). Im Koop setzt jetzt weder das Ernten noch Myzel oder Nachwuchs einen Besitzer; vorhandene Besitzer verschwinden mit dem nächsten Nachwachsen. Außerhalb des Koop unverändert. Braucht mp_ernte (Anker auf dessen Zeile).",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "\tif {[get_owner $item]==-1 && [get_local_player]==0} {set_owner $item [get_owner this]} ;# dre mp_ernte: auf Clients nicht (Steuerung wuerde wechseln, Umfallen bricht ab)\r\n",
+   "neu": "\t;# DRE koop_pilze (Diggles-RE, eigener Code, 22.11.): im Koop herrenlose Pilze beim Ernten NICHT dem Ernter geben - sonst gehoeren Myzel und\r\n\t;# Nachwuchs der Host-Partei, und der Planer des Gasts darf sie nie waehlen (Verteiler-Bit nur fuer den Besitzer, 0x4315a0; W1085: alle Pilze an\r\n\t;# der Gast-Feuerstelle Besitzer 0). Ausserhalb des Koop wie bisher.\r\n\tif {[get_owner $item]==-1 && [get_local_player]==0 && ([catch {string trim [load_file diggles_re_koop.txt 0]} dre_kv] || $dre_kv != 1)} {set_owner $item [get_owner this]} ;# dre mp_ernte + koop_pilze\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/items/pilz.tcl",
+   "alt": "\t\t\t\tset_owner $its_myzel [get_owner this]\r\n",
+   "neu": "\t\t\t\tif {([catch {string trim [load_file diggles_re_koop.txt 0]} dre_kv] || $dre_kv != 1)} { set_owner $its_myzel [get_owner this] } ;# DRE koop_pilze: im Koop bleibt das Myzel herrenlos\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/items/pilz.tcl",
+   "alt": "\t\t\t\t\t\tset_owner $plz [get_owner this]\r\n",
+   "neu": "\t\t\t\t\t\tif {([catch {string trim [load_file diggles_re_koop.txt 0]} dre_kv] || $dre_kv != 1)} { set_owner $plz [get_owner this] } ;# DRE koop_pilze: im Koop waechst der Pilz herrenlos nach\r\n"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "name": "kueche_drehung",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet (reine Anzeige, rechnet beim jeweiligen Zwerg)",
+ "beschreibung": "Original-Fehler beim Essen in Küchen (classes/zwerg/z_spare_procs.tcl Z. 347): Der Winkel zum Hinsetzen kommt von get_dummy_rot der Küche. Die Mittelalter-Küche kennt nur Winkel für Plätze 0-2 (5 Plätze inkl. Warteplätze), die Luxusküche nur für 0-1 (3 Sitzplätze, 8 Plätze inkl. Warteplätze). Für die übrigen Plätze kommt ein leerer Winkel zurück, die Aufgabe 'rotate_toangle' bricht mit Tcl-Fehler ab, der Zwerg dreht sich nicht und macht weiter. Jetzt entfällt das Drehen bei leerem Winkel (gleiches Bild wie bisher, nur ohne Fehler). Keine neuen Ereignisse oder Attribute.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_procs.tcl",
+   "alt": "\t\t\t\ttasklist_add this \"rotate_toangle [call_method $sparetime_current_place_ref get_dummy_rot $sparetime_seat]\"\r\n",
+   "neu": "\t\t\t\t;# DRE kueche_drehung v1: Kuechen kennen nicht fuer jeden Platz einen Winkel (Mittelalter 0-2, Luxus 0-1) -> leerer Winkel = nicht drehen statt Tcl-Fehler\r\n\t\t\t\tset dre_w [call_method $sparetime_current_place_ref get_dummy_rot $sparetime_seat]\r\n\t\t\t\tif {$dre_w != \"\"} { tasklist_add this \"rotate_toangle $dre_w\" }\r\n"
+  }
+ ]
+}

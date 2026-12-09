@@ -1,0 +1,58 @@
+{
+ "name": "steine_fix",
+ "version": "1+v2",
+ "beschreibung": "Funde beim Graben (Stein/Kohle/Erze) landen auf freiem Boden statt auf der Gitterecke im Fels; festsitzende Funde werden vor dem Aufheben frei gelegt, nach 6 Fehlschlaegen 15 min gesperrt; v2 (21.11., Review): eingelagerte oder getragene Funde werden nie umgesetzt",
+ "mp": "ungetestet (Host-Reparatur T5 nur beim Host)",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "kategorie": "Fehlerbehebung",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_dignwalk.tcl",
+   "alt": "proc dig_anim {digpos {accident_possible 1}} {\r\n",
+   "neu": "// DRE steine_fix (Diggles-RE, eigener Code): Funde beim Graben auf freien Boden legen; festsitzende Funde\r\n// erkennen, frei legen oder nach mehreren Fehlschlaegen fuer Auftraege sperren. Siehe decomp/out/nacht1515/steine_analyse.md\r\nproc dre_fund_platz {digpoint} {\r\n\tglobal myref\r\n\tset zpos [get_pos this]\r\n\tset p -1\r\n\tif {[get_gnomeposition this] == 0} {\r\n\t\tset p [get_place -center $zpos -circle 1.5 -nearpos $digpoint -except this -placelockidexcept $myref]\r\n\t\tif {[lindex $p 0] < 0} {set p [get_place -center $zpos -circle 1.5 -nearpos $digpoint -except this -placelockidexcept $myref -materials false]}\r\n\t} else {\r\n\t\tset p [get_place_long $zpos 10 1 1]\r\n\t\tif {[lindex $p 0] < 1} {set p -1}\r\n\t}\r\n\tif {[lindex $p 0] < 0} {set p $zpos}\r\n\treturn $p\r\n}\r\n\r\nproc dre_fund_erreichbar {item} {\r\n\tset ip [get_pos $item]\r\n\tif {[lindex $ip 0] < 1} {return 1}\r\n\tset p [get_place -center $ip -circle 2.0 -nearpos $ip -materials false]\r\n\tif {[lindex $p 0] < 0} {return 0}\r\n\tif {[vector_dist3d $p $ip] > 2.0} {return 0}\r\n\treturn 1\r\n}\r\n\r\nproc dre_fund_befreien {item} {\r\n\tset ip [get_pos $item]\r\n\tset p [get_place -center $ip -circle 3 -nearpos $ip]\r\n\tif {[lindex $p 0] < 0} {set p [get_place -center $ip -circle 3 -nearpos $ip -materials false]}\r\n\tif {[lindex $p 0] < 0} {\r\n\t\tset p [get_place_long $ip 10 1 1]\r\n\t\tif {[lindex $p 0] < 1} {set p -1}\r\n\t}\r\n\tif {[lindex $p 0] < 0} {return 0}\r\n\tset_posbottom $item $p\r\n\tlog \"dre steine_fix: [get_objclass $item] $item von ($ip) nach ($p)\"\r\n\treturn 1\r\n}\r\n\r\nproc dre_fund_klasse {item} {\r\n\treturn [expr {[lsearch {Stein Kohle Eisenerz Golderz Kristallerz} [get_objclass $item]] >= 0}]\r\n}\r\n\r\nproc dre_fund_pruefen {item} {\r\n\tif {![obj_valid $item] || ![dre_fund_klasse $item]} {return 0}\r\n\tif {[get_instore $item] || [is_contained $item]} {return 0} ;# DRE steine_fix v2 (Review 21.11.): Lager-/Inventar-Funde nie umsetzen\r\n\tif {[dre_fund_erreichbar $item]} {return 0}\r\n\treturn [dre_fund_befreien $item]\r\n}\r\n\r\nproc dre_fund_fehlschlag {item} {\r\n\tglobal current_lock_obj\r\n\tif {![obj_valid $item] || ![dre_fund_klasse $item]} {return}\r\n\tif {[get_instore $item] || [is_contained $item]} {return} ;# DRE steine_fix v2\r\n\tset n 0\r\n\tcatch {set n [ref_get $item dre_fehl]}\r\n\tincr n\r\n\tcatch {ref_set $item dre_fehl $n}\r\n\tif {$n == 3} {dre_fund_befreien $item; return}\r\n\tif {$n < 6} {return}\r\n\tcatch {ref_set $item dre_fehl 0}\r\n\tif {$current_lock_obj == $item} {set current_lock_obj 0}\r\n\tset_lock $item 1\r\n\tcatch {ref_set $item dre_gesperrt [gettime]}\r\n\tlog \"dre steine_fix: [get_objclass $item] $item bei ([get_pos $item]) unerreichbar - fuer Auftraege gesperrt\"\r\n}\r\n\r\nproc dig_anim {digpos {accident_possible 1}} {\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_dignwalk.tcl",
+   "alt": "\t\t\t\t\tsel /obj\r\n\t\t\t\t\tset present [new $cc \"\" $digpoint {0 0 0}]\r\n\t\t\t\t\tset_physic $present true\r\n",
+   "neu": "\t\t\t\t\tset dre_fp [dre_fund_platz $digpoint] ;# DRE steine_fix: freier Boden statt Gitterecke im Fels\r\n\t\t\t\t\tsel /obj\r\n\t\t\t\t\tset present [new $cc \"\" $dre_fp {0 0 0}]\r\n\t\t\t\t\tset_posbottom $present $dre_fp\r\n\t\t\t\t\tset_physic $present true\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "\tif { [get_instore $item]} {\r\n\t\treturn [pickup_from_store $item]\r\n\t} elseif { [is_contained $item] } {\r\n\t\treturn false\r\n\t}\r\n",
+   "neu": "\tif { [get_instore $item]} {\r\n\t\treturn [pickup_from_store $item]\r\n\t} elseif { [is_contained $item] } {\r\n\t\treturn false\r\n\t}\r\n\tdre_fund_pruefen $item ;# DRE steine_fix\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "\t\t\t// Gewöhnlicher Gegenstand: zu weit weg an Wand!\r\n",
+   "neu": "\t\t\t// Gewöhnlicher Gegenstand: zu weit weg an Wand!\r\n\t\t\tdre_fund_fehlschlag $item ;# DRE steine_fix\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "\t\t// Gewöhnlicher Gegenstand: zu weit weg!\r\n",
+   "neu": "\t\t// Gewöhnlicher Gegenstand: zu weit weg!\r\n\t\tdre_fund_fehlschlag $item ;# DRE steine_fix\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_work_prod.tcl",
+   "alt": "\t// erstmal hinlaufen und dann nochmal checken\r\n",
+   "neu": "\t// erstmal hinlaufen und dann nochmal checken\r\n\tdre_fund_pruefen $next_item ;# DRE steine_fix\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_work_prod.tcl",
+   "alt": "\t\tlog \"store: failed to pick up item $item, continuing with next item\"\r\n",
+   "neu": "\t\tlog \"store: failed to pick up item $item, continuing with next item\"\r\n\t\tif {[obj_valid $item] && [vector_dist3d [get_pos this] [get_pos $item]] > 1.0} {dre_fund_fehlschlag $item} ;# DRE steine_fix\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/work/lager.tcl",
+   "alt": "handle_event evt_timer_search {\r\n\t\tglobal items_list old_items_list storable_items_list store_range\r\n",
+   "neu": "handle_event evt_timer_search {\r\n\t\tglobal items_list old_items_list storable_items_list store_range\r\n\t\t;# DRE steine_fix: von dre_fund_fehlschlag gesperrte Funde nach 15 min wieder freigeben (neuer Versuch)\r\n\t\tset dre_l [obj_query this \"-flagpos locked -flagneg {contained instore} -range $store_range -class {Stein Kohle Eisenerz Golderz Kristallerz} -owner \\{[get_owner this] -1\\}\"]\r\n\t\tif {$dre_l != 0} {\r\n\t\t\tforeach dre_i $dre_l {\r\n\t\t\t\tset dre_t 0\r\n\t\t\t\tcatch {set dre_t [ref_get $dre_i dre_gesperrt]}\r\n\t\t\t\tif {$dre_t > 0 && [gettime] - $dre_t > 900} {set_lock $dre_i 0; catch {ref_set $dre_i dre_gesperrt 0}}\r\n\t\t\t}\r\n\t\t}\r\n",
+   "anzahl": 1
+  }
+ ]
+}

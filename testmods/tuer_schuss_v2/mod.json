@@ -1,0 +1,15 @@
+{
+ "name": "tuer_schuss",
+ "version": "2",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "ungetestet",
+ "beschreibung": "Fernkämpfer zittern nicht mehr vor geschlossenen Türen (Originalfehler, Nutzer 24.11.): Flieht das Ziel aus der Reichweite hinter eine geschlossene Tür, lief der Schütze ihm nach (fight_doapproach_bal), der Lauf scheiterte sofort (WS_NOPASSAGE), und der nächste Kampfdurchgang setzte sofort neu an – Zittern auf der Stelle, jede Runde Erfahrung für die Fernkampf-Fertigkeit. Jetzt bricht der Schütze den Kampf nach dem zweiten so gescheiterten Nachlauf innerhalb von 10 s ab. Schießen durch die Tür auf Ziele in Reichweite bleibt wie bisher. | v2 (Review 26.11.): nur zaehlen, wenn das Ziel ausser Reichweite ist - in Reichweite (Fehlschuss durch die Tuer) wird weiter geschossen, wie gewuenscht (K55: Durchschiessen erlauben).",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/misc/genericfight.tcl",
+   "alt": "\t\tif { [lindex $newpos 0] > 0} {\r\n\r\n\t\t\trun_pos_obj $newpos $attack_item [expr {$weapon_range - 1.0}]\r\n\t\t\treturn 1\r\n",
+   "neu": "\t\tif { [lindex $newpos 0] > 0} {\r\n\t\t\t;# DRE tuer_schuss v1 (Nutzer 24.11., K55): Fernkaempfer liefen dem fliehenden Ziel nach, der Lauf scheiterte sofort an der\r\n\t\t\t;# geschlossenen Tuer (Laufergebnis 3 = WS_NOPASSAGE), der naechste Kampfdurchgang setzte sofort neu an -> Zittern, jede Runde Erfahrung.\r\n\t\t\t;# Jetzt: ist der vorige Nachlauf (vor weniger als 10 s) so gescheitert, zaehlen; beim 2. Mal den Kampf abbrechen.\r\n\t\t\tglobal dre_bal_n dre_bal_t\r\n\t\t\tif {![info exists dre_bal_n]} { set dre_bal_n 0; set dre_bal_t -100.0 }\r\n\t\t\tif {[get_walkresult this] == 3 && $dist > $weapon_range && [gettime] - $dre_bal_t < 10.0 && [gettime] >= $dre_bal_t} { incr dre_bal_n } else { set dre_bal_n 0 }\r\n\t\t\tset dre_bal_t [gettime]\r\n\t\t\tif {$dre_bal_n >= 2} { set dre_bal_n 0; fight_cancel \"out_of_range\"; return 1 }\r\n\t\t\trun_pos_obj $newpos $attack_item [expr {$weapon_range - 1.0}]\r\n\t\t\treturn 1\r\n"
+  }
+ ]
+}

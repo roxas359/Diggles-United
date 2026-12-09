@@ -1,0 +1,20 @@
+{
+ "name": "aufzug_bauplatz",
+ "version": "2",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "Koop-Test 22.11.",
+ "beschreibung": "Aufzug-Antriebe (Holz, Dampf, Kristall) werden beim Aufbau an die Decke gesetzt: x auf Feldmitte, y in die oberste hohle Zeile unter fester Decke, z nicht hinter der Deckenkante. Nutzertest 21.11.: Die per Maus gebauten Aufzüge des Gasts hingen zu tief und zu weit hinten (Bauplatz aus dem Geisterbild y 29,24/33,91/33,38, z 12). v2: Korrektur schon im Aufbau-Ereignis (evt_task_buildup), damit auch der Zwerg-Zustand die richtige Lage trägt – der Host spielte den Aufbau sonst mit dem rohen Bauplatz nach (W1081). Greift nur, wenn die Decke höchstens 1,6 entfernt ist; richtige Bauplätze bleiben unverändert.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_work_common.tcl",
+   "alt": "proc prod_buildup_new {item pos} {\r\n\tglobal sendout_gnomes\r\n\tset sendout_gnomes [list]\r\n",
+   "neu": ";# DRE aufzug_bauplatz v2 (Diggles-RE, eigener Code, 22.11.): Bauplatz eines Aufzug-Antriebs an die Decke setzen (x,5 / oberste hohle\r\n;# Zeile unter fester Decke / z nicht hinter der Deckenkante). Nutzertest 21.11.: per Maus gebaute Gast-Aufzuege kamen mit y 29,24/33,91/\r\n;# 33,38 und z 12 an (Geisterbild beim Gast), mit fester Position gebaut bleiben sie liegen (W1074/W1075). v2: auch schon im Aufbau-Ereignis,\r\n;# damit der Zwerg-Zustand (prod_gnome_state) die korrigierte Lage traegt - der Host spielte sonst den Aufbau mit dem rohen Bauplatz nach\r\n;# (W1081: Gast-Aufzug 6709 stand im Host-Gleichstand auf {301.21 33.37 12.0}). Nur wenn die Decke hoechstens 1,6 entfernt ist.\r\nproc dre_aufzug_bauplatz {item pos} {\r\n\tif {[catch {get_objclass $item} dre_k] || [lsearch -exact {Aufzug Dampfaufzug Kristallaufzug} $dre_k] < 0} { return $pos }\r\n\tif {[catch {\r\n\t\tset dre_x [expr {floor([lindex $pos 0]) + 0.5}]; set dre_y [lindex $pos 1]; set dre_z [lindex $pos 2]; set dre_ny -1\r\n\t\tfor {set dre_r [expr {int(floor($dre_y)) + 1}]} {$dre_r >= [expr {int(floor($dre_y)) - 2}]} {incr dre_r -1} {\r\n\t\t\tif {[get_hmap $dre_x [expr {$dre_r + 0.5}]] < 12 && [get_hmap $dre_x [expr {$dre_r - 0.5}]] >= 12} { set dre_ny [expr {$dre_r + 0.5}]; break }\r\n\t\t}\r\n\t\tif {$dre_ny > 0 && abs($dre_ny - $dre_y) <= 1.6} {\r\n\t\t\tset dre_nz [get_hmap $dre_x [expr {$dre_ny - 1.0}]]; if {$dre_z < $dre_nz} { set dre_z [expr {double($dre_nz)}] }\r\n\t\t\tif {abs($dre_x - [lindex $pos 0]) > 0.01 || abs($dre_ny - $dre_y) > 0.01 || abs($dre_z - [lindex $pos 2]) > 0.01} {\r\n\t\t\t\tlog \"DRE aufzug_bauplatz: $dre_k $item Bauplatz ($pos) -> ($dre_x $dre_ny $dre_z)\"\r\n\t\t\t\tset pos [list $dre_x $dre_ny $dre_z]\r\n\t\t\t}\r\n\t\t}\r\n\t}]} { return $pos }\r\n\treturn $pos\r\n}\r\n\r\nproc prod_buildup_new {item pos} {\r\n\tglobal sendout_gnomes\r\n\tset sendout_gnomes [list]\r\n\tset pos [dre_aufzug_bauplatz $item $pos] ;# DRE aufzug_bauplatz v2\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "\t\tset evtitem [event_get this -subject1]\r\n\t\tset evtpos [event_get this -pos1]\r\n\t\tset wpos [vector_add $evtpos {0 0 2}]\r\n",
+   "neu": "\t\tset evtitem [event_get this -subject1]\r\n\t\tset evtpos [event_get this -pos1]\r\n\t\tcatch { set evtpos [dre_aufzug_bauplatz $evtitem $evtpos] } ;# DRE aufzug_bauplatz v2: Aufzug-Bauplatz an die Decke (vor Zwerg-Zustand und Laufziel)\r\n\t\tset wpos [vector_add $evtpos {0 0 2}]\r\n"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "name": "lorelei_inventar",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "ungetestet",
+ "beschreibung": "K70: Am Ende der Kristallwelt entführt die Lorelei (vorher die PseudoLorelei aus Sequenz kri_140) die Männer. Im Original warfen sie dabei ihr ganzes Inventar ab (inv_rem_all an ihrer Stelle, 1 Feld darüber) – nach der Befreiung (kri_144 / Trigger_Crystal free_males) hatten sie nichts mehr, die Sachen lagen verstreut oder in der Wand. Jetzt behalten die Männer Waffen, Werkzeuge und Kiepen. Nur Story-Gegenstände (Kristall, Kristallerz, alle Ringe, Drachen-Ei/-Baby) werden wie bisher abgeworfen – auch aus Kiepen –, damit das Laser-Rätsel lösbar bleibt.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/story/Lorelei.tcl",
+   "alt": "\t\t\t\tset_rot $gnome {0 0 0}\r\n\r\n\t\t\t\tcall_method $gnome inv_rem_all\r\n",
+   "neu": "\t\t\t\tset_rot $gnome {0 0 0}\r\n\r\n\t\t\t\t;# DRE lorelei_inventar v1 (Diggles-RE, eigener Code, Solo 25.11., K70): Das Original warf beim Entfuehren das GANZE Inventar ab\r\n\t\t\t\t;# (inv_rem_all, z_procs.tcl:2167 - an der Stelle des Mannes, 1 Feld darueber); nach der Befreiung hatten die Maenner nichts mehr.\r\n\t\t\t\t;# Jetzt behalten sie Waffen, Werkzeuge und Kiepen; nur Story-Gegenstaende (Kristalle fuer die Laser-Reflektoren, Ringe, Drachen-Ei)\r\n\t\t\t\t;# werden wie bisher abgeworfen, damit das Raetsel loesbar bleibt - auch aus Kiepen.\r\n\t\t\t\tcatch { obj_eval $gnome {\r\n\t\t\t\t\tset dre_story {Kristall Kristallerz Ring_Der_Erde Ring_Der_Luft Ring_Der_Magie Ring_Des_Feuers Ring_Des_Lebens Ring_Des_Wassers Ring_Des_Wissens Drachen_Ei Drachenbaby}\r\n\t\t\t\t\tforeach dre_i [inv_list this] {\r\n\t\t\t\t\t\tif {[lsearch -exact $dre_story [get_objclass $dre_i]] >= 0} {\r\n\t\t\t\t\t\t\tinv_rem this $dre_i; set_hoverable $dre_i 1; set_selectable $dre_i 1; set_physic $dre_i 1\r\n\t\t\t\t\t\t\tset_pos $dre_i [vector_add [get_pos this] {0 -1 0}]; catch { from_wall $dre_i }; set_visibility $dre_i 1\r\n\t\t\t\t\t\t} elseif {[get_class_type [get_objclass $dre_i]] == \"transport\"} {\r\n\t\t\t\t\t\t\tforeach dre_k [inv_list $dre_i] { if {[lsearch -exact $dre_story [get_objclass $dre_k]] >= 0} { inv_rem $dre_i $dre_k; set_visibility $dre_k 1; set_hoverable $dre_k 1; set_posbottom $dre_k [vector_fix [get_pos this]]; catch { from_wall $dre_k } } }\r\n\t\t\t\t\t\t}\r\n\t\t\t\t\t}\r\n\t\t\t\t} }\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Lorelei.tcl",
+   "alt": "\t\t\t\tset_visibility $gnome 0\r\n\t\t\t\t\r\n\t\t\t\tcall_method $gnome inv_rem_all\r\n",
+   "neu": "\t\t\t\tset_visibility $gnome 0\r\n\t\t\t\t\r\n\t\t\t\t;# DRE lorelei_inventar v1 (Diggles-RE, eigener Code, Solo 25.11., K70): Das Original warf beim Entfuehren das GANZE Inventar ab\r\n\t\t\t\t;# (inv_rem_all, z_procs.tcl:2167 - an der Stelle des Mannes, 1 Feld darueber); nach der Befreiung hatten die Maenner nichts mehr.\r\n\t\t\t\t;# Jetzt behalten sie Waffen, Werkzeuge und Kiepen; nur Story-Gegenstaende (Kristalle fuer die Laser-Reflektoren, Ringe, Drachen-Ei)\r\n\t\t\t\t;# werden wie bisher abgeworfen, damit das Raetsel loesbar bleibt - auch aus Kiepen.\r\n\t\t\t\tcatch { obj_eval $gnome {\r\n\t\t\t\t\tset dre_story {Kristall Kristallerz Ring_Der_Erde Ring_Der_Luft Ring_Der_Magie Ring_Des_Feuers Ring_Des_Lebens Ring_Des_Wassers Ring_Des_Wissens Drachen_Ei Drachenbaby}\r\n\t\t\t\t\tforeach dre_i [inv_list this] {\r\n\t\t\t\t\t\tif {[lsearch -exact $dre_story [get_objclass $dre_i]] >= 0} {\r\n\t\t\t\t\t\t\tinv_rem this $dre_i; set_hoverable $dre_i 1; set_selectable $dre_i 1; set_physic $dre_i 1\r\n\t\t\t\t\t\t\tset_pos $dre_i [vector_add [get_pos this] {0 -1 0}]; catch { from_wall $dre_i }; set_visibility $dre_i 1\r\n\t\t\t\t\t\t} elseif {[get_class_type [get_objclass $dre_i]] == \"transport\"} {\r\n\t\t\t\t\t\t\tforeach dre_k [inv_list $dre_i] { if {[lsearch -exact $dre_story [get_objclass $dre_k]] >= 0} { inv_rem $dre_i $dre_k; set_visibility $dre_k 1; set_hoverable $dre_k 1; set_posbottom $dre_k [vector_fix [get_pos this]]; catch { from_wall $dre_k } } }\r\n\t\t\t\t\t\t}\r\n\t\t\t\t\t}\r\n\t\t\t\t} }\r\n"
+  }
+ ]
+}

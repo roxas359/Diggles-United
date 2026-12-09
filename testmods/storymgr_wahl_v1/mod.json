@@ -1,0 +1,30 @@
+{
+ "name": "storymgr_wahl",
+ "version": "1",
+ "beschreibung": "Koop (06.12., StoryMgr-Pingpong): Sequenzen und Story-Objekte schicken ihre Koop-Zeilen (z. B. „Sequenz vorbei“) nur über den StoryMgr, den dieser PC selbst steuert – nie über einen vom Mitspieler gesteuerten Doppel-StoryMgr (sonst ging das Sequenzende verloren). Ohne Hülle wie bisher. Gehört zu Hülle ab nacht101f.",
+ "mp": "ungetestet",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/story/sequencer.tcl",
+   "alt": "\tproc dre_sm {} { set sm [obj_query this -class StoryMgr -limit 1]; if {$sm == 0 || $sm == \"\"} { return 0 }; return [lindex $sm 0] }",
+   "neu": "\tproc dre_sm {} { set l [obj_query this -class StoryMgr -limit 50]; if {$l == 0 || $l == \"\"} { return 0 }; if {![llength [info commands dre_steuerung]]} { return [lindex $l 0] }; set ich 0; catch { set ich [net localid] }; set u 0; foreach s $l { if {[catch {expr {int([dre_steuerung $s])}} st]} { continue }; if {$st == $ich} { return $s }; if {$st < 0 && $u == 0} { set u $s } }; return $u }   ;# DRE storymgr_wahl v1 (06.12., StoryMgr-Pingpong): nur den eigenen StoryMgr (sonst unbekannte Steuerung), nie einen fremd gesteuerten",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/story/sequencer.tcl",
+   "alt": "\t\tset sm [obj_query this -class StoryMgr -limit 1]\r\n\t\tif {$sm == 0 || $sm == \"\"} { return }\r\n\t\tcatch { call_method [lindex $sm 0] dre_senden $zeile }",
+   "neu": "\t\tset sm [dre_sm]   ;# DRE storymgr_wahl v1\r\n\t\tif {$sm == 0 || $sm == \"\"} { return }\r\n\t\tcatch { call_method [lindex $sm 0] dre_senden $zeile }",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop_obj.tcl",
+   "alt": "proc dre_sm {} { set sm [obj_query this -class StoryMgr -limit 1]; if {$sm == 0 || $sm == \"\"} { return 0 }; return [lindex $sm 0] }",
+   "neu": "proc dre_sm {} { set l [obj_query this -class StoryMgr -limit 50]; if {$l == 0 || $l == \"\"} { return 0 }; if {![llength [info commands dre_steuerung]]} { return [lindex $l 0] }; set ich 0; catch { set ich [net localid] }; set u 0; foreach s $l { if {[catch {expr {int([dre_steuerung $s])}} st]} { continue }; if {$st == $ich} { return $s }; if {$st < 0 && $u == 0} { set u $s } }; return $u }   ;# DRE storymgr_wahl v1 (06.12., StoryMgr-Pingpong): nur den eigenen StoryMgr (sonst unbekannte Steuerung), nie einen fremd gesteuerten",
+   "anzahl": 1
+  }
+ ],
+ "dateien": [],
+ "kopien": [],
+ "kategorie": "Komfort",
+ "herkunft": "Diggles-RE (eigener Code)"
+}

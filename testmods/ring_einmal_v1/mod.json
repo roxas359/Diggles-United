@@ -1,0 +1,15 @@
+{
+ "name": "ring_einmal",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "egal (Host)",
+ "beschreibung": "Der Schwefelwelt-Auslöser (Kraken/Titanic) legt keinen zweiten „Ring des Wassers“ an, wenn es den Ring schon irgendwo gibt (auch im Lager oder Inventar).",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Schwefel.tcl",
+   "alt": "\t\tproc ringuebergeben {obj_ref} {\r\n\t\t\tglobal newring\r\n\t\t\tcreate_ring\r\n",
+   "neu": "\t\tproc ringuebergeben {obj_ref} {\r\n\t\t\tglobal newring\r\n\t\t\t;# DRE ring_einmal v1 (Diggles-RE, eigener Code, K65): Laeuft der Ausloeser ein zweites Mal (Nutzer 24.11.: zweiter Ring des Wassers\r\n\t\t\t;# zwischen 20:41 und 20:51), suchte create_ring nur im Umkreis 5 - der erste Ring lag schon im Lager -> ein zweiter. Gibt es den Ring\r\n\t\t\t;# schon irgendwo (auch eingelagert oder im Inventar), keinen neuen anlegen.\r\n\t\t\tif {[obj_query this -class Ring_Des_Wassers -range 5 -limit 1] == 0} {\r\n\t\t\t\tset dre_rw [obj_query this -class Ring_Des_Wassers -limit 1]\r\n\t\t\t\tif {$dre_rw != 0} { catch { dre_log \"DRE ring_einmal: Ring des Wassers gibt es schon ($dre_rw) - kein zweiter\" }; return }\r\n\t\t\t}\r\n\t\t\tcreate_ring\r\n"
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "name": "iqtrank_blau",
+ "version": "1",
+ "kategorie": "Extras",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "beschreibung": "Der IQ-Trank (DreIQTrank) sieht in der Welt blau aus statt golden wie der Jungbrunnentrank (gleiches Modell). Das Symbol im Labor und im Inventar bleibt. Die blaue Textur entsteht auf jedem PC lokal aus dem Original (scripts/iqtrank_textur.py) und ist nicht im Git. Braucht DreIQTrank.",
+ "mp": "Foto-Test 29.11. (Linux)",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/items/magie.tcl",
+   "alt": "\tobj_init {\r\n\t\tcall scripts/misc/autodef.tcl\r\n\t\tset_anim this jungbrunnentrank.standard 0 $ANIM_STILL\r\n\t}\r\n}\r\n\r\ndef_class Wiederbelebung",
+   "neu": "\tobj_init {\r\n\t\tcall scripts/misc/autodef.tcl\r\n\t\tset_anim this jungbrunnentrank.standard 0 $ANIM_STILL\r\n\t\tcatch { set_texturevariation this 1 }   ;# DRE iqtrank_blau v1 (Nutzerwunsch 29.11.): blaue Fassung der Gold-Textur (txtinit.tcl, enviro_gold Variante 1)\r\n\t}\r\n}\r\n\r\ndef_class Wiederbelebung"
+  },
+  {
+   "datei": "data/Scripts/init/txtinit.tcl",
+   "alt": "def_texture\t\t\tgelbneb_saeule1\t\tgelbneb_saeule1.tga\t\tgelbneb_saeule1_dre_gast.tga\t;# DRE mp_koop v15d: Gast-Drachen-Ei (Variante 1, lokal erzeugt von scripts/gastei_textur.py)\r\n",
+   "neu": "def_texture\t\t\tgelbneb_saeule1\t\tgelbneb_saeule1.tga\t\tgelbneb_saeule1_dre_gast.tga\t;# DRE mp_koop v15d: Gast-Drachen-Ei (Variante 1, lokal erzeugt von scripts/gastei_textur.py)\r\ndef_texture\t\t\tenviro_gold\t\tenviro_gold.tga\t\tenviro_gold_dre_iq.tga\t;# DRE iqtrank_blau v1: IQ-Trank blau (Variante 1, lokal erzeugt von scripts/iqtrank_textur.py)\r\n"
+  }
+ ],
+ "dateien": [
+  {
+   "datei": "data/Texture/m064/enviro_gold_dre_iq.tga",
+   "quelle": "../iqtrank_blau_v1/erzeugt/m064/enviro_gold_dre_iq.tga"
+  },
+  {
+   "datei": "data/Texture/Gray/enviro_gold_dre_iq.tga",
+   "quelle": "../iqtrank_blau_v1/erzeugt/Gray/enviro_gold_dre_iq.tga"
+  }
+ ],
+ "braucht": [
+  "DreIQTrank"
+ ]
+}

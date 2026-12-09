@@ -1,0 +1,22 @@
+So spielst du mit Freunden
+==========================
+
+Vorher (alle): Modmanager -> gleiche Mods (Pack-Code des Hosts übernehmen) -> Anwenden. Spiel starten.
+Der Host eröffnet: New game -> Multiplayer -> Host game. Die anderen: New game -> Multiplayer -> Spiel suchen.
+
+Weg 1 – Heimnetz (alle im selben WLAN/Router)
+  - Meist findet die Spielsuche den Host von selbst; er steht dort mit "(Heimnetz)".
+  - Findet sie ihn nicht: Der Host liest im Modmanager unter "Mitspielen übers Netz" seine Heimnetz-Adresse ab (z. B. 192.168.178.20)
+    und sagt sie den anderen. Die tragen sie in die Host-Liste ein -> "Liste speichern". Die Spielsuche zeigt den Host dann sofort.
+  - "Verbindung prüfen" sagt im Klartext, ob der Host erreichbar ist.
+
+Weg 2 – Internet (Freunde woanders) mit Tailscale, ohne Router-Einstellungen
+  - Alle installieren das kostenlose Programm Tailscale (tailscale.com) und melden sich an.
+  - Der Host teilt sein Gerät mit den Freunden (in Tailscale: Gerät -> "Share"), die Freunde nehmen die Einladung an.
+  - Im Modmanager unter "Mitspielen übers Netz": "Tailscale-Geräte übernehmen" (trägt den Host ein) -> "Liste speichern".
+  - In der Spielsuche steht der Host dann mit "(Internet)". "Verbindung prüfen" hilft, wenn es nicht klappt.
+  - Kein Portfreigeben am Router nötig.
+
+Tipps
+  - Spiel und Modmanager dürfen gleichzeitig laufen; die Host-Liste wirkt ohne Neustart.
+  - Fehler? Modmanager -> "Fehlerbericht packen" und die ZIP-Datei schicken (siehe Hinweis dort).

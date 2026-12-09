@@ -1,0 +1,35 @@
+{
+ "name": "koop_ablage",
+ "version": "2",
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "Koop-Test 25.11. (W1460–W1462)",
+ "beschreibung": "Koop/Mehrspieler: Legt ein Zwerg einen Gegenstand oder eine Kiste ab (gezielt, als Kiste oder über das Inventar vor sich), schickt die Hülle dessen Lage in 1,5 s und 5 s noch einmal an den anderen PC (dre_lage_neusenden, Hülle ab nacht81w). Vorher blieb die Kopie beim anderen PC an der Lage des Trägers liegen (Kisten ~1 Feld versetzt). Im Einzelspiel wirkungslos.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "\tset_lock $item 0\r\n\r\n\t// Container generell ausleeren",
+   "neu": "\tset_lock $item 0\r\n\t;# DRE koop_ablage v1 (Diggles-RE, eigener Code, Solo 25.11., K58-Test): Im Koop blieb die Kopie eines vom anderen PC abgelegten\r\n\t;# Gegenstands auf der Lage des Traegers (Lager 336: Gast 446.5, Host 445.72 = Wanjas Lage; Zelt 4296: 444.5 gegen 445.28). Die endgueltige\r\n\t;# Lage kam nie an. Wie koop_baulage: die Huelle schickt die Lage in 1,5 s und 5 s noch einmal (nur mit offener Netz-Sitzung).\r\n\tcatch { dre_lage_neusenden $item }\r\n\r\n\t// Container generell ausleeren"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "\t\t\tset_posbottom $invitem [vector_fix [get_pos $item]]\r\n\t\t\tlog \"removed $invitem from container\"\r\n",
+   "neu": "\t\t\tset_posbottom $invitem [vector_fix [get_pos $item]]\r\n\t\t\tcatch { dre_lage_neusenden $invitem }   ;# DRE koop_ablage v1\r\n\t\t\tlog \"removed $invitem from container\"\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "\t\ttasklist_add this \"inv_rem this $item; set_pos $item \\[vector_add \\{$pos\\} { 0 0 0 } \\]; set_visibility $item 1 \"\r\n",
+   "neu": "\t\ttasklist_add this \"inv_rem this $item; set_pos $item \\[vector_add \\{$pos\\} { 0 0 0 } \\]; set_visibility $item 1; catch \\{dre_lage_neusenden $item\\} \"   ;# DRE koop_ablage v1\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "    from_wall $item\r\n\r\n\tset_visibility $item 1\r\n\tset_hoverable $item 1\r\n",
+   "neu": "    from_wall $item\r\n\r\n\tset_visibility $item 1\r\n\tset_hoverable $item 1\r\n\tcatch { dre_lage_neusenden $item }   ;# DRE koop_ablage v2: auch Ablegen vor sich (beamto_world, W1467)\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "\t\t\tfrom_wall $invitem\r\n\t\t\tlog \"removed $invitem from container\"\r\n",
+   "neu": "\t\t\tfrom_wall $invitem\r\n\t\t\tcatch { dre_lage_neusenden $invitem }   ;# DRE koop_ablage v2\r\n\t\t\tlog \"removed $invitem from container\"\r\n"
+  }
+ ]
+}

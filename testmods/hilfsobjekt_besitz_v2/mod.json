@@ -1,0 +1,100 @@
+{
+ "name": "hilfsobjekt_besitz",
+ "version": "2",
+ "kategorie": "mp",
+ "herkunft": "Diggles-RE, eigener Code (Solo 26.11., Review 8)",
+ "mp": true,
+ "voraussetzung": "mp_material (v19), mp_koop",
+ "beschreibung": "Laufradhamster und Kollisionskaesten der Waffenfabrik bekommen den Besitzer des Gebaeudes (vorher -1 -> nach dem MP-Laden Host-gesteuert, Gast-Laufrad legte nach jedem Laden einen weiteren Hamster an). Klassenpruefung gespeicherter Nummern; Host loescht nach dem Laden einmal alte, nicht mehr uebernehmbare Reste. v2 (Review 26.11.): Besitzer nur in einer Netz-Sitzung (Einzelspieler wie Original); alte Reste nur loeschen, wenn ein Ersatz mit dem Gebaeude-Besitzer an der Stelle steht, sonst Besitzer setzen; Steuerung -1 nicht als fremd.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/work/laufrad.tcl",
+   "alt": "\t\tif {$hamsterid <= 0 || ![obj_valid $hamsterid]} {\r\n\t\t\tset dre_hp",
+   "neu": "\t\tif {$hamsterid > 0 && [obj_valid $hamsterid] && [get_objclass $hamsterid] != \"Laufradhamster\"} { set hamsterid -1 }   ;# DRE hilfsobjekt_besitz v1 (Diggles-RE, eigener Code, 26.11., Review 8): gespeicherte Nummer gehoert inzwischen einem anderen Objekt\r\n\t\tif {$hamsterid <= 0 || ![obj_valid $hamsterid]} {\r\n\t\t\tset dre_hp"
+  },
+  {
+   "datei": "data/Scripts/classes/work/laufrad.tcl",
+   "alt": "\t\tif {$hamsterid <= 0 || ![obj_valid $hamsterid]} {\r\n\t\t\tset hamsterid -1",
+   "neu": "\t\tif {$hamsterid > 0 && [obj_valid $hamsterid] && [get_objclass $hamsterid] != \"Laufradhamster\"} { set hamsterid -1 }   ;# DRE hilfsobjekt_besitz v1 (Diggles-RE, eigener Code, 26.11., Review 8): gespeicherte Nummer gehoert inzwischen einem anderen Objekt\r\n\t\tif {$hamsterid <= 0 || ![obj_valid $hamsterid]} {\r\n\t\t\tset hamsterid -1"
+  },
+  {
+   "datei": "data/Scripts/classes/work/laufrad.tcl",
+   "alt": "{ set hamsterid $dre_h; set active 0; break }",
+   "neu": "{ set hamsterid $dre_h; set active 0; if {[llength [info commands dre_sitzung]] && [dre_sitzung]} { catch {set_owner $dre_h [get_owner this]} }; break }"
+  },
+  {
+   "datei": "data/Scripts/classes/work/laufrad.tcl",
+   "alt": "{ set hamsterid $dre_h; break }",
+   "neu": "{ set hamsterid $dre_h; if {[llength [info commands dre_sitzung]] && [dre_sitzung]} { catch {set_owner $dre_h [get_owner this]} }; break }"
+  },
+  {
+   "datei": "data/Scripts/classes/work/laufrad.tcl",
+   "alt": "\t\t\tset hamsterid [new Laufradhamster]\r\n",
+   "neu": "\t\t\tset hamsterid [new Laufradhamster]\r\n\t\t\tif {[llength [info commands dre_sitzung]] && [dre_sitzung]} { catch {set_owner $hamsterid [get_owner this]} }   ;# DRE hilfsobjekt_besitz v1 (Diggles-RE, eigener Code, 26.11., Review 8): Besitzer des Laufrads - nach dem MP-Laden steuert ihn dann derselbe PC wie das Laufrad (Besitzer -1 -> Host, Gast-Laufrad legte nach jedem Laden einen weiteren an)\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/work/waffenfabrik.tcl",
+   "alt": "if {[set $dre_v] != -1 && [obj_valid [set $dre_v]]} { continue }",
+   "neu": "if {[set $dre_v] != -1 && [obj_valid [set $dre_v]] && [get_objclass [set $dre_v]] == \"Info_Coll_d\"} { continue }   ;# DRE hilfsobjekt_besitz v1 (Diggles-RE, eigener Code, 26.11., Review 8): Klassenpruefung"
+  },
+  {
+   "datei": "data/Scripts/classes/work/waffenfabrik.tcl",
+   "alt": "{ set $dre_v $dre_c; break }",
+   "neu": "{ set $dre_v $dre_c; if {[llength [info commands dre_sitzung]] && [dre_sitzung]} { catch {set_owner $dre_c [get_owner this]} }; break }"
+  },
+  {
+   "datei": "data/Scripts/classes/work/waffenfabrik.tcl",
+   "alt": "\t\t\tset cbox1 [new Info_Coll_d]\r\n",
+   "neu": "\t\t\tset cbox1 [new Info_Coll_d]\r\n\t\t\tif {[llength [info commands dre_sitzung]] && [dre_sitzung]} { catch {set_owner $cbox1 [get_owner this]} }   ;# DRE hilfsobjekt_besitz v1 (Diggles-RE, eigener Code, 26.11., Review 8): Besitzer der Waffenfabrik (wie beim Laufradhamster)\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/work/waffenfabrik.tcl",
+   "alt": "if {$cbox1 != -1  &&  [obj_valid $cbox1]} { catch {del $cbox1} }",
+   "neu": "if {$cbox1 != -1  &&  [obj_valid $cbox1] && [get_objclass $cbox1] == \"Info_Coll_d\"} { catch {del $cbox1} }"
+  },
+  {
+   "datei": "data/Scripts/classes/work/waffenfabrik.tcl",
+   "alt": "\t\t\tset cbox2 [new Info_Coll_d]\r\n",
+   "neu": "\t\t\tset cbox2 [new Info_Coll_d]\r\n\t\t\tif {[llength [info commands dre_sitzung]] && [dre_sitzung]} { catch {set_owner $cbox2 [get_owner this]} }   ;# DRE hilfsobjekt_besitz v1 (Diggles-RE, eigener Code, 26.11., Review 8): Besitzer der Waffenfabrik (wie beim Laufradhamster)\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/work/waffenfabrik.tcl",
+   "alt": "if {$cbox2 != -1  &&  [obj_valid $cbox2]} { catch {del $cbox2} }",
+   "neu": "if {$cbox2 != -1  &&  [obj_valid $cbox2] && [get_objclass $cbox2] == \"Info_Coll_d\"} { catch {del $cbox2} }"
+  },
+  {
+   "datei": "data/Scripts/classes/work/waffenfabrik.tcl",
+   "alt": "\t\t\tset cbox3 [new Info_Coll_d]\r\n",
+   "neu": "\t\t\tset cbox3 [new Info_Coll_d]\r\n\t\t\tif {[llength [info commands dre_sitzung]] && [dre_sitzung]} { catch {set_owner $cbox3 [get_owner this]} }   ;# DRE hilfsobjekt_besitz v1 (Diggles-RE, eigener Code, 26.11., Review 8): Besitzer der Waffenfabrik (wie beim Laufradhamster)\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/work/waffenfabrik.tcl",
+   "alt": "if {$cbox3 != -1  &&  [obj_valid $cbox3]} { catch {del $cbox3} }",
+   "neu": "if {$cbox3 != -1  &&  [obj_valid $cbox3] && [get_objclass $cbox3] == \"Info_Coll_d\"} { catch {del $cbox3} }"
+  },
+  {
+   "datei": "data/Scripts/classes/work/waffenfabrik.tcl",
+   "alt": "\t\t\tset cbox4 [new Info_Coll_d]\r\n",
+   "neu": "\t\t\tset cbox4 [new Info_Coll_d]\r\n\t\t\tif {[llength [info commands dre_sitzung]] && [dre_sitzung]} { catch {set_owner $cbox4 [get_owner this]} }   ;# DRE hilfsobjekt_besitz v1 (Diggles-RE, eigener Code, 26.11., Review 8): Besitzer der Waffenfabrik (wie beim Laufradhamster)\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/work/waffenfabrik.tcl",
+   "alt": "if {$cbox4 != -1  &&  [obj_valid $cbox4]} { catch {del $cbox4} }",
+   "neu": "if {$cbox4 != -1  &&  [obj_valid $cbox4] && [get_objclass $cbox4] == \"Info_Coll_d\"} { catch {del $cbox4} }"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\tcatch { dre_koop_snap_pruefen }   ;# v12: wartende Einhaenge-Bitten des Mitspielers\n",
+   "neu": "\tcatch { dre_koop_snap_pruefen }   ;# v12: wartende Einhaenge-Bitten des Mitspielers\n\tcatch { dre_koop_hilfs_waisen }   ;# DRE hilfsobjekt_besitz v1 (26.11.)\n"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "proc dre_koop_host_takt {} {\n",
+   "neu": "# DRE hilfsobjekt_besitz v1 (Diggles-RE, eigener Code, 26.11., Review 8): Laufradhamster und Kollisionskaesten der Waffenfabrik wurden mit\n# Besitzer -1 angelegt. Nach dem MP-Laden steuert solche Objekte der Host; ein Gast-Laufrad (Steuerung Gast) konnte seinen Hamster deshalb nie\n# wieder uebernehmen und legte nach jedem Laden einen weiteren an (der alte blieb stehen). Neue Hilfsobjekte bekommen jetzt den Besitzer\n# des Gebaeudes. Alte Reste: einmal 20 s nach jedem Laden loescht der Host Hilfsobjekte mit Besitzer -1, die er steuert, an der Soll-Stelle\n# eines ausgepackten Gebaeudes, das ein anderer PC steuert - die kann niemand mehr uebernehmen.\nproc dre_koop_hilfs_waisen {} {\n\tif {![info exists ::dre_koop_geladen] || ![info exists ::dre_koop_ladezahl]} { return }\n\tif {[info exists ::dre_hw_n] && $::dre_hw_n == $::dre_koop_ladezahl} { return }\n\tif {[gettime] - $::dre_koop_geladen < 20 && [gettime] >= $::dre_koop_geladen} { return }\n\tset ::dre_hw_n $::dre_koop_ladezahl\n\tset ich [net localid]; set n 0; set u 0; set g 0\n\tforeach {k hk offs r} {Laufrad Laufradhamster {{0 -0.35 0}} 0.3 Waffenfabrik Info_Coll_d {{3.230 0.0 -0.66} {1.035 0.0 -0.56} {-1.156 0.0 -0.560} {-3.334 0.0 -0.720}} 0.2} {\n\t\tset l [obj_query 0 -class $k -limit 200 -cloaked 1]\n\t\tif {$l == 0 || $l == \"\"} { continue }\n\t\tforeach b $l {\n\t\t\tif {[get_boxed $b] || [is_contained $b]} { continue }\n\t\t\t;# v2 (Review 26.11. Nr. 6): Steuerung unbekannt (-1) zaehlt nicht als fremd\n\t\t\tif {[catch {dre_steuerung $b} sb] || int($sb) < 0 || int($sb) == $ich} { continue }\n\t\t\tset ow [get_owner $b]; if {$ow < 0} { continue }\n\t\t\tincr g\n\t\t\tforeach o $offs {\n\t\t\t\tset sp [vector_add [get_pos $b] $o]\n\t\t\t\tset hl [obj_query $b -class $hk -range 5 -limit 20 -cloaked 1]\n\t\t\t\tif {$hl == 0 || $hl == \"\"} { continue }\n\t\t\t\tset alt {}; set ersatz 0\n\t\t\t\tforeach h $hl {\n\t\t\t\t\tif {[vector_dist [get_pos $h] $sp] >= $r} { continue }\n\t\t\t\t\tif {[get_owner $h] == $ow} { incr ersatz; continue }\n\t\t\t\t\tif {[get_owner $h] != -1 || [catch {dre_steuerung $h} sh] || int($sh) != $ich} { continue }\n\t\t\t\t\tlappend alt $h\n\t\t\t\t}\n\t\t\t\t;# v2 (Review 26.11. Nr. 2): nur loeschen, wenn an der Stelle schon ein Ersatz mit dem Besitzer des Gebaeudes steht. Sonst benutzt\n\t\t\t\t;# das Gebaeude vermutlich diesen (Einrichtung lief in einem alten Stand schon beim Host) -> Besitzer setzen (der Host steuert ihn,\n\t\t\t\t;# das darf er); ab dem naechsten Laden steuert ihn der PC des Gebaeudes. Weitere alte an derselben Stelle sind ueberzaehlig.\n\t\t\t\tforeach h $alt {\n\t\t\t\t\tif {$ersatz} {\n\t\t\t\t\t\tif {![catch {del $h}]} { incr n; log \"DRE hilfsobjekt_besitz: $hk $h an $k $b (Besitzer $ow, gesteuert von [expr {int($sb)}]) geloescht - alter Rest mit Besitzer -1\" }\n\t\t\t\t\t} else {\n\t\t\t\t\t\tif {![catch {set_owner $h $ow}]} { incr u; log \"DRE hilfsobjekt_besitz: $hk $h an $k $b ohne Ersatz - Besitzer -1 -> $ow\" }\n\t\t\t\t\t\tset ersatz 1\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\tlog \"DRE hilfsobjekt_besitz: Pruefung nach dem Laden ($g fremd gesteuerte Gebaeude, $n Reste geloescht, $u uebernommen)\"\n}\nproc dre_koop_host_takt {} {\n"
+  }
+ ],
+ "braucht": [
+  "mp_material",
+  "mp_koop"
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "name": "notessen_v1",
+ "version": "1",
+ "beschreibung": "Notessen (Nutzer 30.11. 12:12 zugestimmt, Frage 10). Zwerge ohne Autoplanung suchen in der Freizeit Essen nur im Umkreis 5 % (z_spare_procs.tcl sparetime_searchrange, Original). In „drachenmama fertig“ verhungerten so in jedem Langlauf die 9 Zwerge unten (K117). Mit dem Mod suchen hungrige Zwerge (Ernaehrung unter 0,4) ohne Autoplanung Essen im vollen Freizeit-Umkreis wie mit Autoplanung; alle anderen Freizeit-Ziele bleiben beim kleinen Umkreis.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_procs.tcl",
+   "alt": "proc sparetime_searchrange {} {",
+   "neu": "# DRE notessen v1 (Diggles-RE, eigener Code, Solo 30.11., K117/Frage 10): hungrige Zwerge ohne Autoplanung suchen Essen im vollen Umkreis\r\nproc dre_notessen_bereich {} {\r\n\tglobal stt_maxsearch_range\r\n\tif {![get_prodautoschedule this] && [get_attrib this atr_Nutrition] < 0.4} { return $stt_maxsearch_range }\r\n\treturn [sparetime_searchrange]\r\n}\r\nproc sparetime_searchrange {} {",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_procs.tcl",
+   "alt": "\tglobal sparetime_eatclasses stt_maxsearch_range\r\n\tset max_search_range [sparetime_searchrange]",
+   "neu": "\tglobal sparetime_eatclasses stt_maxsearch_range\r\n\tset max_search_range [dre_notessen_bereich]   ;# DRE notessen v1",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_procs.tcl",
+   "alt": "\tglobal stt_eatciv_Mittelalterkueche stt_eatciv_Industriekueche stt_eatciv_Luxuskueche\r\n\tset max_search_range [sparetime_searchrange]",
+   "neu": "\tglobal stt_eatciv_Mittelalterkueche stt_eatciv_Industriekueche stt_eatciv_Luxuskueche\r\n\tset max_search_range [dre_notessen_bereich]   ;# DRE notessen v1",
+   "anzahl": 1
+  }
+ ],
+ "dateien": []
+}

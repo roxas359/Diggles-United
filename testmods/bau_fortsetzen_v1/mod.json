@@ -1,0 +1,15 @@
+{
+ "name": "bau_fortsetzen",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "beschreibung": "„Aufbau fortsetzen“ (Bauhelm) klappt jetzt auch an einem schon aufgestellten, halb fertigen Gebäude. Bisher verlangte der Befehl das Gebäude im Gepäck des Zwergs und brach sonst still ab, das Gebäude blieb unfertig (z. B. Farm bei Schritt 6 von 6). Jetzt baut der Zwerg wie beim automatischen Aufbau ab dem erreichten Schritt weiter. Aufstellen aus dem Gepäck bleibt unverändert.",
+ "mp": "Test 29.11.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "\t\tif {[obj_valid $evtitem] == 0} {\r\n\t\t\treturn\r\n\t\t}\r\n\r\n\t\tgnome_failed_work this\r\n\t\ttasklist_clear this\r\n\t\tset_ghostlist $evtitem\r\n",
+   "neu": "\t\tif {[obj_valid $evtitem] == 0} {\r\n\t\t\treturn\r\n\t\t}\r\n\t\t;# DRE bau_fortsetzen v1 (Diggles-RE, eigener Code, Solo 29.11., Nutzer-Meldung Nr. 18): \"Aufbau fortsetzen\" (Bauhelm) an einem schon aufgestellten,\r\n\t\t;# unfertigen Gebaeude - unpack_pos_unfixed verlangt das Gebaeude im eigenen Gepaeck und bricht sonst still ab (Farm 2352 blieb bei Schritt 6/6).\r\n\t\t;# Dann wie der Auto-Aufbau weiterbauen (prod_autobuildup: zum Bau-Punkt 0, prod_buildup_rep ab dem erreichten Schritt, danach unpackfrombox).\r\n\t\tif {[inv_find_obj this $evtitem] < 0 && ![is_contained $evtitem] && ![get_boxed $evtitem] && ![catch {call_method $evtitem get_buildupstep} dre_bs] && ![catch {call_method $evtitem get_maxbuildupstep} dre_bm] && [string is integer -strict $dre_bs] && [string is integer -strict $dre_bm] && $dre_bs <= $dre_bm && !(![catch {dre_steuerung $evtitem} dre_st] && ![catch {net localid} dre_lid] && int($dre_st) != $dre_lid)} {   ;# Pruefung 29.11.: nur Gebaeude, die dieser PC steuert\r\n\t\t\tcatch { dre_log \"DRE bau_fortsetzen: [get_objname this] ([get_ref this]) baut [get_objclass $evtitem] $evtitem weiter (Schritt $dre_bs von $dre_bm)\" }\r\n\t\t\tgnome_failed_work this   ;# Pruefung 29.11.: alten Arbeitsplatz freigeben (wie der Original-Befehl)\r\n\t\t\tevt_autoprod_buildup_proc\r\n\t\t\tnotify_userevent\r\n\t\t\treturn\r\n\t\t}\r\n\r\n\t\tgnome_failed_work this\r\n\t\ttasklist_clear this\r\n\t\tset_ghostlist $evtitem\r\n"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "name": "koenig_muetze",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "Nutzer 06.12.: Der Zwergenkönig (Fenris-Endsequenz lav_450) trug neben der Krone die normale Mütze. Er ist ein gewöhnlicher Zwerg (Story-Partei), dessen Zwerg-init die Standardmütze anlegt. Jetzt: Nach dem init nimmt die Sequenz die Mütze ab, und die Mützen-Wechsel (prod_change_muetze) setzen beim Zwerg „Zwergenkönig“ keine Mütze mehr auf (bei einem schon vorhandenen König geht sie beim nächsten Mützenwechsel weg). Keine neuen Ereignisse oder Attribute.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/sequences/Lava/lav_450.tcl",
+   "alt": "call_method [Object 1] init\r\n",
+   "neu": "call_method [Object 1] init\r\ncatch {call_method [Object 1] del_current_muetze} ;# DRE koenig_muetze v1: Koenig nur mit Krone\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_work_common.tcl",
+   "alt": "proc prod_change_muetze {category {auf_ab both} {animopt \"nothing\"}} {\r\n\tglobal current_muetze_name current_muetze_ref is_wearing_divingbell is_counterwiggle\r\n",
+   "neu": "proc prod_change_muetze {category {auf_ab both} {animopt \"nothing\"}} {\r\n\tglobal current_muetze_name current_muetze_ref is_wearing_divingbell is_counterwiggle\r\n\t;# DRE koenig_muetze v1 (Nutzer 06.12.): Der Zwergenkoenig traegt nur seine Krone - keine Muetze aufsetzen, eine vorhandene abnehmen\r\n\tif {[string match \"Zwergenk*\" [get_objname this]]} {\r\n\t\tif {$current_muetze_ref != 0} { catch {del_current_muetze} }\r\n\t\tcatch { set current_muetze_name [call_method this get_nameofmuetze $category] }\r\n\t\treturn true\r\n\t}\r\n",
+   "anzahl": 1
+  }
+ ]
+}

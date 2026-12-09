@@ -1,0 +1,36 @@
+{
+ "name": "krankenhaus_fix",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE, angepasst nach BugFix #5 (DigglesMods/BugFix 1.6.1, Commits 23ea9e7/715a398)",
+ "lizenz": "GPL-3.0 (wie BugFix)",
+ "beschreibung": "Krankenhaus: Zwerge hingen ewig an einem abgeschalteten, eingepackten oder abgebauten Krankenhaus. Jetzt prüft jeder Zwerg vor jeder Freizeit-Runde sein Krankenhaus (noch da, ausgepackt, mit Heil-Auftrag?) und sucht sich sonst etwas anderes. In ein Krankenhaus ohne Heil-Auftrag geht keiner mehr hinein. Nur der Patient selbst setzt eine laufende Behandlung zurück (vorher brach ein Wartender sie ab). Repariert auch schon hängende Zwerge in alten Spielständen. Aus BugFix 1.6.1 (#5) übernommen und auf unseren Stand angepasst (DreFehler hatte den Tippfehler schon behoben).",
+ "mp": "ungetestet",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_procs.tcl",
+   "alt": "\tif {![obj_valid $sparetime_current_place_ref]} {sparetime_check_in 0}\r\n",
+   "neu": "\tif {![obj_valid $sparetime_current_place_ref]} {\r\n\t\t;# DRE krankenhaus_fix v1 (nach BugFix #5, DigglesMods, GPL-3): Krankenhaus weg -> Ziel vergessen und zurueck (vorher wartete der Zwerg ewig)\r\n\t\tsparetime_ill_reset\r\n\t\treturn\r\n\t}\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_procs.tcl",
+   "alt": "proc sparetime_ill_end {} {\r\n\tglobal sparetime_current_place_ref \r\n\tset arzt [call_method $sparetime_current_place_ref get_worker]\r\n\t;#if {$arzt==0} {}\r\n\tcall_method $sparetime_current_place_ref set_current_todo 0\r\n\tcall_method $sparetime_current_place_ref set_patient 0\r\n\ttasklist_add this \"prod_anim illend\"\t\r\n\ttasklist_add this \"walk_dummy $sparetime_current_place_ref 3\"\r\n",
+   "neu": "proc sparetime_ill_end {} {\r\n\tglobal sparetime_current_place_ref\r\n\t;# DRE krankenhaus_fix v1 (nach BugFix #5, DigglesMods, GPL-3): Krankenhaus kann weg sein; nur der Patient selbst setzt die laufende Behandlung zurueck\r\n\tif {[obj_valid $sparetime_current_place_ref]} {\r\n\t\tif {[call_method $sparetime_current_place_ref get_patient] == [get_ref this]} {\r\n\t\t\tcall_method $sparetime_current_place_ref set_current_todo 0\r\n\t\t\tcall_method $sparetime_current_place_ref set_patient 0\r\n\t\t}\r\n\t\ttasklist_add this \"prod_anim illend\"\r\n\t\tif {![get_boxed $sparetime_current_place_ref]} {\r\n\t\t\ttasklist_add this \"walk_dummy $sparetime_current_place_ref 3\"\r\n\t\t}\r\n\t}\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_procs.tcl",
+   "alt": "\t\tif {[set sparetime_seat [prod_guest guestfree $hospital]]!=-1} {\r\n",
+   "neu": "\t\t;# DRE krankenhaus_fix v1 (nach BugFix #5, DigglesMods, GPL-3): nicht in ein Krankenhaus ohne Heil-Auftrag (abgeschaltet)\r\n\t\tif {[get_prod_slot_cnt $hospital _Heilen] != 0 && [set sparetime_seat [prod_guest guestfree $hospital]]!=-1} {\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_procs.tcl",
+   "alt": "proc sparetime_random {} {\r\n",
+   "neu": ";# DRE krankenhaus_fix v1 (nach BugFix #5, DigglesMods, GPL-3): Krankenhaus verlassen, wenn es entfernt, eingepackt oder abgeschaltet ist (kein Heil-Auftrag)\r\nproc sparetime_ill_validate {} {\r\n\tglobal sparetime_current_place sparetime_current_place_ref current_occupation\r\n\tif {![info exists sparetime_current_place] || $sparetime_current_place != \"Krankenhaus\"} {return}\r\n\tset hospital $sparetime_current_place_ref\r\n\tif {[obj_valid $hospital]} {\r\n\t\tif {![get_boxed $hospital] && [get_prod_slot_cnt $hospital _Heilen] != 0} {return}\r\n\t}\r\n\tlog \"[get_objname this] verlaesst Krankenhaus $hospital (entfernt, eingepackt oder abgeschaltet)\"\r\n\tsparetime_ill_end\r\n\tsparetime_ill_reset\r\n}\r\n;# DRE krankenhaus_fix v1 (nach BugFix #5, DigglesMods, GPL-3): Krankenhaus und Heil-Ziel vergessen, damit der Zwerg eine neue Freizeit waehlt\r\nproc sparetime_ill_reset {} {\r\n\tglobal current_occupation sparetime_goal sparetime_goal_reached sparetime_emergency\r\n\tsparetime_check_in 0\r\n\tif {$current_occupation == \"ill\"} {set current_occupation \"idle\"}\r\n\tset sparetime_goal \"\"\r\n\tset sparetime_goal_reached 2\r\n\tset sparetime_emergency 0\r\n}\r\nproc sparetime_random {} {\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_main.tcl",
+   "alt": "\t\tset eat_check0 [sparetime_eat_check]\r\n",
+   "neu": "\t\tcatch {sparetime_ill_validate} ;# DRE krankenhaus_fix v1 (nach BugFix #5, DigglesMods, GPL-3)\r\n\t\tset eat_check0 [sparetime_eat_check]\r\n"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "name": "BugFix Texte (en)",
+ "version": "1.5",
+ "beschreibung": "Korrekturen der Anzeigetexte (en: Infofenster/Tooltips/Tagebuch, u. a. Altersanzeige zu BugFix 01). Nur Anzeige, ohne Einfluss auf den Mehrspieler-Abgleich; je nach Spielsprache verschieden.",
+ "herkunft": "Community-Mod BugFix von cech12 (DigglesMods, GPL-3), umgewandelt mit dre_import.py",
+ "lizenz": "GPL-3.0",
+ "kategorie": "BugFix-Texte",
+ "mp": "getestet",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/text/doc/en/info_gnomes.tcl",
+   "alt": "set age [expr  int(([gettime] - [get_attrib $gid GnomeAge]) / 1800.0) ]",
+   "neu": "set age [expr  int(([gettime] - [call_method $gid getbirthtime]) / 1800.0) ]",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/text/doc/en/change_info_gnomes.tcl:27"
+  }
+ ]
+}

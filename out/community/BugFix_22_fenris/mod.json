@@ -1,0 +1,19 @@
+{
+ "name": "BugFix 22: Fenris-Versteck",
+ "version": "1.5",
+ "beschreibung": "Fenris wird in der Lavawelt gefunden (Kampagne).",
+ "herkunft": "Community-Mod BugFix von cech12 (DigglesMods, GPL-3), umgewandelt mit dre_import.py",
+ "lizenz": "GPL-3.0",
+ "kategorie": "BugFix",
+ "gruppe": "BugFix",
+ "mp": "ungetestet",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/characters/fenris.tcl",
+   "alt": "set infoobjlist [obj_query this \"-class Info_Fenris -range 200\"]",
+   "neu": "set infoobjlist [obj_query this \"-class Info_Fenris -range 200 -sorting desc\"]",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/characters/change_fenris.tcl:1"
+  }
+ ]
+}

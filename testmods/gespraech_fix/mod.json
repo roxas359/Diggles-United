@@ -1,0 +1,15 @@
+{
+ "name": "gespraech_fix",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "ungetestet",
+ "beschreibung": "Freizeit-Gespraech: Hat der Gespraechspartner keine Methode get_gender (z. B. ein Baby), warf sparetime_check_prtn bei jedem Durchlauf einen Tcl-Fehler. Jetzt abgefangen (zaehlt wie gleiches Geschlecht).",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_reprod.tcl",
+   "alt": "\t\t\t\tif {[obj_valid $tp]&&$gnome_gender!=[call_method $tp get_gender]} {\r\n",
+   "neu": "\t\t\t\t;# DRE gespraech_fix v1 (Diggles-RE, eigener Code, 22.11.): Gespraechspartner ohne Methode get_gender (z. B. Baby) warf \"unknown method\" -\r\n\t\t\t\t;# im Koop-Test 304 Fehler in 3 s (W1174, sparetime_talk_loop). Jetzt wie \"gleiches Geschlecht\" behandelt.\r\n\t\t\t\tif {[obj_valid $tp]&&![catch {call_method $tp get_gender} dre_gg]&&$gnome_gender!=$dre_gg} {\r\n"
+  }
+ ]
+}

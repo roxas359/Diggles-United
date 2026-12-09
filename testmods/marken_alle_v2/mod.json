@@ -1,0 +1,26 @@
+{
+ "name": "marken_alle",
+ "version": "2",
+ "kategorie": "Komfort",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "Nutzer 06.12.: ALT + Klick auf den Grab-Knopf „Löschen“ löscht alle eigenen Grabmarkierungen (Gänge und Höhlen samt Holzrahmen-Vormerkung). Mit gedrückter ALT-Taste über dem Knopf ist er hervorgehoben und der Tooltip lautet „Alle Markierungen löschen“ (de/en). Im Koop löscht jeder Spieler seine eigenen; die Vorschau beim Partner verschwindet mit. Braucht Hülle ab nacht101c; dieser Mod bringt nur den Tooltip-Text. Schalter: diggles_re_ohne_alle_marken_loeschen. v2 (M4, 08.12.): im einfachen Modus abwählbar – die Hülle (ab nacht108) schaltet die Funktion nur ein, wenn dieser Mod seine Schalterdatei diggles_re_alle_marken mitbringt.",
+ "aenderungen": [
+  {
+   "datei": "data/messages.txt",
+   "alt": "## \"Undo\"\r\nen \"Delete\"\r\nde \"Löschen\"\r\nfr \"Effacer\"\r\nit \"Cancella\"\r\nnl \"Wissen\"\r\nes \"borrar\"\r\n",
+   "neu": "## \"Undo\"\r\nen \"Delete\"\r\nde \"Löschen\"\r\nfr \"Effacer\"\r\nit \"Cancella\"\r\nnl \"Wissen\"\r\nes \"borrar\"\r\n\r\n## \"DreUndoAll\"\r\nen \"Delete all markings\"\r\nde \"Alle Markierungen löschen\"\r\nfr \"Delete all markings\"\r\nit \"Delete all markings\"\r\nnl \"Delete all markings\"\r\nes \"Delete all markings\"\r\n",
+   "anzahl": 1
+  }
+ ],
+ "dateien": [
+  {
+   "datei": "diggles_re_alle_marken",
+   "quelle": "diggles_re_alle_marken"
+  }
+ ],
+ "kopien": [],
+ "braucht": [
+  "mp_huelle"
+ ]
+}

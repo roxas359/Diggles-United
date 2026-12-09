@@ -1,0 +1,46 @@
+{
+ "name": "koop_netz",
+ "version": "5",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "Koop",
+ "voraussetzung": "mp_koop (dre_koop.tcl, dre_koop_obj.tcl), DreLager (F1)",
+ "beschreibung": "(1) dre_koop_del schickt die Klasse mit; der Gast loescht nur bei gleicher Klasse. (2) Der Host meldet dem Gast die Fertigkeit (gain) der Buecher, damit DreLager auch im Gast-Lager nach Fertigkeit stapelt. v2: Buchwerte in Zeilen zu hoechstens 10 Buechern (die Huelle verwirft Zeilen ab 400 Zeichen, Test 27.11. 03:46). v3: Der Gast uebernimmt den Host-Wert immer, wenn er abweicht (W1790: obj_init setzt gain {atr_Mood 0.5} vor). | v4 (Review 11 Nr. 3/4, 27.11.): Host sendet die Buchwerte alle 10 min erneut; Gast merkt sich jede Host-Zeile als dre_hostwert 1 (fuer DreLager „?“). | v5 (M4, 08.12.): braucht DreLager nicht mehr zwingend – ohne DreLager bleibt die Buchwert-Meldung harmlos (Gast-Kopien bekommen nur den Host-Wert).",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/misc/dre_koop_obj.tcl",
+   "alt": "\t\tdre_senden \"dre_koop_del $o\"\n",
+   "neu": "\t\tset dre_kl \"\"; catch { set dre_kl [get_objclass $o] }; dre_senden \"dre_koop_del $o $dre_kl\"   ;# DRE koop_netz v1 (Plan 8): Klasse mitschicken\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/sequencer.tcl",
+   "alt": "\t\tdre_senden \"dre_koop_del $o\"\r\n",
+   "neu": "\t\tset dre_kl \"\"; catch { set dre_kl [get_objclass $o] }; dre_senden \"dre_koop_del $o $dre_kl\"   ;# DRE koop_netz v1 (Plan 8): Klasse mitschicken\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/story.tcl",
+   "alt": "catch { dre_sm_koop \"dre_koop_del $item\" }",
+   "neu": "catch { dre_sm_koop \"dre_koop_del $item [get_objclass $item]\" }"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "proc dre_koop_del {nr} {\n\tif {[net localid] == 0} { return }\n\tif {[catch {obj_valid $nr} ok] || !$ok} { return }\n",
+   "neu": "proc dre_koop_del {nr {kl \"\"}} {\n\tif {[net localid] == 0} { return }\n\tif {[catch {obj_valid $nr} ok] || !$ok} { return }\n\tif {$kl != \"\" && ([catch {get_objclass $nr} dre_k] || $dre_k != $kl)} { catch { dre_log \"DRE koop_netz: dre_koop_del $nr verworfen - Klasse $dre_k statt $kl (Nummer neu vergeben)\" }; return }   ;# DRE koop_netz v1 (Plan 8)\n"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\tcatch { dre_koop_muetzenfarbe }   ;# v16x\n\tcatch { dre_koop_aussehen_melden }   ;# v16y\n",
+   "neu": "\tcatch { dre_koop_muetzenfarbe }   ;# v16x\n\tcatch { dre_koop_aussehen_melden }   ;# v16y\n\tcatch { dre_koop_buecher_melden }   ;# DRE koop_netz v1 (F1): Fertigkeit der Buecher an den Gast (fuer DreLager)\n"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "# Story-Meldungen (v5): der Host schickt nur den Schluessel;",
+   "neu": "# DRE koop_netz v3 (Diggles-RE, eigener Code, Solo 27.11., F1): Die Fertigkeit eines Kartenbuchs (gain) setzt nur der Host (Editor_Set_Info).\n# Fuer DreLager (Buecher nach Fertigkeit stapeln) braucht sie auch der Gast in seinen Kopien -> der Host meldet sie hoechstens 1x/min (je Nummer und\n# Generation einmal), der Gast setzt sie nur, wenn sein Buch noch keinen Wert hat.\nproc dre_koop_buecher_melden {} {\n\tif {[info exists ::dre_kbm_zeit] && [clock seconds] - $::dre_kbm_zeit < 60} { return }\n\tset ::dre_kbm_zeit [clock seconds]\n\tif {![info exists ::dre_kbm_leer] || [clock seconds] - $::dre_kbm_leer > 600} { set ::dre_kbm_leer [clock seconds]; set ::dre_kbm_ges {} }   ;# v4 (Review 11 Nr. 4): alle 10 min erneut senden (Zeile kam evtl. vor dem Buch an)\n\tif {![info exists ::dre_kbm_ges]} { set ::dre_kbm_ges {} }\n\tset l [obj_query 0 -class Schatzbuch -limit 400 -cloaked 1]; if {$l == 0} { return }\n\tset z {}\n\tforeach b $l {\n\t\tset gen 0; catch { set gen [lindex [dre_nummer_info $b] 0] }\n\t\tif {[lsearch -exact $::dre_kbm_ges \"$b/$gen\"] >= 0} { continue }\n\t\tif {[catch {obj_eval $b {set gain}} g] || [catch {llength $g} n] || $n != 2} { continue }\n\t\tlappend z $b [lindex $g 0] [lindex $g 1]; lappend ::dre_kbm_ges \"$b/$gen\"\n\t\tif {[llength $z] >= 30} { dre_koop_senden \"dre_koop_buchwerte $z\"; set z {} }   ;# v2: hoechstens 10 Buecher je Zeile (Huelle: Zeile < 400 Zeichen)\n\t}\n\tif {[llength $z]} { dre_koop_senden \"dre_koop_buchwerte $z\" }\n}\nproc dre_koop_buchwerte {args} {\n\tif {[catch {net localid} ich] || $ich == 0} { return }\n\tset l $args; if {[llength $l] == 1} { set l [lindex $l 0] }\n\tset n 0\n\tforeach {b a w} $l {\n\t\tif {![string is integer -strict $b] || ![obj_valid $b] || [get_objclass $b] != \"Schatzbuch\" || ![regexp {^[A-Za-z_]+$} $a] || ![string is double -strict $w]} { continue }\n\t\tif {![catch {obj_eval $b \"set dre_hostwert 1; if {!\\[info exists gain\\] || \\$gain != {$a $w}} { set gain {$a $w}; set dre_gesetzt 1 } else { set dre_gesetzt 0 }\"} r] && $r == 1} { incr n }   ;# v3 (W1790): obj_init setzt schon gain {atr_Mood 0.5} -> Wert des Hosts gilt immer\n\t}\n\tif {$n} { catch { dre_log \"DRE koop_netz: $n Buchwert(e) vom Host uebernommen\" } }\n}\n# Story-Meldungen (v5): der Host schickt nur den Schluessel;"
+  }
+ ],
+ "dateien": [],
+ "kopien": [],
+ "braucht": [
+  "mp_koop"
+ ]
+}

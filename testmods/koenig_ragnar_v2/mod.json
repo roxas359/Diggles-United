@@ -1,0 +1,46 @@
+{
+ "name": "koenig_ragnar_v2",
+ "version": "2",
+ "kategorie": "Spielinhalt",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "Nutzer 07./08.12.: Zwei Schatztonnen der Kristallwelt enthalten je eine gekrönte Figur – einen normalen, arbeitenden Zwerg des Spielers, der die Tonne öffnet (im Koop auch des Gasts, mit dessen Volk), Krone wie in der Fenris-Endsequenz, keine Mütze. „Ragnar IV.“: Alte Sandburg, Tonne direkt rechts neben dem Bild (Säbel, verzierter Metallschild, Pfeil und Bogen, Reithamster; Schwert 18 %, Abwehr 8 %, Fernkampf 8 %). „Lagertha IV.“: Alte Trollburg, linke Kerkerzelle unten hinter dem Gitter (Krummsäbel, Trollschild 3, Pfeil und Bogen, Reithamster; Schwert 18 %, Abwehr 14 %, Fernkampf 8 %); ihr Schatzbuch entfällt. Alle anderen Fertigkeiten 0, Gehirn = Start-Gehirngröße der Partei, Lebensdauer wie die Partei. Nur in der Kampagne, je Figur einmal. v1 (Tonne am Thron der Trollburg) ist abgelöst. T4c Kronen-Kinder: Kinder von König und Königin (beide gekrönt) bekommen beim Erwachsenwerden eine Krone und tragen nie eine Mütze.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/items/misc_items.tcl",
+   "alt": "\t\tset_particlesource this 0 5\r\n\t\trelease_nextitem $owner\r\n",
+   "neu": "\t\tset_particlesource this 0 5\r\n\t\tcatch {call scripts/misc/dre_koenig_ragnar.tcl; dre_ragnar_tonne $owner} ;# DRE koenig_ragnar v2\r\n\t\trelease_nextitem $owner\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_work_common.tcl",
+   "alt": "\tif {[string match \"Zwergenk*\" [get_objname this]]} {\r\n",
+   "neu": "\tif {[string match \"Zwergenk*\" [get_objname this]] || [string match \"K*nig Ragnar\" [get_objname this]] || [string match \"Ragnar IV*\" [get_objname this]] || [string match \"Lagertha IV*\" [get_objname this]] || [info exists ::dre_krone]} {   ;# DRE koenig_ragnar v2: auch Ragnar IV./Lagertha IV. (und v1 Koenig Ragnar), Kronen-Kinder (::dre_krone)\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "proc dre_koop_ok {} { return 1 }\n",
+   "neu": "proc dre_koop_ok {} { return 1 }\ncatch {call scripts/misc/dre_koenig_ragnar.tcl} ;# DRE koenig_ragnar v2: Empfaenger dre_koop_ragnar (Gast)\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_reprod.tcl",
+   "alt": "\t\t\tpartner_info setpregnancy this 0\r\n\t\t\tlog \"New Gnome born !!! ([get_objname $nz])\"\r\n",
+   "neu": "\t\t\tpartner_info setpregnancy this 0\r\n\t\t\t;# DRE koenig_ragnar v2 (T4c, Nutzer 07.12.): Kind von Koenig UND Koenigin (beide gekroent: Name oder ::dre_krone) - Merker im Baby (Skalar, uebersteht das Speichern)\r\n\t\t\tcatch { set dre_kk 0; foreach dre_e [list [get_ref this] $reprod_partner] { if {![obj_valid $dre_e] || [get_objclass $dre_e] != \"Zwerg\"} { continue }; set dre_n [get_objname $dre_e]; if {[string match \"Zwergenk*\" $dre_n] || [string match \"K*nig Ragnar\" $dre_n] || [string match \"Ragnar IV*\" $dre_n] || [string match \"Lagertha IV*\" $dre_n] || [obj_eval $dre_e {info exists ::dre_krone}]} { incr dre_kk } }; if {$dre_kk == 2} { obj_eval $nz {set ::dre_krone_kind 1}; log \"DRE kronen_kinder: [get_objname $nz] ist ein Koenigskind\" } }\r\n\t\t\tlog \"New Gnome born !!! ([get_objname $nz])\"\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/baby.tcl",
+   "alt": "\t\t\t\t\tpartner_info transfer this $nz\r\n",
+   "neu": "\t\t\t\t\tpartner_info transfer this $nz\r\n\t\t\t\t\t;# DRE koenig_ragnar v2 (T4c): Koenigskind bekommt beim Erwachsenwerden die Krone (wie Ragnar IV.: Dummy_Krone an Gelenk 11) und nie eine Muetze\r\n\t\t\t\t\tcatch { global dre_krone_kind; if {[info exists dre_krone_kind]} { obj_eval $nz {set ::dre_krone 1}; set dre_kq [get_pos $nz]; set dre_kr [new Dummy_Krone]; set_pos $dre_kr $dre_kq; link_obj $dre_kr $nz 11; log \"DRE kronen_kinder: [get_objname this] erwachsen - Krone $dre_kr\" } }\r\n",
+   "anzahl": 1
+  }
+ ],
+ "dateien": [
+  {
+   "datei": "data/Scripts/misc/dre_koenig_ragnar.tcl",
+   "quelle": "dateien/dre_koenig_ragnar.tcl"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "name": "koop_baulage",
+ "version": "2",
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "Koop-Test 22.11.",
+ "beschreibung": "Mehrspieler: Ein frisch aufgestelltes Gebäude (auch Aufzug, Leiter) schickt am Ende des Aufbaus seine Lage noch einmal an den anderen PC. Dessen Kopie stand sonst auf der Lage des Zwergs beim Herausnehmen aus dem Inventar (z. B. Feuerstelle des Gasts beim Host 2 Felder weiter vorn, Gast-Aufzug roh und abgesackt), und über jeden Gleichstand kam diese falsche Lage zurück. v2: über die Hülle (dre_lage_neusenden, ab nacht81w) statt eines kleinen Versatzes – der Abgleich schickt erst ab 0,1 Abstand.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/misc/genericprod.tcl",
+   "alt": "\t\tif {[check_method [get_objclass this] init] == 1} {\r\n\t\t    call_method this init\r\n",
+   "neu": "\t\t;# DRE koop_baulage v2 (Diggles-RE, eigener Code, 22.11.): Im Mehrspieler bekam die Kopie eines frisch aufgestellten Gebaeudes beim anderen\r\n\t\t;# PC die Lage beim Herausnehmen aus dem Inventar, also die Lage des Zwergs (Feuerstelle 6421: Gast {296.5 30.5 9.0}, Host {296.5 30.473\r\n\t\t;# 11.0}). Die richtige Lage kam nie an: Der Abgleich schickt die Lage nur bei mehr als 0,1 Abstand, und das Gebaeude bewegt sich nicht mehr.\r\n\t\t;# Ueber jeden Gleichstand kam die falsche zurueck. Abhilfe: die Huelle schickt die Lage dieses Objekts in 1,5 s und 5 s noch einmal\r\n\t\t;# (dre_lage_neusenden, ab nacht81w; nur mit offener Netz-Sitzung, sonst wirkungslos).\r\n\t\tcatch { dre_lage_neusenden [get_ref this] }\r\n\t\tif {[check_method [get_objclass this] init] == 1} {\r\n\t\t    call_method this init\r\n"
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "name": "mp_schatzbuch",
+ "beschreibung": "Schatzbücher: Client-Zwerge bekommen den Bonus (Host liest das Buch für sie). Fässer und Schatzkisten: geben im Mehrspieler wieder ihren ganzen Inhalt her (Original brach je nach Spielernummer nach dem ersten Gegenstand ab), Inhalt einer Schatzkiste gehört dem Öffner statt immer dem Host. v3 (21.11., Review): Erwachsen-Nachruestung nur, wenn das Baby eine Geburtszeit hat (sonst Tcl-Fehler in state idle bei Babys ohne birthtime). v4 (22.11., Testkampagne K5): Beim Mitspieler (Koop) liessen sich Schatzbücher nicht aufnehmen – die Farbe des Buchs (rot/blau/grün/braun) legt nur der Host in Editor_Set_Info fest, die Kopie beim Gast hat Farbe 0, und beim Aufnehmen brach set_anim „buch_0.schweben“ ab (W1141). Jetzt gilt bei unbekannter Farbe blau (nur das Aussehen des schwebenden Buchs). v5 (22.11., K8): Öffnet ein Mitspieler ein Fass oder eine Schatzkiste, meldet der Host das Herausnehmen jedes Gegenstands samt Lage an den Mitspieler – vorher hing der Inhalt dort weiter im Behälter, versank mit den Fassbrettern und verschwand (auch aus dem Inventar).",
+ "mp": "ungetestet",
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/items/misc_items.tcl",
+   "alt": "\tmethod get_gain {} {\r\n\t\tdel this\r\n\t\treturn $gain\r\n\t}\r\n",
+   "neu": "\tmethod get_gain {} {\r\n\t\tdel this\r\n\t\treturn $gain\r\n\t}\r\n\t;# dre mp_schatzbuch: Host liest fuer einen Zwerg eines anderen PCs (Bonus gibt es nur hier, Editor_Set_Info lief nur beim Host)\r\n\tmethod dre_lesen {zwerg} {\r\n\t\tset i -1; catch {set i [lsearch {exp_Nahrung exp_Holz exp_Stein exp_Metall exp_Energie exp_Transport exp_Service exp_F_Sword exp_F_Twohanded exp_F_Defense exp_F_Ballistic exp_F_Kungfu exp_F_Service atr_Mood atr_ExpMax} [lindex $gain 0]]}\r\n\t\tif {$i >= 0} {set_event $zwerg evt_paralympics -target $zwerg -pos1 [list $i [lindex $gain 1] 7] ;# 11.11.: vorhandenes, nie benutztes Ereignis (Kennung 7) - die Engine kennt nur begrenzt viele Ereignisnamen}\r\n\t\tdel this\r\n\t}\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "\t\t\tset_owner $item $own {change_owner_fail}\r\n",
+   "neu": "\t\t\tif {[get_local_player]==0} {set_owner $item $own {change_owner_fail}} ;# dre mp_schatzbuch: Clients uebernehmen das Buch nicht (Host liest es fuer sie)\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "proc read_book {item} {\r\n\tif {![obj_valid $item]} {\r\n\t\treturn 0\r\n\t}\r\n",
+   "neu": "proc read_book {item} {\r\n\tif {![obj_valid $item]} {\r\n\t\treturn 0\r\n\t}\r\n\tif {[get_local_player]!=0} {catch {call_method $item dre_lesen [get_ref this]}; return 1} ;# dre mp_schatzbuch\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "\tdef_event evt_task_buildingconquer\r\n",
+   "neu": "\tdef_event evt_task_buildingconquer\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/items/misc_items.tcl",
+   "alt": "\tdef_event evt_timer0\r\n\tdef_event evt_init\r\n\r\n\thandle_event evt_timer0 {\r\n\t\trelease_nextitem [event_get this -subject1]\r\n\t}\r\n",
+   "neu": "\tdef_event evt_timer0\r\n\tdef_event evt_init\r\n\r\n\t;# DRE mp_schatzbuch: Oeffner (Spielernummer) im Objekt merken. Original gab ihn als -subject1 an timer_event - das erwartet ein\r\n\t;# OBJEKT; gibt es kein Objekt mit dieser Nummer (Test 10.11.: Besitzer 2), bricht release_nextitem nach dem ersten Gegenstand ab,\r\n\t;# der Rest bleibt fuer immer drin. Im Einzelspieler ist der Oeffner immer 0 (fiel nie auf).\r\n\thandle_event evt_timer0 {\r\n\t\tglobal dre_oeffner\r\n\t\tif {![info exists dre_oeffner]} { set dre_oeffner [event_get this -subject1] }\r\n\t\trelease_nextitem $dre_oeffner\r\n\t}\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/items/misc_items.tcl",
+   "alt": "\t\t\t\t\tset_owner $item [net localid]\r\n",
+   "neu": "\t\t\t\t\tset_owner $item $owner ;# DRE mp_schatzbuch: Original [net localid] = beim Host immer der Host-Spieler (Inhalt gehoerte nie dem Oeffner)\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/items/misc_items.tcl",
+   "alt": "\t\t\t\tset_hoverable $item 1\r\n\t\t\t\ttimer_event this evt_timer0 -subject1 $owner -userid 1 -repeat 0 -attime [expr {[gettime]+0.2}]\r\n\t\t\t} else {\r\n\t\t\t\tset_hoverable this 0\r\n\t\t\t}\r\n",
+   "neu": "\t\t\t\tset_hoverable $item 1\r\n\t\t\t\tglobal dre_oeffner; set dre_oeffner $owner\r\n\t\t\t\ttimer_event this evt_timer0 -userid 1 -repeat 0 -attime [expr {[gettime]+0.2}]\r\n\t\t\t} else {\r\n\t\t\t\tset_hoverable this 0\r\n\t\t\t}\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/items/misc_items.tcl",
+   "alt": "\tdef_event evt_timer0\r\n\tdef_event evt_timer1\r\n\tdef_event evt_timer2\r\n\r\n\r\n\thandle_event evt_timer0 {\r\n\t\trelease_nextitem [event_get this -subject1]\r\n\t}\r\n",
+   "neu": "\tdef_event evt_timer0\r\n\tdef_event evt_timer1\r\n\tdef_event evt_timer2\r\n\r\n\r\n\t;# DRE mp_schatzbuch: Oeffner (Spielernummer) im Objekt merken. Original gab ihn als -subject1 an timer_event - das erwartet ein\r\n\t;# OBJEKT; gibt es kein Objekt mit dieser Nummer (Test 10.11.: Besitzer 2), bricht release_nextitem nach dem ersten Gegenstand ab,\r\n\t;# der Rest bleibt fuer immer drin. Im Einzelspieler ist der Oeffner immer 0 (fiel nie auf).\r\n\thandle_event evt_timer0 {\r\n\t\tglobal dre_oeffner\r\n\t\tif {![info exists dre_oeffner]} { set dre_oeffner [event_get this -subject1] }\r\n\t\trelease_nextitem $dre_oeffner\r\n\t}\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/items/misc_items.tcl",
+   "alt": "\t\t\t\tset_hoverable $item 1\r\n\t\t\t\ttimer_event this evt_timer0 -subject1 $owner -userid 1 -repeat 0 -attime [expr {[gettime]+0.2}]\r\n\t\t\t} else {\r\n\t\t\t\tset_hoverable this 0\r\n\t\t\t\ttimer_event this evt_timer1",
+   "neu": "\t\t\t\tset_hoverable $item 1\r\n\t\t\t\tglobal dre_oeffner; set dre_oeffner $owner\r\n\t\t\t\ttimer_event this evt_timer0 -userid 1 -repeat 0 -attime [expr {[gettime]+0.2}]\r\n\t\t\t} else {\r\n\t\t\t\tset_hoverable this 0\r\n\t\t\t\ttimer_event this evt_timer1"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "\thandle_event evt_paralympics {\r\n\t\tset parlympcs 1\r\n\t}\r\n",
+   "neu": "\thandle_event evt_paralympics {\r\n\t\t;# dre mp_schatzbuch: Bonus vom Host (pos1 = {Attribut-Nr Wert 7}). Eigenes Ereignis evt_dre_buchbonus entfernt (11.11.): die Engine kennt nur\r\n\t\t;# begrenzt viele Ereignisnamen - mit den Mods scheiterte sonst evt_baby_growup (Babys wurden nie erwachsen). evt_paralympics loest das Original nie aus.\r\n\t\tset p {}; catch {set p [event_get this -pos1]}\r\n\t\tif {[llength $p] < 3 || [expr {int([lindex $p 2])}] != 7} { set parlympcs 1; return }\r\n\t\tset name [lindex {exp_Nahrung exp_Holz exp_Stein exp_Metall exp_Energie exp_Transport exp_Service exp_F_Sword exp_F_Twohanded exp_F_Defense exp_F_Ballistic exp_F_Kungfu exp_F_Service atr_Mood atr_ExpMax} [expr {int([lindex $p 0])}]]; set val [lindex $p 1]\r\n\t\tif {$name == \"\"} {return}\r\n\t\tif {[string range $name 0 2] == \"exp\"} {catch {add_expattrib this $name $val}} else {catch {add_attrib this $name $val}}\r\n\t\tif {$name == \"atr_Mood\"} {if {$val >= 0} {tasklist_add this \"play_anim talks\"} else {tasklist_add this \"play_anim bowllose\"}}\r\n\t}\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/baby.tcl",
+   "alt": "\tstate idle {\r\n\t\tif { [tasklist_cnt this] > 0 } {\r\n",
+   "neu": "\tstate idle {\r\n\t\t;# dre mp_schatzbuch v2 (11.11.): Spielstaende aus der Zeit des Ereignis-Ueberlaufs (evt_baby_growup fehlte) - Babys ohne\r\n\t\t;# Erwachsen-Zeitgeber einmal nachruesten (normale Babys sind nach 1200 s schon erwachsen)\r\n\t\tif {![info exists dre_gu_ok] && !$im_grownup && [info exists birthtime] && [gettime] - $birthtime > 1500} { set dre_gu_ok 1; catch { timer_event this evt_baby_growup -repeat -1 -interval 5 -userid 1 -attime [expr {[gettime] + 1}] } }\r\n\t\tif { [tasklist_cnt this] > 0 } {\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/items/misc_items.tcl",
+   "alt": "\tmethod set_standartanim {} {\r\n\t\tglobal color\r\n\t\tset_anim this buch_$color.schweben 6 0\r\n\t}\r\n",
+   "neu": "\tmethod set_standartanim {} {\r\n\t\tglobal color\r\n\t\t;# DRE mp_schatzbuch v4 (Diggles-RE, eigener Code, 22.11., Testkampagne K5): Die Farbe setzt nur Editor_Set_Info beim Host; die Kopie beim\r\n\t\t;# Mitspieler hat color 0 -> \"unknown anim: buch_0.schweben\" in beamto_inv, das Buch liess sich nicht aufnehmen (W1141). Rueckfall: blau.\r\n\t\tif {[lsearch -exact {rot blau gruen braun} $color] < 0} { set color blau }\r\n\t\tset_anim this buch_$color.schweben 6 0\r\n\t}\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/items/misc_items.tcl",
+   "alt": "\thandle_event evt_timer_schweben {\r\n\t\tglobal color\r\n\t\tset_anim this buch_$color.schweben 0 2\r\n\t}\r\n",
+   "neu": "\thandle_event evt_timer_schweben {\r\n\t\tglobal color\r\n\t\t;# DRE mp_schatzbuch v4 (Diggles-RE, eigener Code, 22.11., Testkampagne K5): Die Farbe setzt nur Editor_Set_Info beim Host; die Kopie beim\r\n\t\t;# Mitspieler hat color 0 -> \"unknown anim: buch_0.schweben\" in beamto_inv, das Buch liess sich nicht aufnehmen (W1141). Rueckfall: blau.\r\n\t\tif {[lsearch -exact {rot blau gruen braun} $color] < 0} { set color blau }\r\n\t\tset_anim this buch_$color.schweben 0 2\r\n\t}\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/items/misc_items.tcl",
+   "alt": "\t\t\t\t\tset_posbottom $item $pos\r\n\t\t\t\t}\r\n\t\t\t\tset_hoverable $item 1\r\n",
+   "neu": "\t\t\t\t\tset_posbottom $item $pos\r\n\t\t\t\t}\r\n\t\t\t\tset_hoverable $item 1\r\n\t\t\t\t;# DRE mp_schatzbuch v5 (Diggles-RE, eigener Code, 22.11., Testkampagne K8): Den Inhalt nimmt nur der Host heraus (inv_rem) - beim\r\n\t\t\t\t;# Mitspieler hing die Kopie (aus dem gemeinsam geladenen Spielstand) weiter im Behaelter, sank mit dem Fass und wurde mit ihm geloescht,\r\n\t\t\t\t;# auch aus dem Inventar des Zwergs (Jungbrunnentrank 7368). Der Host meldet das Herausnehmen samt Lage (Empfaenger dre_koop_inv_rem).\r\n\t\t\t\tcatch { if {[net localid] == 0 && [dre_sitzung]} { set dre_p [get_pos $item]; set dre_f [open diggles_re_netz_aus.txt a]; puts $dre_f \"dre_koop_inv_rem [get_ref this] $item [format %.3f [lindex $dre_p 0]] [format %.3f [lindex $dre_p 1]] [format %.3f [lindex $dre_p 2]]\"; close $dre_f } }\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/items/misc_items.tcl",
+   "alt": "\t\t\t\t\tset_posbottom $item [vector_add $cpos {0.0 -0.2 0.0}]\r\n\t\t\t\t}\r\n\t\t\t\tset_hoverable $item 1\r\n",
+   "neu": "\t\t\t\t\tset_posbottom $item [vector_add $cpos {0.0 -0.2 0.0}]\r\n\t\t\t\t}\r\n\t\t\t\tset_hoverable $item 1\r\n\t\t\t\t;# DRE mp_schatzbuch v5 (Diggles-RE, eigener Code, 22.11., Testkampagne K8): Den Inhalt nimmt nur der Host heraus (inv_rem) - beim\r\n\t\t\t\t;# Mitspieler hing die Kopie (aus dem gemeinsam geladenen Spielstand) weiter im Behaelter, sank mit dem Fass und wurde mit ihm geloescht,\r\n\t\t\t\t;# auch aus dem Inventar des Zwergs (Jungbrunnentrank 7368). Der Host meldet das Herausnehmen samt Lage (Empfaenger dre_koop_inv_rem).\r\n\t\t\t\tcatch { if {[net localid] == 0 && [dre_sitzung]} { set dre_p [get_pos $item]; set dre_f [open diggles_re_netz_aus.txt a]; puts $dre_f \"dre_koop_inv_rem [get_ref this] $item [format %.3f [lindex $dre_p 0]] [format %.3f [lindex $dre_p 1]] [format %.3f [lindex $dre_p 2]]\"; close $dre_f } }\r\n"
+  }
+ ],
+ "version": "2+v5"
+}

@@ -1,0 +1,48 @@
+{
+ "name": "koop_nur_sitzung",
+ "version": "2",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "alle",
+ "beschreibung": "VORSCHLAG (nicht im Pack): Koop gilt nur, wenn die Datei auf 1 steht UND eine Netz-Sitzung offen ist (dre_sitzung). Ohne Huelle (kein dre_sitzung) wie bisher. v2 (Review 27.11.): Koop-Erkennung ueber die Huelle (dre_koop_an, ab nacht86f) - beim Gast steht diggles_re_koop.txt meist auf 0.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/story/sequencer.tcl",
+   "alt": "return [expr {$v == 1}]",
+   "neu": "return [expr {[llength [info commands dre_koop_an]] ? [dre_koop_an] : ($v == 1 && ([llength [info commands dre_sitzung]] == 0 || [dre_sitzung]))}]   ;# koop_nur_sitzung v2: Huellen-Abfrage dre_koop_an (ab nacht86f)",
+   "anzahl": 2
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop_obj.tcl",
+   "alt": "return [expr {$v == 1}]",
+   "neu": "return [expr {[llength [info commands dre_koop_an]] ? [dre_koop_an] : ($v == 1 && ([llength [info commands dre_sitzung]] == 0 || [dre_sitzung]))}]   ;# koop_nur_sitzung v2: Huellen-Abfrage dre_koop_an (ab nacht86f)",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/story/Lorelei.tcl",
+   "alt": "[string trim [load_file diggles_re_koop.txt 0]] == 1}]",
+   "neu": "[llength [info commands dre_koop_an]] ? [dre_koop_an] : ([string trim [load_file diggles_re_koop.txt 0]] == 1 && ([llength [info commands dre_sitzung]] == 0 || [dre_sitzung]))}]",
+   "anzahl": 2
+  },
+  {
+   "datei": "data/Scripts/misc/genericprod.tcl",
+   "alt": "if {[string trim [load_file diggles_re_koop.txt 0]] == 1}",
+   "neu": "if {[string trim [load_file diggles_re_koop.txt 0]] == 1 && ([llength [info commands dre_sitzung]] == 0 || [dre_sitzung])}",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "([catch {string trim [load_file diggles_re_koop.txt 0]} dre_kv] || $dre_kv != 1)",
+   "neu": "([llength [info commands dre_koop_an]] ? ![dre_koop_an] : ([catch {string trim [load_file diggles_re_koop.txt 0]} dre_kv] || $dre_kv != 1 || ([llength [info commands dre_sitzung]] && ![dre_sitzung])))",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/items/pilz.tcl",
+   "alt": "([catch {string trim [load_file diggles_re_koop.txt 0]} dre_kv] || $dre_kv != 1)",
+   "neu": "([llength [info commands dre_koop_an]] ? ![dre_koop_an] : ([catch {string trim [load_file diggles_re_koop.txt 0]} dre_kv] || $dre_kv != 1 || ([llength [info commands dre_sitzung]] && ![dre_sitzung])))",
+   "anzahl": 2
+  }
+ ],
+ "dateien": [],
+ "kopien": []
+}

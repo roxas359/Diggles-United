@@ -1,0 +1,145 @@
+{
+ "name": "SwitcherGeneratorDungeon_mp",
+ "version": "1.2-dre-mp1",
+ "beschreibung": "F1 (nur Host bzw. allein): neue Gebiete erzeugen an/aus (aus = auch die Story pausiert), Baustile der Zonen mischen. MP-Fassung: Gast sieht nur einen Hinweis, ohne Umschalten Original-Weg je Zone, alte Spielstände abgesichert.",
+ "herkunft": "Community-Mod SwitcherGeneratorDungeon von Abys, cech12 (DigglesMods, GPL-3), umgewandelt mit dre_import.py; DRE-MP-Fassung mit decomp/vorschlaege/v20/sgd_mp_anpassen.py",
+ "lizenz": "GPL-3.0",
+ "einstellungen": {},
+ "einstellungen_def": [],
+ "kategorie": "Community",
+ "mp": "ungetestet",
+ "aenderungen": [
+  {
+   "datei": "data/messages.txt",
+   "alt": "## \" %d seconds idle\"",
+   "neu": "## \"Enable_1\"\r\nen \"On\"\r\ncz \"On\"\r\nde \"An\"\r\nfr \"On\"\r\nit \"On\"\r\nnl \"On\"\r\nes \"On\"\r\npl \"On\"\r\nru \"On\"\r\n\r\n## \"Enable_0\"\r\nen \"Off\"\r\ncz \"Off\"\r\nde \"Aus\"\r\nfr \"Off\"\r\nit \"Off\"\r\nnl \"Off\"\r\nes \"Off\"\r\npl \"Off\"\r\nru \"Off\"\r\n\r\n## \"Generation_Temp\"\r\nen \"Generate Caves\"\r\ncz \"Generate Caves\"\r\nde \"Neue Gebiete erzeugen\"\r\nfr \"Generate Caves\"\r\nit \"Generate Caves\"\r\nnl \"Generate Caves\"\r\nes \"Generate Caves\"\r\npl \"Generowanie jaskiñ\"\r\nru \"Generate Caves\"\r\n\r\n## \"Game_Manager\"\r\nen \"Game Manager\"\r\ncz \"Game Manager\"\r\nde \"Spiel-Einstellungen\"\r\nfr \"Game Manager\"\r\nit \"Game Manager\"\r\nnl \"Game Manager\"\r\nes \"Game Manager\"\r\npl \"Game Manager\"\r\nru \"Game Manager\"\r\n\r\n\r\n## \"Generation_Urwald\"\r\nen \"Generate Forest Caves\"\r\ncz \"Generate Forest Caves\"\r\nde \"Urwald-Baustil\"\r\nfr \"Generate Forest Caves\"\r\nit \"Generate Forest Caves\"\r\nnl \"Generate Forest Caves\"\r\nes \"Generate Forest Caves\"\r\npl \"Generowanie lenych jaskiñ\"\r\nru \"Generate Forest Caves\"\r\n\r\n## \"Generation_Metall\"\r\nen \"Generate Sulphur Caves\"\r\ncz \"Generate Sulphur Caves\"\r\nde \"Schwefel-Baustil\"\r\nfr \"Generate Sulphur Caves\"\r\nit \"Generate Sulphur Caves\"\r\nnl \"Generate Sulphur Caves\"\r\nes \"Generate Sulphur Caves\"\r\npl \"Generowanie jaskiñ siarki\"\r\nru \"Generate Sulphur Caves\"\r\n\r\n## \"Generation_Kristall\"\r\nen \"Generate Crystal Caves\"\r\ncz \"Generate Crystal Caves\"\r\nde \"Kristall-Baustil\"\r\nfr \"Generate Crystal Caves\"\r\nit \"Generate Crystal Caves\"\r\nnl \"Generate Crystal Caves\"\r\nes \"Generate Crystal Caves\"\r\npl \"Generowanie kryszta³owych jaskiñ\"\r\nru \"Generate Crystal Caves\"\r\n\r\n## \"Generation_Lava\"\r\nen \"Generate Lava Caves\"\r\ncz \"Generate Lava Caves\"\r\nde \"Lava-Baustil\"\r\nfr \"Generate Lava Caves\"\r\nit \"Generate Lava Caves\"\r\nnl \"Generate Lava Caves\"\r\nes \"Generate Lava Caves\"\r\npl \"Generowanie jaskiñ lawy\"\r\nru \"Generate Lava Caves\"\r\n\r\n## \"Generation_Hinweis\"\r\nen \"Off = no new areas, the story pauses too\"\r\nde \"Aus = keine neuen Gebiete, auch die Story pausiert\"\r\n\r\n## \"Generation_NurHost\"\r\nen \"Only the host can change the generation.\"\r\nde \"Die Erzeugung kann nur der Host umschalten.\"\r\n\r\n## \" %d seconds idle\"",
+   "anzahl": 1,
+   "herkunft": "Data/change_messages.txt:1"
+  },
+  {
+   "datei": "data/Scripts/classes/story/story.tcl",
+   "alt": "        proc GameOver {} {",
+   "neu": "\r\n\t\tproc get_generate {} {\r\n\t\t\tglobal Generate_enabled\r\n\t\t\treturn $Generate_enabled\r\n\t\t}\r\n\t\tproc set_generate {state} {\r\n\t\t\tglobal Generate_enabled\r\n\t\t\tset Generate_enabled $state\r\n\t\t}\r\n\t\t\r\n\t\tproc get_generate_Urwald {} {\r\n\t\t\tglobal generate_Urwald\r\n\t\t\treturn $generate_Urwald\r\n\t\t}\r\n\t\tproc set_generate_Urwald {state} {\r\n\t\t\tglobal generate_Urwald\r\n\t\t\tset generate_Urwald $state\r\n\t\t}\r\n\t\t\r\n\t\tproc get_generate_Metall {} {\r\n\t\t\tglobal generate_Metall\r\n\t\t\treturn $generate_Metall\r\n\t\t}\r\n\t\tproc set_generate_Metall {state} {\r\n\t\t\tglobal generate_Metall\r\n\t\t\tset generate_Metall $state\r\n\t\t}\r\n\t\t\r\n\t\tproc get_generate_Kristall {} {\r\n\t\t\tglobal generate_Kristall\r\n\t\t\treturn $generate_Kristall\r\n\t\t}\r\n\t\tproc set_generate_Kristall {state} {\r\n\t\t\tglobal generate_Kristall\r\n\t\t\tset generate_Kristall $state\r\n\t\t}\r\n\t\tproc get_generate_Lava {} {\r\n\t\t\tglobal generate_Lava\r\n\t\t\treturn $generate_Lava\r\n\t\t}\r\n\t\tproc set_generate_Lava {state} {\r\n\t\t\tglobal generate_Lava\r\n\t\t\tset generate_Lava $state\r\n\t\t}\r\n\r\n        proc GameOver {} {",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/story/change_story.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/classes/story/story.tcl",
+   "alt": "method generate_next {x y} {",
+   "neu": "\t;# DRE MP (20.11.2026): Methoden in sich geschlossen (alte Spielstaende ohne obj_init-Prozeduren), Vorgabe = aktuelle Zone\r\n\tmethod get_generate_enable {} { global Generate_enabled; if {![info exists Generate_enabled]} { return 1 }; return $Generate_enabled }\r\n\tmethod set_generate_enable {state} { global Generate_enabled; set Generate_enabled [expr {$state ? 1 : 0}] }\r\n\tmethod get_generate_Urwald_enable {} { global zone generate_manuell generate_Urwald; if {![info exists generate_manuell] || !$generate_manuell || ![info exists generate_Urwald]} { return [expr {[info exists zone] && $zone == \"Urwald\"}] }; return $generate_Urwald }\r\n\tmethod set_generate_Urwald_enable {state} { global zone generate_manuell generate_Urwald generate_Metall generate_Kristall generate_Lava; if {![info exists generate_manuell] || !$generate_manuell} { foreach dre_z {Urwald Metall Kristall Lava} { set generate_$dre_z [expr {[info exists zone] && $zone == $dre_z}] } }; set generate_manuell 1; set generate_Urwald [expr {$state ? 1 : 0}] }\r\n\tmethod get_generate_Metall_enable {} { global zone generate_manuell generate_Metall; if {![info exists generate_manuell] || !$generate_manuell || ![info exists generate_Metall]} { return [expr {[info exists zone] && $zone == \"Metall\"}] }; return $generate_Metall }\r\n\tmethod set_generate_Metall_enable {state} { global zone generate_manuell generate_Urwald generate_Metall generate_Kristall generate_Lava; if {![info exists generate_manuell] || !$generate_manuell} { foreach dre_z {Urwald Metall Kristall Lava} { set generate_$dre_z [expr {[info exists zone] && $zone == $dre_z}] } }; set generate_manuell 1; set generate_Metall [expr {$state ? 1 : 0}] }\r\n\tmethod get_generate_Kristall_enable {} { global zone generate_manuell generate_Kristall; if {![info exists generate_manuell] || !$generate_manuell || ![info exists generate_Kristall]} { return [expr {[info exists zone] && $zone == \"Kristall\"}] }; return $generate_Kristall }\r\n\tmethod set_generate_Kristall_enable {state} { global zone generate_manuell generate_Urwald generate_Metall generate_Kristall generate_Lava; if {![info exists generate_manuell] || !$generate_manuell} { foreach dre_z {Urwald Metall Kristall Lava} { set generate_$dre_z [expr {[info exists zone] && $zone == $dre_z}] } }; set generate_manuell 1; set generate_Kristall [expr {$state ? 1 : 0}] }\r\n\tmethod get_generate_Lava_enable {} { global zone generate_manuell generate_Lava; if {![info exists generate_manuell] || !$generate_manuell || ![info exists generate_Lava]} { return [expr {[info exists zone] && $zone == \"Lava\"}] }; return $generate_Lava }\r\n\tmethod set_generate_Lava_enable {state} { global zone generate_manuell generate_Urwald generate_Metall generate_Kristall generate_Lava; if {![info exists generate_manuell] || !$generate_manuell} { foreach dre_z {Urwald Metall Kristall Lava} { set generate_$dre_z [expr {[info exists zone] && $zone == $dre_z}] } }; set generate_manuell 1; set generate_Lava [expr {$state ? 1 : 0}] }\r\n\r\n\tmethod generate_next {x y} {",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/story/change_story.tcl:53"
+  },
+  {
+   "datei": "data/Scripts/classes/story/story.tcl",
+   "alt": "global zone midx temp_buffer failcount maxfailures gencount resolution act_sort_y act_sort_x",
+   "neu": "global zone midx temp_buffer failcount maxfailures gencount resolution act_sort_y act_sort_x generate_Urwald generate_Metall generate_Kristall generate_Lava generate_manuell",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/story/change_story.tcl:96"
+  },
+  {
+   "datei": "data/Scripts/classes/story/story.tcl",
+   "alt": "\t\t\tlg_tp_addtemplatesets \t\" $zone.Std \"\r\n\t\t\tlg_tp_objfilter \t\t{\tTroll Zwerg\t}\r\n\r\n\r\n\t\t\tswitch $zone {\r\n\t\t\t\t\"Urwald\"\t{lg_set_templategroupvalue $zone.Std.Hol 0.287;log \"UUUU\"}\r\n\t\t\t\t\"Metall\"    {lg_set_templategroupvalue $zone.Std.Hol 0.185;log \"MMM\"}\r\n\t\t\t\t\"Kristall\"  {lg_set_templategroupvalue $zone.Std.Hol 0.077;log \"KKKK\"}\r\n\t\t\t\t\"Lava\"      {lg_set_templategroupvalue $zone.Std.Hol 0.105;log \"LLLL\"}\r\n\t\t\t}",
+   "neu": "\t\t\t;# DRE MP (20.11.2026): Original-Weg (aktuelle Zone), solange niemand umgeschaltet hat oder alle Zonen aus sind\r\n\t\t\tif {![info exists generate_manuell] || !$generate_manuell || ![info exists generate_Urwald] || $generate_Urwald + $generate_Metall + $generate_Kristall + $generate_Lava == 0} {\r\n\t\t\tlg_tp_addtemplatesets \t\" $zone.Std \"\r\n\t\t\tlg_tp_objfilter \t\t{\tTroll Zwerg\t}\r\n\r\n\r\n\t\t\tswitch $zone {\r\n\t\t\t\t\"Urwald\"\t{lg_set_templategroupvalue $zone.Std.Hol 0.287;log \"UUUU\"}\r\n\t\t\t\t\"Metall\"    {lg_set_templategroupvalue $zone.Std.Hol 0.185;log \"MMM\"}\r\n\t\t\t\t\"Kristall\"  {lg_set_templategroupvalue $zone.Std.Hol 0.077;log \"KKKK\"}\r\n\t\t\t\t\"Lava\"      {lg_set_templategroupvalue $zone.Std.Hol 0.105;log \"LLLL\"}\r\n\t\t\t}\r\n\t\t\t} else {\r\n\t\t\tset generate_sum [expr {$generate_Urwald + $generate_Metall + $generate_Kristall + $generate_Lava}]\r\n\t\t\tif { $generate_Urwald == 1 } { \r\n\t\t\t\tlg_tp_addtemplatesets \" Urwald.Std \" \r\n\t\t\t\tlg_set_templategroupvalue Urwald.Std.Hol [expr {0.287 / $generate_sum}]\r\n\t\t\t}\r\n\t\t\tif { $generate_Metall == 1 } { \r\n\t\t\t\tlg_tp_addtemplatesets \" Metall.Std \"\r\n\t\t\t\tlg_set_templategroupvalue Metall.Std.Hol [expr {0.185 / $generate_sum}]\r\n\t\t\t}\r\n\t\t\tif { $generate_Kristall == 1 } {\r\n\t\t\t\tlg_tp_addtemplatesets \" Kristall.Std \"\r\n\t\t\t\tlg_set_templategroupvalue Kristall.Std.Hol [expr {0.077 / $generate_sum}]\r\n\t\t\t}\r\n\t\t\tif { $generate_Lava == 1 } { \r\n\t\t\t\tlg_tp_addtemplatesets \" Lava.Std \"\r\n\t\t\t\tlg_set_templategroupvalue Lava.Std.Hol [expr {0.105 / $generate_sum}]\r\n\t\t\t}\r\n\t\t\tlg_tp_objfilter { Troll Zwerg }\r\n\t\t\t}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/story/change_story.tcl:103"
+  },
+  {
+   "datei": "data/Scripts/classes/story/story.tcl",
+   "alt": "\t\tset zone \"Urwald\"",
+   "neu": "\t\tset generate_Urwald 1\r\n\t\tset generate_Metall 0\r\n\t\tset generate_Kristall 0\r\n\t\tset generate_Lava 0\r\n\t\tset generate_manuell 0\r\n\t\tset zone \"Urwald\"",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/story/change_story.tcl:136"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/diary_1.tcl",
+   "alt": "call /scripts/misc/onlinehelputils.tcl\r\n",
+   "neu": "call /scripts/misc/onlinehelputils.tcl\r\ncall /scripts/text/doc/info_gamemanager.tcl\r\n",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/text/doc/en/change_diary_1.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/diary_1.tcl",
+   "alt": "// ---- do not change anything below this line ---\r\nlayout print \"/(ls0)/p\"",
+   "neu": "info_gamemanager_start\r\n\r\n// ---- do not change anything below this line ---\r\nlayout print \"/(ls0)/p\"",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/text/doc/en/change_diary_1.tcl:10"
+  },
+  {
+   "datei": "data/Scripts/gameplay/CampaignKris.tcl",
+   "alt": "sm_force_zone Kristall",
+   "neu": "sm_force_zone Kristall\r\n\r\nset storymgr [lindex [obj_query 0 -class StoryMgr -limit 1] 0]\r\nif {$storymgr != 0} {\r\n\tcall_method $storymgr set_generate_Urwald_enable 0\r\n\tcall_method $storymgr set_generate_Metall_enable 0\r\n\tcall_method $storymgr set_generate_Kristall_enable 1\r\n\tcall_method $storymgr set_generate_Lava_enable 0\r\n}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/gameplay/change_CampaignKris.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/gameplay/CampaignLava.tcl",
+   "alt": "sm_force_zone Lava",
+   "neu": "sm_force_zone Lava\r\n\r\nset storymgr [lindex [obj_query 0 -class StoryMgr -limit 1] 0]\r\nif {$storymgr != 0} {\r\n\tcall_method $storymgr set_generate_Urwald_enable 0\r\n\tcall_method $storymgr set_generate_Metall_enable 0\r\n\tcall_method $storymgr set_generate_Kristall_enable 0\r\n\tcall_method $storymgr set_generate_Lava_enable 1\r\n}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/gameplay/change_CampaignLava.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/gameplay/CampaignMet.tcl",
+   "alt": "sm_force_zone Metall",
+   "neu": "sm_force_zone Metall\r\n\r\nset storymgr [lindex [obj_query 0 -class StoryMgr -limit 1] 0]\r\nif {$storymgr != 0} {\r\n\tcall_method $storymgr set_generate_Urwald_enable 0\r\n\tcall_method $storymgr set_generate_Metall_enable 1\r\n\tcall_method $storymgr set_generate_Kristall_enable 0\r\n\tcall_method $storymgr set_generate_Lava_enable 0\r\n}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/gameplay/change_CampaignMet.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/diary_1.tcl",
+   "alt": "call /scripts/misc/onlinehelputils.tcl\r\n",
+   "neu": "call /scripts/misc/onlinehelputils.tcl\r\ncall /scripts/text/doc/info_gamemanager.tcl\r\n",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/text/doc/en/change_diary_1.tcl:1 (DRE: auch de)"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/diary_1.tcl",
+   "alt": "// ---- do not change anything below this line ---\r\nlayout print \"/(ls0)/p\"",
+   "neu": "info_gamemanager_start\r\n\r\n// ---- do not change anything below this line ---\r\nlayout print \"/(ls0)/p\"",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/text/doc/en/change_diary_1.tcl:10 (DRE: auch de)"
+  }
+ ],
+ "dateien": [
+  {
+   "datei": "data/Scripts/text/doc/info_gamemanager.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/info_gamemanager.tcl",
+   "neu_angelegt": true
+  }
+ ],
+ "uebersprungen": [
+  {
+   "datei": "Data/Scripts/text/doc/fr/diary_1.tcl",
+   "grund": "Zieldatei fehlt in der Steam-Fassung"
+  },
+  {
+   "datei": "Data/Scripts/text/doc/de/diary_1.tcl",
+   "grund": "Zieldatei fehlt in der Steam-Fassung"
+  },
+  {
+   "datei": "Data/Scripts/text/doc/cz/diary_1.tcl",
+   "grund": "Zieldatei fehlt in der Steam-Fassung"
+  },
+  {
+   "datei": "Data/Scripts/text/doc/es/diary_1.tcl",
+   "grund": "Zieldatei fehlt in der Steam-Fassung"
+  },
+  {
+   "datei": "Data/Scripts/text/doc/nl/diary_1.tcl",
+   "grund": "Zieldatei fehlt in der Steam-Fassung"
+  },
+  {
+   "datei": "Data/Scripts/text/doc/pl/diary_1.tcl",
+   "grund": "Zieldatei fehlt in der Steam-Fassung"
+  },
+  {
+   "datei": "Data/Scripts/text/doc/ru/diary_1.tcl",
+   "grund": "Zieldatei fehlt in der Steam-Fassung"
+  },
+  {
+   "datei": "Data/Scripts/text/doc/it/diary_1.tcl",
+   "grund": "Zieldatei fehlt in der Steam-Fassung"
+  }
+ ]
+}

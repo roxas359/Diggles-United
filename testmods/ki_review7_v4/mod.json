@@ -1,0 +1,54 @@
+{
+ "name": "ki_review7",
+ "version": "4",
+ "kategorie": "mp",
+ "herkunft": "Diggles-RE, eigener Code (Solo 26.11., Review 7)",
+ "mp": true,
+ "voraussetzung": "mp_ki_nahrung",
+ "beschreibung": "Review 7 (26.11., KI): Grosshunger nur mit mindestens einem hungernden Zwerg (vorher sobald kein KI-Zwerg Freizeit hatte -> KI baute/erfand nichts); Recycling-Block brach an dre_rz ab; Suchfenster nicht doppelt vergroessern und ohne Bedarf zuruecksetzen; Grabfeld- und Meide-Zeiten aufraeumen. | v2: Ersatz-Zwerg-Anlegen in catch (bei Fehler loeschen, Eintrag verwerfen). v3: economy_ai prueft obj_valid vor ref_get (ein gestorbener, kurz vorher eingeteilter KI-Zwerg legte sonst die KI-Wirtschaft dauerhaft still). v4: ref_get in catch (Nummer im selben Takt neu vergeben).",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/ai/std_ai.tcl",
+   "alt": "if {[info exists dre_verhungernd] && $dre_verhungernd*7 >= $sparegnomes} {set greathunger 1}",
+   "neu": "if {[info exists dre_verhungernd] && $dre_verhungernd > 0 && $dre_verhungernd*7 >= $sparegnomes} {set greathunger 1} ;# ki_review7: ohne hungernden Zwerg nie (vorher 0*7 >= 0, sobald kein Zwerg Freizeit hatte -> nur noch Nahrung)"
+  },
+  {
+   "datei": "data/Scripts/ai/std_ai.tcl",
+   "alt": "\t\t\t\tset dre_rz 0\r\n",
+   "neu": "\t\t\t\tcatch {unset dre_rz} ;# ki_review7: war ggf. schon Feld (Reserve-Block) -> \"variable is array\", Recycling fiel aus\r\n"
+  },
+  {
+   "datei": "data/Scripts/ai/std_ai.tcl",
+   "alt": "\tcatch {dre_meide_aufraeumen} ;# DRE v18d\r\n\tcatch { if {[info exists ::dre_fenster_f] && $::dre_fenster_f > 1.0} { set xdim [expr {$xdim*$::dre_fenster_f}]; set ydim [expr {$ydim*$::dre_fenster_f}] } } ;# DRE v19c: Suchbereich fuer grosse Hoehlen\r\n",
+   "neu": "\tcatch {dre_meide_aufraeumen} ;# DRE v18d\r\n\t;# ki_review7: hier stand die Fenster-Vergroesserung ein zweites Mal (x2,56 statt x1,6 je Achse)\r\n"
+  },
+  {
+   "datei": "data/Scripts/ai/std_ai.tcl",
+   "alt": "else { set ::dre_fenster_f 1.0 } } }",
+   "neu": "else { set ::dre_fenster_f 1.0 } } elseif {[info exists ::dre_fenster_f]} { set ::dre_fenster_f 1.0 } } ;# ki_review7: ohne Bedarf zuruecksetzen"
+  },
+  {
+   "datei": "data/Scripts/ai/std_ai.tcl",
+   "alt": "\t\tset ::dre_dig_punkte $digpoints; set ::dre_dig_n 0",
+   "neu": "\t\tset ::dre_dig_punkte $digpoints; set ::dre_dig_n 0; catch {unset ::dre_feld_rest} ;# ki_review7: neues Feld - alte Haenger-Zeit gilt nicht"
+  },
+  {
+   "datei": "data/Scripts/ai/std_ai.tcl",
+   "alt": "\tset ::dre_meide $neu\r\n",
+   "neu": "\tset ::dre_meide $neu\r\n\tforeach mm [array names ::dre_meide_t] { if {[lsearch -exact $neu $mm] < 0} { unset ::dre_meide_t($mm) } } ;# ki_review7: Zeiten von Feldern, die nicht mehr gemieden werden, loeschen\r\n"
+  },
+  {
+   "datei": "data/Scripts/ai/std_ai.tcl",
+   "alt": "\t\tset z [new Zwerg]\r\n\t\tcatch { set_attrib $z atr_DreKampAus 1 } ;# DRE v29: Kampagne - DreKampagne ruestet den Ersatz nicht noch einmal aus (er bekommt die Ausruestung des Gefallenen)\r\n\t\tset_pos $z $ziel\r\n\t\tcatch { set_autolight $z 1 }\r\n\t\tset_owner $z $iMyOwner\r\n\t\tcatch { call_method $z init }\r\n\t\tif {![info exists ::dre_ersatz_ausst]} { set ::dre_ersatz_ausst {} }\r\n\t\tlappend ::dre_ersatz_ausst [list [expr {$t + 5}] $z [lindex $w 1] [lindex $w 2]]\r\n\t\tai_log \"DRE KAMPFTRUPP: Ersatz-Zwerg $z zu Hause\"\r\n",
+   "neu": "\t\tset z 0\r\n\t\tif {[catch {\r\n\t\t\tset z [new Zwerg]\r\n\t\t\tcatch { set_attrib $z atr_DreKampAus 1 } ;# DRE v29: Kampagne - DreKampagne ruestet den Ersatz nicht noch einmal aus (er bekommt die Ausruestung des Gefallenen)\r\n\t\t\tset_pos $z $ziel\r\n\t\t\tcatch { set_autolight $z 1 }\r\n\t\t\tset_owner $z $iMyOwner\r\n\t\t\tcatch { call_method $z init }\r\n\t\t\tif {![info exists ::dre_ersatz_ausst]} { set ::dre_ersatz_ausst {} }\r\n\t\t\tlappend ::dre_ersatz_ausst [list [expr {$t + 5}] $z [lindex $w 1] [lindex $w 2]]\r\n\t\t\tai_log \"DRE KAMPFTRUPP: Ersatz-Zwerg $z zu Hause\"\r\n\t\t} dre_e]} { if {$z != 0} { catch {del $z} }; ai_log \"DRE KAMPFTRUPP: Ersatz-Zwerg nicht angelegt ($dre_e)\" } ;# ki_review7 v2: Fehler beim Anlegen -> halben Zwerg weg, Eintrag verworfen (sonst je Takt ein weiterer)\r\n"
+  },
+  {
+   "datei": "data/Scripts/ai/std_ai.tcl",
+   "alt": "\t\tif {[ref_get $gnome last_event]!=\"\"} {\r\n\t\t\tlappend $newlist $gnome",
+   "neu": "\t\t;# DRE ki_review7 v3 (Review 26.11.): ref_get auf einen inzwischen gestorbenen Zwerg wirft \"invalid reference\" -> economy_ai brach in JEDEM\r\n\t\t;# weiteren Takt ab (die Liste wird erst danach geleert). Das Original haengt wegen \"lappend $newlist\" nie etwas an - so bleibt es.\r\n\t\tif {[obj_valid $gnome] && ![catch {ref_get $gnome last_event} dre_le] && $dre_le != \"\"} {\r\n\t\t\tlappend $newlist $gnome"
+  }
+ ],
+ "braucht": [
+  "mp_ki_nahrung"
+ ]
+}

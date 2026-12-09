@@ -1,0 +1,617 @@
+{
+ "name": "DreLaune",
+ "version": "1.48",
+ "beschreibung": "Zwerge sind weniger enttäuscht von einfacheren Freizeit-Orten (Küche, Bett, Bad, Wohnzimmer), wenn die Zivilisationsstufe steigt – das ist im Spätspiel oft der größte Laune-Verlust. Außerdem: größerer Suchradius fürs Krankenhaus. Neu: Anteil der Erfahrung an der Zivilisationsstufe, Start-Erfahrung ausnehmen, Laune-Abbau in %, Mindest-Laune. 1.45: Hunger-Vorrang, Schlaf erst unter x % Wachheit, kein Essen ab 95 % Nahrung, Schonzeit für junge Erwachsene, bestes Wohnzimmer, Lokal-/Bier-Gewinn in % (alle Vorgaben wie im Original). 1.47: Qualitäts-Strafe in % (nur für Ausstattung unter der Zivilisationsstufe), Toleranz auch negativ (Vorgaben wie bisher).",
+ "herkunft": "Diggles-RE (eigener Mod, Einstellungen wählbar)",
+ "lizenz": "",
+ "einstellungen": {
+  "ENTTAEUSCHUNG": 95,
+  "TOLERANZ": -30,
+  "QUALITAETS_STRAFE": 175,
+  "KRANKENHAUS_RADIUS": 160,
+  "KRANKENHAUS_AB": 30,
+  "ERFAHRUNG_ANTEIL": 90,
+  "START_ERFAHRUNG_ABZIEHEN": true,
+  "ABBAU_ARBEIT": 100,
+  "ABBAU_RUHE": 100,
+  "MINDEST_LAUNE": 0,
+  "FUN_BEDARF_MAX": 5,
+  "SCHLAF_EINMAL": true,
+  "GESPRAECH_STUFE_MAX": 100,
+  "FRUCHTBARKEIT": 100,
+  "ALTE_NICHT_INS_KRANKENHAUS": true,
+  "ANSPRUCH_DECKEL": true,
+  "ORTSWAHL_NAH": true,
+  "HUNGER_VORRANG": 20,
+  "SCHLAF_AB": 92,
+  "ESSEN_SATT": true,
+  "SCHONZEIT_JUNG": 1800,
+  "WOHNZIMMER_BESTES": true,
+  "LOKAL_GEWINN": 100,
+  "BIER_GEWINN": 80
+ },
+ "einstellungen_def": [
+  {
+   "id": "ENTTAEUSCHUNG",
+   "typ": "int",
+   "standard": 70,
+   "min": 0,
+   "max": 100,
+   "name": "Laune-Verlust durch zu einfache Freizeit in % (Original 100)",
+   "text": "Skaliert den laufenden Laune-Verlust, wenn Essen, Schlaf, Bad, Wohnzimmer oder Abwechslung unter der Zivilisationsstufe liegen (sparetime_update_disapp).",
+   "optionen": []
+  },
+  {
+   "id": "TOLERANZ",
+   "typ": "int",
+   "standard": 10,
+   "min": -40,
+   "max": 40,
+   "name": "Toleranz in Hundertstel (Original 0, auch negativ)",
+   "text": "Wird zur Zivilisationsstufe jeder echten Freizeit-Stätte addiert (Feuerstelle, Küchen, Betten, Bäder, Wohnzimmer): erst eine höhere Volksstufe findet sie zu einfach. Das Spiel gibt jeder Stätte ohnehin 0,2 Puffer; negative Werte (bis −40; ab etwa −30 merken die Zwerge auch bei passender Stufe etwas) verkleinern diesen Puffer, dann merken die Zwerge schon eine Stufe Rückstand.",
+   "optionen": []
+  },
+  {
+   "id": "QUALITAETS_STRAFE",
+   "typ": "int",
+   "standard": 100,
+   "min": 0,
+   "max": 400,
+   "name": "Strafe für zu einfache Ausstattung in % (Original 100)",
+   "text": "Nur der Laune-Verlust, weil Bett, Küche/Essplatz, Bad oder Wohnzimmer unter der Zivilisationsstufe liegen, wird mit diesem Wert gerechnet. Abwechslung beim Essen und bei den Lokalen sowie fehlende Vergnügungsarten bleiben gleich. Luxus-Ausstattung ist nicht betroffen, wenn ‚Bestes erreicht‘ (ANSPRUCH_DECKEL) an ist. 100 = wie bisher; z. B. 250 = Rückstand in der Ausstattung kostet 2,5-mal so viel Laune.",
+   "optionen": []
+  },
+  {
+   "id": "KRANKENHAUS_RADIUS",
+   "typ": "int",
+   "standard": 160,
+   "min": 40,
+   "max": 250,
+   "name": "Krankenhaus-Suchradius (Original 40)",
+   "text": "Wie weit kranke Zwerge nach einem Krankenhaus suchen.",
+   "optionen": []
+  },
+  {
+   "id": "KRANKENHAUS_AB",
+   "typ": "int",
+   "standard": 70,
+   "min": 10,
+   "max": 99,
+   "name": "Krankenhaus erst unter Lebenspunkten in % (Original 97)",
+   "text": "Im Original gilt schon ein Kratzer (unter 97 %) als Notfall und geht vor Essen und Schlafen – mit großem Suchradius laufen Zwerge dann weit.",
+   "optionen": []
+  },
+  {
+   "id": "ERFAHRUNG_ANTEIL",
+   "typ": "int",
+   "standard": 100,
+   "min": 0,
+   "max": 100,
+   "name": "Erfahrungs-Anteil an der Zivilisationsstufe in % (Original 100)",
+   "text": "Wie stark die Erfahrung der Zwerge die Zivilisationsstufe hebt (der Anteil der Gebäudearten bleibt). Wirkt auch zusammen mit ChangeGameSettings.",
+   "optionen": []
+  },
+  {
+   "id": "START_ERFAHRUNG_ABZIEHEN",
+   "typ": "bool",
+   "standard": false,
+   "min": null,
+   "max": null,
+   "name": "Start-Erfahrung zählt nicht zur Zivilisationsstufe",
+   "text": "Erfahrung, die Zwerge schon beim Spielstart haben (z. B. aus den Startbedingungen), hebt die Stufe nicht – nur Dazugelerntes.",
+   "optionen": []
+  },
+  {
+   "id": "ABBAU_ARBEIT",
+   "typ": "int",
+   "standard": 100,
+   "min": 0,
+   "max": 200,
+   "name": "Laune-Abbau bei der Arbeit in % (Original 100)",
+   "text": "Ständiger Laune-Verlust pro Takt während der Arbeit.",
+   "optionen": []
+  },
+  {
+   "id": "ABBAU_RUHE",
+   "typ": "int",
+   "standard": 100,
+   "min": 0,
+   "max": 200,
+   "name": "Laune-Abbau in Ruhe in % (Original 100)",
+   "text": "Ständiger Laune-Verlust pro Takt außerhalb der Arbeit.",
+   "optionen": []
+  },
+  {
+   "id": "MINDEST_LAUNE",
+   "typ": "int",
+   "standard": 0,
+   "min": 0,
+   "max": 100,
+   "name": "Mindest-Laune (0 = aus, z. B. 40)",
+   "text": "Die Laune fällt nie unter diesen Wert (von 100). Starker Hebel, z. B. für Kinder.",
+   "optionen": []
+  },
+  {
+   "id": "FUN_BEDARF_MAX",
+   "typ": "int",
+   "standard": 5,
+   "min": 2,
+   "max": 99,
+   "name": "Höchster Fun-Bedarf (Original unbegrenzt = 99)",
+   "text": "Der Bedarf an verschiedenen Vergnügungs-ARTEN ist int(Stufe × 10). Das Spiel kennt genau 5 Arten (z_spare_fun.tcl, Merker spt_fun_stations): 1) Gespräch, 2) Lokal – dazu zählen ALLE Freizeitstätten: Bar, Disco, Bowlingbahn, Fitnessstudio, Theater (zusammen nur EINE Art; welches Lokal, beeinflusst nur die Wahl: zuletzt besuchte werden etwas unattraktiver, Lieblingslokale attraktiver), 3) Wohnzimmer (Mittelalter/Industrie/Luxus), 4) Bordell, 5) Partner besuchen. Ab Stufe 0,6 verlangt das Original 6 und mehr Arten – nie erfüllbar, Dauer-Launeverlust. 5 = alle Arten nötig, 4 = eine darf fehlen. Nicht dazu zählen: Essen, Schlafen, Bad (eigene Bedürfnisse) sowie Tempel/Grabstein.",
+   "optionen": []
+  },
+  {
+   "id": "SCHLAF_EINMAL",
+   "typ": "bool",
+   "standard": true,
+   "min": null,
+   "max": null,
+   "name": "Fehler beheben: Schlafqualität nur einmal zählen",
+   "text": "Im Original wird der Laune-Verlust durch schlechten Schlaf doppelt abgezogen.",
+   "optionen": []
+  },
+  {
+   "id": "GESPRAECH_STUFE_MAX",
+   "typ": "int",
+   "standard": 100,
+   "min": 30,
+   "max": 100,
+   "name": "Gespräche: Stufe zählt höchstens bis (in %, Original 100)",
+   "text": "Laune-Gewinn aus Gesprächen und eigenen Beschäftigungen = Wert × (1 − Stufe). Bei 70 bleibt bei jeder Stufe mindestens 30 % Gewinn (wichtig mit ChangeGameSettings, sonst ab Stufe 1 negativ).",
+   "optionen": []
+  },
+  {
+   "id": "FRUCHTBARKEIT",
+   "typ": "int",
+   "standard": 100,
+   "min": 25,
+   "max": 400,
+   "name": "Fruchtbarkeit in % (Original 100)",
+   "text": "Skaliert die Zeugungschance (im Original stark von Laune, Nahrung und Lebenspunkten beider abhängig, hoch 2). Mehr Nachwuchs bis zum Bevölkerungsziel (höchstens 22, mit ChangeGameSettings mehr).",
+   "optionen": []
+  },
+  {
+   "id": "ALTE_NICHT_INS_KRANKENHAUS",
+   "typ": "bool",
+   "standard": false,
+   "min": null,
+   "max": null,
+   "name": "Altersschwache gehen nicht ins Krankenhaus",
+   "text": "Zwerge in der letzten Lebensphase (Altersschwäche, sie verlieren laufend Lebenspunkte) gehen nicht mehr ins Krankenhaus. Im Original belegen sie Arzt und Bett oft bis zum Tod. Geschmackssache, Vorgabe aus (wie im Original). Idee aus RevisedPlanner (Saibantes).",
+   "optionen": []
+  },
+  {
+   "id": "ANSPRUCH_DECKEL",
+   "typ": "bool",
+   "standard": false,
+   "min": null,
+   "max": null,
+   "name": "Anspruch höchstens das Beste, was es gibt",
+   "text": "Wer schon den besten Ort eines Bereichs nutzt (Luxus-Schlafzimmer, -Bad, -Wohnzimmer, -Küche), verliert dort keine Laune mehr, auch wenn seine Zivilisationsstufe höher ist. Ohne den Schalter bleibt im späten Spiel trotz Luxus ein Dauerverlust. Vorgabe aus (wie im Original). Idee aus RevisedPlanner (Saibantes).",
+   "optionen": []
+  },
+  {
+   "id": "ORTSWAHL_NAH",
+   "typ": "bool",
+   "standard": false,
+   "min": null,
+   "max": null,
+   "name": "Freizeit: nächsten Spaß-Ort und nächstes Wohnzimmer wählen",
+   "text": "Im Original gewinnt bei der Wahl von Kneipe, Theater, Disco, Fitness, Bowling und Wohnzimmer der WEITESTE Ort in Reichweite (die Formel kippt, weil der Wunsch immer über 30 liegt). Mit dem Schalter gewinnt der nächste; der Ort des Partners und Lieblingsorte werden bevorzugt, kürzlich besuchte leicht gemieden. Vorgabe aus (wie im Original). Anstoß: RevisedPlanner (Saibantes).",
+   "optionen": []
+  },
+  {
+   "id": "HUNGER_VORRANG",
+   "typ": "int",
+   "standard": 0,
+   "min": 0,
+   "max": 40,
+   "name": "Hunger-Vorrang unter Nahrung in % (0 = aus, Original)",
+   "text": "Liegt die Nahrung unter diesem Wert und ist Essen erreichbar, geht Essen vor Schlaf und Freizeit – auch gegen das Laune-Mindestziel. Im Original gilt Hunger nur bei Lebenspunkten unter 80 % als Notfall; schlecht gelaunte Zwerge konnten so verhungern. Wirkt sicher bis etwa 30 %.",
+   "optionen": []
+  },
+  {
+   "id": "SCHLAF_AB",
+   "typ": "int",
+   "standard": 100,
+   "min": 50,
+   "max": 100,
+   "name": "Schlafen erst unter Wachheit in % (Original 100)",
+   "text": "Ein Zwerg beginnt normalen Schlaf nur, wenn seine Wachheit unter diesem Wert liegt; sonst Freizeit. Laufender Schlaf und Notfall-Schlaf bleiben unberührt. Spart unnötige Wege ins Bett.",
+   "optionen": []
+  },
+  {
+   "id": "ESSEN_SATT",
+   "typ": "bool",
+   "standard": false,
+   "min": null,
+   "max": null,
+   "name": "Kein normales Essen ab 95 % Nahrung",
+   "text": "Satte Zwerge (Nahrung ab 95 %) beginnen keine normale Mahlzeit mehr, sondern machen Freizeit. Laufendes Essen und Notfälle bleiben.",
+   "optionen": []
+  },
+  {
+   "id": "SCHONZEIT_JUNG",
+   "typ": "int",
+   "standard": 0,
+   "min": 0,
+   "max": 7200,
+   "name": "Schonzeit für junge Erwachsene in Sekunden (0 = aus)",
+   "text": "Frisch erwachsene Zwerge haben so lange keinen Laune-Verlust durch zu einfache oder zu eintönige Freizeit (Essen, Schlaf, Bad, Wohnzimmer, Abwechslung). Sie starten mit niedrigen Qualitäts-Merkern und verlören sonst im Spätspiel sofort viel Laune. Der Fun-Bedarf zählt weiter. 1800 = ein Spieltag.",
+   "optionen": []
+  },
+  {
+   "id": "WOHNZIMMER_BESTES",
+   "typ": "bool",
+   "standard": false,
+   "min": null,
+   "max": null,
+   "name": "Bestes Wohnzimmer wählen",
+   "text": "Bei der Wahl des Wohnzimmers zählt die Ausstattung: Ein Wohnzimmer unter der Zivilisationsstufe bekommt einen großen Aufschlag. So gewinnt das beste, bei Gleichstand das nächste. Gegenstück zu bad_wahl.",
+   "optionen": []
+  },
+  {
+   "id": "LOKAL_GEWINN",
+   "typ": "int",
+   "standard": 100,
+   "min": 0,
+   "max": 200,
+   "name": "Laune-Gewinn in Lokalen in % (Original 100)",
+   "text": "Skaliert alle Laune-Gewinne in Bar, Disco, Theater, Bowlingbahn und Fitnessstudio.",
+   "optionen": []
+  },
+  {
+   "id": "BIER_GEWINN",
+   "typ": "int",
+   "standard": 100,
+   "min": 0,
+   "max": 200,
+   "name": "Laune-Gewinn je Bier in % (Original 100)",
+   "text": "Nur der Bier-Schluck in der Bar (im Original der stärkste Gewinn: 0,3 je Runde). Wirkt zusätzlich zu LOKAL_GEWINN.",
+   "optionen": []
+  }
+ ],
+ "kategorie": "Diggles-RE Komfort",
+ "mp": "ungetestet",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "\t\t\tfincr sub_Mo -0.00012",
+   "neu": "\t\t\tfincr sub_Mo [expr {-0.00012 * 100 / 100.0}]",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_events.tcl:2"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "\t\t\tfincr sub_Mo -0.00004",
+   "neu": "\t\t\tfincr sub_Mo [expr {-0.00004 * 100 / 100.0}]",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_events.tcl:9"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "\t\tadd_attrib this atr_Mood $sub_Mo",
+   "neu": "\t\tadd_attrib this atr_Mood $sub_Mo\r\n\t\tif {[get_attrib this atr_Mood] < 0 / 100.0} { set_attrib this atr_Mood [expr {0 / 100.0}] } ;# DreLaune",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_events.tcl:16"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_fun.tcl",
+   "alt": "\t\t\tset da [expr {$spt_place_desire*0.2}]",
+   "neu": "\t\t\tset da [expr {$spt_place_desire*0.009}] ;# DreLaune ORTSWAHL_NAH: da < 1, sonst gewinnt der weiteste Ort",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_fun.tcl:9"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_fun.tcl",
+   "alt": "\t\t\tif {[lsearch $spt_favplaces $placename]!=-1} {set da [expr {$da * 2.0}]}",
+   "neu": "\t\t\tif {[lsearch $spt_favplaces $placename]!=-1} {set da [expr {$da * 0.5}]} ;# DreLaune ORTSWAHL_NAH: Lieblingsort bevorzugt\r\n\t\t\tif {$da > 0.95} {set da 0.95}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_fun.tcl:15"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_fun.tcl",
+   "alt": "\t\t\tset da [expr {$spt_home_desire*0.2}]",
+   "neu": "\t\t\tset da [expr {$spt_home_desire*0.009}] ;# DreLaune ORTSWAHL_NAH: da < 1, sonst gewinnt das weiteste Wohnzimmer\r\n\t\t\tif {$da > 0.95} {set da 0.95}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_fun.tcl:22"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_fun.tcl",
+   "alt": "\t\t\tlappend qplist [list $place $jm $da]",
+   "neu": "\t\t\t;# DreLaune WOHNZIMMER_BESTES (1.45): + 10 x (Stufe - Wohnzimmer-Stufe), wenn darunter -> das beste Wohnzimmer gewinnt, bei Gleichstand das naechste\r\n\t\t\tset dre_hc ::stt_homeciv_[get_objclass $place]\r\n\t\t\tif {[info exists ::civ_state]&&[info exists $dre_hc]&&$::civ_state>[set $dre_hc]} {set jm [expr {$jm+10.0*($::civ_state-[set $dre_hc])}]}\r\n\t\t\tlappend qplist [list $place $jm $da]",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_fun.tcl:36"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_fun.tcl",
+   "alt": "\tadd_attrib this atr_Mood [expr {$spt_fun_portion*$mood}]",
+   "neu": "\tif {100!=100} {set mood [expr {$mood*100/100.0}]} ;# DreLaune LOKAL_GEWINN (1.45)\r\n\tif {80!=100&&[string equal $anim sitchairbeerdrink]} {set mood [expr {$mood*80/100.0}]} ;# DreLaune BIER_GEWINN (1.45)\r\n\tadd_attrib this atr_Mood [expr {$spt_fun_portion*$mood}]",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_fun.tcl:48"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_main.tcl",
+   "alt": "\t\tset popgnomes [hmax [gamestats numgnomes $own] 1]",
+   "neu": "\t\t;# DreLaune: Start-Erfahrung merken (nur in den ersten 300 s Spielzeit, einmal je Zwerg; nur die 7 Arbeits-Fertigkeiten,\r\n\t\t;# genau die zaehlt \"gamestats attribsum $own expsum\" - gemessen 10.11.)\r\n\t\tif {[get_attrib this atr_DreStartSet] < 0.5 && [gettime] < 300} {\r\n\t\t\tset dre_s 0.0\r\n\t\t\tforeach dre_a {exp_Nahrung exp_Holz exp_Stein exp_Metall exp_Transport exp_Energie exp_Service} { set dre_s [expr {$dre_s + [get_attrib this $dre_a]}] }\r\n\t\t\tset_attrib this atr_DreStartExp $dre_s\r\n\t\t\tset_attrib this atr_DreStartSet 1\r\n\t\t}\r\n\t\tset dre_bau [expr {[gamestats numbuiltprodclasses $own] * 0.01}]\r\n\t\tset dre_exp [expr {$civ_state - $dre_bau}]\r\n\t\tset dre_e [gamestats attribsum $own expsum]\r\n\t\tif {$dre_e > 0.0} {\r\n\t\t\tset dre_r [expr {($dre_e - [gamestats attribsum $own atr_DreStartExp]) / $dre_e}]\r\n\t\t\tif {$dre_r < 0.0} { set dre_r 0.0 }\r\n\t\t\tset dre_exp [expr {$dre_exp * $dre_r}]\r\n\t\t}\r\n\t\tset civ_state [expr {$dre_bau + $dre_exp * 90 / 100.0}]\r\n\t\tset popgnomes [hmax [gamestats numgnomes $own] 1]",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_main.tcl:3"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_main.tcl",
+   "alt": "\t\tset spt_disappointment [expr {$sumloss*-0.1}]",
+   "neu": "\t\tset spt_disappointment [expr {$sumloss*-0.1*95/100.0}] ;# DreLaune",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_main.tcl:30"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_main.tcl",
+   "alt": "\t\tset spt_fun_needs [hmax [expr {int($civ_state*10)}] 2]",
+   "neu": "\t\tset spt_fun_needs [hmin [hmax [expr {int($civ_state*10)}] 2] 5] ;# DreLaune",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_main.tcl:38"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_main.tcl",
+   "alt": "\t\tif {$civ_state>$funloss_slpquality} {\r\n\t\t\tset moodloss [expr {$civ_state-$funloss_slpquality}]\r\n\t\t\tsparetime_talkissue_entry \"slp\" $moodloss 0\r\n\t\t\tset moodloss [expr {$moodfactor*$moodloss}]\r\n\t\t\tfincr tll_fl_slpquality $moodloss\r\n\t\t\tfincr sumloss $moodloss\r\n\t\t}\r\n\t\tset funstations 0",
+   "neu": "\t\t;# DreLaune: zweiter (doppelter) Schlafqualitaets-Block entfernt\r\n\t\tset funstations 0",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_main.tcl:47"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_main.tcl",
+   "alt": "\t\tif {$at_Hi<0.97&&[sparetime_ill_check]} {",
+   "neu": "\t\tif {$at_Hi<30/100.0&&!([info exists ::is_old]&&$::is_old==3)&&[sparetime_ill_check]} { ;# DreLaune (+ C3 Altersschwache)",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_main.tcl:75"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_main.tcl",
+   "alt": "\t\tset sumloss 0.0\r\n\t\tset moodfactor 0.003",
+   "neu": "\t\tset sumloss 0.0\r\n\t\tset moodfactor 0.003\r\n\t\tforeach dre_n {eat slp home bth} { ;# DreLaune C6: Bestes erreicht -> kein Verlust\r\n\t\t\tset dre_best -1.0\r\n\t\t\tforeach dre_v [info globals stt_${dre_n}civ_*] { if {[set ::$dre_v] > $dre_best} { set dre_best [set ::$dre_v] } }\r\n\t\t\tif {$dre_best >= 0 && [info exists ::funloss_${dre_n}quality] && [set ::funloss_${dre_n}quality] >= $dre_best + 0.18 && [set ::funloss_${dre_n}quality] < $civ_state} { set ::funloss_${dre_n}quality $civ_state }\r\n\t\t}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_main.tcl:87"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_main.tcl",
+   "alt": "\t\tset maychange 0",
+   "neu": "\t\tset maychange 0\r\n\t\t;# DreLaune HUNGER_VORRANG (1.45): Nahrung unter x % und Essen erreichbar -> Essen zuerst\r\n\t\tset dre_hv [expr {$at_Nu<20/100.0&&$eat_check0}]",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_main.tcl:106"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_main.tcl",
+   "alt": "\t\t\tif {$maychange||$at_Hi<0.8&&($at_Al<0.4||$at_Nu<0.4&&$eat_check0)} {",
+   "neu": "\t\t\tif {$dre_hv||$maychange||$at_Hi<0.8&&($at_Al<0.4||$at_Nu<0.4&&$eat_check0)} { ;# DreLaune HUNGER_VORRANG: + dre_hv",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_main.tcl:114"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_main.tcl",
+   "alt": "\t\t\t\tif {$at_Nu+0.1<$at_Al} {",
+   "neu": "\t\t\t\tif {$dre_hv||$at_Nu+0.1<$at_Al} { ;# DreLaune HUNGER_VORRANG: Essen vor Schlaf",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_main.tcl:120"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_main.tcl",
+   "alt": "\t\t\tif {$sparetime_emergency_value>[hmin $sparetime_compare_value 0.5]} {",
+   "neu": "\t\t\tif {!($dre_hv&&$sparetime_first_option==\"eat\")&&$sparetime_emergency_value>[hmin $sparetime_compare_value 0.5]} { ;# DreLaune HUNGER_VORRANG: Essen bleibt Notfall",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_main.tcl:126"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_main.tcl",
+   "alt": "\t\t\tif {$sparetime_mingoal!=\"\"} {",
+   "neu": "\t\t\tif {$sparetime_mingoal!=\"\"&&!($dre_hv&&$sparetime_first_option==\"eat\")} { ;# DreLaune HUNGER_VORRANG: Laune-Mindestziel haelt nicht vom Essen ab",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_main.tcl:132"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_main.tcl",
+   "alt": "\t\tif {$is_emergency} {set sparetime_emergency 1} {set sparetime_emergency 0}",
+   "neu": "\t\tif {$is_emergency} {set sparetime_emergency 1} {set sparetime_emergency 0}\r\n\t\t;# DreLaune SCHLAF_AB (1.45): kein neuer normaler Schlaf ab x % Wachheit (laufender Schlaf und Notfall bleiben) -> Freizeit\r\n\t\tif {92<100&&!$is_emergency&&$sparetime_first_option==\"slp\"&&$current_wish_occupation!=\"slp\"&&$at_Al>=92/100.0} {set sparetime_first_option \"fun\"}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_main.tcl:141"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_main.tcl",
+   "alt": "\t\tif {$is_emergency} {set sparetime_emergency 1} {set sparetime_emergency 0}",
+   "neu": "\t\tif {$is_emergency} {set sparetime_emergency 1} {set sparetime_emergency 0}\r\n\t\tif {!$is_emergency&&$sparetime_first_option==\"eat\"&&$current_wish_occupation!=\"eat\"&&$at_Nu>=0.95} {set sparetime_first_option \"fun\"} ;# DreLaune ESSEN_SATT (1.45)",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_main.tcl:151"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_main.tcl",
+   "alt": "\t\tif {$civ_state>$funloss_eatvariety} {",
+   "neu": "\t\t;# DreLaune SCHONZEIT_JUNG (1.45): junge Erwachsene (Alter unter 1200 s + x s) ohne Qualitaets-/Abwechslungs-Verlust; Fun-Bedarf zaehlt weiter\r\n\t\tset dre_sj 0\r\n\t\tif {1800>0&&[info exists ::birthtime]&&[gettime]-$::birthtime<1200+1800} {set dre_sj 1}\r\n\t\tif {!$dre_sj&&$civ_state>$funloss_eatvariety} {",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_main.tcl:163"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_main.tcl",
+   "alt": "\t\tif {$civ_state>$funloss_placevariety} {",
+   "neu": "\t\tif {!$dre_sj&&$civ_state>$funloss_placevariety} {",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_main.tcl:172"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_main.tcl",
+   "alt": "\t\tif {$civ_state>$funloss_eatquality} {",
+   "neu": "\t\tif {!$dre_sj&&$civ_state>$funloss_eatquality} {",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_main.tcl:178"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_main.tcl",
+   "alt": "\t\tif {$civ_state>$funloss_slpquality} {",
+   "neu": "\t\tif {!$dre_sj&&$civ_state>$funloss_slpquality} {",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_main.tcl:184"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_main.tcl",
+   "alt": "\t\tif {$civ_state>$funloss_homequality} {",
+   "neu": "\t\tif {!$dre_sj&&$civ_state>$funloss_homequality} {",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_main.tcl:190"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_main.tcl",
+   "alt": "\t\tif {$civ_state>$funloss_bthquality} {",
+   "neu": "\t\tif {!$dre_sj&&$civ_state>$funloss_bthquality} {",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_main.tcl:196"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_main.tcl",
+   "alt": "\t\tif {!$dre_sj&&$civ_state>$funloss_eatquality} {",
+   "neu": "\t\tset dre_q0 $sumloss ;# DreLaune QUALITAETS_STRAFE (1.47): Verlust vor den Ausstattungs-Bloecken\r\n\t\tif {!$dre_sj&&$civ_state>$funloss_eatquality} {",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_main.tcl:208"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_main.tcl",
+   "alt": "\t\t\tfincr tll_fl_bthquality $moodloss\r\n\t\t\tfincr sumloss $moodloss\r\n\t\t}",
+   "neu": "\t\t\tfincr tll_fl_bthquality $moodloss\r\n\t\t\tfincr sumloss $moodloss\r\n\t\t}\r\n\t\tif {175!=100} {set sumloss [expr {$dre_q0+($sumloss-$dre_q0)*175/100.0}]} ;# DreLaune QUALITAETS_STRAFE (1.47)",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_main.tcl:215"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_main.tcl",
+   "alt": "\t\tset moodfactor 0.003",
+   "neu": "\t\tset moodfactor 0.003\r\n\t\tif {![info exists ::dre_stt_stand] || $::dre_stt_stand != \"-30\"} { catch { uplevel #0 {set sttsection_tocall Zwerg; call scripts/misc/sparetimetunes.tcl} }; set ::dre_stt_stand \"-30\" } ;# DreLaune 1.48: Werte nach dem Laden auffrischen",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_main.tcl:230"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_procs.tcl",
+   "alt": "-class Krankenhaus -range 40 -owner own -flagneg boxed",
+   "neu": "-class Krankenhaus -range 160 -owner own -flagneg boxed",
+   "anzahl": 2,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_procs.tcl:2"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_reprod.tcl",
+   "alt": "*$spt_sex_desire*$otdesire*0.0001}]",
+   "neu": "*$spt_sex_desire*$otdesire*0.0001*100/100.0}] ;# DreLaune",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_reprod.tcl:2"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_talk.tcl",
+   "alt": "\tset reduce [expr {$value*(1.0-$civ_state)}]",
+   "neu": "\tset reduce [expr {$value*(1.0-($civ_state < 100/100.0 ? $civ_state : 100/100.0))}] ;# DreLaune",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_talk.tcl:3"
+  },
+  {
+   "datei": "data/Scripts/misc/genattribs.tcl",
+   "alt": "def_attrib fight_Counter\t0 8 0\t;#Kampf Ausdauer",
+   "neu": "def_attrib fight_Counter\t0 8 0\t;#Kampf Ausdauer\r\ndef_attrib atr_DreStartExp\t0 1000 0\t;# DreLaune: Erfahrungssumme beim Spielstart\r\ndef_attrib atr_DreStartSet\t0 1 0\t;# DreLaune: 1 = Start-Erfahrung gemerkt",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/misc/change_genattribs.tcl:2"
+  },
+  {
+   "datei": "data/Scripts/misc/sparetimetunes.tcl",
+   "alt": "\t\tset stt_slpciv_Zelt\t\t\t\t\t\t0.0",
+   "neu": "\t\tset stt_slpciv_Zelt\t\t\t\t\t\t[expr {0.0 + -30 / 100.0}]",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/misc/change_sparetimetunes.tcl:4"
+  },
+  {
+   "datei": "data/Scripts/misc/sparetimetunes.tcl",
+   "alt": "\t\tset stt_slpciv_Mittelalterschlafzimmer\t0.20",
+   "neu": "\t\tset stt_slpciv_Mittelalterschlafzimmer\t[expr {0.20 + -30 / 100.0}]",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/misc/change_sparetimetunes.tcl:11"
+  },
+  {
+   "datei": "data/Scripts/misc/sparetimetunes.tcl",
+   "alt": "\t\tset stt_slpciv_Industrieschlafzimmer\t0.35",
+   "neu": "\t\tset stt_slpciv_Industrieschlafzimmer\t[expr {0.35 + -30 / 100.0}]",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/misc/change_sparetimetunes.tcl:18"
+  },
+  {
+   "datei": "data/Scripts/misc/sparetimetunes.tcl",
+   "alt": "\t\tset stt_slpciv_Luxusschlafzimmer\t\t0.50",
+   "neu": "\t\tset stt_slpciv_Luxusschlafzimmer\t\t[expr {0.50 + -30 / 100.0}]",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/misc/change_sparetimetunes.tcl:25"
+  },
+  {
+   "datei": "data/Scripts/misc/sparetimetunes.tcl",
+   "alt": "\t\tset stt_eatciv_Feuerstelle\t\t\t\t0.10",
+   "neu": "\t\tset stt_eatciv_Feuerstelle\t\t\t\t[expr {0.10 + -30 / 100.0}]",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/misc/change_sparetimetunes.tcl:32"
+  },
+  {
+   "datei": "data/Scripts/misc/sparetimetunes.tcl",
+   "alt": "\t\tset stt_eatciv_Mittelalterkueche\t\t0.30",
+   "neu": "\t\tset stt_eatciv_Mittelalterkueche\t\t[expr {0.30 + -30 / 100.0}]",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/misc/change_sparetimetunes.tcl:39"
+  },
+  {
+   "datei": "data/Scripts/misc/sparetimetunes.tcl",
+   "alt": "\t\tset stt_eatciv_Industriekueche\t\t\t0.40",
+   "neu": "\t\tset stt_eatciv_Industriekueche\t\t\t[expr {0.40 + -30 / 100.0}]",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/misc/change_sparetimetunes.tcl:46"
+  },
+  {
+   "datei": "data/Scripts/misc/sparetimetunes.tcl",
+   "alt": "\t\tset stt_eatciv_Luxuskueche\t\t\t\t0.50",
+   "neu": "\t\tset stt_eatciv_Luxuskueche\t\t\t\t[expr {0.50 + -30 / 100.0}]",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/misc/change_sparetimetunes.tcl:53"
+  },
+  {
+   "datei": "data/Scripts/misc/sparetimetunes.tcl",
+   "alt": "\t\tset stt_bthciv_Mittelalterbad\t\t\t0.25",
+   "neu": "\t\tset stt_bthciv_Mittelalterbad\t\t\t[expr {0.25 + -30 / 100.0}]",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/misc/change_sparetimetunes.tcl:60"
+  },
+  {
+   "datei": "data/Scripts/misc/sparetimetunes.tcl",
+   "alt": "\t\tset stt_bthciv_Industriebad\t\t\t\t0.40",
+   "neu": "\t\tset stt_bthciv_Industriebad\t\t\t\t[expr {0.40 + -30 / 100.0}]",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/misc/change_sparetimetunes.tcl:67"
+  },
+  {
+   "datei": "data/Scripts/misc/sparetimetunes.tcl",
+   "alt": "\t\tset stt_bthciv_Luxusbad\t\t\t\t\t0.55",
+   "neu": "\t\tset stt_bthciv_Luxusbad\t\t\t\t\t[expr {0.55 + -30 / 100.0}]",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/misc/change_sparetimetunes.tcl:74"
+  },
+  {
+   "datei": "data/Scripts/misc/sparetimetunes.tcl",
+   "alt": "\t\tset stt_homeciv_Mittelalterwohnzimmer\t0.25",
+   "neu": "\t\tset stt_homeciv_Mittelalterwohnzimmer\t[expr {0.25 + -30 / 100.0}]",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/misc/change_sparetimetunes.tcl:81"
+  },
+  {
+   "datei": "data/Scripts/misc/sparetimetunes.tcl",
+   "alt": "\t\tset stt_homeciv_Industriewohnzimmer\t\t0.40",
+   "neu": "\t\tset stt_homeciv_Industriewohnzimmer\t\t[expr {0.40 + -30 / 100.0}]",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/misc/change_sparetimetunes.tcl:88"
+  },
+  {
+   "datei": "data/Scripts/misc/sparetimetunes.tcl",
+   "alt": "\t\tset stt_homeciv_Luxuswohnzimmer\t\t\t0.55",
+   "neu": "\t\tset stt_homeciv_Luxuswohnzimmer\t\t\t[expr {0.55 + -30 / 100.0}]",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/misc/change_sparetimetunes.tcl:95"
+  }
+ ],
+ "dateien": [],
+ "uebersprungen": []
+}

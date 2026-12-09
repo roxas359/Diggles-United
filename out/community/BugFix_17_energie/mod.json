@@ -1,0 +1,26 @@
+{
+ "name": "BugFix 17: Fitnessstudio/Krankenhaus ohne Energie",
+ "version": "1.5",
+ "beschreibung": "Energieverbrauch 2 → 0 (ändert das Spiel: kein Strom nötig).",
+ "herkunft": "Community-Mod BugFix von cech12 (DigglesMods, GPL-3), umgewandelt mit dre_import.py",
+ "lizenz": "GPL-3.0",
+ "kategorie": "BugFix",
+ "gruppe": "BugFix",
+ "mp": "ungetestet",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/sparetime/fitnessstudio.tcl",
+   "alt": "\t\tset_energyconsumption this 2",
+   "neu": "\t\tset_energyconsumption this 0",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/sparetime/change_fitnessstudio.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/classes/work/krankenhaus.tcl",
+   "alt": "\t\tset_energyconsumption this 2",
+   "neu": "\t\tset_energyconsumption this 0",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/work/change_krankenhaus.tcl:1"
+  }
+ ]
+}

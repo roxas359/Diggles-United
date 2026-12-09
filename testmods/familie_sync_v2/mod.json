@@ -1,0 +1,25 @@
+{
+ "name": "familie_sync",
+ "version": "2",
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "Koop/Mehrspieler (beide PCs)",
+ "voraussetzung": "mp_material (dre_mp_material.tcl: dre_mp_mat_takt, dre_mpm_senden, dre_mpm_ich), Huelle (dre_steuerung)",
+ "beschreibung": "Mehrspieler: Eltern und Kinder im Stammbaum gehen bei Geburten auf dem anderen PC nicht mehr verloren. Jeder PC meldet Vater und Mutter seiner Zwerge und Babys an den anderen; der traegt sie ein und ergaenzt die Kinderliste. Bereits verlorene Angaben aelterer Geburten lassen sich nicht wiederherstellen. | v2 (Review 26.11.): alle 10 min vollstaendiger Abgleich (verlorene Zeilen, Laden).",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/misc/dre_mp_material.tcl",
+   "alt": "\tcatch { dre_mp_lager_besitz }   ;# DRE lager_baustelle v3: Inhalt gehoert dem Lager-Besitzer\n",
+   "neu": "\tcatch { dre_mp_lager_besitz }   ;# DRE lager_baustelle v3: Inhalt gehoert dem Lager-Besitzer\n\tcatch { dre_mp_familie_takt }   ;# DRE familie_sync v1 (C3): Eltern/Kinder (partner_info) an den anderen PC\n"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_mp_material.tcl",
+   "alt": "proc dre_mp_mat_takt {} {\n",
+   "neu": "# DRE familie_sync v1 (Solo 26.11., Plan C3 Stammbaum): Eltern und Kinder (partner_info setfather/setmother/addchild) setzt das Spiel nur auf\n# dem PC, der die Mutter steuert (z_spare_reprod.tcl bear_child 572-574; baby.tcl grow_up 180 transfer). Die Kopie beim anderen PC hatte sie nie,\n# der Host-Spielstand also auch nicht -> nach jedem Laden fehlten bei Gast-Geburten Eltern und Kinder (Test 26.11. 02:52: alle 13 Windows-Zwerge\n# auf beiden PCs v=0 m=0, keine Kinder). Jetzt meldet jeder PC alle 20 s Vater/Mutter seiner Zwerge und Babys (nur Aenderungen, nach dem Laden\n# alle); der andere PC traegt sie an seiner Kopie ein und ergaenzt die Kinderliste der Eltern. Werte: Objektnummer, -1 = gestorben, 0 = unbekannt.\nproc dre_mp_familie_takt {} {\n\tif {![llength [info commands dre_steuerung]]} { return 0 }\n\tif {[info exists ::dre_mpf_zeit] && [clock seconds] - $::dre_mpf_zeit < 20 && [clock seconds] >= $::dre_mpf_zeit} { return 0 }\n\tset ::dre_mpf_zeit [clock seconds]\n\tif {![info exists ::dre_mpf_voll] || [clock seconds] - $::dre_mpf_voll >= 600 || [clock seconds] < $::dre_mpf_voll} { set ::dre_mpf_voll [clock seconds]; catch { unset ::dre_mpf_alt } }   ;# v2 (Review 26.11.): alle 10 min alles neu melden (auch nach dem Laden)\n\tset ich [dre_mpm_ich]; if {$ich < 0} { return 0 }\n\tset n 0\n\tforeach k {Zwerg Baby} {\n\t\tset l [obj_query 0 -class $k -limit 500 -cloaked 1]; if {$l == 0} { set l {} }\n\t\tforeach z $l {\n\t\t\tif {[catch {dre_steuerung $z} st] || int($st) != $ich} { continue }\n\t\t\tset v 0; set m 0\n\t\t\tcatch { set v [partner_info getfather $z] }; catch { set m [partner_info getmother $z] }\n\t\t\tif {![string is integer -strict $v] || ![string is integer -strict $m]} { continue }\n\t\t\tif {$v == 0 && $m == 0} { continue }\n\t\t\tif {[info exists ::dre_mpf_alt($z)] && $::dre_mpf_alt($z) == \"$v $m\"} { continue }\n\t\t\tset ::dre_mpf_alt($z) \"$v $m\"\n\t\t\tdre_mpm_senden \"dre_mp_familie $z $v $m\"\n\t\t\tif {[incr n] >= 30} { return $n }\n\t\t}\n\t}\n\treturn $n\n}\nproc dre_mp_familie {z v m} {\n\tforeach x [list $z $v $m] { if {![string is integer -strict $x]} { return } }\n\tif {[catch {obj_valid $z} ok] || !$ok} { return }\n\tif {![catch {dre_steuerung $z} st] && int($st) == [dre_mpm_ich]} { return }   ;# eigene Zwerge setzt dieser PC selbst\n\tset n 0\n\tif {$v != 0 && [catch {partner_info getfather $z} av] == 0 && $av != $v} { if {![catch {partner_info setfather $z $v}]} { incr n } }\n\tif {$m != 0 && [catch {partner_info getmother $z} am] == 0 && $am != $m} { if {![catch {partner_info setmother $z $m}]} { incr n } }\n\tset nm [get_objname $z]\n\tforeach p [list $v $m] {\n\t\tif {$p <= 0 || [catch {obj_valid $p} pok] || !$pok} { continue }\n\t\tset ki {}; catch { set ki [partner_info getchildren $p] }\n\t\tif {[lsearch -exact $ki $nm] < 0} { if {![catch {partner_info addchild $p $z}]} { incr n } }\n\t}\n\tif {$n} { catch { dre_log \"DRE familie_sync: $nm ($z) Vater $v Mutter $m eingetragen ($n Angaben)\" } }\n}\n\nproc dre_mp_mat_takt {} {\n"
+  }
+ ],
+ "braucht": [
+  "mp_material",
+  "mp_huelle"
+ ]
+}

@@ -1,0 +1,20 @@
+Diggles United – Mods und Mehrspieler für Diggles / Wiggles (Steam)
+=================================================================
+
+1. Ordner irgendwo entpacken.
+2. Diggles beenden. "Modmanager starten.bat" (Windows) bzw. modmanager_starten.sh (Linux) starten.
+   Beim ersten Start nach dem Spielordner fragen lassen (der Ordner mit dem Unterordner "data").
+   Sprache oben rechts: Deutsch / English / Polski.
+3. In der Einfach-Ansicht "Empfohlen" klicken, dann "Anwenden". Wer mit einem Host spielt, nimmt stattdessen dessen Pack-Code
+   ("Pack-Code einfügen" -> Prüfen -> Übernehmen -> Anwenden). Alle Mitspieler brauchen genau dieselben Mods: Die Lobby meldet
+   "Mods gleich" bzw. zeigt die Unterschiede, und der Host kann erst starten, wenn alle gleich sind.
+4. Spiel starten: New game -> Multiplayer. Einer eröffnet ("Host game"), die anderen treten bei.
+   Wie das im Heimnetz und über das Internet geht: MIT_FREUNDEN_SPIELEN.txt.
+5. Rückbau: im Modmanager "Originalzustand" (stellt alle Originaldateien her, Spielstände bleiben).
+
+Extras: Karteneditor (Knopf im Modmanager), Autosave/Startabstand/volle Sicht/Turbo in den Modmanager-Einstellungen,
+Parteien (Startbedingungen für Spieler und KI je Platz, gelten beim Host), Zwerg-Inspektor, Fehlerbericht packen (ZIP mit Spielstand,
+Pack und Log ohne IP-Adressen – zum Verschicken an den, der die Mods betreut).
+
+Lizenzen: Die Community-Mods in testmods/../out/community stammen aus github.com/DigglesMods (GPL-3, Lizenz und
+Beschreibung jeweils als original_LICENSE/original_README.md beigelegt), umgewandelt in das Format dieses Modmanagers.

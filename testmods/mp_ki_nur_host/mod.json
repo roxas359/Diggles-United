@@ -1,0 +1,15 @@
+{
+ "name": "mp_ki_nur_host",
+ "beschreibung": "KI-Mitspieler laeuft nur auf dem Host (nicht zusaetzlich auf jedem Client)",
+ "aenderungen": [
+  {
+   "datei": "data/GameScripts/multiplayer.tcl",
+   "alt": "\t\tai init $i data/scripts/ai/std_ai.tcl\r\n\t\tai enable $i\r\n\t\tlog \"init ai for $i\"\r\n",
+   "neu": "\t\tai init $i data/scripts/ai/std_ai.tcl\r\n\t\tif {[net localid] == 0} {ai enable $i} ;# dre: KI nur auf dem Host\r\n\t\tlog \"init ai for $i\"\r\n",
+   "anzahl": 1
+  }
+ ],
+ "mp": "getestet",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "kategorie": "Mehrspieler"
+}

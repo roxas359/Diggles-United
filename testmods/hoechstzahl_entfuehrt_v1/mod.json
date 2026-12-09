@@ -1,0 +1,21 @@
+{
+ "name": "hoechstzahl_entfuehrt",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "alle (Koop und allein)",
+ "voraussetzung": "parteien_review6 (harte Hoechstzahl mit dre_frei2)",
+ "beschreibung": "Die harte Hoechstzahl je Partei zaehlt jetzt auch Zwerge mit, die gerade niemandem gehoeren, aber dieser Partei entstammen (Variable own im Zwerg), z. B. die Opfer der Lorelei. Vorher gaben entfuehrte Maenner Plaetze frei und es kamen Kinder ueber die Grenze.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_reprod.tcl",
+   "alt": "set dre_frei [expr {$dre_hz - [gamestats numgnomes $dre_ow] - [gamestats numbabies $dre_ow] - [gamestats numpregnant $dre_ow]}]",
+   "neu": "set dre_weg 0; catch { set dre_wl [obj_query this -class Zwerg -owner -1 -limit 200 -cloaked 1]; if {$dre_wl != 0} { foreach dre_w $dre_wl { if {![catch {obj_eval $dre_w {set ::own}} dre_wo] && $dre_wo == $dre_ow} { incr dre_weg } } } }   ;# DRE hoechstzahl_entfuehrt v1 (K87, 27.11.): entfuehrte Zwerge (Lorelei: Besitzer -1, Herkunft ::own) zaehlen mit\r\n\t\t\t\t\t\t\tset dre_frei [expr {$dre_hz - [gamestats numgnomes $dre_ow] - $dre_weg - [gamestats numbabies $dre_ow] - [gamestats numpregnant $dre_ow]}]"
+  }
+ ],
+ "dateien": [],
+ "kopien": [],
+ "braucht": [
+  "parteien_review6"
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "name": "DreGrenzstein",
+ "version": "1.1",
+ "beschreibung": "Ein Grenzstein deckt seine Umgebung dauernd auf (Original 24 × 24 Felder). Hier lässt sich die Sichtweite vergrößern, damit man einen Grenzstein im Mehrspiel außen an der Siedlung aufstellen kann und früher sieht, wenn sich ein feindlicher Spieler herangräbt. Gilt für neu aufgestellte und – 2 Sekunden nach dem Laden – auch für schon stehende Grenzsteine. Mit „Durch Fels sehen“ auch durch massiven Fels. Im Mehrspiel auf allen PCs gleich einstellen (Prüfsumme).",
+ "herkunft": "Diggles-RE (eigener Mod, Einstellungen wählbar)",
+ "lizenz": "",
+ "einstellungen": {
+  "SICHTWEITE": 24,
+  "DURCH_FELS": false
+ },
+ "einstellungen_def": [
+  {
+   "id": "SICHTWEITE",
+   "typ": "select",
+   "standard": 24,
+   "min": null,
+   "max": null,
+   "name": "Sichtweite des Grenzsteins",
+   "text": "Größe des dauernd aufgedeckten Bereichs um jeden eigenen Grenzstein (Felder in jede Richtung zusammen). Große Werte decken sehr viel auf – im Mehrspiel kann man damit weit in fremde Gebiete sehen.",
+   "optionen": [
+    {
+     "wert": 24,
+     "name": "Original (24)"
+    },
+    {
+     "wert": 36,
+     "name": "36"
+    },
+    {
+     "wert": 48,
+     "name": "48"
+    },
+    {
+     "wert": 64,
+     "name": "64"
+    },
+    {
+     "wert": 96,
+     "name": "96"
+    },
+    {
+     "wert": 128,
+     "name": "128"
+    },
+    {
+     "wert": 192,
+     "name": "192"
+    },
+    {
+     "wert": 256,
+     "name": "256 (Maximum, 4 × 64)"
+    }
+   ]
+  },
+  {
+   "id": "DURCH_FELS",
+   "typ": "bool",
+   "standard": false,
+   "min": null,
+   "max": null,
+   "name": "Durch Fels sehen",
+   "text": "Aus (Original): Der Grenzstein deckt nur auf, was von ihm aus sichtbar ist (Höhlen und Gänge, nicht durch Fels). An: Er deckt ein Quadrat mit der eingestellten Seitenlänge vollständig auf, auch den Fels – so sieht man, wenn sich jemand heranbuddelt.",
+   "optionen": []
+  }
+ ],
+ "kategorie": "Extras",
+ "mp": "ungetestet",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_main.tcl",
+   "alt": "\t\tset own [get_owner this]\r\n\t\tenable_digbrushes $own",
+   "neu": "\t\tset own [get_owner this]\r\n\t\tenable_digbrushes $own\r\n\t\tglobal dre_gs_t\r\n\t\tif {![info exists dre_gs_t] || [gettime] - $dre_gs_t > 60 || [gettime] < $dre_gs_t} {\r\n\t\t\tset dre_gs_t [gettime]\r\n\t\t\tset dre_gs_w 24\r\n\t\t\tcatch { foreach dre_g [lnand 0 [obj_query 0 -class Grenzstein -owner $own]] { if {![get_boxed $dre_g] && ([catch {obj_eval $dre_g {set tttfow_x}} dre_v] || $dre_v != $dre_gs_w)} { set_fogofwar $dre_g $dre_gs_w $dre_gs_w; catch { obj_eval $dre_g [list set tttfow_x $dre_gs_w]; obj_eval $dre_g [list set tttfow_y $dre_gs_w] } } } }   ;# DreGrenzstein 1.1\r\n\t\t}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_main.tcl:4"
+  },
+  {
+   "datei": "data/Scripts/misc/genericprod.tcl",
+   "alt": "\t\tif {[info exist tttfow_x] && [info exist tttfow_y]} {\r\n\t\t\tlog \"FOW fuer [get_objclass [get_ref this]] mit x = $tttfow_x und y = $tttfow_y wird aufgedeckt\"\r\n\t\t\tset_fogofwar this $tttfow_x $tttfow_y\r\n\t\t}",
+   "neu": "\t\tif {[get_objclass this] == \"Grenzstein\"} { set tttfow_x 24; set tttfow_y 24 } ;# DreGrenzstein\r\n\t\tif {[info exist tttfow_x] && [info exist tttfow_y]} {\r\n\t\t\tlog \"FOW fuer [get_objclass [get_ref this]] mit x = $tttfow_x und y = $tttfow_y wird aufgedeckt\"\r\n\t\t\tset_fogofwar this $tttfow_x $tttfow_y\r\n\t\t}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/misc/change_genericprod.tcl:3"
+  },
+  {
+   "datei": "data/Scripts/misc/genericprod.tcl",
+   "alt": "\tif {[info exist tttfow_x] && [info exist tttfow_y]} {\r\n\t\tset_fogofwar this $tttfow_x $tttfow_y\r\n\t}",
+   "neu": "\tif {[get_objclass this] == \"Grenzstein\"} { set tttfow_x 24; set tttfow_y 24 } ;# DreGrenzstein\r\n\tif {[info exist tttfow_x] && [info exist tttfow_y]} {\r\n\t\tset_fogofwar this $tttfow_x $tttfow_y\r\n\t}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/misc/change_genericprod.tcl:21"
+  },
+  {
+   "datei": "data/Scripts/misc/techtreetunes.tcl",
+   "alt": "\t\tset tttpreinv_Grenzstein\t\t\t{}\r\n\t\tset tttfow_x\t\t\t\t\t\t24\r\n\t\tset tttfow_y                        24",
+   "neu": "\t\tset tttpreinv_Grenzstein\t\t\t{}\r\n\t\tset tttfow_x\t\t\t\t\t\t24 ;# DreGrenzstein\r\n\t\tset tttfow_y                        24",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/misc/change_techtreetunes.tcl:4"
+  }
+ ],
+ "dateien": [],
+ "uebersprungen": []
+}

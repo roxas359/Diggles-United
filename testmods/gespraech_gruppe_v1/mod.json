@@ -1,0 +1,17 @@
+{
+ "name": "gespraech_gruppe",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Code; Fund aus soutrain MoraleOverhaul, nur gelesen)",
+ "mp": "ungetestet",
+ "beschreibung": "Freizeit-Gespraech (Original-Fehler): Verlaesst der Wortfuehrer eine Gespraechsgruppe (z. B. Schichtbeginn, Hunger, Abbruch der Freizeit), bestimmt sparetime_talk_end ueber sparetime_talk_change 1 zwar schon einen neuen Wortfuehrer und Zuhoerer und setzt deren Status, wertet danach aber die Rueckgabe falsch aus: Mit leave=1 haengt sie nur am eigenen (veralteten) talk_step des Gehenden; beim sprechenden Wortfuehrer (Schritt 4) ist sie 0, und dann bekommen alle Partner end_talk_too - die ganze Gruppe loest sich auf. Jetzt: Bleiben mindestens zwei gueltige Partner, bekommen sie nur finish_talk (wie wenn ein Zuhoerer geht) und reden mit dem neuen Wortfuehrer weiter. Rueckgabe 2 (niemand will weiterreden) und Zweiergespraeche (nur einer bleibt) unveraendert. Keine neuen Ereignisse oder Attribute, keine Spieler-Abfrage, fuer alle Voelker gleich. Gesprochen wird nur mit Zwergen desselben Besitzers (-owner own in sparetime_talk_find), alles rechnet beim Besitzer-PC.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_talk.tcl",
+   "alt": "\t\tif {$talk_leader==$myref} {set erg [sparetime_talk_change 1]} {set erg 1}\r\n",
+   "neu": "\t\tif {$talk_leader==$myref} {set erg [sparetime_talk_change 1]} {set erg 1}\r\n\t\t;# DRE gespraech_gruppe v1 (Diggles-RE, eigener Code): Geht der Wortfuehrer, verteilt sparetime_talk_change 1 die Rollen schon neu,\r\n\t\t;# meldet aber 0 (eigener, veralteter talk_step==4) -> alle Partner bekamen end_talk_too und die ganze Gruppe loeste sich auf.\r\n\t\t;# Bleiben mindestens zwei gueltige Partner, wird wie beim Gehen eines Zuhoerers nur finish_talk gerufen (Gruppe redet weiter).\r\n\t\t;# erg 2 (keiner will weiterreden) und Zweiergespraeche bleiben wie im Original.\r\n\t\tif {$erg==0} {\r\n\t\t\tset dre_gg_n 0\r\n\t\t\tforeach dre_gg_p $talk_partner { if {[obj_valid $dre_gg_p]} { incr dre_gg_n } }\r\n\t\t\tif {$dre_gg_n>1} { set erg 1 }\r\n\t\t}\r\n",
+   "anzahl": 1
+  }
+ ],
+ "dateien": []
+}

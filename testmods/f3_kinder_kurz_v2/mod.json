@@ -1,0 +1,24 @@
+{
+ "name": "f3_kinder_kurz",
+ "version": "2b",
+ "kategorie": "Komfort",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "alle (nur Anzeige)",
+ "beschreibung": "F3-Liste, Reiter Familie: Lange Kinderlisten brachen in der schmalen Spalte um, der Rest lag dann über dem nächsten Namen (Original-Anzeige, Koop-Runde 5). Jetzt stehen nur so viele Namen da, wie in die Spalte passen, dahinter „+N“ für die übrigen. v2: auch die englische Seite (Mac-Tester). v2b (Koop-Runde 6 W2201: bei Windows still ausgelassen, Zeilenenden): Anker ist jetzt nur die eine Zeile „layout print …$children“, die Kürzung steht davor in derselben Zeile - passt bei LF und CRLF.",
+ "braucht": [
+  "f3_mitspieler"
+ ],
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/text/doc/de/info_gnomes.tcl",
+   "alt": "\tlayout print \"/(ta$x)$children\"; set x [expr $x + $xi]",
+   "neu": "\tcatch { if {[string length $children] > 22} { set dre_kk {}; set dre_kn 0; foreach dre_kc $children { if {$dre_kn > 0 && [string length [join [concat $dre_kk [list $dre_kc]] {, }]] > 18} { break }; lappend dre_kk $dre_kc; incr dre_kn }; set children \"[join $dre_kk {, }] +[expr {[llength $children] - $dre_kn}]\" } }; layout print \"/(ta$x)$children\"; set x [expr $x + $xi]"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/info_gnomes.tcl",
+   "alt": "\tlayout print \"/(ta$x)$children\"; set x [expr $x + $xi]",
+   "neu": "\tcatch { if {[string length $children] > 22} { set dre_kk {}; set dre_kn 0; foreach dre_kc $children { if {$dre_kn > 0 && [string length [join [concat $dre_kk [list $dre_kc]] {, }]] > 18} { break }; lappend dre_kk $dre_kc; incr dre_kn }; set children \"[join $dre_kk {, }] +[expr {[llength $children] - $dre_kn}]\" } }; layout print \"/(ta$x)$children\"; set x [expr $x + $xi]"
+  }
+ ],
+ "dateien": []
+}

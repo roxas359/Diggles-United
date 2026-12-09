@@ -1,0 +1,26 @@
+{
+ "name": "hilfe_alt_v3",
+ "version": "4",
+ "kategorie": "Komfort",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "Nutzer 07.12.: Die Seite „Tastaturbelegung“ (Hilfe) zeigt unten alle ALT+Klick-Funktionen – Original und Mods (Erdblock aufschütten, Recyceln, Zwerg zuweisen, Kiste aufnehmen/recyceln, Lesen, Bombe, Angreifen/Erobern, Baby mitnehmen, nur hinlaufen, ALT+Löschen = alle Grabmarkierungen). Deutsch und Englisch (englische Seite fehlte im deutschen Steam-Stand ganz und wird neu angelegt). Nur Anzeige. | v2 (08.12.): Abschnitt „ALT + Taste“ (ALT+1/2/4/8 = Spieltempo, im Mehrspieler nur Host; braucht Hülle ab nacht102d) und Hinweis „ALT+Klick-Hotkeys benötigen zum Teil aktivierte Mods.“ v3 (08.12., Nutzertest): Tempo-Zeile in zwei Zeilen (vorher Umbruch an den linken Rand). | v4 (09.12.): Hinweis „benötigen zum Teil aktivierte Mods“ ganz unten mit Leerzeile davor, Zeile „ALT + Knopf Löschen“.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/text/doc/de/hlp_index.tcl",
+   "alt": "Arbeitszeit eine Stunde vor/p\"\r\ntextwin print \"/p\"\r\n",
+   "neu": "Arbeitszeit eine Stunde vor/p\"\r\ntextwin print \"/p\"\r\ncatch {call /scripts/misc/dre_hilfe_alt.tcl} ;# DRE hilfe_alt v1 (Nutzer 07.12.)\r\n",
+   "anzahl": 1
+  }
+ ],
+ "dateien": [
+  {
+   "datei": "data/Scripts/misc/dre_hilfe_alt.tcl",
+   "quelle": "dateien/dre_hilfe_alt.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/hlp_index.tcl",
+   "quelle": "dateien/hlp_index_en.tcl"
+  }
+ ]
+}

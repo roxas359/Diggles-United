@@ -1,0 +1,115 @@
+{
+ "name": "DreMonster",
+ "version": "1.53",
+ "beschreibung": "Monster (Trolle, Wuker, Spinnen …) teilen mehr Schaden aus und halten mehr aus – für Kampagne und Mehrspieler. Bossgegner (Drachen, Krake, Odin) haben eigene Regler. Kämpfe Zwerg gegen Zwerg bleiben unverändert. Getrennte Werte für die Kampagne (erkennt sie über den Mod „Kampagne schwerer“, sonst über den Story-Verwalter). Seit 1.50 wirken die Werte auf den ganzen Kampfschaden der Engine (Nah- und Fernkampf) – vorher nur auf einen kleinen Teil (das Treffer-Ereignis). Braucht die Hülle ab nacht82r (mp_huelle_v90). Ab 1.51: wirkt nur auf feindliche Kreaturen (Troll, Brut, Wuker, Spinne, Drachenbaby, Riesenhamster, Fress-/Alienpflanze, Elfenfluegel); Bosse (Drache, Krake, Odin, Hand Gottes, Fenris) mit eigenem Regler; Tueren, Gebaeude, Uebungspuppen und Tiere bleiben unveraendert. 1.53 (07.12.): Vorgaben für Kampagne/Bosse = Stufe „Schwer“ (125 %).",
+ "herkunft": "Diggles-RE (eigener Mod, Einstellungen wählbar)",
+ "lizenz": "",
+ "einstellungen": {
+  "MONSTER_SCHADEN": 125,
+  "MONSTER_ZAEHIGKEIT": 125,
+  "KAMPAGNE_SCHADEN": 125,
+  "KAMPAGNE_ZAEHIGKEIT": 125,
+  "BOSS_SCHADEN": 125,
+  "BOSS_ZAEHIGKEIT": 125,
+  "GLEICHE_ZAEHIGKEIT": true
+ },
+ "einstellungen_def": [
+  {
+   "id": "MONSTER_SCHADEN",
+   "typ": "int",
+   "standard": 150,
+   "min": 50,
+   "max": 400,
+   "name": "Monster-Schaden in % (Original 100) – Mehrspieler/freies Spiel",
+   "text": "Schaden, den Monster Zwergen zufügen.",
+   "optionen": []
+  },
+  {
+   "id": "MONSTER_ZAEHIGKEIT",
+   "typ": "int",
+   "standard": 150,
+   "min": 50,
+   "max": 400,
+   "name": "Monster-Zähigkeit in % (Original 100) – Mehrspieler/freies Spiel",
+   "text": "200 = Monster verlieren nur halb so viele Lebenspunkte. Bossgegner (Drachen, Krake, Odin) haben seit 1.4 eigene Regler.",
+   "optionen": []
+  },
+  {
+   "id": "KAMPAGNE_SCHADEN",
+   "typ": "int",
+   "standard": 125,
+   "min": 50,
+   "max": 400,
+   "name": "Monster-Schaden in % (Original 100) – Kampagne",
+   "text": "Schaden, den Monster Zwergen zufügen.",
+   "optionen": []
+  },
+  {
+   "id": "KAMPAGNE_ZAEHIGKEIT",
+   "typ": "int",
+   "standard": 125,
+   "min": 50,
+   "max": 400,
+   "name": "Monster-Zähigkeit in % (Original 100) – Kampagne",
+   "text": "200 = Monster verlieren nur halb so viele Lebenspunkte. Bossgegner (Drachen, Krake, Odin) haben seit 1.4 eigene Regler.",
+   "optionen": []
+  },
+  {
+   "id": "BOSS_SCHADEN",
+   "typ": "int",
+   "standard": 125,
+   "min": 50,
+   "max": 400,
+   "name": "Boss-Schaden in % (Original 100) – Drachen, Krake, Odin",
+   "text": "Schaden, den einzigartige Gegner (Drachenpapa/-mama, Krake, Odin) Zwergen zufügen – gilt in Kampagne und Mehrspieler (Drachen aus dem Karteneditor).",
+   "optionen": []
+  },
+  {
+   "id": "BOSS_ZAEHIGKEIT",
+   "typ": "int",
+   "standard": 125,
+   "min": 50,
+   "max": 400,
+   "name": "Boss-Zähigkeit in % (Original 100) – Drachen, Krake, Odin",
+   "text": "200 = Bossgegner verlieren nur halb so viele Lebenspunkte. Drachen: Ausgleich im Sekundentakt, wirkt etwas schwächer als eingestellt (150 % ≈ 15–20 % langsamer).",
+   "optionen": []
+  },
+  {
+   "id": "GLEICHE_ZAEHIGKEIT",
+   "typ": "bool",
+   "standard": true,
+   "min": null,
+   "max": null,
+   "name": "Gleiche Zähigkeit aller Zwerge im Mehrspieler",
+   "text": "Das Original gibt Zwergen je Spielernummer andere Zähigkeit/Fluchtschwelle (Kampagnen-Völker: 2,0 / 1,7 / 2,2 / 1,5 / 2,4) – im Mehrspieler unfair. An: alle 2,0 und Flucht bei 15 % (wie Wiggles).",
+   "optionen": []
+  }
+ ],
+ "kategorie": "Diggles-RE Komfort",
+ "mp": "ungetestet",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/init/fight.tcl",
+   "alt": "def_hp_ratio Krake_\t\t\tall \t2.0\t\t0.0\t\t;# Krake_",
+   "neu": "def_hp_ratio Krake_\t\t\tall \t2.0\t\t0.0\t\t;# Krake_;# DreMonster 1.51 (Diggles-RE, 23./24.11.): Werte fuer den Kampf-Haken der Huelle (ab nacht82r). Die Huelle ruft diese Prozedur hoechstens\r\n;# alle 5 s auf und multipliziert den Kampfschaden der Engine (Nah- und Fernkampf, beim PC des Angreifers): Monster -> Zwerg/Geisel x Schaden %,\r\n;# Zwerg/Geisel -> Monster x 100/Zaehigkeit %. Rueckgabe: Monster-Schaden Monster-Zaehigkeit Boss-Schaden Boss-Zaehigkeit Boss-Klassen ...\r\nproc dre_monster_faktoren {} {\r\n\tset k 0\r\n\tif {[catch {set k [expr {[get_owner_attrib 0 DreKampagne] > 0.5}]}]} { catch {set k [is_storymgr]} }\r\n\tif {![string is integer -strict $k]} { set k 0 }\r\n\tset bs 125; set bz 125\r\n\tif {$k} { set s 125; set z 125 } else { set s 125; set z 125 }\r\n\t;# 1.52 (F4 Schritt 2, 27.11.): in der Kampagne Werte der Schwierigkeitsstufe zur Laufzeit (dre_stufen.tcl aus DreKampagne 1.14; ohne Stufen-Datei\r\n\t;# bzw. ohne DreKampagne gelten die Einstellungen oben). Freies MP bleibt bei den MP-Werten.\r\n\tif {$k} {\r\n\t\tif {[info commands dre_stufe_wert] == {} && ![info exists ::dre_stufen_versucht]} { set ::dre_stufen_versucht 1; catch {call scripts/misc/dre_stufen.tcl} }\r\n\t\tcatch { set s [dre_stufe_wert DreMonster KAMPAGNE_SCHADEN $s]; set z [dre_stufe_wert DreMonster KAMPAGNE_ZAEHIGKEIT $z]; set bs [dre_stufe_wert DreMonster BOSS_SCHADEN $bs]; set bz [dre_stufe_wert DreMonster BOSS_ZAEHIGKEIT $bz] }\r\n\t}\r\n\t;# 1.51 (Nutzer 24.11.: nur feindliche Kreaturen, keine Tueren/Gebaeude/Tiere): nach \" | \" die Monster-Klassen. Die Huelle ab nacht83 wendet den\r\n\t;# Monster-Faktor nur noch auf diese Klassen an (aeltere Huellen ignorieren den Teil und behandeln alles ausser Zwergen als Monster).\r\n\treturn [concat [list $s $z $bs $bz] {Drache Krake Krake_ Odin Odin_Walhalla Hand_Gottes Fenris Fenris_001 Fenris_002 Fenris_003 Fenris_400 Fenris_Drunk FenrisFuss Fifi Fifi_mit_Gleipnir} | {Troll Kristallbrut Lavabrut Wuker Schwefelwuker Spinne Drachenbaby Riesenhamster Fresspflanze Alienpflanze ElfenFluegelA ElfenFluegelB ElfenFluegelC ElfenFluegelD Riesenelfe Riesenelfe_Sequenz}]\r\n}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/init/change_fight.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/classes/characters/drache.tcl",
+   "alt": "\thandle_event evt_timer0 {",
+   "neu": "\thandle_event evt_timer0 {\r\n\t\t;# DreMonster 1.3/1.4 (Diggles-RE): Zaehigkeit auch fuer Drachen (Drachenpapa/-mama), ab 1.4 Regler BOSS_ZAEHIGKEIT. Drachen kaempfen ohne genericfight, den Schaden\r\n\t\t;# zieht die Engine direkt ab (def_hp_ratio wirkt nicht, Test 11.11.); ihre 4.0 Lebenspunkte werden auf 1.0 gekappt -> im\r\n\t\t;# Sekundentakt den Verlust seit dem letzten Takt nur zu 100/Zaehigkeit anrechnen. Kein eigenes Ereignis: die Engine kennt nur\r\n\t\t;# begrenzt viele Ereignisnamen (Test 11.11.: ein zusaetzliches Ereignis liess die Zwerg-Klasse scheitern).\r\n\t\tglobal dre_hp_alt\r\n\t\tcatch {\r\n\t\t\t;# 1.4: Drachen sind Bossgegner -> eigener Regler (Kampagne und Mehrspieler)\r\n\t\t\tset dre_mz 125\r\n\t\t\tset dre_hp [get_attrib this atr_Hitpoints]\r\n\t\t\tif {$dre_mz > 100 && [info exists dre_hp_alt] && $dre_hp < $dre_hp_alt && $dre_hp > 0.0} {\r\n\t\t\t\tset dre_hp [expr {$dre_hp_alt - ($dre_hp_alt - $dre_hp) * 100.0 / $dre_mz}]\r\n\t\t\t\tset_attrib this atr_Hitpoints $dre_hp\r\n\t\t\t}\r\n\t\t\tset dre_hp_alt $dre_hp\r\n\t\t}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/characters/change_drache.tcl:1"
+  },
+  {
+   "datei": "data/GameScripts/multiplayer.tcl",
+   "alt": "set bServer [expr {$ClientID == 0}]",
+   "neu": "set bServer [expr {$ClientID == 0}]\r\nfor {set dre_o 0} {$dre_o < 8} {incr dre_o} { catch { def_hp_ratio Zwerg $dre_o 2.0 0.15 } } ;# DreMonster",
+   "anzahl": 1,
+   "herkunft": "Data/GameScripts/change_multiplayer.tcl:5"
+  }
+ ],
+ "dateien": [],
+ "uebersprungen": []
+}

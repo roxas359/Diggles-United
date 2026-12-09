@@ -1,0 +1,30 @@
+{
+ "name": "lager_liste",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "beschreibung": "Lager-Aufträge laufen nicht mehr ins Leere: Die Liste der einzusammelnden Gegenstände stammt aus der letzten Suche des Lagers. Was inzwischen ein Zwerg trägt, eingelagert, gesperrt oder verschwunden ist, steuert der Lager-Zwerg nicht mehr an (bisher lief er hin, fand nichts und brach den Auftrag ab). Außerdem geht der Lager-Zwerg wie beim Aufheben per Klick zu einem freien Platz neben dem Gegenstand (bisher genau auf dessen Lage; vorn an der Höhlenkante liegende Bücher erreichte er so nie und brach den Auftrag ab). Ein gescheiterter Lauf zu einem unerreichbaren Gegenstand bricht nicht mehr den ganzen Auftrag ab (der Zwerg macht mit dem nächsten weiter); wer schon etwas gesammelt hat, nimmt nur noch Nahes (bis 12 Felder) dazu und liefert ab.",
+ "mp": "Test 29.11.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_work_prod.tcl",
+   "alt": "proc prod_store_collect_all_items {} {\r\n\tglobal current_workplace\r\n\tset itemlist [call_method $current_workplace get_storage_list]\r\n",
+   "neu": "proc prod_store_collect_all_items {} {\r\n\tglobal current_workplace\r\n\tset itemlist [call_method $current_workplace get_storage_list]\r\n\t;# DRE lager_liste v1 (Diggles-RE, eigener Code, Solo 29.11., Nutzer-Meldung Nr. 22): Die Lagerliste stammt vom letzten Takt der Lager-Suche - Eintraege,\r\n\t;# die inzwischen jemand traegt, die eingelagert, gesperrt oder weg sind, nicht mehr ansteuern (Ingemann 01:13: Auftrag nach Filippas Aufsammeln sofort abgebrochen).\r\n\t;# Test S3d 29.11.: Der Lager-Umkreis ist 200 Felder (ohne Wegpruefung) - ein Buch 65 Felder weg und 24 Zeilen tiefer liess den ganzen Auftrag scheitern,\r\n\t;# die schon gesammelten Buecher blieben im Gepaeck. Darum: wer schon etwas gesammelt hat, nimmt nur noch\r\n\t;# Gegenstaende bis 12 Felder von sich dazu (sicher abliefern, der Rest kommt beim naechsten Auftrag).\r\n\tset dre_sp [get_pos $current_workplace]; set dre_gs 0; catch { set dre_gs [llength [call_method $current_workplace get_collected_items]] }\r\n\tset dre_ll {}; foreach dre_li $itemlist { if {[obj_valid $dre_li] && ![is_contained $dre_li] && ![get_instore $dre_li] && ![get_lock $dre_li] && (!$dre_gs || [vector_dist3d [get_pos this] [get_pos $dre_li]] <= 12)} { lappend dre_ll $dre_li } }\r\n\tif {[llength $dre_ll] != [llength $itemlist]} { set itemlist $dre_ll; call_method $current_workplace set_storage_list $itemlist }\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_work_prod.tcl",
+   "alt": "\ttasklist_add this \"state_disable this; walk_action \\\"-target \\{[get_posbottom $next_item]\\} \\\" {state_enable this}\"\r\n",
+   "neu": "\t;# DRE lager_liste v1 (Test S3c 29.11.): wie beim Aufheben per Klick zu einem freien Platz NEBEN dem Gegenstand gehen (walk_near_item), nicht auf seine\r\n\t;# genaue Lage - Buecher vorn bei z 12-13 waren so nicht zu erreichen, Filippa lief hinten (z 1) entlang und brach nach 3 Fehlversuchen ab.\r\n\t;# Pruefung 29.11.: Platz wie walk_near_item bestimmen, aber mit walk_action laufen - ein gescheiterter Lauf bricht dann nicht den ganzen Auftrag ab\r\n\t;# (walkfail), sondern store_pickup_item macht mit dem naechsten Gegenstand weiter (und steine_fix zaehlt den Fehlschlag)\r\n\tset dre_ip [get_posbottom $next_item]; set dre_wp [get_place -center $dre_ip -nearpos [get_pos this] -mindist 0.6 -circle 2.6 -except this]\r\n\tif {[lindex $dre_wp 0] < 0} { set dre_wp [get_place -center $dre_ip -nearpos [get_pos this] -mindist 0.6 -circle 2.6 -except this -materials false] }\r\n\tif {[lindex $dre_wp 0] < 0} { set dre_wp $dre_ip } else { set dre_wp [vector_fix $dre_wp] }\r\n\ttasklist_add this \"state_disable this; walk_action \\\"-target \\{$dre_wp\\} \\\" {state_enable this}\"\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_work_prod.tcl",
+   "alt": "\t\tif {[vector_dist3d [get_pos this] $pos] > 1.0} {\r\n\t\t\tset ok 0\t\r\n",
+   "neu": "\t\tif {[vector_dist3d [get_pos this] $pos] > 3.0} {   ;# DRE lager_liste v1: walk_near_item haelt bis 2,6 Abstand (Radius 0,6 + 2), wie beim Aufheben per Klick\r\n\t\t\tset ok 0\t\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_work_prod.tcl",
+   "alt": "\t\tif {[obj_valid $item] && [vector_dist3d [get_pos this] [get_pos $item]] > 1.0} {dre_fund_fehlschlag $item} ;# DRE steine_fix\r\n",
+   "neu": "\t\tif {[obj_valid $item] && [vector_dist3d [get_pos this] [get_pos $item]] > 3.0} {dre_fund_fehlschlag $item} ;# DRE steine_fix (lager_liste v1: Abstand 3,0 wie die Aufnahme)\r\n"
+  }
+ ]
+}

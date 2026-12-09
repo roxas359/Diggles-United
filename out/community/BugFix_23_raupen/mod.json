@@ -1,0 +1,26 @@
+{
+ "name": "BugFix 23: Raupen (Farm)",
+ "version": "1.5",
+ "beschreibung": "Raupen werden als Zutat erkannt; Angriffstyp beim Setzen der Art.",
+ "herkunft": "Community-Mod BugFix von cech12 (DigglesMods, GPL-3), umgewandelt mit dre_import.py",
+ "lizenz": "GPL-3.0",
+ "kategorie": "BugFix",
+ "gruppe": "BugFix",
+ "mp": "ungetestet",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/characters/raupe.tcl",
+   "alt": "\tmethod set_type {typ} {\r\n\t\tset rtyp $typ\r\n\t}",
+   "neu": "\tmethod set_type {typ} {\r\n\t\tglobal rtyp attacktyp\r\n\t\tset rtyp $typ\r\n\t\tif {[land $rtyp {02 06 07 08}]==\"\"} {\r\n\t\t\tset attacktyp 0\r\n\t\t} else {\r\n\t\t\tset attacktyp 1\r\n\t\t}\r\n\t}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/characters/change_raupe.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/classes/characters/raupe.tcl",
+   "alt": "\t\t\tset gnome [obj_query $farmed -class Zwerg -boundingbox {-3 -0.5 -5 3 0.5 5} -limit 1]\r\n\t\t\tif {$gnome} {\r\n\t\t\t\tset near $rpos\r\n\t\t\t\tset center [get_pos $gnome]\r\n\t\t\t} else {\r\n\t\t\t\tset center $rpos\r\n\t\t\t}\r\n\t\t\tset diffvec [vector_sub $farmpos $center]\r\n\t\t\tset xn [expr {[lindex $diffvec 0]-2}]\r\n\t\t\tset zn [expr {[lindex $diffvec 2]-3}]\r\n\t\t\tset xp [expr {$xn+3.5}]\r\n\t\t\tset zp [expr {$zn+6}]\r\n\t\t\t//log \"$xn $xp $zn $zp ($center) ($farmpos)\"\r\n\t\t\tif {$gnome} {\r\n\t\t\t\tset place [get_place -center $center -rect $xn $zn $xp $zp -mindist 0.6 -nearpos $near -random 2]\r\n\t\t\t} else {\r\n\t\t\t\tset place [get_place -center $center -rect $xn $zn $xp $zp -mindist 0.6 -random 2]\r\n\t\t\t}",
+   "neu": "\t\t\tset center $rpos\r\n\t\t\tset diffvec [vector_sub $farmpos $center]\r\n\t\t\tset xn [expr {[lindex $diffvec 0]-2}]\r\n\t\t\tset zn [expr {[lindex $diffvec 2]-3}]\r\n\t\t\tset xp [expr {$xn+3.5}]\r\n\t\t\tset zp [expr {$zn+6}]\r\n\t\t\t//log \"$xn $xp $zn $zp ($center) ($farmpos)\"\r\n\t\t\tset place [get_place -center $center -rect $xn $zn $xp $zp -mindist 0.6 -random 2]",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/characters/change_raupe.tcl:18"
+  }
+ ]
+}

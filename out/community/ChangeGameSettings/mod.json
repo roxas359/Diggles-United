@@ -1,0 +1,138 @@
+{
+ "name": "ChangeGameSettings",
+ "version": "1.4",
+ "beschreibung": "Einstellen einiger Spiel-Variablen wie z. B. Das Alter der Wiggle oder die Populationsgrenze.",
+ "herkunft": "Community-Mod ChangeGameSettings von cech12 (DigglesMods, GPL-3), umgewandelt mit dre_import.py",
+ "lizenz": "GPL-3.0",
+ "einstellungen": {
+  "MAX_AGE": 24,
+  "POP_SOLL": 22,
+  "MIN_EXP": 1,
+  "MAX_EXP": 2
+ },
+ "einstellungen_def": [
+  {
+   "id": "MAX_AGE",
+   "typ": "int",
+   "standard": 24,
+   "min": 12,
+   "max": 999,
+   "name": "Maximales Alter",
+   "text": "Maximales Alter der Wiggles",
+   "optionen": []
+  },
+  {
+   "id": "POP_SOLL",
+   "typ": "int",
+   "standard": 22,
+   "min": 18,
+   "max": 99,
+   "name": "Maximales Population",
+   "text": "Maximale Population der Wiggle",
+   "optionen": []
+  },
+  {
+   "id": "MIN_EXP",
+   "typ": "int",
+   "standard": 1,
+   "min": 1,
+   "max": 999,
+   "name": "Minimale Erfahrung",
+   "text": "Start-Erfahrungspunkte der Wiggle (1 meint 100). Muss kleiner als MAX_EXP sein!",
+   "optionen": []
+  },
+  {
+   "id": "MAX_EXP",
+   "typ": "int",
+   "standard": 2,
+   "min": 1,
+   "max": 999,
+   "name": "Maximale Erfahrung",
+   "text": "Maximale Erfahrungspunkte der Wiggle (2 meint 200). Muss größer als MIN_EXP sein!",
+   "optionen": []
+  }
+ ],
+ "kategorie": "Community",
+ "mp": "getestet",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "if {$current_age>24",
+   "neu": "if {$current_age>24",
+   "anzahl": 2,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_events.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "if {$current_age>22",
+   "neu": "if {$current_age>(24 - 2)",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_events.tcl:8"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "if {$gnome_age>23",
+   "neu": "if {$gnome_age>(24 - 1)",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_procs.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "if {$gnome_age>22",
+   "neu": "if {$gnome_age>(24 - 2)",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_procs.tcl:8"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_main.tcl",
+   "alt": "\tproc sparetime_get_popsoll {civ} {\r\n\t\tif {$civ<0.15} {\r\n\t\t\treturn [expr {7.0+$civ*20.0}]\r\n\t\t} elseif {$civ<0.4} {\r\n\t\t\treturn [expr {5.2+$civ*32.0}]\r\n\t\t} else {\r\n\t\t\treturn [hmin [expr {10.0+$civ*20.0}] 22.0]\r\n\t\t}\r\n\t}",
+   "neu": "\tproc sparetime_get_popsoll {civ} {\r\n\t\tset populationFactor [expr {22.0/22.0}]\r\n\t\tif {$civ<0.15} {\r\n\t\t\treturn [expr {$populationFactor*(7.0+$civ*20.0)}]\r\n\t\t} elseif {$civ<0.4} {\r\n\t\t\treturn [expr {$populationFactor*(5.2+$civ*32.0)}]\r\n\t\t} else {\r\n\t\t\treturn [expr {$populationFactor*([hmin [expr {10.0+$civ*20.0}] 22.0])}]\r\n\t\t}\r\n\t}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_main.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_main.tcl",
+   "alt": "\t\tset civ_state [expr {([gamestats attribsum $own expsum]+[gamestats numbuiltprodclasses $own])*0.01}]",
+   "neu": "\t\tset civ_state [get_civ_state $own]",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_main.tcl:26"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/zwerg.tcl",
+   "alt": "\t\tcall scripts/classes/zwerg/z_events.tcl",
+   "neu": "\t\tcall scripts/misc/utility.tcl\r\n\t\tcall scripts/classes/zwerg/z_events.tcl",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_zwerg.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/ai/std_ai.tcl",
+   "alt": "ai_log \"Ai init starting\"",
+   "neu": "call scripts/misc/utility.tcl\r\nai_log \"Ai init starting\"",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/ai/change_std_ai.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/ai/std_ai.tcl",
+   "alt": "\tset civ_state [expr {([gamestats attribsum $populationowner expsum]+[gamestats numbuiltprodclasses $populationowner])*0.01}]",
+   "neu": "\tset civ_state [get_civ_state $populationowner]",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/ai/change_std_ai.tcl:9"
+  },
+  {
+   "datei": "data/Scripts/misc/genattribs.tcl",
+   "alt": "def_attrib atr_ExpMax \t\t0 2 1",
+   "neu": "def_attrib atr_ExpMax \t\t0 2 1",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/misc/change_genattribs.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/misc/utility.tcl",
+   "alt": "call scripts/misc/animclassinit.tcl\r\n\r\n",
+   "neu": "call scripts/misc/animclassinit.tcl\r\n\r\n\r\n\r\nproc get_civ_state {owner} {\r\n\t//get gnome list\r\n\tset gnomes [obj_query 0 -class Zwerg -owner $owner -cloaked 1]\r\n\tif {$gnomes==0} {set gnomes {}}\r\n\t//calculate sum of all exp of all gnomes\r\n\tset exp_sum 0\r\n\tforeach gnome $gnomes {\r\n\t\tset gnome_exp 0\r\n\t\tforeach attribut [get_expattrib] {\r\n\t\t\tfincr gnome_exp [get_attrib $gnome $attribut]\r\n\t\t}\r\n\t\t\r\n\t\t//scaling [0, MIN_EXP] with weight 1 and [MIN_EXP, MAX_EXP] with weight 1\r\n\t\tif {$gnome_exp > 1} {\r\n\t\t\tfincr exp_sum 1.0\r\n\t\t\tset gnome_exp [expr {$gnome_exp-1.0}]\r\n\t\t\t//MAX_EXP scaling\r\n\t\t\tfincr exp_sum [expr {$gnome_exp/(2.0-1.0)}]\r\n\t\t} else {\r\n\t\t\t//MIN_EXP scaling\r\n\t\t\tfincr exp_sum [expr {$gnome_exp/1.0}]\r\n\t\t}\r\n\t}\r\n\t//population scaling\r\n\tset exp_sum [expr {(22.0/22.0*$exp_sum)}]\r\n\t\r\n\treturn [expr {($exp_sum+[gamestats numbuiltprodclasses $owner])*0.01}]\r\n}\r\n",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/misc/change_utility.tcl:1"
+  }
+ ],
+ "dateien": [],
+ "uebersprungen": []
+}

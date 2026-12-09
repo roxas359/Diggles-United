@@ -1,0 +1,15 @@
+{
+ "name": "mp_fallen",
+ "beschreibung": "Fallen (Plattmach-/Medusa-Falle) treffen im Mehrspieler auch Zwerge des anderen PCs erneut, die die Falle angreifen",
+ "mp": "getestet",
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/items/fallen.tcl",
+   "alt": "\t\t\t\t\tif {[call_method $item get_attack_item]==$myref} {\r\n",
+   "neu": "\t\t\t\t\tset dre_ai [call_method $item get_attack_item]; if {$dre_ai==$myref || $dre_ai==\"\"} { ;# dre mp_fallen: leer = Opfer auf anderem PC (MP), kaempft im Fallenbereich -> gilt als Angreifer\r\n",
+   "anzahl": 2
+  }
+ ]
+}

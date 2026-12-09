@@ -1,0 +1,13 @@
+{
+ "name": "startkamera_v1",
+ "version": "1",
+ "beschreibung": "Diggles-RE (eigener Code, 07.12.2026): Startkamera beim Gast auf Zufallskarten (stand bei 0/0) - einmal je eigenem Zwerg auf ihn setzen, wenn die Kamera noch im Kartenursprung steht.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "\tproc evt_zwerg_attribupdate_proc {} {\r\n",
+   "neu": "\tproc evt_zwerg_attribupdate_proc {} {\r\n\t\t;# DRE startkamera v1 (Koop-Test 07.12. W2346): Auf Zufallskarten stand die Kamera beim Gast im Kartenursprung 0/0 (schwarzes Bild) - GameObserver\r\n\t\t;# SetStartView sucht die eigenen Objekte, bevor sie vom Host angekommen sind. Einmal je Zwerg: steht die Kamera noch bei 0/0, auf diesen eigenen Zwerg setzen.\r\n\t\tglobal dre_sv_ok\r\n\t\tif {![info exists dre_sv_ok]} { set dre_sv_ok 1; catch { if {[get_owner this] == [net localid]} { set dre_v [get_view]; if {abs([lindex $dre_v 0]) < 1.0 && abs([lindex $dre_v 1]) < 1.0 && [get_posx this] > 1.0} { set_view [get_posx this] [get_posy this] 1.5 -0.425 0; log \"DRE startkamera: Kamera von 0/0 auf [get_objname this]\" } } } }\r\n",
+   "anzahl": 1
+  }
+ ]
+}

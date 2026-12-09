@@ -1,0 +1,40 @@
+{
+ "name": "BugFix 13: Bar",
+ "version": "1.5",
+ "beschreibung": "Fehler bei 4 Gästen, Bestellungen anderer Tische, Abbruch wenn der Wirt weit weg ist.",
+ "herkunft": "Community-Mod BugFix von cech12 (DigglesMods, GPL-3), umgewandelt mit dre_import.py",
+ "lizenz": "GPL-3.0",
+ "kategorie": "BugFix",
+ "gruppe": "BugFix",
+ "mp": "ungetestet",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/sparetime/bar.tcl",
+   "alt": "\t\t\treturn [lindex {eins eins zwei drei} $beercnt]",
+   "neu": "\t\t\tif {$beercnt < 2} {\r\n\t\t\t\treturn eins\r\n\t\t\t} \r\n\t\t\tif {$beercnt == 2} {\r\n\t\t\t\treturn zwei\r\n\t\t\t}\r\n\t\t\treturn drei",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/sparetime/change_bar.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/classes/sparetime/bar.tcl",
+   "alt": "\t\t\tif {[dist_between this $current_worker]>10} {return {\"prod_goworkdummy 0\"}}\r\n\t\t\tglobal freeseats looktochief prod_guest_seats prod_guest_waits gueststates\r\n\t\t\tglobal guesttimer\r\n\t\t\tset rlst [list]",
+   "neu": "\t\t\tglobal freeseats looktochief prod_guest_seats prod_guest_waits gueststates\r\n\t\t\tglobal guesttimer\r\n\t\t\tset rlst [list]\r\n\t\t\tif {[dist_between this $current_worker]>10} {\r\n\t\t\t\tlappend rlst \"prod_goworkdummy 0\"\r\n\t\t\t}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/sparetime/change_bar.tcl:14"
+  },
+  {
+   "datei": "data/Scripts/classes/sparetime/bar.tcl",
+   "alt": "lappend orderlist $order",
+   "neu": "lappend orderlist [list $order $i]",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/sparetime/change_bar.tcl:29"
+  },
+  {
+   "datei": "data/Scripts/classes/sparetime/bar.tcl",
+   "alt": "\t\t\t\t\tif {$mostbeercnt>$beercnt} {\r\n\t\t\t\t\t\tset othertable [expr [lindex $mostorder 0]^2]\r\n\t\t\t\t\t\tlappend othertable [expr $othertable^1]\r\n\t\t\t\t\t\tset mostothertablesorder 0\r\n\t\t\t\t\t\tforeach seat $othertable {\r\n\t\t\t\t\t\t\tset seatorder [prod_guest getorder this $seat]\r\n\t\t\t\t\t\t\tif {$seatorder} {\r\n\t\t\t\t\t\t\t\tif {$mostothertablesorder&&$mostbeercnt>$beercnt} {\r\n\t\t\t\t\t\t\t\t\tif {$mostothertablesorder<$seatorder} {\r\n\t\t\t\t\t\t\t\t\t\tset mostorder [lreplace $mostorder 2 2 $seat]\r\n\t\t\t\t\t\t\t\t\t\tset maxorder [lreplace $maxorder 2 2 $seatorder]\r\n\t\t\t\t\t\t\t\t\t}\r\n\t\t\t\t\t\t\t\t} else {\r\n\t\t\t\t\t\t\t\t\tincr beercnt\r\n\t\t\t\t\t\t\t\t\tlappend mostorder $seat\r\n\t\t\t\t\t\t\t\t\tlappend maxorder $seatorder\r\n\t\t\t\t\t\t\t\t}\r\n\t\t\t\t\t\t\t}\r\n\t\t\t\t\t\t}\r\n\t\t\t\t\t}",
+   "neu": "\t\t\t\t\tif {$mostbeercnt>$beercnt} {\r\n\t\t\t\t\t\tset othertable [expr [lindex $mostorder 0]^2]\r\n\t\t\t\t\t\tset otherseat [expr $othertable^1]\r\n\t\t\t\t\t\tset othertableorder [prod_guest getorder this $othertable]\r\n\t\t\t\t\t\tset othertableotherseatorder [prod_guest getorder this $otherseat]\r\n\t\t\t\t\t\tif {$othertableorder+$othertableotherseatorder > 0} {\r\n\t\t\t\t\t\t\tif {$othertableorder >= $othertableotherseatorder} {\r\n\t\t\t\t\t\t\t\tlappend maxorder $othertableorder\r\n\t\t\t\t\t\t\t\tlappend mostorder $othertable\r\n\t\t\t\t\t\t\t\tincr beercnt\r\n\t\t\t\t\t\t\t}\r\n\t\t\t\t\t\t\tif {($mostbeercnt>$beercnt) && ($othertableotherseatorder>0)} {\r\n\t\t\t\t\t\t\t\tlappend maxorder $othertableotherseatorder\r\n\t\t\t\t\t\t\t\tlappend mostorder $otherseat\r\n\t\t\t\t\t\t\t\tincr beercnt\r\n\t\t\t\t\t\t\t}\r\n\t\t\t\t\t\t}\r\n\t\t\t\t\t}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/sparetime/change_bar.tcl:36"
+  }
+ ]
+}

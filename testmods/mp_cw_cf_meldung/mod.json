@@ -1,0 +1,33 @@
+{
+ "name": "mp_cw_cf_meldung",
+ "beschreibung": "Counter-Diggles/Capture-the-Flag: 'ausgeschieden'-Meldungen erscheinen wieder; bei Sieg durch Auslöschung wird im CW das richtige Team als Sieger gemeldet.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "[lindex PlayerStatus $i] == \"lose\"",
+   "neu": "[lindex $PlayerStatus $i] == \"lose\"",
+   "anzahl": 2
+  },
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "\t\t\tif { $WinStatus >= 0 } {\r\n       \t\t\tcall_method this ExecuteAll \"\r\n       \t\t\t\tlog \\\"game over\\\"\r\n       \t\t\t\tCWPlayerWin $WinStatus\r\n",
+   "neu": "\t\t\t;# DRE mp_cw_cf_meldung: Ende durch Ausloeschung liefert die SPIELERnummer des Ueberlebenden (CheckPlayersLiving),\r\n\t\t\t;# CWPlayerWin erwartet aber das TEAM (0 Counters, 1 Terrors) -> umrechnen; Gewinnerliste fuer alle PCs mitschicken\r\n\t\t\tglobal CWPlayerTeams\r\n\t\t\tif {$WinStatus >= 0 && [info exists ::dre_winspieler] && $::dre_winspieler == $WinStatus} { catch {set WinStatus [lindex $CWPlayerTeams $WinStatus]}; unset ::dre_winspieler }\r\n\t\t\tset dre_cwsieger {}\r\n\t\t\tif {$WinStatus >= 0} { for {set i 0} {$i < 8} {incr i} { if {[lindex $CWPlayerTeams $i] == $WinStatus} { lappend dre_cwsieger $i } } }\r\n\t\t\tif { $WinStatus >= 0 } {\r\n       \t\t\tcall_method this ExecuteAll \"\r\n       \t\t\t\tlog \\\"game over\\\"\r\n       \t\t\t\tCWPlayerWin $WinStatus [list $dre_cwsieger]\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "proc CWPlayerWin {iPlayer} {\r\n\t\t\tif {[net localid] == $iPlayer} {\r\n\t\t\t\tloadtextwin Win_CW",
+   "neu": "proc CWPlayerWin {iPlayer {dre_sieger -}} {\r\n\t\t\t;# DRE mp_cw_cf_meldung: iPlayer = Siegerteam (0 Counters, 1 Terrors); dre_sieger = Spieler dieses Teams (vom Host)\r\n\t\t\tif {($dre_sieger == \"-\" && [net localid] == $iPlayer) || ($dre_sieger != \"-\" && [lsearch -exact $dre_sieger [net localid]] >= 0)} {\r\n\t\t\t\tloadtextwin Win_CW",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "    \t\t\tset WinStatus $iLastPlayerIdx\r\n",
+   "neu": "    \t\t\tset WinStatus $iLastPlayerIdx\r\n    \t\t\tset ::dre_winspieler $iLastPlayerIdx ;# DRE mp_cw_cf_meldung: Spielernummer (CW rechnet in Team um)\r\n",
+   "anzahl": 1
+  }
+ ],
+ "mp": "getestet",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "kategorie": "Mehrspieler"
+}

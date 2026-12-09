@@ -1,0 +1,345 @@
+{
+ "name": "namen_sprachen",
+ "version": "1",
+ "kategorie": "Extras",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "beschreibung": "Namen und Hilfeseiten für die neuen Gegenstände (Waffenkammer, Troll-Ausrüstung, Spaß-Waffen). Bisher fehlten die Namen für Dolch, Kleiner Trollschild und die Counter-Strike-Waffen ganz (das Spiel zeigte den Klassennamen und schrieb ihn in msgmisses.txt). Jetzt stehen sie in allen 9 Sprachen in messages.txt (Tschechisch und Polnisch ohne Sonderzeichen, Russisch englisch wie bei den übrigen Mod-Texten). Dazu für 41 Gegenstände eine kurze Hilfeseite (tt_<Klasse>.tcl) auf Deutsch und Englisch, die z. B. ein Klick auf die Erfindungsmeldung öffnet. Nur Anzeige.",
+ "mp": "getestet",
+ "aenderungen": [
+  {
+   "datei": "data/messages.txt",
+   "alt": "## \"Schwert\"\r\n",
+   "neu": "## \"Dolch_1\"\r\nen \"Dagger\"\r\ncz \"Dyka\"\r\nde \"Dolch\"\r\nfr \"Dague\"\r\nit \"Pugnale\"\r\nnl \"Dolk\"\r\nes \"Daga\"\r\npl \"Sztylet\"\r\nru \"Dagger\"\r\n\r\n## \"Trollschild_1\"\r\nen \"Small troll shield\"\r\ncz \"Maly trolli stit\"\r\nde \"Kleiner Trollschild\"\r\nfr \"Petit bouclier de troll\"\r\nit \"Piccolo scudo del troll\"\r\nnl \"Klein trollenschild\"\r\nes \"Escudo de trol pequeno\"\r\npl \"Mala tarcza trolla\"\r\nru \"Small troll shield\"\r\n\r\n## \"MP5\"\r\nen \"MP5\"\r\ncz \"MP5\"\r\nde \"MP5\"\r\nfr \"MP5\"\r\nit \"MP5\"\r\nnl \"MP5\"\r\nes \"MP5\"\r\npl \"MP5\"\r\nru \"MP5\"\r\n\r\n## \"M4\"\r\nen \"M4\"\r\ncz \"M4\"\r\nde \"M4\"\r\nfr \"M4\"\r\nit \"M4\"\r\nnl \"M4\"\r\nes \"M4\"\r\npl \"M4\"\r\nru \"M4\"\r\n\r\n## \"Deagle\"\r\nen \"Deagle\"\r\ncz \"Deagle\"\r\nde \"Deagle\"\r\nfr \"Deagle\"\r\nit \"Deagle\"\r\nnl \"Deagle\"\r\nes \"Deagle\"\r\npl \"Deagle\"\r\nru \"Deagle\"\r\n\r\n## \"Para\"\r\nen \"Para\"\r\ncz \"Para\"\r\nde \"Para\"\r\nfr \"Para\"\r\nit \"Para\"\r\nnl \"Para\"\r\nes \"Para\"\r\npl \"Para\"\r\nru \"Para\"\r\n\r\n## \"Awp\"\r\nen \"AWP\"\r\ncz \"AWP\"\r\nde \"AWP\"\r\nfr \"AWP\"\r\nit \"AWP\"\r\nnl \"AWP\"\r\nes \"AWP\"\r\npl \"AWP\"\r\nru \"AWP\"\r\n\r\n## \"AK47\"\r\nen \"AK-47\"\r\ncz \"AK-47\"\r\nde \"AK-47\"\r\nfr \"AK-47\"\r\nit \"AK-47\"\r\nnl \"AK-47\"\r\nes \"AK-47\"\r\npl \"AK-47\"\r\nru \"AK-47\"\r\n\r\n## \"M3_super_90\"\r\nen \"M3 Super 90\"\r\ncz \"M3 Super 90\"\r\nde \"M3 Super 90\"\r\nfr \"M3 Super 90\"\r\nit \"M3 Super 90\"\r\nnl \"M3 Super 90\"\r\nes \"M3 Super 90\"\r\npl \"M3 Super 90\"\r\nru \"M3 Super 90\"\r\n\r\n## \"Duals\"\r\nen \"Dual pistols\"\r\ncz \"Dvojite pistole\"\r\nde \"Doppelpistolen\"\r\nfr \"Pistolets jumeaux\"\r\nit \"Pistole doppie\"\r\nnl \"Dubbele pistolen\"\r\nes \"Pistolas dobles\"\r\npl \"Podwojne pistolety\"\r\nru \"Dual pistols\"\r\n\r\n## \"Schwert\"\r\n"
+  }
+ ],
+ "dateien": [
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Dolch_2.tcl",
+   "quelle": "dateien/de/tt_Dolch_2.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Dolch_2.tcl",
+   "quelle": "dateien/en/tt_Dolch_2.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Axt_1.tcl",
+   "quelle": "dateien/de/tt_Axt_1.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Axt_1.tcl",
+   "quelle": "dateien/en/tt_Axt_1.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Schwert_1.tcl",
+   "quelle": "dateien/de/tt_Schwert_1.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Schwert_1.tcl",
+   "quelle": "dateien/en/tt_Schwert_1.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Axt_unq_1.tcl",
+   "quelle": "dateien/de/tt_Axt_unq_1.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Axt_unq_1.tcl",
+   "quelle": "dateien/en/tt_Axt_unq_1.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Dolch_1.tcl",
+   "quelle": "dateien/de/tt_Dolch_1.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Dolch_1.tcl",
+   "quelle": "dateien/en/tt_Dolch_1.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Axt_3.tcl",
+   "quelle": "dateien/de/tt_Axt_3.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Axt_3.tcl",
+   "quelle": "dateien/en/tt_Axt_3.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Streitkolben.tcl",
+   "quelle": "dateien/de/tt_Streitkolben.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Streitkolben.tcl",
+   "quelle": "dateien/en/tt_Streitkolben.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Krumsaebel.tcl",
+   "quelle": "dateien/de/tt_Krumsaebel.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Krumsaebel.tcl",
+   "quelle": "dateien/en/tt_Krumsaebel.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Schwert_4.tcl",
+   "quelle": "dateien/de/tt_Schwert_4.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Schwert_4.tcl",
+   "quelle": "dateien/en/tt_Schwert_4.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Axt_unq_3.tcl",
+   "quelle": "dateien/de/tt_Axt_unq_3.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Axt_unq_3.tcl",
+   "quelle": "dateien/en/tt_Axt_unq_3.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Lanze_1.tcl",
+   "quelle": "dateien/de/tt_Lanze_1.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Lanze_1.tcl",
+   "quelle": "dateien/en/tt_Lanze_1.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Schwert_2.tcl",
+   "quelle": "dateien/de/tt_Schwert_2.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Schwert_2.tcl",
+   "quelle": "dateien/en/tt_Schwert_2.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Axt_2.tcl",
+   "quelle": "dateien/de/tt_Axt_2.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Axt_2.tcl",
+   "quelle": "dateien/en/tt_Axt_2.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Lanze_2.tcl",
+   "quelle": "dateien/de/tt_Lanze_2.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Lanze_2.tcl",
+   "quelle": "dateien/en/tt_Lanze_2.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Axt_unq_2.tcl",
+   "quelle": "dateien/de/tt_Axt_unq_2.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Axt_unq_2.tcl",
+   "quelle": "dateien/en/tt_Axt_unq_2.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Schwert_3.tcl",
+   "quelle": "dateien/de/tt_Schwert_3.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Schwert_3.tcl",
+   "quelle": "dateien/en/tt_Schwert_3.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Axt_4.tcl",
+   "quelle": "dateien/de/tt_Axt_4.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Axt_4.tcl",
+   "quelle": "dateien/en/tt_Axt_4.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Hellebarde.tcl",
+   "quelle": "dateien/de/tt_Hellebarde.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Hellebarde.tcl",
+   "quelle": "dateien/en/tt_Hellebarde.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Axt_unq_4.tcl",
+   "quelle": "dateien/de/tt_Axt_unq_4.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Axt_unq_4.tcl",
+   "quelle": "dateien/en/tt_Axt_unq_4.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Zauberstab.tcl",
+   "quelle": "dateien/de/tt_Zauberstab.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Zauberstab.tcl",
+   "quelle": "dateien/en/tt_Zauberstab.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Trollschild_1.tcl",
+   "quelle": "dateien/de/tt_Trollschild_1.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Trollschild_1.tcl",
+   "quelle": "dateien/en/tt_Trollschild_1.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Schild_1.tcl",
+   "quelle": "dateien/de/tt_Schild_1.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Schild_1.tcl",
+   "quelle": "dateien/en/tt_Schild_1.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Schild_2.tcl",
+   "quelle": "dateien/de/tt_Schild_2.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Schild_2.tcl",
+   "quelle": "dateien/en/tt_Schild_2.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Schild_3.tcl",
+   "quelle": "dateien/de/tt_Schild_3.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Schild_3.tcl",
+   "quelle": "dateien/en/tt_Schild_3.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Trollschild_2.tcl",
+   "quelle": "dateien/de/tt_Trollschild_2.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Trollschild_2.tcl",
+   "quelle": "dateien/en/tt_Trollschild_2.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Schild_unq_1.tcl",
+   "quelle": "dateien/de/tt_Schild_unq_1.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Schild_unq_1.tcl",
+   "quelle": "dateien/en/tt_Schild_unq_1.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Schild_unq_2.tcl",
+   "quelle": "dateien/de/tt_Schild_unq_2.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Schild_unq_2.tcl",
+   "quelle": "dateien/en/tt_Schild_unq_2.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Trollschild_3.tcl",
+   "quelle": "dateien/de/tt_Trollschild_3.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Trollschild_3.tcl",
+   "quelle": "dateien/en/tt_Trollschild_3.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Drachenschuppe.tcl",
+   "quelle": "dateien/de/tt_Drachenschuppe.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Drachenschuppe.tcl",
+   "quelle": "dateien/en/tt_Drachenschuppe.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Amulett_1.tcl",
+   "quelle": "dateien/de/tt_Amulett_1.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Amulett_1.tcl",
+   "quelle": "dateien/en/tt_Amulett_1.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Amulett_2.tcl",
+   "quelle": "dateien/de/tt_Amulett_2.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Amulett_2.tcl",
+   "quelle": "dateien/en/tt_Amulett_2.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Amulett_3.tcl",
+   "quelle": "dateien/de/tt_Amulett_3.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Amulett_3.tcl",
+   "quelle": "dateien/en/tt_Amulett_3.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Hamsterkarren.tcl",
+   "quelle": "dateien/de/tt_Hamsterkarren.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Hamsterkarren.tcl",
+   "quelle": "dateien/en/tt_Hamsterkarren.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_MP5.tcl",
+   "quelle": "dateien/de/tt_MP5.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_MP5.tcl",
+   "quelle": "dateien/en/tt_MP5.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Duals.tcl",
+   "quelle": "dateien/de/tt_Duals.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Duals.tcl",
+   "quelle": "dateien/en/tt_Duals.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_M4.tcl",
+   "quelle": "dateien/de/tt_M4.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_M4.tcl",
+   "quelle": "dateien/en/tt_M4.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Deagle.tcl",
+   "quelle": "dateien/de/tt_Deagle.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Deagle.tcl",
+   "quelle": "dateien/en/tt_Deagle.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_AK47.tcl",
+   "quelle": "dateien/de/tt_AK47.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_AK47.tcl",
+   "quelle": "dateien/en/tt_AK47.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_M3_super_90.tcl",
+   "quelle": "dateien/de/tt_M3_super_90.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_M3_super_90.tcl",
+   "quelle": "dateien/en/tt_M3_super_90.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Para.tcl",
+   "quelle": "dateien/de/tt_Para.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Para.tcl",
+   "quelle": "dateien/en/tt_Para.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Awp.tcl",
+   "quelle": "dateien/de/tt_Awp.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Awp.tcl",
+   "quelle": "dateien/en/tt_Awp.tcl"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "name": "parteien_ki_v1",
+ "beschreibung": "Parteien getrennt nach Spieler und KI: Sitzt ein Mensch auf einem Lobby-Platz, gelten die Spieler-Parteien dieses Platzes, legt der Host eine KI darauf, die KI-Parteien (Modmanager). Alte Einstellungen gelten für beide weiter.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "\t\t\tcatch { call_method this ExecuteAll \"set ::dre_parteien [list $::dre_parteien]; catch dre_hirn_grenze\" }\r\n",
+   "neu": "\t\t\t;# DRE parteien_ki v1 (M1, Nutzer 08.12.): Modmanager hat je Platz ein Spieler-Profil (Zeile <platz>) und ein KI-Profil (Zeile ki<platz>).\r\n\t\t\t;# KI-Plaetze (Lobby-Typ 2; im Gefecht allein alle ausser Platz 0) bekommen das KI-Profil, Menschen das Spieler-Profil. Ohne ki-Zeilen bleibt alles wie bisher.\r\n\t\t\tcatch {\r\n\t\t\t\tset dre_rest {}; set dre_kl {}\r\n\t\t\t\tforeach {dre_p dre_w} $::dre_parteien { if {[regexp {^ki([0-7])$} $dre_p dre_x dre_q]} { set dre_kw($dre_q) $dre_w } elseif {[regexp {^[0-7]$} $dre_p]} { set dre_sw($dre_p) $dre_w } else { lappend dre_rest $dre_p $dre_w } }\r\n\t\t\t\tif {[array exists dre_kw]} {\r\n\t\t\t\t\tset dre_neu {}\r\n\t\t\t\t\tfor {set dre_p 0} {$dre_p < 8} {incr dre_p} {\r\n\t\t\t\t\t\tset dre_k 0; if {[info exists ::dre_gefecht]} { set dre_k [expr {$dre_p > 0}] } elseif {[info exists ::PlayerTypes]} { set dre_k [expr {[lindex $::PlayerTypes $dre_p] == 2}] }\r\n\t\t\t\t\t\tif {$dre_k} { lappend dre_kl $dre_p; if {[info exists dre_kw($dre_p)]} { lappend dre_neu $dre_p $dre_kw($dre_p) } } elseif {[info exists dre_sw($dre_p)]} { lappend dre_neu $dre_p $dre_sw($dre_p) }\r\n\t\t\t\t\t}\r\n\t\t\t\t\tset ::dre_parteien [concat $dre_neu $dre_rest]\r\n\t\t\t\t\tlog \"DRE parteien_ki: KI-Profil fuer Platz/Plaetze {$dre_kl}, Spieler-Profil fuer die anderen\"\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t\tcatch { call_method this ExecuteAll \"set ::dre_parteien [list $::dre_parteien]; catch dre_hirn_grenze\" }\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/ai/std_ai.tcl",
+   "alt": "foreach z [split $tx \"\\n\"] { if {[llength $z] == 2 && [lindex $z 0] == $iMyOwner} { set ::dre_pc [lindex $z 1] } } }",
+   "neu": "set dre_kip \"\"; foreach z [split $tx \"\\n\"] { if {[llength $z] == 2 && [lindex $z 0] == $iMyOwner} { set ::dre_pc [lindex $z 1] }; if {[llength $z] == 2 && [lindex $z 0] == \"ki$iMyOwner\"} { set dre_kip [lindex $z 1] } }; if {$dre_kip != \"\"} { set ::dre_pc $dre_kip } } ;# DRE parteien_ki v1 (M1): KI nimmt ihr KI-Profil (Zeile ki<platz>), sonst wie bisher",
+   "anzahl": 1
+  }
+ ],
+ "mp": "ungetestet",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "kategorie": "Mehrspieler",
+ "braucht": [
+  "mp_parteien",
+  "mp_ki_nahrung"
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "name": "gefecht_mod_v1",
+ "beschreibung": "Gefecht allein (freies Spiel gegen die KI): Die Partei-Werte aus dem Modmanager (Lebensdauer, Startzwerge, Werkzeug, Mindestwerte …) und die Mehrspieler-KI (Stil nach Volk, Haltung, Kampftrupp) gelten jetzt auch hier. Die Haltung wählt man im Modmanager; die Gefecht-Seite zeigt dafür „Mod“.",
+ "aenderungen": [
+  {
+   "datei": "data/GameScripts/multiplayer.tcl",
+   "alt": "if { $bSkirmish } {\r\n   \tset go [new GameObserver]\r\n   \tset_owner $go 0\r\n",
+   "neu": "if { $bSkirmish } {\r\n   \tset go [new GameObserver]\r\n   \tset_owner $go 0\r\n   \tcatch {obj_eval $go {set ::dre_gefecht 1}}   ;# DRE gefecht_mod v1 (A1, Nutzer 08.12.): Gefecht allein -> Parteiwerte aus dem Modmanager (GameObserver liest diggles_re_parteien.txt)\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/GameScripts/multiplayer.tcl",
+   "alt": "\t\tai exec $i \"set_ai_style $style\"\r\n   \t\tlog \"init ai for $i as $style\"\r\n",
+   "neu": "\t\tif {[file exists diggles_re_ohne_gefechtmod]} {\r\n\t\tai exec $i \"set_ai_style $style\"\r\n   \t\tlog \"init ai for $i as $style\"\r\n\t\t} else {\r\n\t\t\t;# DRE gefecht_mod v1 (A1, Nutzer 08.12.): Haltung kommt aus dem Modmanager (Parteien, Platz $i) wie im Mehrspieler - die Lobby zeigt \"Mod\".\r\n\t\t\t;# MP-KI (::dre_mp): Stil nach Volk, Haltung, Kampftrupp, Mindestwerte ... (std_ai.tcl liest diggles_re_parteien.txt). Diplomatie: defensiv = neutral, sonst Feind.\r\n\t\t\tset dre_h normal\r\n\t\t\tcatch { set dre_f [open diggles_re_parteien.txt r]; set dre_t [read $dre_f]; close $dre_f\r\n\t\t\t\tset dre_hk \"\"; foreach dre_z [split $dre_t \"\\n\"] { if {[llength $dre_z] == 2 && ([lindex $dre_z 0] == $i || [lindex $dre_z 0] == \"ki$i\")} { foreach {dre_k dre_w} [lindex $dre_z 1] { if {$dre_k == \"haltung\"} { if {[lindex $dre_z 0] == \"ki$i\"} { set dre_hk $dre_w } else { set dre_h $dre_w } } } } }; if {$dre_hk != \"\"} { set dre_h $dre_hk } }\r\n\t\t\tset dre_d [expr {$dre_h == \"defensiv\" ? \"neutral\" : \"enemy\"}]\r\n\t\t\tset_diplomacy $i 0 $dre_d; set_diplomacy 0 $i $dre_d\r\n\t\t\tcatch {ai exec $i {set ::dre_mp 1}}\r\n\t\t\tlog \"DRE gefecht_mod: KI $i mit Parteiwerten (Haltung $dre_h, Diplomatie $dre_d)\"\r\n\t\t}\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "if {![catch {dre_sitzung} dre_sz] && $dre_sz} { catch { set f [open diggles_re_parteien.txt r]",
+   "neu": "if {(![catch {dre_sitzung} dre_sz] && $dre_sz) || [info exists ::dre_gefecht]} { catch { set f [open diggles_re_parteien.txt r]",
+   "anzahl": 1
+  }
+ ],
+ "mp": "ungetestet",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "kategorie": "KI"
+}

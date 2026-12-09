@@ -1,0 +1,114 @@
+{
+ "name": "DreFehler",
+ "version": "1.1",
+ "beschreibung": "Behebt Original-Fehler, die das Community-BugFix nicht abdeckt – jeder Fix einzeln schaltbar. Im Mehrspieler auf allen PCs gleich nötig.",
+ "herkunft": "Diggles-RE (eigener Mod, Einstellungen wählbar)",
+ "lizenz": "",
+ "einstellungen": {
+  "VERWANDTSCHAFT": true,
+  "ZUHOEREN": true,
+  "GESPRAECHSANTWORT": true,
+  "KRANKENHAUS": true,
+  "BABYLISTE": true
+ },
+ "einstellungen_def": [
+  {
+   "id": "VERWANDTSCHAFT",
+   "typ": "bool",
+   "standard": false,
+   "min": null,
+   "max": null,
+   "name": "Verwandtschaftsprüfung (⚠ Standard aus)",
+   "text": "ACHTUNG, ändert das Spielgefühl: Im Original prüft das Spiel statt der Mutter zweimal den Vater. Verwandtschaft verbietet nie etwas, sie bremst nur die Partnerwahl (Fremde ×16, Halbgeschwister ×4, Vollgeschwister ×2, Eltern/Kind ×1). Mit dem Fix werden Mutter–Sohn (×16 → ×1) und Halbgeschwister mütterlicherseits (×16 → ×4) langsamer, Halbgeschwister väterlicherseits schneller (×2 → ×4). In kleinen Völkern mit wenigen Frauen kann späterer Nachwuchs dadurch seltener werden.",
+   "optionen": []
+  },
+  {
+   "id": "ZUHOEREN",
+   "typ": "bool",
+   "standard": true,
+   "min": null,
+   "max": null,
+   "name": "Laune beim Zuhören richtig rechnen",
+   "text": "Original: lange Gespräche (ab 10 Runden) bringen durch einen Rechenfehler weniger Laune als kurze (12 Runden = 0,0012 statt 0,012).",
+   "optionen": []
+  },
+  {
+   "id": "GESPRAECHSANTWORT",
+   "typ": "bool",
+   "standard": true,
+   "min": null,
+   "max": null,
+   "name": "Gesprächsantwort zurücksetzen",
+   "text": "Original-Tippfehler: die Antwort-Markierung eines Zwergs wurde an einer Stelle nicht zurückgesetzt (kleine Wirkung).",
+   "optionen": []
+  },
+  {
+   "id": "KRANKENHAUS",
+   "typ": "bool",
+   "standard": true,
+   "min": null,
+   "max": null,
+   "name": "Verschwundener Freizeit-Ort ohne Skriptfehler",
+   "text": "Original-Tippfehler: verschwand ein Ort (z. B. Krankenhaus), während ein Zwerg drin war, brach ein Skriptfehler seine Freizeit-Routine ab.",
+   "optionen": []
+  },
+  {
+   "id": "BABYLISTE",
+   "typ": "bool",
+   "standard": true,
+   "min": null,
+   "max": null,
+   "name": "Babyliste bereinigen",
+   "text": "Original-Tippfehler: die Liste der eigenen Babys wurde nie bereinigt. Wirkt sich im Spiel nicht aus (nur für eine Log-Zeile benutzt), reine Aufräumarbeit.",
+   "optionen": []
+  }
+ ],
+ "kategorie": "Diggles-RE Komfort",
+ "mp": "ungetestet",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_fun.tcl",
+   "alt": "set sparetime_talkanser 0",
+   "neu": "set sparetime_talkanswer 0",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_fun.tcl:3"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_procs.tcl",
+   "alt": "{sparetime_checkin 0}",
+   "neu": "{sparetime_check_in 0}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_procs.tcl:4"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_reprod.tcl",
+   "alt": "set mo1 [partner_info getfather this]",
+   "neu": "set mo1 [partner_info getmother this]",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_reprod.tcl:4"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_reprod.tcl",
+   "alt": "set mo2 [partner_info getfather $gnome]",
+   "neu": "set mo2 [partner_info getmother $gnome]",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_reprod.tcl:14"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_reprod.tcl",
+   "alt": "set $current_babies [lnand $baby $current_babies]",
+   "neu": "set current_babies [lnand $baby $current_babies]",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_reprod.tcl:24"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_talk.tcl",
+   "alt": "sparetime_fun_relief 0.00$waitcnt",
+   "neu": "sparetime_fun_relief [expr {$waitcnt * 0.001}]",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_talk.tcl:3"
+  }
+ ],
+ "dateien": [],
+ "uebersprungen": []
+}

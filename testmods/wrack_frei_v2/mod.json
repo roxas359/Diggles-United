@@ -1,0 +1,20 @@
+{
+ "name": "wrack_frei",
+ "version": "2",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "ungetestet",
+ "beschreibung": "Zerstörte Gebäude und Türen versperren den Weg nicht mehr (Nutzer 24.11.: zerstörte Holztür, danach kam man nicht durch). Im Original bleibt das Wrack nach destroy noch 120 s stehen (Zerstört-Animation, evt_timer_delete) und behält seine Kollision; die Wegsperre der Tür ist zwar sofort weg (delete_transportlogic), aber das Wegstück Boden plant nicht durch das Wrack. Jetzt verliert das Wrack beim Zerstören sofort seine Kollision. v2: Im Koop schickt der steuernde PC beim Zerstören die Zeile dre_mp_wrack <Nummer> <Klasse>; der Mitspieler nimmt seiner Kopie ebenfalls sofort die Kollision (nur bei passender Klasse) – so muss auch er nicht 2 min warten.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/misc/genericprod.tcl",
+   "alt": "\t\tset_selectable this 0\r\n\t\tset_hoverable this 0\r\n\t\tif {[get_selectedobject] == [get_ref this]} {\r\n",
+   "neu": "\t\tset_selectable this 0\r\n\t\tset_hoverable this 0\r\n\t\t;# DRE wrack_frei v1 (K54): das Wrack (120 s bis zum Loeschen) versperrt den Weg nicht mehr\r\n\t\tcatch { set_collision this 0 }\r\n\t\t;# v2: im Koop auch die Kopie beim Mitspieler (mp_material dre_mp_wrack, prueft die Klasse); Objekt-Code ohne file_wrapper -> open geht hier\r\n\t\tcatch { if {[string trim [load_file diggles_re_koop.txt 0]] == 1} { set dre_f [open diggles_re_netz_aus.txt a]; puts $dre_f \"dre_mp_wrack [get_ref this] [get_objclass this]\"; close $dre_f } }\r\n\t\tif {[get_selectedobject] == [get_ref this]} {\r\n"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_mp_material.tcl",
+   "alt": "set ::dre_mp_material 1\n",
+   "neu": "# DRE wrack_frei v2 (K54): Wrack eines vom Mitspieler gesteuerten Gebaeudes ohne Kollision (Zeile aus genericprod destroy)\nproc dre_mp_wrack {nr kl} {\n\tif {![string is integer -strict $nr] || [catch {obj_valid $nr} ok] || !$ok} { return }\n\tif {[catch {get_objclass $nr} k] || $k != $kl} { return }\n\tcatch { set_collision $nr 0 }\n\tlog \"DRE wrack_frei: Wrack $kl $nr ohne Kollision (vom Mitspieler gemeldet)\"\n}\nset ::dre_mp_material 1\n"
+  }
+ ]
+}

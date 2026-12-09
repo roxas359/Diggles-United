@@ -1,0 +1,278 @@
+{
+ "name": "Recycling (MP)",
+ "version": "0.4-dre1-mp3",
+ "beschreibung": "Recycle Items und Gebäude mit Alt-Klick. DRE-MP-Fassung: fremd gesteuerte Gegenstaende werden vor dem Recyceln aufgenommen (Test R 19.11.2026).",
+ "herkunft": "Community-Mod Recycling von cech12 (DigglesMods, GPL-3), umgewandelt mit dre_import.py",
+ "lizenz": "GPL-3.0",
+ "einstellungen": {
+  "CHANCE": 60,
+  "EXP_INFLUENCE": true,
+  "INGOTS_TO_ORE": true
+ },
+ "einstellungen_def": [
+  {
+   "id": "CHANCE",
+   "typ": "int",
+   "standard": 60,
+   "min": 0,
+   "max": 100,
+   "name": "Wahrscheinlichkeit",
+   "text": "Wahrscheinlichkeit (0-100%) für jedes Material recycelt zu werden",
+   "optionen": []
+  },
+  {
+   "id": "EXP_INFLUENCE",
+   "typ": "bool",
+   "standard": true,
+   "min": null,
+   "max": null,
+   "name": "Erfahrungseinfluss",
+   "text": "Erfahrung wird beim Recyceln berücksichtigt",
+   "optionen": []
+  },
+  {
+   "id": "INGOTS_TO_ORE",
+   "typ": "bool",
+   "standard": true,
+   "min": null,
+   "max": null,
+   "name": "Barren zu Erz",
+   "text": "Ersetzt Eisen, Gold und Kristall beim Recyceln mit ihren Erz-Varianten",
+   "optionen": []
+  }
+ ],
+ "kategorie": "Community",
+ "mp": "ungetestet (Vorschlag v13)",
+ "aenderungen": [
+  {
+   "datei": "data/messages.txt",
+   "alt": "\r\n## \"use\"",
+   "neu": "\r\n## \"recycle\"\r\nen \"recycle\"\r\ncz \"recycle\"\r\nde \"recyceln\"\r\nfr \"recycler\"\r\nit \"riciclare\"\r\nnl \"recyclen\"\r\nes \"reciclar\"\r\npl \"recykling\"\r\nru \"recycle\"\r\n\r\n\r\n## \"use\"",
+   "anzahl": 1,
+   "herkunft": "Data/change_messages.txt:1"
+  },
+  {
+   "datei": "data/Scripts/init/eventgen.tcl",
+   "alt": "if {[check_method $subclass use]} {",
+   "neu": "\r\nif {[check_method $subclass recycle]} {\r\n\t\t\t\tevtgen_attrib -evtid evt_task_recycle -subject1 $subpar -pos1 $pospar -cursor [lmsg \"use\"] -desc \"[lmsg recycle]\"\r\n\t\t\t\treturn \"use\"\r\n\t\t\t} elseif {[check_method $subclass use]} {",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/init/change_eventgen.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/init/eventgen.tcl",
+   "alt": "\t\tif {[get_boxed $subpar]} {\r\n\t\t\tif {$isininv} {\r\n",
+   "neu": "\t\tif {[get_boxed $subpar]} {\r\n\t\t\tif {$isininv} {\r\n\r\n\t\t\t\tif {$alternate} {\r\n\t\t\t\t\tevtgen_attrib -evtid evt_task_recyclebuilding -subject1 $subpar -pos1 $pospar -cursor [lmsg \"use\"] -desc \"[lmsg recycle]\"\r\n\t\t\t\t\treturn \"use\"\r\n\t\t\t\t}\r\n",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/init/change_eventgen.tcl:13"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "\r\n\tdef_event evt_task_useitem",
+   "neu": "\r\n\tdef_event evt_task_recycle\r\n\tdef_event evt_task_recyclebuilding\r\n\r\n\tdef_event evt_task_useitem",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_events.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "\r\n\thandle_event evt_task_useitem {\r\n\t",
+   "neu": "\r\n\thandle_event evt_task_recycle {\r\n\t\tevt_task_recycle_proc\r\n\t}\r\n\thandle_event evt_task_recyclebuilding {\r\n\t\tevt_task_recyclebuilding_proc\r\n\t}\r\n\r\n\thandle_event evt_task_useitem {\r\n\t",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_events.tcl:13"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "\r\n\t// Benutzten von Items",
+   "neu": "\tproc recycle_preparation {} {\r\n\t\tglobal event_log\r\n\t\tglobal last_event event_repeat last_userevent_time\r\n\r\n\t\tif {$event_log} {\r\n\t\t\tlog \"[get_objname this] getting event EVT_TASK_RECYCLE\"\r\n\t\t}\r\n\r\n\t\tset evtitem [event_get this -subject1]\r\n\t\tif {[obj_valid $evtitem] == 0} {\r\n\t\t\treturn -1\r\n\t\t}\r\n\r\n\t\t//remove all tasks\r\n\t\tgnome_failed_work this\r\n\t\ttasklist_clear this\r\n\t\tkill_all_ghosts\r\n\t\tstop_prod\r\n\t\tstate_triggerfresh this task\r\n\r\n\t\tset this_event \"recycle $evtitem\"\r\n\t\tif {$this_event==$last_event} {set event_repeat 1}\r\n\t\tset last_event $this_event\r\n\t\tnotify_userevent\r\n\r\n\t\t//set icons\r\n\t\tset_objworkicons this recycling [get_objclass $evtitem]\r\n\t\t\r\n\t\t//change hat\r\n\t\tprod_change_muetze metal\r\n\t\t\r\n\t\treturn $evtitem\r\n\t}\r\n\r\n\tproc evt_task_recycle_proc {} {\r\n\t\tset evtitem [recycle_preparation]\r\n\t\tif {$evtitem >= 0} {\r\n\t\t\t//recycle it\r\n\t\t\t;# DRE MP (Test R 19.11./M3 20.11.2026): fremd gesteuert -> erst aufnehmen (Besitzwechsel wie evt_task_useitem_proc) und die\n\t\t\t;# Zwergen-Aufgabe \"recycle\" direkt einreihen (alle 17 recycle-Methoden tun nur das). call_method ginge noch als Fernaufruf an den\n\t\t\t;# alten PC: die Steuerung kommt erst ~100 ms nach dem Aufnehmen (M3: 12:41:24.253 Besitz -> .315 RPC -> .361 Steuerung).\n\t\t\tif {[inv_find_obj this $evtitem] < 0 && [llength [info commands dre_steuerung]] && ![catch {net localid} dre_ich] && ![catch {dre_steuerung $evtitem} dre_st] && int($dre_st) != $dre_ich} { pickup $evtitem; tasklist_add this \"recycle $evtitem\" } else {\n\t\t\t\ttasklist_add this \"call_method $evtitem recycle [get_ref this]\"\n\t\t\t}\r\n\t\t}\r\n\t}\r\n\tproc evt_task_recyclebuilding_proc {} {\r\n\t\tset evtitem [recycle_preparation]\r\n\t\tif {$evtitem >= 0} {\r\n\t\t\t//recycle it\r\n\t\t\ttasklist_add this \"call_method $evtitem recycle_building [get_ref this]\"\r\n\t\t\tlog \"after task\"\r\n\t\t}\r\n\t}\r\n\r\n\r\n\t// Benutzten von Items",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_events.tcl:29"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "\r\n// Zwerg trinkt den angegebenen Trank Referenz",
+   "neu": "//get the materials of a given item from the techtree\r\n//returns {} when no recipe was found\r\nproc get_materials {item_ref} {\r\n\tset objclass [get_objclass $item_ref]\r\n\tset tttsection_tocall $objclass\r\n\tcall scripts/misc/techtreetunes.tcl\r\n\treturn [subst \\$tttmaterial_$objclass]\r\n}\r\n\r\n//dwarf recycles the given item if a crafting recipe is defined in techtree\r\n//should be called by the recycle method of an item (which should be called by the use method of this item!)\r\nproc recycle {item_ref {stored_dummy -2}} {\r\n\tlog \"[get_objname this]: recycle [get_objclass $item_ref]_$item_ref\"\r\n\tif {$stored_dummy < 0} {\r\n\t\tset stored_dummy $item_ref\r\n\t}\r\n\r\n\tif {![obj_valid $item_ref] || ![obj_valid $stored_dummy]} {\r\n\t\tlog \"[get_objname this]: invalid recycle object\"\r\n\t\ttasklist_add this \"rotate_tofront\"\r\n\t\ttasklist_add this \"play_anim dontknow\"\r\n\t\treturn 0\r\n\t}\r\n\t\r\n\t//do animated recycling\r\n\tif {[get_materials $item_ref] != {}} {\r\n\t\t//dust particles\r\n\t\tchange_particlesource this 5 19 {0 0 0.5} {0.5 0 0.5} 48 2 0 2\r\n\t\tset_particlesource this 5 0\r\n\t\t//chip particles\r\n\t\tchange_particlesource this 6 26 {0 0 0.5} {0 0 0} 32 1 0 2\r\n\t\tset_particlesource this 6 0\r\n\r\n\t\t//when stored in storage - pickup\r\n\t\tif {[get_instore $stored_dummy]} {\r\n\t\t\tpickup_from_store $stored_dummy\r\n\t\t}\r\n\t\t//drop item when in inventory\r\n\t\tif {[inv_find_obj this $item_ref] != -1 || [get_instore $stored_dummy]} {\r\n\t\t\ttasklist_add this \"play_anim [putdown_anim]\"\r\n\t\t\ttasklist_add this \"beamto_world $item_ref [random 6.282]\"\r\n\t\t}\r\n\t\t\r\n\t\ttasklist_add this \"walk_near_item $item_ref 0.6 0.2\"\r\n\t\ttasklist_add this \"rotate_towards $item_ref\"\r\n\t\t\r\n\t\ttasklist_add this \"set_particlesource this 5 1\"\r\n\t\ttasklist_add this \"set_particlesource this 6 1\"\r\n\t\ttasklist_add this \"play_anim workatfloor\"\r\n\t\ttasklist_add this \"set_particlesource this 6 0\"\r\n\t\ttasklist_add this \"set_particlesource this 5 0\"\r\n\t\ttasklist_add this \"free_particlesource this 5\"\r\n\t\ttasklist_add this \"free_particlesource this 6\"\r\n\t\t\r\n\t\ttasklist_add this \"recycle_intern $item_ref\"\r\n\t\treturn 1\r\n\t} else {\r\n\t\tlog \"[get_objname this]: no recycle materials found\"\r\n\t\ttasklist_add this \"rotate_tofront\"\r\n\t\ttasklist_add this \"play_anim dontknow\"\r\n\t\treturn 0\r\n\t}\r\n}\r\n\r\n//should only be called by tasklist\r\nproc recycle_intern {item_ref} {\r\n\tif {![obj_valid $item_ref] || [is_contained $item_ref] || [get_lock $item_ref]} {\r\n\t\tlog \"[get_objname this]: recycle item is locked\"\r\n\t\trotate_tofront\r\n\t\tplay_anim dontknow\r\n\t\treturn 0\r\n\t}\r\n\r\n\t//materials which cannot be recycled\r\n\tset blacklist {Hamster Kohle Zipfelmuetze}\r\n\t//get item specific blacklisted materials\r\n\tif {[check_method [get_objclass $item_ref] recycle_blacklist]} {\r\n\t\tset blacklist [concat $blacklist [call_method $item_ref recycle_blacklist]]\r\n\t}\r\n\t\r\n\t//materials which must be recycled\r\n\tset whitelist {}\r\n\t//get item specific whitelisted materials\r\n\tif {[check_method [get_objclass $item_ref] recycle_whitelist]} {\r\n\t\tset whitelist [concat $whitelist [call_method $item_ref recycle_whitelist]]\r\n\t}\r\n\t\r\n\t//materials which should be replaced by other materials. Format: {{Eisen Eisenerz} {Gold Golderz} ...}\r\n\tset replacements {}\r\n\t//get item specific material replacements\r\n\tif {[check_method [get_objclass $item_ref] recycle_replacements]} {\r\n\t\tset replacements [concat $replacements [call_method $item_ref recycle_replacements]]\r\n\t}\r\n\r\n\t//get materials\r\n\tset materials [get_materials $item_ref]\r\n\t\r\n\t//items which are influenced by experience\r\n\tset wood_items {Pilzstamm Pilzhut}\r\n\tset stone_items {Stein Kristallerz Kristall}\r\n\tset metal_items {Eisenerz Eisen Golderz Gold}\r\n\t\r\n\t//do recycling\r\n\tset items_generated 0\r\n\tif {$materials != {}} {\r\n\t\tset position [get_pos $item_ref]\r\n\t\t//remove all items from item inventory (Storage or something similar)\r\n\t\tcatch {\r\n\t\t\tforeach item [inv_list $item_ref] {\r\n\t\t\t\tinv_rem $item_ref $item\r\n\t\t\t\tset_visibility $item 1\r\n\t\t\t\tset_physic $item 1\r\n\t\t\t\tset_hoverable $item 1\r\n\t\t\t\tset_instore $item 0\r\n\t\t\t\tset_prodalloclock $item 0\r\n\t\t\t\tset_lock $item 0\r\n\t\t\t\tif {[get_objclass $item] == \"Schatzbuch\"} {\r\n\t\t\t\t\tcall_method $item initiate $position\r\n\t\t\t\t} else {\r\n\t\t\t\t\tset_posbottom $item [vector_fix $position]\r\n\t\t\t\t}\r\n\t\t\t\tfrom_wall $item\r\n\t\t\t}\r\n\t\t}\r\n\t\t\r\n\t\t//delete item\r\n\t\tset_hoverable $item_ref 0\r\n\t\tset_visibility $item_ref 0\r\n\t\tdel $item_ref\r\n\t\t\r\n\t\t//drop materials\r\n\t\tforeach item_class $materials {\r\n\t\t\t//calculate chance\r\n\t\t\tset chance 60\r\n\t\t\t//replacement comment for optional exp influence\r\n\t\t\t\r\n\t\t\t//get a material when whitelisted or (when not blacklisted with a chance) \r\n\t\t\tif {[lsearch $whitelist $item_class] > -1 || ([lsearch $blacklist $item_class] == -1 && [random 100] < $chance)} {\r\n\t\t\t\tset replace_class $item_class\r\n\t\t\t\t//replace item class when defined\r\n\t\t\t\tforeach replacement $replacements {\r\n\t\t\t\t\tif {[lindex $replacement 0] == $item_class} {\r\n\t\t\t\t\t\tset replace_class [lindex $replacement 1]\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t\tset obj [new $replace_class]\r\n\t\t\t\tset_pos $obj $position\r\n\t\t\t\tset_owner $obj [get_owner this]   ;# DRE MP (20.11.2026): vorher $position (Fehler im Mod)\r\n\t\t\t\tset_roty $obj [random 6.282]\r\n\t\t\t\tincr items_generated\r\n\t\t\t}\r\n\t\t}\r\n\t}\r\n\tlog \"[get_objname this]: item recycled, $items_generated materials generated\"\r\n\t\r\n\t//if no item was generated - play animation\r\n\tif {$items_generated < 1} {\r\n\t\tplay_anim dontknow\r\n\t}\r\n}\r\n\r\n\r\n\r\n// Zwerg trinkt den angegebenen Trank Referenz",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_procs.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "\tset replacements {}",
+   "neu": "\tset replacements {\r\n\t\t{Eisen Eisenerz}\r\n\t\t{Gold Golderz}\r\n\t\t{Kristall Kristallerz}\r\n\t}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_procs.tcl:174"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "\t\t\t//replacement comment for optional exp influence",
+   "neu": "\t\t\tif {[lsearch $wood_items $item_class] > -1} { set chance [expr {([get_attrib this exp_Holz] * 100) + $chance}] }\r\n\t\t\tif {[lsearch $stone_items $item_class] > -1} { set chance [expr {([get_attrib this exp_Stein] * 100) + $chance}] }\r\n\t\t\tif {[lsearch $metal_items $item_class] > -1} { set chance [expr {([get_attrib this exp_Metall] * 100) + $chance}] }",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_procs.tcl:190"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/zwerg.tcl",
+   "alt": "def_class Zwerg none gnome 0 {reproduces lives moves} {",
+   "neu": "//dummy class for recycling icon\r\ndef_class recycling none dummy 0 {} {}\r\n\r\ndef_class Zwerg none gnome 0 {reproduces lives moves} {",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_zwerg.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/classes/items/transport.tcl",
+   "alt": "def_class Holzkiepe wood transport 1 {} {\r\n",
+   "neu": "def_class Holzkiepe wood transport 1 {} {\r\n\r\n\tmethod recycle {user} {\r\n\t\ttasklist_add $user \"recycle [get_ref this]\"\r\n\t}\r\n",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/items/change_transport.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/classes/items/transport.tcl",
+   "alt": "def_class Grosse_Holzkiepe wood transport 1 {} {\r\n",
+   "neu": "def_class Grosse_Holzkiepe wood transport 1 {} {\r\n\r\n\tmethod recycle {user} {\r\n\t\ttasklist_add $user \"recycle [get_ref this]\"\r\n\t}\r\n",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/items/change_transport.tcl:14"
+  },
+  {
+   "datei": "data/Scripts/classes/items/transport.tcl",
+   "alt": "def_class Hoverboard metal tool 2 {} {\r\n",
+   "neu": "def_class Hoverboard metal tool 2 {} {\r\n\r\n\tmethod recycle {user} {\r\n\t\ttasklist_add $user \"recycle [get_ref this]\"\r\n\t}\r\n",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/items/change_transport.tcl:40"
+  },
+  {
+   "datei": "data/Scripts/classes/items/transport.tcl",
+   "alt": "def_class Reithamster wood tool 2 {} {\r\n",
+   "neu": "def_class Reithamster wood tool 2 {} {\r\n\r\n\tmethod recycle {user} {\r\n\t\ttasklist_add $user \"recycle [get_ref this]\"\r\n\t}\r\n\tmethod recycle_whitelist {} {\r\n\t\treturn {Hamster}\r\n\t}\r\n",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/items/change_transport.tcl:53"
+  },
+  {
+   "datei": "data/Scripts/classes/items/waffen.tcl",
+   "alt": "def_class Steinschleuder wood tool 1 {} {\r\n",
+   "neu": "def_class Steinschleuder wood tool 1 {} {\r\n\r\n\tmethod recycle {user} {\r\n\t\ttasklist_add $user \"recycle [get_ref this]\"\r\n\t}\r\n",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/items/change_waffen.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/classes/items/waffen.tcl",
+   "alt": "def_class PfeilUndBogen wood tool 1 {} {\r\n",
+   "neu": "def_class PfeilUndBogen wood tool 1 {} {\r\n\r\n\tmethod recycle {user} {\r\n\t\ttasklist_add $user \"recycle [get_ref this]\"\r\n\t}\r\n",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/items/change_waffen.tcl:14"
+  },
+  {
+   "datei": "data/Scripts/classes/items/waffen.tcl",
+   "alt": "def_class Schild wood tool 1 {} {\r\n",
+   "neu": "def_class Schild wood tool 1 {} {\r\n\r\n\tmethod recycle {user} {\r\n\t\ttasklist_add $user \"recycle [get_ref this]\"\r\n\t}\r\n",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/items/change_waffen.tcl:27"
+  },
+  {
+   "datei": "data/Scripts/classes/items/waffen.tcl",
+   "alt": "def_class Schwert metal tool 1 {} {\r\n",
+   "neu": "def_class Schwert metal tool 1 {} {\r\n\r\n\tmethod recycle {user} {\r\n\t\ttasklist_add $user \"recycle [get_ref this]\"\r\n\t}\r\n",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/items/change_waffen.tcl:40"
+  },
+  {
+   "datei": "data/Scripts/classes/items/waffen.tcl",
+   "alt": "def_class Metallschild metal tool 2 {} {\r\n",
+   "neu": "def_class Metallschild metal tool 2 {} {\r\n\r\n\tmethod recycle {user} {\r\n\t\ttasklist_add $user \"recycle [get_ref this]\"\r\n\t}\r\n",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/items/change_waffen.tcl:53"
+  },
+  {
+   "datei": "data/Scripts/classes/items/waffen.tcl",
+   "alt": "def_class Buechse metal tool 3 {} {\r\n",
+   "neu": "def_class Buechse metal tool 3 {} {\r\n\r\n\tmethod recycle {user} {\r\n\t\ttasklist_add $user \"recycle [get_ref this]\"\r\n\t}\r\n",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/items/change_waffen.tcl:66"
+  },
+  {
+   "datei": "data/Scripts/classes/items/waffen.tcl",
+   "alt": "def_class Lichtschwert energy tool 4 {} {\r\n",
+   "neu": "def_class Lichtschwert energy tool 4 {} {\r\n\r\n\tmethod recycle {user} {\r\n\t\ttasklist_add $user \"recycle [get_ref this]\"\r\n\t}\r\n",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/items/change_waffen.tcl:79"
+  },
+  {
+   "datei": "data/Scripts/classes/items/waffen.tcl",
+   "alt": "def_class Kristallschild metal tool 4 {} {\r\n",
+   "neu": "def_class Kristallschild metal tool 4 {} {\r\n\r\n\tmethod recycle {user} {\r\n\t\ttasklist_add $user \"recycle [get_ref this]\"\r\n\t}\r\n",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/items/change_waffen.tcl:92"
+  },
+  {
+   "datei": "data/Scripts/classes/items/waffen.tcl",
+   "alt": "\r\nSetWeaponClasses {",
+   "neu": "\r\ndef_class Keule metal tool 0 {} {\r\n\tcall scripts/misc/animclassinit.tcl\r\n\tclass_defaultanim keule.standard\r\n\tclass_physic 1\r\n\tclass_viewinfog 1\r\n\tmethod is_weapon {} {}\r\n\tmethod destroy {} { del this }\r\n\tmethod recycle {user} {\r\n\t\ttasklist_add $user \"recycle [get_ref this]\"\r\n\t}\r\n\tobj_init {\r\n\t\tset_selectable \tthis 1\r\n\t\tset_hoverable \tthis 1\r\n\t\tset_storable \tthis 1\r\n\t}\r\n}\r\n\r\ndef_class Streitaxt metal tool 0 {} {\r\n\tcall scripts/misc/animclassinit.tcl\r\n\tclass_defaultanim streitaxt.standard\r\n\tclass_physic 1\r\n\tclass_viewinfog 1\r\n\tmethod is_weapon {} {}\r\n\tmethod destroy {} { del this }\r\n\tmethod recycle {user} {\r\n\t\ttasklist_add $user \"recycle [get_ref this]\"\r\n\t}\r\n\tobj_init {\r\n\t\tset_selectable \tthis 1\r\n\t\tset_hoverable \tthis 1\r\n\t\tset_storable \tthis 1\r\n\t}\r\n}\r\n\r\n\r\nSetWeaponClasses {",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/items/change_waffen.tcl:105"
+  },
+  {
+   "datei": "data/Scripts/classes/items/waffen.tcl",
+   "alt": "{Keule \t\t\tkeule}",
+   "neu": "",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/items/change_waffen.tcl:148"
+  },
+  {
+   "datei": "data/Scripts/classes/items/waffen.tcl",
+   "alt": "{Streitaxt\t\tstreitaxt}",
+   "neu": "",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/items/change_waffen.tcl:154"
+  },
+  {
+   "datei": "data/Scripts/classes/items/werkzeuge.tcl",
+   "alt": "def_class Presslufthammer metal tool 3 {} {\r\n",
+   "neu": "def_class Presslufthammer metal tool 3 {} {\r\n\r\n\tmethod recycle {user} {\r\n\t\ttasklist_add $user \"recycle [get_ref this]\"\r\n\t}\r\n",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/items/change_werkzeuge.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/classes/items/werkzeuge.tcl",
+   "alt": "def_class Kettensaege metal tool 3 {} {\r\n",
+   "neu": "def_class Kettensaege metal tool 3 {} {\r\n\r\n\tmethod recycle {user} {\r\n\t\ttasklist_add $user \"recycle [get_ref this]\"\r\n\t}\r\n",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/items/change_werkzeuge.tcl:14"
+  },
+  {
+   "datei": "data/Scripts/classes/items/werkzeuge.tcl",
+   "alt": "def_class Kristallstrahl energy tool 4 {} {\r\n",
+   "neu": "def_class Kristallstrahl energy tool 4 {} {\r\n\r\n\tmethod recycle {user} {\r\n\t\ttasklist_add $user \"recycle [get_ref this]\"\r\n\t}\r\n",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/items/change_werkzeuge.tcl:27"
+  },
+  {
+   "datei": "data/Scripts/classes/work/laufrad.tcl",
+   "alt": "def_class Laufrad wood energy 2 {} {\r\n",
+   "neu": "def_class Laufrad wood energy 2 {} {\r\n\r\n\tmethod recycle_whitelist {} {\r\n\t\treturn {Hamster}\r\n\t}\r\n",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/work/change_laufrad.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/misc/genericprod.tcl",
+   "alt": "\r\n\tmethod destroy {} {",
+   "neu": "\r\n\tmethod recycle_building {user} {\r\n\t\ttasklist_add $user \"recycle [get_ref this]\"\r\n\t}\r\n\r\n\r\n\tmethod destroy {} {",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/misc/change_genericprod.tcl:1"
+  }
+ ],
+ "dateien": [
+  {
+   "datei": "data/Texture/ClassIcons/recycling.tga",
+   "quelle": "dateien/data/Texture/ClassIcons/recycling.tga",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/GUI/icons/recycling.tga",
+   "quelle": "dateien/data/GUI/icons/recycling.tga",
+   "neu_angelegt": false
+  }
+ ],
+ "uebersprungen": [
+  {
+   "datei": "data/Scripts/classes/items/transport.tcl",
+   "zeile": 27,
+   "grund": "Suchtext nicht gefunden (in Steam schon geändert/behoben?)",
+   "alt_anfang": "def_class Schubkarren wood transport 1 {} {\r\n"
+  }
+ ]
+}

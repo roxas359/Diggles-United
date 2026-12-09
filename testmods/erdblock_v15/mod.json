@@ -1,0 +1,35 @@
+{
+ "name": "erdblock",
+ "version": 15,
+ "kategorie": "Funktion",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "Erde aufschütten: Zwerg mit Stein im Gepäck auswählen und mit ALT in einen offenen Gang klicken. Der Zwerg geht hin, schaufelt und füllt einen ganzen quadratischen Block quer zum Gang (bzw. einen Deckel im Schacht – auch von oben neben dem Schacht stehend) mit Erde; 1 Stein je 4 Felder. Lose Gegenstände im Weg legt er vorher beiseite. Im Koop füllen beide PCs dieselben Felder. Beim Zeigen mit ALT zeigt eine rote Vorschau den Block (ab Hülle 86y). v7: rote Vorschau. v6: ganzer Block, Schacht von oben, Gegenstände beiseite. v8 (01.12., E3): Block rastet auf das Grabraster ein (Anfang auf gerader Zelle, wie gegrabene Gänge). | v9 (04.12., Nutzer F1/E5b): nur in Gängen und Schächten bis 3 Zellen Höhe bzw. Breite, immer ein einzelner quadratischer Block; Höhlen, breite Räume und Kreuzungs-Deckel werden abgelehnt. | v10 (04.12., Koop-Runde 4): Beim Gast fand der ALT-Klick keinen Standplatz (Wegsuche im Zwerg-Interpreter lieferte überall −1). Jetzt Diagnose im Protokoll und Selbsttest: Taugt die Wegsuche gerade nicht, nimmt der Zwerg den nächsten Standplatz. Außerdem (Nutzer 04.12.): Leitern werden mit ihrer echten Länge erkannt (Kristallleiter bis 300 Felder) – kein Block in einem Schacht mit Leiter. Scheitert der Lauf zum Standplatz an einem Objekt (z. B. Trainingsgerät im Gang), tritt der Zwerg einmal nach vorn (z 9,5, wie ziel_sperre v2) und versucht es neu. Klappt das auch nicht, meldet er „… kommt nicht zum Erdblock (Hindernis im Weg?)“, statt stumm stehen zu bleiben. | v12 (04.12., Plan B2): Standplatz hinter einem Objekt mit Kollision (Trainingsgeraet) zwischen Zwerg und Platz wird abgewertet. | v13 (05.12., W2196): Eine Tuer auf „Verschlossen“ zwischen Zwerg und Standplatz (gleiche Ganghoehe) wertet den Platz stark ab (+100), damit der Zwerg den Block von seiner Seite aus fuellt. v14 (05.12.): Zweiter Versuch nach dem Laden eines Spielstands wieder möglich (Array-Schutz). v15 (06.12., Analyse decomp/out/c_erdblock/ANALYSE_C.md): Gänge liegen um eine halbe Zelle versetzt, weil an Gitterecken gegraben wird. Der Block wird jetzt in Ecken bemessen: genau so groß wie Ganghöhe bzw. Schachtbreite (1 Block), bündig mit Boden/Wänden, auf jede Stelle setzbar (Einrasten v8 entfernt), Höhlen abgelehnt; Vorschau = gefüllte Ecken.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/init/eventgen.tcl",
+   "alt": "\tif {$subtype==\"none\"} {\r\n\t\treturn [evtgen_walk $pospar]\r\n\t}",
+   "neu": "\tif {$subtype==\"none\"} {\r\n\t\tif {$alternate} { set dre_st 0; catch { foreach dre_i [inv_list $objpar] { if {[get_objclass $dre_i] == \"Stein\"} { set dre_st 1; break } } }; if {$dre_st} { catch { if {[info commands dre_x_erde_vorschau] == \"\"} { call scripts/misc/dre_x_erde.tcl }; dre_x_erde_vorschau $pospar }; evtgen_attrib -evtid evt_task_walk -pos1 $pospar -cursor \"own\" -desc \"[get_objname $objpar]: Erde aufschütten\" -text1 \"dre_erde\"; return \"walk\" } } ;# DRE erdblock v2: ALT-Klick in den Gang mit Stein im Gepaeck\r\n\t\treturn [evtgen_walk $pospar]\r\n\t}",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "\t\tset evtpos [event_get this -pos1]\r\n\r\n\t\tgnome_failed_work this\r\n\t\ttasklist_clear this\r\n\t\tkill_all_ghosts\r\n\t\tstop_prod\r\n",
+   "neu": "\t\tset evtpos [event_get this -pos1]\r\n\r\n\t\tgnome_failed_work this\r\n\t\ttasklist_clear this\r\n\t\tkill_all_ghosts\r\n\t\tstop_prod\r\n\t\tif {![catch {event_get this -text1} dre_t1] && $dre_t1 == \"dre_erde\"} { notify_userevent; catch {call scripts/misc/dre_x_erde.tcl}; if {[catch {dre_x_erde_klick [get_ref this] $evtpos} dre_e]} { set dre_e \"Fehler $dre_e\" }; catch {dre_log \"DRE erdblock: [get_objname this] ([get_ref this]) Klick $evtpos -> $dre_e\"}; return } ;# DRE erdblock v2\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "# Weltwechsel (v4): Objekte, die der Mitspieler steuert, kann der Host nicht loeschen (\"illegal del\") -> der Host bittet den Mitspieler.\n",
+   "neu": "# DRE erdblock v2 (27.11.): Gelaende-Befehl der Gegenseite - nur dre_x_erde_lokal aus dre_x_erde.tcl, nur Ganzzahlen (Rechteck + Zwerg)\nproc dre_koop_x {datei p args} {\n\tif {$datei != \"dre_x_erde.tcl\" || $p != \"dre_x_erde_lokal\"} { return }\n\tset l $args; if {[llength $l] == 1} { set l [lindex $l 0] }\n\tif {[llength $l] < 4 || [llength $l] > 5} { return }\n\tforeach w $l { if {![string is integer -strict $w]} { return } }\n\tif {[info commands dre_x_erde_lokal] == \"\"} { catch { call scripts/misc/dre_x_erde.tcl } }\n\tif {[catch {eval dre_x_erde_lokal $l} r]} { set r \"Fehler $r\" }\n\tcatch { dre_log \"DRE erdblock: Gelaende der Gegenseite $l - $r\" }\n}\n# Weltwechsel (v4): Objekte, die der Mitspieler steuert, kann der Host nicht loeschen (\"illegal del\") -> der Host bittet den Mitspieler.\n",
+   "anzahl": 1
+  }
+ ],
+ "dateien": [
+  {
+   "datei": "data/Scripts/misc/dre_x_erde.tcl",
+   "quelle": "dre_x_erde.tcl"
+  }
+ ],
+ "kopien": []
+}

@@ -1,0 +1,24 @@
+{
+ "name": "drache_blick",
+ "version": "1",
+ "kategorie": "BugFix",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "alle (Drachen rechnet der Host)",
+ "beschreibung": "Drachen (Drachenmama, Drachenpapa) drehen sich zum Gegner: Im Original drehte sich ein Drache bei einem Angriff immer in dieselbe Richtung – kam der Angreifer von der anderen Seite (Drachenmama in der Lavawelt), schaute er danach weg, spie kein Feuer mehr und schlug nur noch aus nächster Nähe zu. Jetzt dreht er sich zum Angreifer und auch im Kampf zu einem Gegner hinter sich. Mod aus = wie im Original.",
+ "dateien": [],
+ "kopien": [],
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/characters/drache.tcl",
+   "alt": "\t\tset ry [get_roty this]\r\n\t\tif { $ry > 4.6 && $ry < 4.8 } {",
+   "neu": "\t\tset ry [get_roty this]\r\n\t\t;# DRE drache_blick v1 (Diggles-RE, eigener Code, Nutzer 29.11. T2-20): Das Original dreht den Drachen bei einem Angriff immer von 4.71 auf 1.57,\r\n\t\t;# egal von welcher Seite der Angreifer kommt. In der Lavawelt kommen die Zwerge von rechts (Ausgang) -> die Mama drehte sich WEG und konnte\r\n\t\t;# kein Feuer mehr speien (fight_dispatch: bBlow nur in Blickrichtung), nur noch Nahkampf unter 7.6. Jetzt: zum Angreifer drehen.\r\n\t\tset dre_soll \"\"\r\n\t\tcatch { if {[obj_valid $evtitem]} { set dre_soll [expr {([lindex [get_pos $evtitem] 0] > [get_posx this]) ? 4.71 : 1.57}] } }\r\n\t\tif {$dre_soll != \"\" && abs(sin($ry) - sin($dre_soll)) > 1.0} {\r\n\t\t\taction this wait 0 {} {}\r\n\t\t\tstate_disable this\r\n\t\t\tset_attackinprogress this 1\r\n\t\t\tset is_turning 1\r\n\t\t\taction this anim drache.sitzen_umdrehen \"state_enable this;set_roty this $dre_soll;set_attackinprogress this 0;set is_turning 0\" {set is_turning 0}\r\n\t\t\tstate_trigger this fight_dispatch\r\n\t\t\treturn\r\n\t\t}\r\n\t\tif { $dre_soll == \"\" && $ry > 4.6 && $ry < 4.8 } {",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/characters/drache.tcl",
+   "alt": "\t\t\tlog \"dist = $dist, bBlow = $bBlow\"\r\n\t\t\tif { $dist < 7.6 } {",
+   "neu": "\t\t\tlog \"dist = $dist, bBlow = $bBlow\"\r\n\t\t\t;# DRE drache_blick v1: Gegner hinter mir und ausser Nahkampfweite -> zu ihm umdrehen (Original: kein Feuer, er konnte einfach zurueckgehen)\r\n\t\t\tif {!$bBlow && $dist >= 7.6 && $is_turning == 0} {\r\n\t\t\t\tset dre_soll [expr {([lindex $epos 0] > [lindex $ownpos 0]) ? 4.71 : 1.57}]\r\n\t\t\t\tcatch { dre_log \"DRE drache_blick: [get_objname this] dreht sich zu [get_objname $item] ($item, Abstand [format %.1f $dist]) -> $dre_soll\" }\r\n\t\t\t\tstate_disable this\r\n\t\t\t\tset_attackinprogress this 1\r\n\t\t\t\tset is_turning 1\r\n\t\t\t\taction this anim drache.sitzen_umdrehen \"state_enable this;set_roty this $dre_soll;set_attackinprogress this 0;set is_turning 0\" {set is_turning 0; state_enable this}\r\n\t\t\t\treturn\r\n\t\t\t}\r\n\t\t\tif { $dist < 7.6 } {",
+   "anzahl": 1
+  }
+ ]
+}

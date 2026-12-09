@@ -1,0 +1,25 @@
+{
+ "name": "fund_stufe",
+ "version": "2",
+ "kategorie": "Spielregel",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "ungetestet",
+ "beschreibung": "Funde beim Graben (4 % je gegrabener Zelle, DroppingResources): Die Sorte richtet sich nach einer Stufe 0-3. Neu je Volk im Modmanager (Kampagne/Parteien) „Funde beim Graben“: Zivilisationsstufe (Standard) = Stufe aus get_civ_state wie im Original, ohne die Laune-Halbierung von DreLaune (Nutzer 24.11.: die war nur für die Laune gedacht); Welt = Original-Kampagne (Stufe nach Story-Fortschritt: Urwald 0, nach Übergang Urwald→Metall 1, nach Titanic-Pumpe 2, nach Übergang Metall→Kristall 3), nur in der Kampagne, mit einstellbarem Kristallerz-Anteil in Stufe 3 („Kristallerz bei Welt“, Standard 20 %, die anderen Sorten anteilig). Schlüssel funde/fund_kristall auch in dre_partei_zwergwert (Kampagne) und in den Koop-Schlüsseln (Gast bekommt die Werte des Hosts). v2: Kampagne auch beim Gast erkannt (is_storymgr; im_in_campaign ist dort 0, W1427).",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_dignwalk.tcl",
+   "alt": "\t\t\t\t\tglobal civ_state\r\n\t\t\t\t\tset zone [hmax 0 [hmin [expr {int($civ_state*10.0)}] 3]]\r\n\t\t\t\t\tset mix [lindex {{0.0 1.1} {0.0 0.7 0.9 1.1} {0.0 0.5 0.66 0.94 1.1} {0.0 0.3 0.45 0.7 0.8 1.1}} $zone]\r\n",
+   "neu": "\t\t\t\t\t;# DRE fund_stufe v1 (Nutzer 24.11.): Modmanager (Kampagne/Parteien) \"Funde beim Graben\" = funde: zivilisation (Standard) = Stufe aus der\r\n\t\t\t\t\t;# Zivilisationsstufe des Volks wie im Original (get_civ_state) - OHNE die Laune-Halbierung von DreLaune, die gilt nur fuer die Laune;\r\n\t\t\t\t\t;# welt = Original-Kampagne (Stufe nach Story-Fortschritt), nur in der Kampagne; dann Kristallerz-Anteil in Stufe 3 = fund_kristall %.\r\n\t\t\t\t\tset dre_fm zivilisation; catch { set dre_fm [dre_partei_zwergwert funde zivilisation] }\r\n\t\t\t\t\tset dre_welt 0; catch { if {$dre_fm == \"welt\" && ([im_in_campaign] || (![catch {is_storymgr} dre_sm] && $dre_sm))} { set dre_welt 1 } } ;# v2: beim Gast liefert im_in_campaign 0 (W1427)\r\n\t\t\t\t\tset dre_mix3 {0.0 0.3 0.45 0.7 0.8 1.1}\r\n\t\t\t\t\tif {$dre_welt} {\r\n\t\t\t\t\t\tset zone 0\r\n\t\t\t\t\t\tset UMK 0; set UTP 0; set UUM 0\r\n\t\t\t\t\t\tcatch {set UMK [sm_get_event Uebergang_Met_Kris]}\r\n\t\t\t\t\t\tif {$UMK} { set zone 3 } else {\r\n\t\t\t\t\t\t\tcatch {set UTP [sm_get_event Titanic_Pumpe_aktiviert]}\r\n\t\t\t\t\t\t\tif {$UTP} { set zone 2 } else {\r\n\t\t\t\t\t\t\t\tcatch {set UUM [sm_get_event Uebergang_Urw_Met]}\r\n\t\t\t\t\t\t\t\tif {$UUM} { set zone 1 }\r\n\t\t\t\t\t\t\t}\r\n\t\t\t\t\t\t}\r\n\t\t\t\t\t\tset dre_k 20.0; catch { set dre_k [dre_partei_zwergwert fund_kristall 20] }\r\n\t\t\t\t\t\tif {![string is double -strict $dre_k] || $dre_k < 0} { set dre_k 20.0 }\r\n\t\t\t\t\t\tif {$dre_k > 100} { set dre_k 100.0 }\r\n\t\t\t\t\t\tset dre_f [expr {(100.0 - $dre_k) / 80.0}]\r\n\t\t\t\t\t\tset dre_mix3 [list 0.0 [expr {0.3*$dre_f}] [expr {0.45*$dre_f}] [expr {0.7*$dre_f}] [expr {0.8*$dre_f}] 1.1]\r\n\t\t\t\t\t} else {\r\n\t\t\t\t\t\tglobal civ_state\r\n\t\t\t\t\t\tset dre_cs 0.0; catch { set dre_cs $civ_state }\r\n\t\t\t\t\t\tcatch { set dre_cs [get_civ_state [get_owner this]] }\r\n\t\t\t\t\t\tset zone [hmax 0 [hmin [expr {int($dre_cs*10.0)}] 3]]\r\n\t\t\t\t\t}\r\n\t\t\t\t\tset mix [lindex [list {0.0 1.1} {0.0 0.7 0.9 1.1} {0.0 0.5 0.66 0.94 1.1} $dre_mix3] $zone]\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "mindest_nahrung gehirn_max ki_training baby_klau} $schluessel] < 0} { return $standard }\r\n",
+   "neu": "mindest_nahrung gehirn_max ki_training baby_klau funde fund_kristall} $schluessel] < 0} { return $standard } ;# DRE fund_stufe v1: funde, fund_kristall\r\n"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "set ::dre_kp_schluessel {lebensdauer geburten hoechstzahl mindest_laune mindest_wach mindest_nahrung gehirn_max ki_training baby_klau} ;# v16zm: baby_klau (Geklaute Babys, mp_parteien v44)\n",
+   "neu": "set ::dre_kp_schluessel {lebensdauer geburten hoechstzahl mindest_laune mindest_wach mindest_nahrung gehirn_max ki_training baby_klau funde fund_kristall} ;# v16zm: baby_klau (Geklaute Babys, mp_parteien v44); fund_stufe v1: funde, fund_kristall\n"
+  }
+ ]
+}

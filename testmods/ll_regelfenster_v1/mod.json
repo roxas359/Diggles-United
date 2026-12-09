@@ -1,0 +1,32 @@
+{
+ "name": "ll_regelfenster",
+ "version": "1",
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "braucht": [
+  "mp_huelle"
+ ],
+ "beschreibung": "Lade-Lobby: Beim Gast erscheint nach dem Laden kein falsches Spielregeln-Fenster (Deathmatch/CW/CTF) mehr. Die leere Karte, die vor dem Laden kurz läuft, zeigte das Regelfenster der zuletzt eingestellten Spielart an alle.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "\n\t\t\tcall_method this ExecuteAll \"loadtextwin Start_DM\"",
+   "neu": "\n\t\t\tif {[catch {dre_ladelobby} dre_ll] || !$dre_ll} { call_method this ExecuteAll \"loadtextwin Start_DM\" } ;# DRE ll_regelfenster v1 (N4): nicht auf der leeren Karte einer Lade-Lobby",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "\n\t\t\tcall_method this ExecuteAll \"loadtextwin Start_CW\"",
+   "neu": "\n\t\t\tif {[catch {dre_ladelobby} dre_ll] || !$dre_ll} { call_method this ExecuteAll \"loadtextwin Start_CW\" } ;# DRE ll_regelfenster v1 (N4): nicht auf der leeren Karte einer Lade-Lobby",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "\n\t\t\tcall_method this ExecuteAll \"loadtextwin Start_CF\"",
+   "neu": "\n\t\t\tif {[catch {dre_ladelobby} dre_ll] || !$dre_ll} { call_method this ExecuteAll \"loadtextwin Start_CF\" } ;# DRE ll_regelfenster v1 (N4): nicht auf der leeren Karte einer Lade-Lobby",
+   "anzahl": 1
+  }
+ ],
+ "dateien": []
+}

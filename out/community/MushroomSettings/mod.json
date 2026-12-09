@@ -1,0 +1,126 @@
+{
+ "name": "MushroomSettings",
+ "version": "1.0",
+ "beschreibung": "Einstellen einiger Pilz-Variablen wie z. B. die Wachstumszeit oder die Ausbeute.",
+ "herkunft": "Community-Mod MushroomSettings von cech12, SosTheKing (DigglesMods, GPL-3), umgewandelt mit dre_import.py",
+ "lizenz": "GPL-3.0",
+ "einstellungen": {
+  "GROWING_TIME": 170,
+  "SPAWN_TIME": 200,
+  "HAT_PHASE_1": 1,
+  "WOOD_PHASE_1": 0,
+  "HAT_PHASE_2": 1,
+  "WOOD_PHASE_2": 1,
+  "HAT_PHASE_3": 2,
+  "WOOD_PHASE_3": 1
+ },
+ "einstellungen_def": [
+  {
+   "id": "GROWING_TIME",
+   "typ": "int",
+   "standard": 170,
+   "min": 1,
+   "max": 999,
+   "name": "Wachstumszeit",
+   "text": "Zeit (Sekunden), die ein Pilz benötigt, um die nächste Wachstumsphase zu erreichen",
+   "optionen": []
+  },
+  {
+   "id": "SPAWN_TIME",
+   "typ": "int",
+   "standard": 200,
+   "min": 1,
+   "max": 999,
+   "name": "Entstehungszeit",
+   "text": "Zeit (Sekunden), die ein Pilz benötigt, um zu entstehen",
+   "optionen": []
+  },
+  {
+   "id": "HAT_PHASE_1",
+   "typ": "int",
+   "standard": 1,
+   "min": 0,
+   "max": 20,
+   "name": "Hüte Phase 1",
+   "text": "Hut-Ausbeute beim Fällen in Phase 1",
+   "optionen": []
+  },
+  {
+   "id": "WOOD_PHASE_1",
+   "typ": "int",
+   "standard": 0,
+   "min": 0,
+   "max": 20,
+   "name": "Holz Phase 1",
+   "text": "Holz-Ausbeute beim Fällen in Phase 1",
+   "optionen": []
+  },
+  {
+   "id": "HAT_PHASE_2",
+   "typ": "int",
+   "standard": 1,
+   "min": 0,
+   "max": 20,
+   "name": "Hüte Phase 2",
+   "text": "Hut-Ausbeute beim Fällen in Phase 2",
+   "optionen": []
+  },
+  {
+   "id": "WOOD_PHASE_2",
+   "typ": "int",
+   "standard": 1,
+   "min": 0,
+   "max": 20,
+   "name": "Holz Phase 2",
+   "text": "Holz-Ausbeute beim Fällen in Phase 2",
+   "optionen": []
+  },
+  {
+   "id": "HAT_PHASE_3",
+   "typ": "int",
+   "standard": 2,
+   "min": 0,
+   "max": 20,
+   "name": "Hüte Phase 3",
+   "text": "Hut-Ausbeute beim Fällen in Phase 3",
+   "optionen": []
+  },
+  {
+   "id": "WOOD_PHASE_3",
+   "typ": "int",
+   "standard": 1,
+   "min": 0,
+   "max": 20,
+   "name": "Holz Phase 3",
+   "text": "Holz-Ausbeute beim Fällen in Phase 3",
+   "optionen": []
+  }
+ ],
+ "kategorie": "Community",
+ "mp": "getestet",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/items/pilz.tcl",
+   "alt": "set phase_timer 170",
+   "neu": "set phase_timer 170",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/items/change_pilz.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/classes/items/pilz.tcl",
+   "alt": "set plzstarttimer 200",
+   "neu": "set plzstarttimer 200",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/items/change_pilz.tcl:8"
+  },
+  {
+   "datei": "data/Scripts/classes/items/pilz.tcl",
+   "alt": "\t\t\t\tif { $agephase == 1 } { set hatcnt 1; set woodcnt 0 }\r\n\t\t\t\tif { $agephase == 2 } { set hatcnt 1; set woodcnt 1 }\r\n\t\t\t\tif { $agephase == 3 } { set hatcnt 2; set woodcnt 1 }",
+   "neu": "\t\t\t\tif { $agephase == 1 } { set hatcnt 1; set woodcnt 0 }\r\n\t\t\t\tif { $agephase == 2 } { set hatcnt 1; set woodcnt 1 }\r\n\t\t\t\tif { $agephase == 3 } { set hatcnt 2; set woodcnt 1 }",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/items/change_pilz.tcl:15"
+  }
+ ],
+ "dateien": [],
+ "uebersprungen": []
+}

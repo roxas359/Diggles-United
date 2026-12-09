@@ -1,0 +1,48 @@
+{
+ "name": "elfe_beam",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "alle",
+ "beschreibung": "Kampagne: Die Umzugs-Mahnungen der Elfe (Schwefel-, Kristall-, Urwaldwelt) begannen nach dem Laden mit bis zu 3 min Standbild, weil die Elfe von der Kartenecke zur Kamera flog. Jetzt wird sie zuerst neben die aktuelle Kamera gesetzt und fliegt nur noch das letzte Stueck (ElfBeamPos war vorbereitet, aber nicht benutzt; es liegt beim Ausloeser, nicht bei der Kamera).",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/sequences/Schwefel/swf_8102.tcl",
+   "alt": "\r\nsq_wait elf\r\n",
+   "neu": "\r\n#DRE elfe_beam v1 (N3): Elfe erst neben die aktuelle Kamera setzen - sonst fliegt sie nach dem Laden von der Kartenecke bzw. vom Ausloeser zur Kamera (bis 3 min Standbild)\r\ncatch {dre_elf set_pos [list [expr {[lindex [get_view] 0] - 4}] [expr {[lindex [get_view] 1] - 2}] 16]}\r\nsq_wait elf\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/sequences/Schwefel/swf_8103.tcl",
+   "alt": "\r\nsq_wait elf\r\n",
+   "neu": "\r\n#DRE elfe_beam v1 (N3): Elfe erst neben die aktuelle Kamera setzen - sonst fliegt sie nach dem Laden von der Kartenecke bzw. vom Ausloeser zur Kamera (bis 3 min Standbild)\r\ncatch {dre_elf set_pos [list [expr {[lindex [get_view] 0] - 4}] [expr {[lindex [get_view] 1] - 2}] 16]}\r\nsq_wait elf\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/sequences/Kristall/kri_8104.tcl",
+   "alt": "\r\nsq_wait elf\r\n",
+   "neu": "\r\n#DRE elfe_beam v1 (N3): Elfe erst neben die aktuelle Kamera setzen - sonst fliegt sie nach dem Laden von der Kartenecke bzw. vom Ausloeser zur Kamera (bis 3 min Standbild)\r\ncatch {dre_elf set_pos [list [expr {[lindex [get_view] 0] - 4}] [expr {[lindex [get_view] 1] - 2}] 16]}\r\nsq_wait elf\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/sequences/Kristall/kri_8105.tcl",
+   "alt": "\r\nsq_wait elf\r\n",
+   "neu": "\r\n#DRE elfe_beam v1 (N3): Elfe erst neben die aktuelle Kamera setzen - sonst fliegt sie nach dem Laden von der Kartenecke bzw. vom Ausloeser zur Kamera (bis 3 min Standbild)\r\ncatch {dre_elf set_pos [list [expr {[lindex [get_view] 0] - 4}] [expr {[lindex [get_view] 1] - 2}] 16]}\r\nsq_wait elf\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/sequences/Urwald/urw_8100.tcl",
+   "alt": "\r\nsq_wait elf\r\n",
+   "neu": "\r\n#DRE elfe_beam v1 (N3): Elfe erst neben die aktuelle Kamera setzen - sonst fliegt sie nach dem Laden von der Kartenecke bzw. vom Ausloeser zur Kamera (bis 3 min Standbild)\r\ncatch {dre_elf set_pos [list [expr {[lindex [get_view] 0] - 4}] [expr {[lindex [get_view] 1] - 2}] 16]}\r\nsq_wait elf\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/sequences/Urwald/urw_8101.tcl",
+   "alt": "\r\nsq_wait elf\r\n",
+   "neu": "\r\n#DRE elfe_beam v1 (N3): Elfe erst neben die aktuelle Kamera setzen - sonst fliegt sie nach dem Laden von der Kartenecke bzw. vom Ausloeser zur Kamera (bis 3 min Standbild)\r\ncatch {dre_elf set_pos [list [expr {[lindex [get_view] 0] - 4}] [expr {[lindex [get_view] 1] - 2}] 16]}\r\nsq_wait elf\r\n",
+   "anzahl": 1
+  }
+ ],
+ "dateien": [],
+ "kopien": []
+}

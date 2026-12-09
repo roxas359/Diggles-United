@@ -1,0 +1,261 @@
+{
+ "name": "DreDrachenbaby",
+ "version": "0.21",
+ "beschreibung": "Extra: Das Drachenbaby (Ei vom Drachenpapa, Bruthöhle Schwefelwelt, Abgabe bei der Drachenmama in der Lavawelt) läuft und klettert schneller (Bewegung seiner vorhandenen Animationen verlängert), folgt den Zwergen zügiger und beißt wilde Monster, die seine Zwerge angreifen (vorhandener Biss). Keine neuen Animationen, keine neuen Ereignisse. 0.21: zufälliger Name (aus den männlichen Zwergennamen), Eintrag mit Namen in der Zwergliste (Klick holt die Kamera), Schalter „Folgt den Zwergen“ (aus: läuft allein überallhin).",
+ "herkunft": "Diggles-RE (eigener Mod, Einstellungen wählbar)",
+ "lizenz": "",
+ "einstellungen": {
+  "FOLGEN": false,
+  "LAUF_TEMPO": 20,
+  "KLETTER_TEMPO": 8,
+  "FOLGE_TAKT": 1,
+  "FOLGE_ABSTAND": 5,
+  "AUFHOLEN": 0,
+  "ANGRIFF": true,
+  "NUR_VERTEIDIGEN": true,
+  "ANGRIFF_REICHWEITE": 6,
+  "ANGRIFF_MIN_LP": 60,
+  "BISS_STAERKE": 300,
+  "FLUCHT_LP": 30
+ },
+ "einstellungen_def": [
+  {
+   "id": "FOLGEN",
+   "typ": "bool",
+   "standard": false,
+   "min": null,
+   "max": null,
+   "name": "Folgt den Zwergen",
+   "text": "An (Original): Das Drachenbaby läuft im Leerlauf zum nächsten eigenen Zwerg und läuft nur dorthin, wo ein eigener Zwerg in der Nähe ist. Aus: Es bleibt, wo man es hinschickt, und kann allein erkunden.",
+   "optionen": []
+  },
+  {
+   "id": "LAUF_TEMPO",
+   "typ": "int",
+   "standard": 28,
+   "min": 6,
+   "max": 50,
+   "name": "Lauftempo am Boden in Zehntel Feldern/s (28 = 2,8 ≈ Zwerg auf Reithamster; Original ≈ 6–8)",
+   "text": "Verlängert die Bewegung der vorhandenen Lauf- und Hüpf-Animation (Datei 3db/drache01.3db). Die Beine laufen nicht schneller – bei hohen Werten gleitet das Baby sichtbar.",
+   "optionen": []
+  },
+  {
+   "id": "KLETTER_TEMPO",
+   "typ": "int",
+   "standard": 8,
+   "min": 1,
+   "max": 30,
+   "name": "Tempo an Wänden und Leitern in Zehntel Feldern/s (8 ≈ Zwerg klettert schnell; Original hoch 2,6 / seitlich 0,5)",
+   "text": "Schwebe-Animationen; nie langsamer als das Original.",
+   "optionen": []
+  },
+  {
+   "id": "FOLGE_TAKT",
+   "typ": "int",
+   "standard": 1,
+   "min": 1,
+   "max": 6,
+   "name": "Folgen: prüft alle N Leerlauf-Takte, ob ein eigener Zwerg in der Nähe ist (Original 6)",
+   "text": "",
+   "optionen": []
+  },
+  {
+   "id": "FOLGE_ABSTAND",
+   "typ": "int",
+   "standard": 5,
+   "min": 2,
+   "max": 12,
+   "name": "Folgen: läuft los, wenn kein eigener Zwerg näher als so viele Felder ist (Original 5)",
+   "text": "",
+   "optionen": []
+  },
+  {
+   "id": "AUFHOLEN",
+   "typ": "int",
+   "standard": 0,
+   "min": 0,
+   "max": 80,
+   "name": "Notlösung Aufholen: weiter als so viele Felder weg → neben den Zwerg setzen (0 = aus)",
+   "text": "Nur falls das Baby trotz Tempo hängen bleibt.",
+   "optionen": []
+  },
+  {
+   "id": "ANGRIFF",
+   "typ": "bool",
+   "standard": true,
+   "min": null,
+   "max": null,
+   "name": "Kleiner Angriff: beißt wilde Monster in der Nähe (vorhandene Biss-Animation)",
+   "text": "Aus = wie Original (Angriff nur auf Befehl bzw. zur Abwehr).",
+   "optionen": []
+  },
+  {
+   "id": "NUR_VERTEIDIGEN",
+   "typ": "bool",
+   "standard": true,
+   "min": null,
+   "max": null,
+   "name": "Nur verteidigen: greift nur Monster an, die gerade einen eigenen Zwerg oder das Baby angreifen",
+   "text": "",
+   "optionen": []
+  },
+  {
+   "id": "ANGRIFF_REICHWEITE",
+   "typ": "int",
+   "standard": 6,
+   "min": 2,
+   "max": 15,
+   "name": "Angriff: Suchradius in Feldern",
+   "text": "",
+   "optionen": []
+  },
+  {
+   "id": "ANGRIFF_MIN_LP",
+   "typ": "int",
+   "standard": 60,
+   "min": 0,
+   "max": 100,
+   "name": "Angriff nur mit mindestens so viel Gesundheit in %",
+   "text": "Schützt die Geschichte: stirbt das Baby, muss man gegen die Drachenmama kämpfen.",
+   "optionen": []
+  },
+  {
+   "id": "BISS_STAERKE",
+   "typ": "int",
+   "standard": 100,
+   "min": 25,
+   "max": 400,
+   "name": "Biss-Stärke in % (Original 100 = 1,0; Lavabrut 300–450)",
+   "text": "",
+   "optionen": []
+  },
+  {
+   "id": "FLUCHT_LP",
+   "typ": "int",
+   "standard": 30,
+   "min": 0,
+   "max": 80,
+   "name": "Flucht aus dem Kampf unter so viel Gesundheit in % (Original 0 = nie)",
+   "text": "Läuft zur eigenen Feuerstelle/zum Krankenhaus; heilt danach langsam (1 % je 10 s).",
+   "optionen": []
+  }
+ ],
+ "kategorie": "Extras",
+ "mp": "ungetestet",
+ "aenderungen": [
+  {
+   "datei": "data/3db/drache01.3db",
+   "alt": "drache01_stehen_laufen_loop.sex\u0000\u0000\u0000\u0000A¯UÁ\u0000\u0000\u0000\u0000",
+   "neu": "drache01_stehen_laufen_loop.sex\u0000\u0000\u0000\u0000«ª&Â\u0000\u0000\u0000\u0000",
+   "anzahl": 1,
+   "herkunft": "dre_vektor:drache01_stehen_laufen_loop |v| 13.355 -> 41.667 (x3.12)"
+  },
+  {
+   "datei": "data/3db/drache01.3db",
+   "alt": "drache01_stehen_hoppsen_loop.sex\u0000\u0000\u0000\u0000^^Á\u0000\u0000\u0000\u0000",
+   "neu": "drache01_stehen_hoppsen_loop.sex\u0000\u0000\u0000\u0000«ª&Â\u0000\u0000\u0000\u0000",
+   "anzahl": 1,
+   "herkunft": "dre_vektor:drache01_stehen_hoppsen_loop |v| 16.421 -> 41.667 (x2.54)"
+  },
+  {
+   "datei": "data/3db/drache01.3db",
+   "alt": "drache01_stehen_schweben_loop.sex\u0000\u0000\u0000\u0000áZ¿\u0000\u0000\u0000\u0000",
+   "neu": "drache01_stehen_schweben_loop.sex\u0000\u0000\u0000\u0000UUÁ\u0000\u0000\u0000\u0000",
+   "anzahl": 1,
+   "herkunft": "dre_vektor:drache01_stehen_schweben_loop |v| 1.136 -> 16.667 (x14.68)"
+  },
+  {
+   "datei": "data/3db/drache01.3db",
+   "alt": "drache01_stehen_schweben_oben_loop.sex\u0000\u0000\u0000\u0000õv®À\u0000\u0000\u0000\u0000",
+   "neu": "drache01_stehen_schweben_oben_loop.sex\u0000\u0000\u0000\u0000UUÁ\u0000\u0000\u0000\u0000",
+   "anzahl": 1,
+   "herkunft": "dre_vektor:drache01_stehen_schweben_oben_loop |v| 5.452 -> 16.667 (x3.06)"
+  },
+  {
+   "datei": "data/3db/drache01.3db",
+   "alt": "drache01_stehen_schweben_unten_loop.sex\u0000\u0000\u0000\u0000ß]Á\u0000\u0000\u0000\u0000",
+   "neu": "drache01_stehen_schweben_unten_loop.sex\u0000\u0000\u0000\u0000UUÁ\u0000\u0000\u0000\u0000",
+   "anzahl": 1,
+   "herkunft": "dre_vektor:drache01_stehen_schweben_unten_loop |v| 13.847 -> 16.667 (x1.20)"
+  },
+  {
+   "datei": "data/3db/drache01.3db",
+   "alt": "drache01_stehen_laufen_start.sex\u0000\u0000\u0000\u0000\u0015hÚÀ\u0000\u0000\u0000\u0000",
+   "neu": "drache01_stehen_laufen_start.sex\u0000\u0000\u0000\u0000YªÁ\u0000\u0000\u0000\u0000",
+   "anzahl": 1,
+   "herkunft": "dre_vektor:drache01_stehen_laufen_start |v| 6.825 -> 21.294 (x3.12)"
+  },
+  {
+   "datei": "data/3db/drache01.3db",
+   "alt": "drache01_stehen_laufen_end.sex\u0000\u0000\u0000\u0000\u0015hÚÀ\u0000\u0000\u0000\u0000",
+   "neu": "drache01_stehen_laufen_end.sex\u0000\u0000\u0000\u0000YªÁ\u0000\u0000\u0000\u0000",
+   "anzahl": 1,
+   "herkunft": "dre_vektor:drache01_stehen_laufen_end |v| 6.825 -> 21.294 (x3.12)"
+  },
+  {
+   "datei": "data/3db/drache01.3db",
+   "alt": "drache01_stehen_hoppsen_start.sex\u0000\u0000\u0000\u0000Í\u001a\u0012Á\u0000\u0000\u0000\u0000",
+   "neu": "drache01_stehen_hoppsen_start.sex\u0000\u0000\u0000\u0000¼\\¹Á\u0000\u0000\u0000\u0000",
+   "anzahl": 1,
+   "herkunft": "dre_vektor:drache01_stehen_hoppsen_start |v| 9.132 -> 23.170 (x2.54)"
+  },
+  {
+   "datei": "data/3db/drache01.3db",
+   "alt": "drache01_stehen_hoppsen_end.sex\u0000\u0000\u0000\u0000Î\u001a\u0012Á\u0000\u0000\u0000\u0000",
+   "neu": "drache01_stehen_hoppsen_end.sex\u0000\u0000\u0000\u0000½\\¹Á\u0000\u0000\u0000\u0000",
+   "anzahl": 1,
+   "herkunft": "dre_vektor:drache01_stehen_hoppsen_end |v| 9.132 -> 23.170 (x2.54)"
+  },
+  {
+   "datei": "data/Scripts/init/fight.tcl",
+   "alt": "fight_action\tDBBeat1\t$DrB \tkungfu \tbeat \tusd\t\tflrb \t0\t\tstehen_beissen\t\t\t\t1.0",
+   "neu": "fight_action\tDBBeat1\t$DrB \tkungfu \tbeat \tusd\t\tflrb \t0\t\tstehen_beissen\t\t\t\t[expr {300 / 100.0}]\t;# DreDrachenbaby: Biss-Staerke einstellbar (Original 1.0)",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/init/change_fight.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/init/fight.tcl",
+   "alt": "def_hp_ratio Drachenbaby\tall \t2.5 \t0.0\t\t;# Drachenbaby",
+   "neu": "def_hp_ratio Drachenbaby\tall \t2.5 \t[expr {30 / 100.0}]\t\t;# Drachenbaby (DreDrachenbaby: Fluchtschwelle einstellbar, Original 0.0 = nie)",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/init/change_fight.tcl:8"
+  },
+  {
+   "datei": "data/Scripts/classes/characters/drachenb.tcl",
+   "alt": "\t\tproc walk_near_pos {pos range} {",
+   "neu": "\t\t;# DreDrachenbaby (Diggles-RE, Extras): naechster eigener Zwerg (Original get_next_zwerg nimmt den ersten der Liste)\r\n\t\tproc dre_drb_naechster_zwerg {} {\r\n\t\t\tset l [obj_query this \"-class Zwerg -owner own\"]\r\n\t\t\tif {$l == 0} { return -1 }\r\n\t\t\tset p [get_pos this]\r\n\t\t\tset best -1\r\n\t\t\tset bd 1000000.0\r\n\t\t\tforeach z $l {\r\n\t\t\t\tset d [vector_dist $p [get_pos $z]]\r\n\t\t\t\tif {$d < $bd} { set bd $d; set best $z }\r\n\t\t\t}\r\n\t\t\treturn $best\r\n\t\t}\r\n\r\n\t\t;# DreDrachenbaby: Ziel fuer den kleinen Angriff - nur wilde Monster (Besitzer -1), nie Mitspieler (Diplomatie bleibt unberuehrt)\r\n\t\tproc dre_drb_feind {} {\r\n\t\t\tset l [obj_query this \"-class {Troll Wuker Schwefelwuker Spinne Kristallbrut Lavabrut Riesenhamster Fresspflanze Alienpflanze ElfenFluegelA ElfenFluegelB ElfenFluegelC ElfenFluegelD Riesenelfe} -range 6\"]\r\n\t\t\tif {$l == 0} { return 0 }\r\n\t\t\tset p [get_pos this]\r\n\t\t\tset best 0\r\n\t\t\tset bd 1000000.0\r\n\t\t\tforeach f $l {\r\n\t\t\t\tif {[get_owner $f] != -1} { continue }\r\n\t\t\t\tif {[get_attrib $f atr_Hitpoints] < 0.01} { continue }\r\n\t\t\t\t;# nur Monster, die gerade einen eigenen Zwerg oder das Baby angreifen (genericfight: Methode get_attack_item)\r\n\t\t\t\tset ziel 0\r\n\t\t\t\tcatch { if {[state_get $f] == \"fight_dispatch\"} { set ziel [call_method $f get_attack_item] } }\r\n\t\t\t\tif {$ziel == \"\" || $ziel == 0} { continue }\r\n\t\t\t\tif {![obj_valid $ziel]} { continue }\r\n\t\t\t\tif {[get_owner $ziel] != [get_owner this]} { continue }\r\n\t\t\t\tset d [vector_dist $p [get_pos $f]]\r\n\t\t\t\tif {$d < $bd} { set bd $d; set best $f }\r\n\t\t\t}\r\n\t\t\treturn $best\r\n\t\t}\r\n\r\n\t\t;# DreDrachenbaby: genericfight (fight_escape) ruft run_away, das hatte das Baby nicht (Flucht nur mit FLUCHT_LP > 0)\r\n\t\tproc run_away {pos} {\r\n\t\t\tst_walk_pos $pos\r\n\t\t}\r\n\t\tproc walk_near_pos {pos range} {",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/characters/change_drachenb.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/classes/characters/drachenb.tcl",
+   "alt": "        if {$idlecount > 5} {\r\n\t\t\tset idlecount 0\r\n\t\t\tset near_zwerg [obj_query this \"-class Zwerg -range 5 -owner own\"]\r\n\t\t\tif {$near_zwerg==0} {\r\n\t\t\t\tset next_zwerg [get_next_zwerg]\r\n\t\t\t\tif {$next_zwerg != -1} {\r\n\t\t\t\t\t\t//walk_near_pos [get_pos $next_zwerg] 6\r\n\t\t\t\t\t\twalk_near_zwerg [get_pos $next_zwerg] 6\r\n\t\t\t\t\t\treturn\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t}\r\n\t\tincr idlecount",
+   "neu": "\t\t;# DreDrachenbaby 0.21: Name (siehe evt_timer0) auch nach dem Laden setzen - obj_init setzt \"Drachenbaby\", gespeicherte Zeitgeber ersetzen den aus obj_init\r\n\t\tglobal dre_drb_name\r\n\t\tglobal dre_drb_nv; if {![info exists dre_drb_nv]} { set dre_drb_nv 0 }\r\n\t\tif {(![info exists dre_drb_name] || $dre_drb_name == \"\") && $dre_drb_nv < 3} { incr dre_drb_nv; catch { set dre_l {}; set dre_m 0; foreach dre_z [split [load_file data/Scripts/classes/zwerg/names.txt 0] \"\\n\"] { set dre_z [string trim $dre_z]; if {$dre_z == \"\"} { continue }; if {$dre_z == \"MALE\" || $dre_z == \"FEMALE\"} { set dre_m [expr {$dre_z == \"MALE\"}]; continue }; if {$dre_m} { lappend dre_l $dre_z } }; if {[llength $dre_l]} { set dre_drb_name [lindex $dre_l [irandom [llength $dre_l]]] } } }\r\n\t\tif {[info exists dre_drb_name] && $dre_drb_name != \"\" && [get_objname this] != $dre_drb_name} { catch { set_objname this $dre_drb_name } }\r\n\t\t;# DreDrachenbaby (Diggles-RE, Extras): kleiner Angriff mit dem vorhandenen Biss (init/fight.tcl DBBeat1 = stehen_beissen) ueber genericfight\r\n\t\tif {[get_owner this] >= 0 && ![get_gnomeposition this] && [get_attrib this atr_Hitpoints] >= 60 / 100.0} {\r\n\t\t\tset dre_f [dre_drb_feind]\r\n\t\t\tif {$dre_f != 0} {\r\n\t\t\t\tset attack_item $dre_f\r\n\t\t\t\tset attack_behaviour \"offensive\"\r\n\t\t\t\tset approach 0\r\n\t\t\t\tfight_startfight\r\n\t\t\t\treturn\r\n\t\t\t}\r\n\t\t}\r\n\t\tincr idlecount",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/characters/change_drachenb.tcl:50"
+  },
+  {
+   "datei": "data/Scripts/classes/characters/drachenb.tcl",
+   "alt": "\t\tif {$own_gnome == 0} {\r\n\t\t\tlog \"Keine eigene Gnome dort gefunden, Drachenbaby wird dorthin nicht laufen\"\r\n\t\t\treturn\r\n\t\t}",
+   "neu": "\t\t;# DreDrachenbaby 0.21 (Nutzerwunsch 29.11.): ohne FOLGEN laeuft das Baby ueberallhin, auch ohne eigenen Zwerg am Ziel (selbst erkunden)",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/characters/change_drachenb.tcl:109"
+  },
+  {
+   "datei": "data/Scripts/classes/characters/drachenb.tcl",
+   "alt": "\thandle_event evt_timer0 {\r\n\t}",
+   "neu": "\thandle_event evt_timer0 {\r\n\t\t;# DreDrachenbaby 0.21 (Nutzerwunsch 29.11.): zufaelliger Name aus der Liste der maennlichen Zwergennamen (data/Scripts/classes/zwerg/names.txt, Abschnitt MALE),\r\n\t\t;# einmal gewuerfelt und am Baby gespeichert (dre_drb_name) - bleibt beim Speichern und Laden. Laeuft 1 s nach dem Start bzw. Laden, nur beim steuernden PC.\r\n\t\tglobal dre_drb_name\r\n\t\tcatch {\r\n\t\t\tif {![info exists dre_drb_name] || $dre_drb_name == \"\"} {\r\n\t\t\t\tset dre_l {}; set dre_m 0\r\n\t\t\t\tforeach dre_z [split [load_file data/Scripts/classes/zwerg/names.txt 0] \"\\n\"] { set dre_z [string trim $dre_z]; if {$dre_z == \"\"} { continue }; if {$dre_z == \"MALE\" || $dre_z == \"FEMALE\"} { set dre_m [expr {$dre_z == \"MALE\"}]; continue }; if {$dre_m} { lappend dre_l $dre_z } }\r\n\t\t\t\tif {[llength $dre_l]} { set dre_drb_name [lindex $dre_l [irandom [llength $dre_l]]] }\r\n\t\t\t}\r\n\t\t\tif {[info exists dre_drb_name] && $dre_drb_name != \"\"} { set_objname this $dre_drb_name }\r\n\t\t}\r\n\t}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/characters/change_drachenb.tcl:124"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/info_gnomes.tcl",
+   "alt": "\tlayout print \"/p\"\r\n}\r\n\r\nlayout print \"/p\"",
+   "neu": "\tlayout print \"/p\"\r\n}\r\n\r\nlayout print \"/p\"\r\nset dre_drb [obj_query 0 -class Drachenbaby -owner $playerid]\r\nif {$dre_drb != 0} { foreach dre_d $dre_drb { layout print \"[lmsg Drachenbaby]: [gnomename $dre_d]/p\" } }",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/text/doc/de/change_info_gnomes.tcl:2"
+  }
+ ],
+ "dateien": [],
+ "uebersprungen": []
+}

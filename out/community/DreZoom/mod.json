@@ -1,0 +1,58 @@
+{
+ "name": "DreZoom",
+ "version": "1",
+ "beschreibung": "Extra 6: Die Kamera kann weiter herauszoomen (Original höchstens 2,5). Braucht die Diggles-RE-Hülle ab nacht78c. Mehr Sichtbereich kostet etwas Bildrate; bei sehr großen Basen und 6,0 können einzelne Objekte flackern. Wirkt nur auf die Kamera, nicht aufs Spiel (MP-tauglich).",
+ "herkunft": "Diggles-RE (eigener Mod, Einstellungen wählbar)",
+ "lizenz": "",
+ "einstellungen": {
+  "ZOOMWEITE": 40
+ },
+ "einstellungen_def": [
+  {
+   "id": "ZOOMWEITE",
+   "typ": "select",
+   "standard": 40,
+   "min": null,
+   "max": null,
+   "name": "Größter Zoom-Abstand",
+   "text": "Original 2,5. Sichtbare Fläche: 3,0 ≈ 1,4×, 4,0 ≈ 2,4×, 6,0 ≈ 5,2×.",
+   "optionen": [
+    {
+     "wert": 25,
+     "name": "Original (2,5)"
+    },
+    {
+     "wert": 30,
+     "name": "3,0"
+    },
+    {
+     "wert": 35,
+     "name": "3,5"
+    },
+    {
+     "wert": 40,
+     "name": "4,0 (empfohlen)"
+    },
+    {
+     "wert": 50,
+     "name": "5,0"
+    },
+    {
+     "wert": 60,
+     "name": "6,0 (Maximum)"
+    }
+   ]
+  }
+ ],
+ "kategorie": "Extras",
+ "mp": "ungetestet",
+ "aenderungen": [],
+ "dateien": [
+  {
+   "datei": "data/diggles_re_zoom.txt",
+   "quelle": "dateien/data/diggles_re_zoom.txt",
+   "neu_angelegt": true
+  }
+ ],
+ "uebersprungen": []
+}

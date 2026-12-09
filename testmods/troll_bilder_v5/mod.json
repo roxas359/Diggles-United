@@ -1,0 +1,84 @@
+{
+ "name": "troll_bilder",
+ "version": "5",
+ "kategorie": "Funktion",
+ "herkunft": "Diggles-RE (eigene Bilder: Trollschild 1/2, Streitkolben, Krummsäbel, Hellebarde, Zauberstab aus v1 abgeleitet; Trollschild 3 und Lanzen neu gezeichnet; Bau: decomp/tools/troll_bilder_bauen.sh)",
+ "mp": "alle (nur Anzeige)",
+ "beschreibung": "Inventarbilder für die Troll-Ausrüstung (Streitkolben, Krummsäbel, Lanze 1/2, Hellebarde, Zauberstab, Trollschild 1–3) – im Original fehlen sie (rosa Platzhalter). Alle Troll-Gegenstände sind lila getönt, damit man sie erkennt. v3 (Nutzer 30.11. 20:25): Lila etwas kräftiger, Lanzen neu gezeichnet (blattförmige Spitze, kleiner, Lanze 2 mit Flügeln); Trollschild 3 als Stachelschild (seit v2). v4 (E13, Nutzer 30.11.): Hellebarde mit Lanzenspitze, Beil und Haken; Zauberstab als Wurzelstab, der oben dicker wird und mit Wurzelfingern einen Stein umschließt. v5 (09.12., Veröffentlichung): Streitkolben, Krummsäbel und Trollschild 1/2 neu gezeichnet (vorher aus Original-Bildern abgeleitet) – nur noch eigene Grafik.",
+ "dateien": [
+  {
+   "datei": "data/GUI/icons/Streitkolben.tga",
+   "quelle": "dateien/GUI/icons/Streitkolben.tga"
+  },
+  {
+   "datei": "data/Texture/ClassIcons/Streitkolben.tga",
+   "quelle": "dateien/Texture/ClassIcons/Streitkolben.tga"
+  },
+  {
+   "datei": "data/GUI/icons/Krumsaebel.tga",
+   "quelle": "dateien/GUI/icons/Krumsaebel.tga"
+  },
+  {
+   "datei": "data/Texture/ClassIcons/Krumsaebel.tga",
+   "quelle": "dateien/Texture/ClassIcons/Krumsaebel.tga"
+  },
+  {
+   "datei": "data/GUI/icons/Lanze_1.tga",
+   "quelle": "dateien/GUI/icons/Lanze_1.tga"
+  },
+  {
+   "datei": "data/Texture/ClassIcons/Lanze_1.tga",
+   "quelle": "dateien/Texture/ClassIcons/Lanze_1.tga"
+  },
+  {
+   "datei": "data/GUI/icons/Lanze_2.tga",
+   "quelle": "dateien/GUI/icons/Lanze_2.tga"
+  },
+  {
+   "datei": "data/Texture/ClassIcons/Lanze_2.tga",
+   "quelle": "dateien/Texture/ClassIcons/Lanze_2.tga"
+  },
+  {
+   "datei": "data/GUI/icons/Hellebarde.tga",
+   "quelle": "dateien/GUI/icons/Hellebarde.tga"
+  },
+  {
+   "datei": "data/Texture/ClassIcons/Hellebarde.tga",
+   "quelle": "dateien/Texture/ClassIcons/Hellebarde.tga"
+  },
+  {
+   "datei": "data/GUI/icons/Zauberstab.tga",
+   "quelle": "dateien/GUI/icons/Zauberstab.tga"
+  },
+  {
+   "datei": "data/Texture/ClassIcons/Zauberstab.tga",
+   "quelle": "dateien/Texture/ClassIcons/Zauberstab.tga"
+  },
+  {
+   "datei": "data/GUI/icons/Trollschild_1.tga",
+   "quelle": "dateien/GUI/icons/Trollschild_1.tga"
+  },
+  {
+   "datei": "data/Texture/ClassIcons/Trollschild_1.tga",
+   "quelle": "dateien/Texture/ClassIcons/Trollschild_1.tga"
+  },
+  {
+   "datei": "data/GUI/icons/Trollschild_2.tga",
+   "quelle": "dateien/GUI/icons/Trollschild_2.tga"
+  },
+  {
+   "datei": "data/Texture/ClassIcons/Trollschild_2.tga",
+   "quelle": "dateien/Texture/ClassIcons/Trollschild_2.tga"
+  },
+  {
+   "datei": "data/GUI/icons/Trollschild_3.tga",
+   "quelle": "dateien/GUI/icons/Trollschild_3.tga"
+  },
+  {
+   "datei": "data/Texture/ClassIcons/Trollschild_3.tga",
+   "quelle": "dateien/Texture/ClassIcons/Trollschild_3.tga"
+  }
+ ],
+ "kopien": [],
+ "aenderungen": []
+}

@@ -1,0 +1,138 @@
+{
+ "name": "DreLeiter",
+ "version": "0.3c",
+ "beschreibung": "Kristallleitern können länger werden als das längste Original-Modell (37 Felder), bis 8× (300 Felder). Oben setzen sich ein bis sieben Aufsätze an, geklettert wird in einem Stück. Die Bau-Vorschau zeigt die echte Länge. Braucht die Diggles-RE-Hülle (ab nacht95 für mehr als 2× und die Vorschau, ab nacht98e für mehr als 4×); ohne Hülle bleibt alles wie im Original. Leitern aus Kartenvorlagen (Kampagne) bleiben unverändert. Im Mehrspieler müssen beide denselben Wert haben (gleiches Pack).",
+ "herkunft": "Diggles-RE (eigener Mod, Einstellungen wählbar)",
+ "lizenz": "",
+ "einstellungen": {
+  "LEITER_STUFE": 21
+ },
+ "einstellungen_def": [
+  {
+   "id": "LEITER_STUFE",
+   "typ": "select",
+   "standard": 4,
+   "min": null,
+   "max": null,
+   "name": "Größte Länge der Kristallleiter",
+   "text": "Wird nur erreicht, wenn der Schacht so hoch ist; sonst rastet die Leiter auf die nächstkürzere Länge ein. Ab 2,5× braucht es Hülle nacht95. Ab 4,5× braucht es Hülle nacht98e.",
+   "optionen": [
+    {
+     "wert": 0,
+     "name": "Original (37 Felder)"
+    },
+    {
+     "wert": 1,
+     "name": "42 Felder"
+    },
+    {
+     "wert": 2,
+     "name": "47 Felder"
+    },
+    {
+     "wert": 3,
+     "name": "51 Felder"
+    },
+    {
+     "wert": 4,
+     "name": "55 Felder"
+    },
+    {
+     "wert": 5,
+     "name": "59 Felder"
+    },
+    {
+     "wert": 6,
+     "name": "63 Felder"
+    },
+    {
+     "wert": 7,
+     "name": "67 Felder"
+    },
+    {
+     "wert": 8,
+     "name": "71 Felder"
+    },
+    {
+     "wert": 9,
+     "name": "2× – 75 Felder"
+    },
+    {
+     "wert": 10,
+     "name": "2,5× – 96 Felder"
+    },
+    {
+     "wert": 11,
+     "name": "3× – 112 Felder"
+    },
+    {
+     "wert": 12,
+     "name": "3,5× – 130 Felder"
+    },
+    {
+     "wert": 13,
+     "name": "4× – 150 Felder"
+    },
+    {
+     "wert": 14,
+     "name": "4,5× – 168 Felder"
+    },
+    {
+     "wert": 15,
+     "name": "5× – 187 Felder"
+    },
+    {
+     "wert": 16,
+     "name": "5,5× – 205 Felder"
+    },
+    {
+     "wert": 17,
+     "name": "6× – 225 Felder"
+    },
+    {
+     "wert": 18,
+     "name": "6,5× – 243 Felder"
+    },
+    {
+     "wert": 19,
+     "name": "7× – 263 Felder"
+    },
+    {
+     "wert": 20,
+     "name": "7,5× – 280 Felder"
+    },
+    {
+     "wert": 21,
+     "name": "8× – 300 Felder (Maximum)"
+    }
+   ]
+  }
+ ],
+ "kategorie": "Extras",
+ "mp": "ungetestet",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/items/transport.tcl",
+   "alt": "\tmethod destroy {} {\r\n\t\tdelete_transportlogic this\r\n\t\tdestruct this\r\n\t\tdel this\r\n\t}\r\n\r\n\tobj_init {\r\n\t\tcall scripts/misc/genericprod.tcl\r\n\r\n\t\tsel /obj\r\n\r\n\t\tset_attrib this weight 0.4\r\n\t\tset_attrib this hitpoints 1\r\n\t\tset_physic this 1\r\n\t\tset_snaptowall this 1\r\n\r\n\t\tset_textureanimation this 0 {2} 0 0",
+   "neu": "\tmethod destroy {} {\r\n\t\t;# DreLeiter (Diggles-RE, eigener Code): Aufsatz mit entfernen (catch: alte Objekte ohne die Prozeduren)\r\n\t\tcatch {dre_ll_aufsatz_weg}\r\n\t\tdelete_transportlogic this\r\n\t\tdestruct this\r\n\t\tdel this\r\n\t}\r\n\r\n\t;# DreLeiter: genericprod.tcl ruft beim Einpacken local_packtobox statt stop_production 1 -> Aufsatz sofort weg\r\n\tmethod local_packtobox {} {\r\n\t\tcatch {dre_ll_aufsatz_weg}\r\n\t\tstop_production 1\r\n\t}\r\n\r\n\tobj_init {\r\n\t\tcall scripts/misc/genericprod.tcl\r\n\r\n\t\tsel /obj\r\n\r\n\t\tset_attrib this weight 0.4\r\n\t\tset_attrib this hitpoints 1\r\n\t\tset_physic this 1\r\n\t\tset_snaptowall this 1\r\n\r\n\t\tset_textureanimation this 0 {2} 0 0\r\n\r\n\t\t;# DreLeiter: Bereich je Stufe = Zusatzlaenge der Huelle + 0.05 (Huelle: 37.57 + Laenge leiter_a..i).\r\n\t\t;# Vorlagen-Leitern (Besitzer -1, Kampagnenkarten) wie im Original.\r\n\t\t;# v0.2 (E10, 01.12.): Stufen 10-13 = 2,5x/3x/3,5x/4x (Huelle nacht95: bis 3 Aufsaetze; m*37,57 + Laenge Modell j)\r\n\t\t;# v0.3 (E10b, Nutzer 01.12.: nochmal doppelt so lang): Stufen 14-21 = 4,5x .. 8x (Huelle nacht98e: bis 7 Aufsaetze)\r\n\t\tproc dre_ll_stufenbereich {} {\r\n\t\t\tset b [lindex {40 42.55 46.92 50.89 54.85 58.82 62.79 66.76 70.72 74.69 96.39 112.26 129.99 149.83 167.56 187.40 205.13 224.97 242.70 262.54 280.27 300.11} 21]\r\n\t\t\tif {$b > 75 && [info commands dre_leiter_vorschau] == \"\"} { set b 74.69 } ;# alte Huelle: hoechstens 2x\r\n\t\t\treturn $b\r\n\t\t}\r\n\t\tproc dre_ll_bereich {} {\r\n\t\t\tif {[get_owner this] < 0} { return 40 }\r\n\t\t\tif {[info commands dre_leiterlaenge] == \"\"} { return 40 } ;# Review G3: ohne Befehl keinen Aufsatz -> nicht verlaengern\r\n\t\t\treturn [dre_ll_stufenbereich]\r\n\t\t}\r\n\t\tproc dre_ll_klassen {} {\r\n\t\t\treturn {Leiter_Kristall_Aufsatz_a Leiter_Kristall_Aufsatz_b Leiter_Kristall_Aufsatz_c Leiter_Kristall_Aufsatz_d Leiter_Kristall_Aufsatz_e Leiter_Kristall_Aufsatz_f Leiter_Kristall_Aufsatz_g Leiter_Kristall_Aufsatz_h Leiter_Kristall_Aufsatz_i}\r\n\t\t}\r\n\t\t;# v0.3 (E10c, Nutzer 02.12.: Minikarte zeigt nur die Originallaenge): neue/entfernte Aufsaetze der Minikarte melden (Huelle nacht98e)\r\n\t\tproc dre_ll_minikarte {} {\r\n\t\t\tset p [get_pos this]\r\n\t\t\tset x [expr {int([lindex $p 0])}]; set y [expr {int([lindex $p 1])}]\r\n\t\t\tset y0 [expr {$y - 266}]; if {$y0 < 0} { set y0 0 }\r\n\t\t\tcatch {dre_minikarte_neu [expr {$x - 1}] $y0 [expr {$x + 1}] [expr {$y + 1}]}\r\n\t\t}\r\n\t\tproc dre_ll_aufsatz_weg {} {\r\n\t\t\tglobal dre_ll_auf\r\n\t\t\tif {[info exists dre_ll_auf]} { foreach k $dre_ll_auf { if {$k != 0 && [obj_valid $k]} { del $k } } }\r\n\t\t\tset dre_ll_auf 0\r\n\t\t\tset dre_mk 0\r\n\t\t\tforeach st {1 2 3 4 5 6 7} {\r\n\t\t\t\tset da [obj_query this -class [dre_ll_klassen] -pos [vector_add [get_pos this] [list 0 [expr {-37.57 * $st}] 0]] -range 0.8 -limit 8]\r\n\t\t\t\tif {$da != 0} { foreach k $da { del $k }; set dre_mk 1 }\r\n\t\t\t}\r\n\t\t\tif {$dre_mk} { dre_ll_minikarte }\r\n\t\t}\r\n\t\t;# Aufsatz passend zur tatsaechlichen Laenge (dre_leiterlaenge = Befehl der Huelle, liest Leiterlogik+0x2c)\r\n\t\t;# v0.2: 1-3 Aufsaetze uebereinander (Stufe st bei y - st*37,57): unten Modell i, ganz oben Modell j\r\n\t\tproc dre_ll_aufsatz {} {\r\n\t\t\tglobal dre_ll_auf\r\n\t\t\tset soll {}\r\n\t\t\tif {![get_boxed this]} {\r\n\t\t\t\tset l -1\r\n\t\t\t\tcatch {set l [dre_leiterlaenge [get_ref this]]}\r\n\t\t\t\tforeach anz {1 2 3 4 5 6 7} {\r\n\t\t\t\t\tset rest [expr {$l - 37.57 * $anz}]\r\n\t\t\t\t\tforeach {m ml} {a 4.93 b 9.30 c 13.26 d 17.23 e 21.20 f 25.17 g 29.13 h 33.10 i 37.07} {\r\n\t\t\t\t\t\tif {abs($rest - $ml) < 0.1} {\r\n\t\t\t\t\t\t\tfor {set st 1} {$st < $anz} {incr st} { lappend soll Leiter_Kristall_Aufsatz_i }\r\n\t\t\t\t\t\t\tlappend soll Leiter_Kristall_Aufsatz_$m\r\n\t\t\t\t\t\t\tbreak\r\n\t\t\t\t\t\t}\r\n\t\t\t\t\t}\r\n\t\t\t\t\tif {$soll != {}} { break }\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t\tset neu {}\r\n\t\t\tset dre_mk 0\r\n\t\t\tforeach st {1 2 3 4 5 6 7} {\r\n\t\t\t\tset kl [lindex $soll [expr {$st - 1}]]\r\n\t\t\t\tset oben [vector_add [get_pos this] [list 0 [expr {-37.57 * $st}] 0]]\r\n\t\t\t\tset da [obj_query this -class [dre_ll_klassen] -pos $oben -range 0.8 -limit 8]\r\n\t\t\t\tif {$da == 0} { set da {} }\r\n\t\t\t\tset ok 0\r\n\t\t\t\tforeach k $da {\r\n\t\t\t\t\tif {!$ok && $kl != \"\" && [get_objclass $k] == $kl} { set ok 1; lappend neu $k; continue }\r\n\t\t\t\t\tdel $k\r\n\t\t\t\t\tset dre_mk 1\r\n\t\t\t\t}\r\n\t\t\t\tif {!$ok && $kl != \"\"} {\r\n\t\t\t\t\tsel /obj\r\n\t\t\t\t\tset k [new $kl \"\" $oben \"0 0 0\"]\r\n\t\t\t\t\tset_owner $k [get_owner this]\r\n\t\t\t\t\tlappend neu $k\r\n\t\t\t\t\tset dre_mk 1\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t\t;# v0.3c (Koop-Test W2170 B3): alte Aufsaetze aus einer frueheren Laenge (z. B. 3,2 neben dem richtigen) blieben stehen, weil nur genau\r\n\t\t\t;# bei y - st*37,57 gesucht wurde. Jetzt: alle Aufsaetze in der eigenen Spalte (x +-0,8) zwischen Fuss und Leiterende, die nicht zu dieser\r\n\t\t\t;# Laenge gehoeren, entfernen (hoeher liegende gehoeren evtl. zu einer anderen Leiter darueber und bleiben).\r\n\t\t\tif {![get_boxed this]} {\r\n\t\t\t\tset p0 [get_pos this]; set l -1; catch { set l [dre_leiterlaenge [get_ref this]] }\r\n\t\t\t\tif {$l > 0} {\r\n\t\t\t\t\tset mitte [vector_add $p0 [list 0 [expr {-$l / 2.0}] 0]]\r\n\t\t\t\t\tset alle [obj_query this -class [dre_ll_klassen] -pos $mitte -range [expr {$l / 2.0 + 2.0}] -limit 20]\r\n\t\t\t\t\tif {$alle == 0} { set alle {} }\r\n\t\t\t\t\tforeach k $alle {\r\n\t\t\t\t\t\tif {[lsearch -exact $neu $k] >= 0} { continue }\r\n\t\t\t\t\t\tset kp [get_pos $k]\r\n\t\t\t\t\t\tif {abs([lindex $kp 0] - [lindex $p0 0]) > 0.8} { continue }\r\n\t\t\t\t\t\tif {[lindex $kp 1] > [lindex $p0 1] + 0.5 || [lindex $kp 1] < [lindex $p0 1] - $l - 1.0} { continue }\r\n\t\t\t\t\t\tdel $k; set dre_mk 1\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t\tif {$dre_mk} { dre_ll_minikarte }\r\n\t\t\tif {$neu == {}} { set neu 0 }\r\n\t\t\tset dre_ll_auf $neu\r\n\t\t}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/items/change_transport.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/classes/items/transport.tcl",
+   "alt": "\thandle_event evt_timer0 {\r\n\t\tcreate_ladderlogic this\r\n\t\tset_ladderrange this 40\r\n        set_fogofwar this 8 8\r\n\t}",
+   "neu": "\thandle_event evt_timer0 {\r\n\t\t;# DreLeiter: erster Aufruf wie im Original, danach alle 3 s Bereich (Besitzer kann wechseln) und Aufsatz pruefen\r\n\t\tif {![info exists dre_ll_an]} {\r\n\t\t\tset dre_ll_an 1\r\n\t\t\tcreate_ladderlogic this\r\n\t\t\tset_ladderrange this [dre_ll_bereich]\r\n\t\t\tset_fogofwar this 8 8\r\n\t\t\ttimer_event this evt_timer0 -repeat -1 -interval 3 -userid 1 -attime [expr {[gettime] + 3}]\r\n\t\t} else {\r\n\t\t\tif {![get_boxed this]} { set_ladderrange this [dre_ll_bereich] }\r\n\t\t\tcatch {dre_ll_aufsatz}\r\n\t\t}\r\n\t\t;# v0.2 (E9): Bau-Vorschau der getragenen Kristallleiter mit der Mod-Laenge (Huelle nacht95; ohne Befehl nichts)\r\n\t\tcatch {dre_leiter_vorschau [expr {int([dre_ll_stufenbereich] * 100)}]}\r\n\t}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/items/change_transport.tcl:147"
+  },
+  {
+   "datei": "data/Scripts/classes/items/transport.tcl",
+   "alt": "def_class Hoverboard metal tool 2 {} {",
+   "neu": ";# DreLeiter (Diggles-RE, eigener Code): Aufsaetze der langen Kristallleiter - nur Optik (Muster: Kristallaufzugkabine).\r\n;# Je Modell eine Klasse, damit beim Mitspieler sicher das richtige Modell ankommt.\r\ndef_class Leiter_Kristall_Aufsatz_a metal dummy 2 {} {\r\n\tcall scripts/misc/autodef.tcl\r\n\tclass_defaultanim leiter_a.standard\r\n\tobj_init {\r\n\t\tcall scripts/misc/autodef.tcl\r\n\t\tset_anim this leiter_a.standard 0 0\r\n\t\tset_textureanimation this 0 {2} 0 0\r\n\t\tset_physic this 0\r\n\t\tset_hoverable this 0\r\n\t\tset_selectable this 0\r\n\t\tcatch { set dre_p [get_pos this]; set dre_x [expr {int([lindex $dre_p 0])}]; set dre_y [expr {int([lindex $dre_p 1])}]; if {$dre_y > 40} { dre_minikarte_neu [expr {$dre_x - 1}] [expr {$dre_y - 39}] [expr {$dre_x + 1}] [expr {$dre_y + 1}] } }   ;# DreLeiter v0.3 (E10c): Minikarte neu - auch beim Mitspieler, der den Aufsatz nur als Kopie bekommt\r\n\t\tset_attrib this weight 0.4\r\n\t\tset_attrib this hitpoints 1\r\n\t}\r\n}\r\ndef_class Leiter_Kristall_Aufsatz_b metal dummy 2 {} {\r\n\tcall scripts/misc/autodef.tcl\r\n\tclass_defaultanim leiter_b.standard\r\n\tobj_init {\r\n\t\tcall scripts/misc/autodef.tcl\r\n\t\tset_anim this leiter_b.standard 0 0\r\n\t\tset_textureanimation this 0 {2} 0 0\r\n\t\tset_physic this 0\r\n\t\tset_hoverable this 0\r\n\t\tset_selectable this 0\r\n\t\tcatch { set dre_p [get_pos this]; set dre_x [expr {int([lindex $dre_p 0])}]; set dre_y [expr {int([lindex $dre_p 1])}]; if {$dre_y > 40} { dre_minikarte_neu [expr {$dre_x - 1}] [expr {$dre_y - 39}] [expr {$dre_x + 1}] [expr {$dre_y + 1}] } }   ;# DreLeiter v0.3 (E10c): Minikarte neu - auch beim Mitspieler, der den Aufsatz nur als Kopie bekommt\r\n\t\tset_attrib this weight 0.4\r\n\t\tset_attrib this hitpoints 1\r\n\t}\r\n}\r\ndef_class Leiter_Kristall_Aufsatz_c metal dummy 2 {} {\r\n\tcall scripts/misc/autodef.tcl\r\n\tclass_defaultanim leiter_c.standard\r\n\tobj_init {\r\n\t\tcall scripts/misc/autodef.tcl\r\n\t\tset_anim this leiter_c.standard 0 0\r\n\t\tset_textureanimation this 0 {2} 0 0\r\n\t\tset_physic this 0\r\n\t\tset_hoverable this 0\r\n\t\tset_selectable this 0\r\n\t\tcatch { set dre_p [get_pos this]; set dre_x [expr {int([lindex $dre_p 0])}]; set dre_y [expr {int([lindex $dre_p 1])}]; if {$dre_y > 40} { dre_minikarte_neu [expr {$dre_x - 1}] [expr {$dre_y - 39}] [expr {$dre_x + 1}] [expr {$dre_y + 1}] } }   ;# DreLeiter v0.3 (E10c): Minikarte neu - auch beim Mitspieler, der den Aufsatz nur als Kopie bekommt\r\n\t\tset_attrib this weight 0.4\r\n\t\tset_attrib this hitpoints 1\r\n\t}\r\n}\r\ndef_class Leiter_Kristall_Aufsatz_d metal dummy 2 {} {\r\n\tcall scripts/misc/autodef.tcl\r\n\tclass_defaultanim leiter_d.standard\r\n\tobj_init {\r\n\t\tcall scripts/misc/autodef.tcl\r\n\t\tset_anim this leiter_d.standard 0 0\r\n\t\tset_textureanimation this 0 {2} 0 0\r\n\t\tset_physic this 0\r\n\t\tset_hoverable this 0\r\n\t\tset_selectable this 0\r\n\t\tcatch { set dre_p [get_pos this]; set dre_x [expr {int([lindex $dre_p 0])}]; set dre_y [expr {int([lindex $dre_p 1])}]; if {$dre_y > 40} { dre_minikarte_neu [expr {$dre_x - 1}] [expr {$dre_y - 39}] [expr {$dre_x + 1}] [expr {$dre_y + 1}] } }   ;# DreLeiter v0.3 (E10c): Minikarte neu - auch beim Mitspieler, der den Aufsatz nur als Kopie bekommt\r\n\t\tset_attrib this weight 0.4\r\n\t\tset_attrib this hitpoints 1\r\n\t}\r\n}\r\ndef_class Leiter_Kristall_Aufsatz_e metal dummy 2 {} {\r\n\tcall scripts/misc/autodef.tcl\r\n\tclass_defaultanim leiter_e.standard\r\n\tobj_init {\r\n\t\tcall scripts/misc/autodef.tcl\r\n\t\tset_anim this leiter_e.standard 0 0\r\n\t\tset_textureanimation this 0 {2} 0 0\r\n\t\tset_physic this 0\r\n\t\tset_hoverable this 0\r\n\t\tset_selectable this 0\r\n\t\tcatch { set dre_p [get_pos this]; set dre_x [expr {int([lindex $dre_p 0])}]; set dre_y [expr {int([lindex $dre_p 1])}]; if {$dre_y > 40} { dre_minikarte_neu [expr {$dre_x - 1}] [expr {$dre_y - 39}] [expr {$dre_x + 1}] [expr {$dre_y + 1}] } }   ;# DreLeiter v0.3 (E10c): Minikarte neu - auch beim Mitspieler, der den Aufsatz nur als Kopie bekommt\r\n\t\tset_attrib this weight 0.4\r\n\t\tset_attrib this hitpoints 1\r\n\t}\r\n}\r\ndef_class Leiter_Kristall_Aufsatz_f metal dummy 2 {} {\r\n\tcall scripts/misc/autodef.tcl\r\n\tclass_defaultanim leiter_f.standard\r\n\tobj_init {\r\n\t\tcall scripts/misc/autodef.tcl\r\n\t\tset_anim this leiter_f.standard 0 0\r\n\t\tset_textureanimation this 0 {2} 0 0\r\n\t\tset_physic this 0\r\n\t\tset_hoverable this 0\r\n\t\tset_selectable this 0\r\n\t\tcatch { set dre_p [get_pos this]; set dre_x [expr {int([lindex $dre_p 0])}]; set dre_y [expr {int([lindex $dre_p 1])}]; if {$dre_y > 40} { dre_minikarte_neu [expr {$dre_x - 1}] [expr {$dre_y - 39}] [expr {$dre_x + 1}] [expr {$dre_y + 1}] } }   ;# DreLeiter v0.3 (E10c): Minikarte neu - auch beim Mitspieler, der den Aufsatz nur als Kopie bekommt\r\n\t\tset_attrib this weight 0.4\r\n\t\tset_attrib this hitpoints 1\r\n\t}\r\n}\r\ndef_class Leiter_Kristall_Aufsatz_g metal dummy 2 {} {\r\n\tcall scripts/misc/autodef.tcl\r\n\tclass_defaultanim leiter_g.standard\r\n\tobj_init {\r\n\t\tcall scripts/misc/autodef.tcl\r\n\t\tset_anim this leiter_g.standard 0 0\r\n\t\tset_textureanimation this 0 {2} 0 0\r\n\t\tset_physic this 0\r\n\t\tset_hoverable this 0\r\n\t\tset_selectable this 0\r\n\t\tcatch { set dre_p [get_pos this]; set dre_x [expr {int([lindex $dre_p 0])}]; set dre_y [expr {int([lindex $dre_p 1])}]; if {$dre_y > 40} { dre_minikarte_neu [expr {$dre_x - 1}] [expr {$dre_y - 39}] [expr {$dre_x + 1}] [expr {$dre_y + 1}] } }   ;# DreLeiter v0.3 (E10c): Minikarte neu - auch beim Mitspieler, der den Aufsatz nur als Kopie bekommt\r\n\t\tset_attrib this weight 0.4\r\n\t\tset_attrib this hitpoints 1\r\n\t}\r\n}\r\ndef_class Leiter_Kristall_Aufsatz_h metal dummy 2 {} {\r\n\tcall scripts/misc/autodef.tcl\r\n\tclass_defaultanim leiter_h.standard\r\n\tobj_init {\r\n\t\tcall scripts/misc/autodef.tcl\r\n\t\tset_anim this leiter_h.standard 0 0\r\n\t\tset_textureanimation this 0 {2} 0 0\r\n\t\tset_physic this 0\r\n\t\tset_hoverable this 0\r\n\t\tset_selectable this 0\r\n\t\tcatch { set dre_p [get_pos this]; set dre_x [expr {int([lindex $dre_p 0])}]; set dre_y [expr {int([lindex $dre_p 1])}]; if {$dre_y > 40} { dre_minikarte_neu [expr {$dre_x - 1}] [expr {$dre_y - 39}] [expr {$dre_x + 1}] [expr {$dre_y + 1}] } }   ;# DreLeiter v0.3 (E10c): Minikarte neu - auch beim Mitspieler, der den Aufsatz nur als Kopie bekommt\r\n\t\tset_attrib this weight 0.4\r\n\t\tset_attrib this hitpoints 1\r\n\t}\r\n}\r\ndef_class Leiter_Kristall_Aufsatz_i metal dummy 2 {} {\r\n\tcall scripts/misc/autodef.tcl\r\n\tclass_defaultanim leiter_i.standard\r\n\tobj_init {\r\n\t\tcall scripts/misc/autodef.tcl\r\n\t\tset_anim this leiter_i.standard 0 0\r\n\t\tset_textureanimation this 0 {2} 0 0\r\n\t\tset_physic this 0\r\n\t\tset_hoverable this 0\r\n\t\tset_selectable this 0\r\n\t\tcatch { set dre_p [get_pos this]; set dre_x [expr {int([lindex $dre_p 0])}]; set dre_y [expr {int([lindex $dre_p 1])}]; if {$dre_y > 40} { dre_minikarte_neu [expr {$dre_x - 1}] [expr {$dre_y - 39}] [expr {$dre_x + 1}] [expr {$dre_y + 1}] } }   ;# DreLeiter v0.3 (E10c): Minikarte neu - auch beim Mitspieler, der den Aufsatz nur als Kopie bekommt\r\n\t\tset_attrib this weight 0.4\r\n\t\tset_attrib this hitpoints 1\r\n\t}\r\n}\r\ndef_class Hoverboard metal tool 2 {} {",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/items/change_transport.tcl:172"
+  }
+ ],
+ "dateien": [],
+ "uebersprungen": []
+}

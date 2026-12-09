@@ -1,0 +1,15 @@
+{
+ "name": "bau_fix",
+ "version": "3",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "ungetestet",
+ "beschreibung": "Gebäude, die beim Auspacken im Fels landen (z. B. Klick an der Vorderkante einer Höhle), werden auf den Boden darüber gesetzt. Koop-Test 15.11.: Feuerstelle des Gasts stand 1,9 Felder unter dem Laufweg. v2 (20.11.): Leitern und Aufzüge werden nie verschoben (Nutzertest: Aufzug-Antrieb landete im Gang darüber). v3 (21.11., Review): auch Abfluss, Plattmachfalle (Decke) und SteinfalleMedusa (Wand) nie verschieben.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/misc/genericprod.tcl",
+   "alt": "\t\ttasklist_clear this\r\n\t\tset_boxed this 0\r\n\t\thide_obj_ghost this\r\n",
+   "neu": "\t\ttasklist_clear this\r\n\t\tset_boxed this 0\r\n\t\thide_obj_ghost this\r\n\t\t;# DRE bau_fix (Diggles-RE, eigener Code, 15.11.): Bauplatz im Fels (Koop-Test: Feuerstelle nach Klick an der Vorderkante\r\n\t\t;# 1,9 Felder unter dem Laufweg, z 15) -> auf den Boden darueber setzen. Nur wenn die Zelle ueber dem Fusspunkt fest ist.\r\n\t\t;# DRE bau_fix v3 (21.11., Review): wie die Original-Ausnahmeliste (z_work_common.tcl:420) auch Abfluss und Decken-/Wandfallen nicht verschieben\r\n\t\t;# DRE bau_fix v2 (20.11.): Leitern und Aufzuege nie verschieben - ihr Antrieb haengt gewollt in der obersten hohlen Zelle unter\r\n\t\t;# fester Decke (Nutzertest 20.11.: Aufzuege landeten im Gang darueber und fuhren nicht).\r\n\t\tif {[lsearch -exact {Aufzug Dampfaufzug Kristallaufzug Leiter Leiter_Metall Leiter_Kristall Abfluss Plattmachfalle SteinfalleMedusa} [get_objclass this]] < 0} {\r\n\t\tcatch {\r\n\t\t\tset dre_p [get_pos this]; set dre_x [lindex $dre_p 0]; set dre_y [lindex $dre_p 1]; set dre_z [lindex $dre_p 2]\r\n\t\t\tif {[get_hmap $dre_x [expr {$dre_y - 1.0}]] >= 12} {\r\n\t\t\t\tset dre_ny -1\r\n\t\t\t\t;# Zeile R fest, Zeile R-1 hohl -> Fusspunkt R+0.5 (wie Kisten/Tonnen auf dem Boden, z. B. y 30.5 auf Zeile 30)\r\n\t\t\t\tfor {set dre_r [expr {int($dre_y)}]} {$dre_r >= [expr {int($dre_y) - 6}]} {incr dre_r -1} {\r\n\t\t\t\t\tif {[get_hmap $dre_x [expr {$dre_r - 0.5}]] < 12 && [get_hmap $dre_x [expr {$dre_r + 0.5}]] >= 12} { set dre_ny [expr {$dre_r + 0.5}]; break }\r\n\t\t\t\t}\r\n\t\t\t\tif {$dre_ny > 0} {\r\n\t\t\t\t\tset dre_t [get_hmap $dre_x [expr {$dre_ny - 1.0}]]\r\n\t\t\t\t\tif {$dre_z > 12.0} { set dre_z 9.8 }; if {$dre_z < $dre_t + 1.5} { set dre_z [expr {$dre_t + 1.5}] }\r\n\t\t\t\t\tset_pos this [list $dre_x $dre_ny $dre_z]\r\n\t\t\t\t\tlog \"DRE bau_fix: [get_objclass this] [get_ref this] aus dem Fels ($dre_p) nach ($dre_x $dre_ny $dre_z)\"\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t}\r\n\t\t}\r\n"
+  }
+ ]
+}

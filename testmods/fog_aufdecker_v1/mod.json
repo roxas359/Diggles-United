@@ -1,0 +1,16 @@
+{
+ "name": "fog_aufdecker",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet (Objekt rechnet bei seinem steuernden PC)",
+ "beschreibung": "Original-Fehler in Info_Fog_Aufdecker (classes/items/infoobjs.tcl): Die Abfragebox bbox (und das Vorzeichen prefix für Verdecken) setzt nur evt_timer0, das einmal nach obj_init läuft. In älteren Spielständen fehlt bbox; evt_fogremove (alle 20 s) bricht dann jedes Mal mit „can't read bbox“ ab – Hunderte Fehler je Minute, und der Aufdecker deckt nie auf. Jetzt wird der evt_timer0-Schritt nachgeholt, wenn bbox fehlt (wie im Original, auch das Anmelden bei connect_to). Keine neuen Ereignisse oder Attribute.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/items/infoobjs.tcl",
+   "alt": "\thandle_event evt_fogremove {\r\n\t\tif {$inactive} {return}\r\n",
+   "neu": "\thandle_event evt_fogremove {\r\n\t\tif {$inactive} {return}\r\n\t\t;# DRE fog_aufdecker v1 (Diggles-RE, eigener Code, 08.12.): bbox/prefix setzt nur evt_timer0 (einmal nach obj_init). In alten Spielstaenden\r\n\t\t;# fehlt bbox -> hier jede Runde \"can't read bbox\" (Hunderte Fehler je Minute) und der Aufdecker deckt nie auf. Fehlt bbox, den\r\n\t\t;# evt_timer0-Schritt wie im Original nachholen (inkl. Anmelden bei connect_to).\r\n\t\tif {![info exists bbox]} {\r\n\t\t\tset bbox [list [expr {-1*($xrange+$preview)}] [expr {-1*($yrange+$preview)}] -10 [expr {$xrange+$preview}] [expr {$yrange+$preview}] 5]\r\n\t\t\tif {!$sight} {set prefix \"-\"}\r\n\t\t\tif {$connect_to!=\"\"} {\r\n\t\t\t\ttimer_unset this 1\r\n\t\t\t\tforeach fogger [lnand 0 [obj_query this -class Info_Fog_Aufdecker -range 200]] {\r\n\t\t\t\t\tif {[call_method $fogger get_name]==$connect_to} { call_method $fogger entry_to_connect [get_ref this]; return }\r\n\t\t\t\t}\r\n\t\t\t\treturn\r\n\t\t\t}\r\n\t\t}\r\n",
+   "anzahl": 1
+  }
+ ]
+}

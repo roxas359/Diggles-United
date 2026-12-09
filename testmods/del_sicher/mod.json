@@ -1,0 +1,35 @@
+{
+ "name": "del_sicher",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "ungetestet",
+ "beschreibung": "Zwerge loeschen ihre Muetze und die Werkzeuge in der Hand mit catch: Scheitert das Loeschen (im Mehrspieler nach dem Laden, wenn der andere PC das Objekt steuert: 'illegal del'), bricht der Ablauf nicht mehr ab. Vorher hing so der Tod eines Gast-Zwergs (Leiche blieb stehen, je ~10 s eine neue Zipfelmuetze bei 0/0).",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "\t\tset_visibility $current_tool_item 0\r\n\t\tdel $current_tool_item\r\n\t\tset current_tool_item 0",
+   "neu": "\t\tset_visibility $current_tool_item 0\r\n\t\tcatch {del $current_tool_item} ;# DRE del_sicher\r\n\t\tset current_tool_item 0"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "\t\tset_visibility $current_lefttool_item 0\r\n\t\tdel $current_lefttool_item\r\n\t\tset current_lefttool_item 0",
+   "neu": "\t\tset_visibility $current_lefttool_item 0\r\n\t\tcatch {del $current_lefttool_item} ;# DRE del_sicher\r\n\t\tset current_lefttool_item 0"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "\t\tlink_obj $current_tool_item\r\n\t\tdel $current_tool_item\r\n\t}",
+   "neu": "\t\tlink_obj $current_tool_item\r\n\t\tcatch {del $current_tool_item} ;# DRE del_sicher\r\n\t}"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "\t\tlink_obj $current_lefttool_item\r\n\t\tdel $current_lefttool_item\r\n\t}",
+   "neu": "\t\tlink_obj $current_lefttool_item\r\n\t\tcatch {del $current_lefttool_item} ;# DRE del_sicher\r\n\t}"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_work_common.tcl",
+   "alt": "\t\tlink_obj $current_muetze_ref\r\n\t\tdel $current_muetze_ref\r\n",
+   "neu": "\t\tlink_obj $current_muetze_ref\r\n\t\tcatch {del $current_muetze_ref} ;# DRE del_sicher (Diggles-RE, 21.11.): nach dem MP-Laden steuerte der Host die Muetze -> illegal del brach den Tod ab\r\n"
+  }
+ ]
+}

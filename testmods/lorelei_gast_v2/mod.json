@@ -1,0 +1,45 @@
+{
+ "name": "lorelei_gast",
+ "version": "2",
+ "kategorie": "Koop",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "Koop (Host entführt, Gast führt aus)",
+ "voraussetzung": "lorelei_inventar_v1 (K70), mp_koop (dre_koop.tcl)",
+ "beschreibung": "Im Koop entführen Lorelei und Pseudo-Lorelei auch die Männer des Gastes. Der Host bestimmt Platz und Eis, der Gast führt die Entführung an seinen Zwergen selbst aus (gleiche Schritte wie das Original, Inventar-Regel aus K70). Bei der Befreiung bekommt der Gast seine Männer zurück (Besitzer 5 statt 0). v2: Meldungen beim Gast über dre_log (im Hüllen-Log sichtbar).",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/story/Lorelei.tcl",
+   "alt": "\t\t\tset newvictimlist [lnand 0 [obj_query this \"-class Zwerg -owner 0 -flagpos male\"]]\r\n",
+   "neu": "\t\t\tset newvictimlist [lnand 0 [obj_query this \"-class Zwerg -owner 0 -flagpos male\"]]\r\n\t\t\tset dre_k 0; catch { set dre_k [expr {[string trim [load_file diggles_re_koop.txt 0]] == 1}] }   ;# DRE lorelei_gast v1 (K70 Nachtrag): im Koop auch Maenner des Gastes (Platz 5)\r\n\t\t\tif {$dre_k} { set dre_g [lnand 0 [obj_query this \"-class Zwerg -owner 5 -flagpos male\"]]; if {[llength $dre_g]} { set newvictimlist [lor $newvictimlist $dre_g] } }\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Lorelei.tcl",
+   "alt": "\t\t\tforeach gnome $newvictimlist {\r\n\t\t\t\tset_event $gnome evt_zwerg_break -target $gnome\r\n",
+   "neu": "\t\t\tforeach gnome $newvictimlist {\r\n\t\t\t\t;# DRE lorelei_gast v1: Zwerg des Gastes (vom anderen PC gesteuert) - der Gast fuehrt die Entfuehrung selbst aus (Koop-Zeile\r\n\t\t\t\t;# dre_koop_lorelei_fang, sonst ueberschriebe sein Abgleich alles), hier nur Platz und Eis wie im Original.\r\n\t\t\t\tset dre_fremd 0; catch { if {[dre_sitzung] && int([dre_steuerung $gnome]) != [net localid]} { set dre_fremd 1 } }\r\n\t\t\t\tif {$dre_fremd} {\r\n\t\t\t\t\tset dre_p {-1 -1 -1}; set dre_v 0\r\n\t\t\t\t\twhile {[lindex $dre_p 0] <= 0 && $dre_v < 50} { incr dre_v; set dre_p [get_place -center [vector_add $base \"-[random 17.0] 0 [random 10.0]\"] -rect -4 0 4 5] }\r\n\t\t\t\t\tif {[lindex $dre_p 0] > 0} {\r\n\t\t\t\t\t\tset freez [new Lorelei_freez]; lappend freezlist $freez; set_pos $freez $dre_p; set_roty $freez [random 6.0]\r\n\t\t\t\t\t\tcatch { set f [open diggles_re_netz_aus.txt a]; puts $f [format \"dre_koop_lorelei_fang %d %.3f %.3f %.3f 1 %d\" $gnome [lindex $dre_p 0] [lindex $dre_p 1] [lindex $dre_p 2] [irandom 8]]; close $f }\r\n\t\t\t\t\t\tcatch { dre_log \"DRE lorelei_gast: Gast-Zwerg $gnome ([get_objname $gnome]) entfuehrt -> $dre_p\" }\r\n\t\t\t\t\t}\r\n\t\t\t\t\tcontinue\r\n\t\t\t\t}\r\n\t\t\t\tset_event $gnome evt_zwerg_break -target $gnome\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Lorelei.tcl",
+   "alt": "\t\t\tset newvictims [lnand 0 [obj_query this \"-class Zwerg -owner 0 -flagpos male\"]]\r\n",
+   "neu": "\t\t\tset newvictims [lnand 0 [obj_query this \"-class Zwerg -owner 0 -flagpos male\"]]\r\n\t\t\tset dre_k 0; catch { set dre_k [expr {[string trim [load_file diggles_re_koop.txt 0]] == 1}] }   ;# DRE lorelei_gast v1 (K70 Nachtrag): im Koop auch Maenner des Gastes (Platz 5)\r\n\t\t\tif {$dre_k} { set dre_g [lnand 0 [obj_query this \"-class Zwerg -owner 5 -flagpos male\"]]; if {[llength $dre_g]} { set newvictims [lor $newvictims $dre_g] } }\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Lorelei.tcl",
+   "alt": "\t\t\tforeach gnome $newvictims {\r\n\t\t\t\tset_event $gnome evt_zwerg_break -target $gnome\r\n",
+   "neu": "\t\t\tforeach gnome $newvictims {\r\n\t\t\t\tset dre_fremd 0; catch { if {[dre_sitzung] && int([dre_steuerung $gnome]) != [net localid]} { set dre_fremd 1 } }   ;# DRE lorelei_gast v1\r\n\t\t\t\tif {$dre_fremd} {\r\n\t\t\t\t\tcatch { set f [open diggles_re_netz_aus.txt a]; puts $f [format \"dre_koop_lorelei_fang %d %.3f %.3f %.3f 0 -1\" $gnome [lindex $mypos 0] [lindex $mypos 1] [lindex $mypos 2]]; close $f }\r\n\t\t\t\t\tcatch { dre_log \"DRE lorelei_gast: Gast-Zwerg $gnome ([get_objname $gnome]) von der Pseudo-Lorelei entfuehrt\" }\r\n\t\t\t\t\tcontinue\r\n\t\t\t\t}\r\n\t\t\t\tset_event $gnome evt_zwerg_break -target $gnome\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Lorelei.tcl",
+   "alt": "\t\tforeach gnome $victimlist {\r\n",
+   "neu": "\t\tforeach gnome $victimlist {\r\n\t\t\tset dre_fremd 0; catch { if {[dre_sitzung] && int([dre_steuerung $gnome]) != [net localid]} { set dre_fremd 1 } }   ;# DRE lorelei_gast v1: Gast befreit selbst (Besitzer 5)\r\n\t\t\tif {$dre_fremd} { catch { set f [open diggles_re_netz_aus.txt a]; puts $f \"dre_koop_lorelei_frei $gnome\"; close $f }; catch { dre_log \"DRE lorelei_gast: Gast-Zwerg $gnome befreit\" }; continue }\r\n"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "proc dre_koop_snap ",
+   "neu": "# lorelei_gast v1 (Diggles-RE, eigener Code, Solo 25.11. abends, Nutzerwunsch zu K70): Die Lorelei (nur beim Host) entfuehrt im Koop auch die Maenner\n# des Gastes. Der Host schickt Platz und Art, der Gast fuehrt die Schritte des Originals (Lorelei.tcl abduct_males) an seinen eigenen Zwergen aus -\n# inklusive der Inventar-Regel aus lorelei_inventar (K70: Waffen/Werkzeuge/Kiepen bleiben, nur Story-Gegenstaende fallen). Befreiung: Besitzer = Gast.\nproc dre_koop_lorelei_fang {g x y z sicht anim} {\n\tif {![string is integer -strict $g] || ![obj_valid $g] || [get_objclass $g] != \"Zwerg\"} { return }\n\tforeach v [list $x $y $z $sicht $anim] { if {![string is double -strict $v]} { return } }\n\tif {[catch {dre_steuerung $g} st] || int($st) != [net localid]} { return }\n\tset_event $g evt_zwerg_break -target $g\n\taction $g wait 2 {}\n\tset_owner $g -1\n\tset_hoverable $g 0\n\tset_visibility $g [expr {$sicht ? 1 : 0}]\n\tset_activegameplay $g 0\n\tset_rot $g {0 0 0}\n\tcatch { obj_eval $g {\n\t\t\t\t\t\tset dre_story {Kristall Kristallerz Ring_Der_Erde Ring_Der_Luft Ring_Der_Magie Ring_Des_Feuers Ring_Des_Lebens Ring_Des_Wassers Ring_Des_Wissens Drachen_Ei Drachenbaby}\n\t\t\t\t\t\tforeach dre_i [inv_list this] {\n\t\t\t\t\t\t\tif {[lsearch -exact $dre_story [get_objclass $dre_i]] >= 0} {\n\t\t\t\t\t\t\t\tinv_rem this $dre_i; set_hoverable $dre_i 1; set_selectable $dre_i 1; set_physic $dre_i 1\n\t\t\t\t\t\t\t\tset_pos $dre_i [vector_add [get_pos this] {0 -1 0}]; catch { from_wall $dre_i }; set_visibility $dre_i 1\n\t\t\t\t\t\t\t} elseif {[get_class_type [get_objclass $dre_i]] == \"transport\"} {\n\t\t\t\t\t\t\t\tforeach dre_k [inv_list $dre_i] { if {[lsearch -exact $dre_story [get_objclass $dre_k]] >= 0} { inv_rem $dre_i $dre_k; set_visibility $dre_k 1; set_hoverable $dre_k 1; set_posbottom $dre_k [vector_fix [get_pos this]]; catch { from_wall $dre_k } } }\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t}\n\t\t\t\t\t} }\n\tfor {set i 0} {$i < 16} {incr i} { catch { free_particlesource $g $i } }\n\tcatch { call_method $g del_current_muetze }\n\tset_user_groups $g \"\"\n\tset_pos $g [list $x $y $z]\n\tswitch $anim {\n\t\t0 {set_anim $g mann.aufbauen_links_u_metall 0 0}\n\t\t1 {set_anim $g mann.applaudieren 6 0}\n\t\t2 {set_anim $g mann.verlegen 2 0}\n\t\t3 {set_anim $g mann.werkeln_feuer 3 0}\n\t\t4 {set_anim $g mann.weissnich 2 0}\n\t\t5 {set_anim $g mann.stand_anim_a 0 0}\n\t\t6 {set_anim $g mann.ablegen_a 0 0}\n\t\t7 {set_anim $g mann.anlehnen_start 0 0}\n\t}\n\tif {![info exists ::dre_lorelei_opfer]} { set ::dre_lorelei_opfer {} }\n\tif {[lsearch -exact $::dre_lorelei_opfer $g] < 0} { lappend ::dre_lorelei_opfer $g }\n\tcatch { dre_log \"DRE lorelei_gast: [get_objname $g] ($g) von der Lorelei entfuehrt ($x $y $z)\" }   ;# v2: dre_log (Tcl-log erscheint nicht im Hüllen-Log)\n}\nproc dre_koop_lorelei_frei {g} {\n\tif {![string is integer -strict $g] || ![obj_valid $g] || [get_objclass $g] != \"Zwerg\"} { return }\n\tif {[catch {dre_steuerung $g} st] || int($st) != [net localid]} { return }\n\tset_activegameplay $g 1\n\tset_owner $g [net localid]\n\tset_hoverable $g 1\n\tset_visibility $g 1\n\tset_event $g evt_zwerg_break -target $g\n\tcatch { dre_log \"DRE lorelei_gast: [get_objname $g] ($g) befreit\" }\n}\nproc dre_koop_snap "
+  }
+ ],
+ "braucht": [
+  "lorelei_inventar",
+  "mp_koop"
+ ]
+}

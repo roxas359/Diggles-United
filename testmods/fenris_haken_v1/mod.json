@@ -1,0 +1,24 @@
+{
+ "name": "fenris_haken",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "Koop (Host meldet, Gast setzt; allein ohne Wirkung)",
+ "beschreibung": "Fenris-Kampf: Springt ein Zwerg auf einen der 6 Fenris-Haken, macht das Original den Haken nur beim Host unanklickbar (add_guest laeuft beim Host). Beim Gast blieb ein belegter Haken anklickbar: sein Zwerg sprang hin, verlor die Muetze und blieb stehen. Jetzt meldet der Host 'dre_koop_haken <nr> 0', der Gast setzt den Haken ebenfalls auf nicht anklickbar (nur Klasse Fenris_greifen).",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/characters/fenris.tcl",
+   "alt": "\t\tset myguest $g\r\n\t\tset_hoverable this 0\r\n",
+   "neu": "\t\tset myguest $g\r\n\t\tset_hoverable this 0\r\n\t\tcatch { if {[info commands dre_senden] == \"\"} { call scripts/misc/dre_koop_obj.tcl }; dre_senden \"dre_koop_haken [get_ref this] 0\" }   ;# DRE fenris_haken v1: belegter Haken auch beim Gast nicht anklickbar\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\tcatch { del $nr }\n}\n",
+   "neu": "\tcatch { del $nr }\n}\n# DRE fenris_haken v1 (Diggles-RE, eigener Code, 28.11.): Der Host meldet einen belegten Fenris-Haken; beim Gast lief set_hoverable nicht -> hier nachholen.\nproc dre_koop_haken {nr v} {\n\tif {[net localid] == 0} { return }\n\tif {[catch {obj_valid $nr} ok] || !$ok} { return }\n\tif {[catch {get_objclass $nr} k] || $k != \"Fenris_greifen\"} { return }\n\tcatch { set_hoverable $nr [expr {$v ? 1 : 0}] }\n}\n",
+   "anzahl": 1
+  }
+ ],
+ "dateien": [],
+ "kopien": []
+}

@@ -1,0 +1,24 @@
+{
+ "name": "ll_merker",
+ "version": "1",
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "Mehrspieler (06.12., Ladebild-Hänger): Nach einer Lade-Lobby blieb im selben Programmlauf der Merker ::dre_ll stehen – die nächste normale Partie zeigte dann nur das Ladebild (Spiel lief dahinter). Der Host löscht den Merker beim Start einer normalen Partie und schickt „dre_ll_aus“ an die Mitspieler.",
+ "aenderungen": [
+  {
+   "datei": "data/GameScripts/multiplayer.tcl",
+   "alt": "\tif { [lindex $sMsg 0] == \"dre_ll\" } {",
+   "neu": "\tif { [lindex $sMsg 0] == \"dre_ll_aus\" } { catch { unset ::dre_ll }; return }   ;# DRE ll_merker v1 (06.12.): normale Partie - Merker der Lade-Lobby weg\r\n\tif { [lindex $sMsg 0] == \"dre_ll\" } {",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/GameScripts/multiplayer.tcl",
+   "alt": "} elseif { $bServer } {\r\n\r\n\tsend_status_msg \"starting Multiplayer '$GameSave' ...\" 1",
+   "neu": "} elseif { $bServer } {\r\n\r\n\tcatch { unset ::dre_ll }; send_status_msg \"dre_ll_aus\"   ;# DRE ll_merker v1 (06.12., Ladebild-Haenger): Merker einer frueheren Lade-Lobby im selben Programmlauf loeschen (Host und Gast), sonst bleibt das Ladebild (NetLoadingDoneCallback)\r\n\tsend_status_msg \"starting Multiplayer '$GameSave' ...\" 1",
+   "anzahl": 1
+  }
+ ],
+ "dateien": [],
+ "kopien": []
+}

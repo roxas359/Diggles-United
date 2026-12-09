@@ -1,0 +1,108 @@
+{
+ "name": "CommandF9",
+ "version": "1.1-dre1",
+ "beschreibung": "Diese Mod verändert das F9 (alles fallen lassen) – mit Ergänzung „Nahrung behalten“ (Diggles-RE, GPL-3 wie das Original).",
+ "herkunft": "Community-Mod CommandF9 von Abys, cech12 (DigglesMods, GPL-3), umgewandelt mit dre_import.py",
+ "lizenz": "GPL-3.0",
+ "einstellungen": {
+  "TOOLS": true,
+  "WEAPONS": true,
+  "MOVEMENT": true,
+  "TRANSPORT": true,
+  "FOOD": false,
+  "MULTIPLE_ITEMS": true,
+  "LOWER_ITEMS": true
+ },
+ "einstellungen_def": [
+  {
+   "id": "TOOLS",
+   "typ": "bool",
+   "standard": true,
+   "min": null,
+   "max": null,
+   "name": "Werkzeuge",
+   "text": "Keine Werkzeuge fallen lassen.",
+   "optionen": []
+  },
+  {
+   "id": "WEAPONS",
+   "typ": "bool",
+   "standard": true,
+   "min": null,
+   "max": null,
+   "name": "Waffen",
+   "text": "Keine Waffen oder Schilde fallen lassen.",
+   "optionen": []
+  },
+  {
+   "id": "MOVEMENT",
+   "typ": "bool",
+   "standard": true,
+   "min": null,
+   "max": null,
+   "name": "Bewegung",
+   "text": "Keine Reithamster und Hoverboards fallen lassen.",
+   "optionen": []
+  },
+  {
+   "id": "TRANSPORT",
+   "typ": "bool",
+   "standard": true,
+   "min": null,
+   "max": null,
+   "name": "Transport",
+   "text": "Keine (Grossen-)Holzkiepen und Schubkarren fallen lassen.",
+   "optionen": []
+  },
+  {
+   "id": "FOOD",
+   "typ": "bool",
+   "standard": false,
+   "min": null,
+   "max": null,
+   "name": "Nahrung",
+   "text": "Keine Nahrung fallen lassen (alles Zubereitete, was ein Zwerg isst: Grillpilz, Grillhamster, Pilzbrot, Suppen …; rohe Pilzhüte sind Material). Ergänzt von Diggles-RE.",
+   "optionen": []
+  },
+  {
+   "id": "MULTIPLE_ITEMS",
+   "typ": "bool",
+   "standard": true,
+   "min": null,
+   "max": null,
+   "name": "Mehrere Items",
+   "text": "Alle bis auf ein Item der gewählten Typen (Werkzeuge, Waffen, Bewegung, Transport) fallen lassen.",
+   "optionen": []
+  },
+  {
+   "id": "LOWER_ITEMS",
+   "typ": "bool",
+   "standard": true,
+   "min": null,
+   "max": null,
+   "name": "Niedrige Items",
+   "text": "nicht nutzbare oder niedrige Items der gewählten Typen (Waffen, Bewegung, Transport) fallen lassen.",
+   "optionen": []
+  }
+ ],
+ "kategorie": "Community",
+ "mp": "getestet",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "proc beamto_world_all {} {\r\n\tforeach item [inv_list this] {\r\n\t\t// zusätzliches inv_find_obj, weil beamto_world u.U. mehrere Items ablegt (bei Kiepen mit Inhalt z.B.)\r\n\t\tif {[inv_find_obj this $item] >= 0} {\r\n\t\t\tbeamto_world $item [get_roty this]\r\n\t\t}\r\n\t}\r\n}",
+   "neu": "proc beamto_world_all {} {\r\n\tset myTrue 1\r\n\tset myFalse 0\r\n\t\r\n\tset searchlockclasses [list]\r\n\t//add tools\r\n\tif {$myTrue} {\r\n\t\tlappend searchlockclasses Kettensaege Presslufthammer Kristallstrahl\r\n\t}\r\n\t//add movement items\r\n\tif {$myTrue} {\r\n\t\tlappend searchlockclasses Reithamster Hoverboard\r\n\t}\r\n\t//add transport items\r\n\tif {$myTrue} {\r\n\t\tlappend searchlockclasses Holzkiepe Grosse_Holzkiepe Schubkarren\r\n\t}\r\n\t\r\n\tset lockclasses [list]\r\n\tset rememberItems [list]\r\n\t\r\n\t//search and remember items\r\n\tforeach item [inv_list this] {\r\n\t\tset objclass [get_objclass $item]\r\n\t\t\r\n\t\tif {[lsearch $searchlockclasses $objclass] > -1} {\r\n\t\t\tif {[lsearch $lockclasses $objclass] == -1} {\r\n\t\t\t\t\r\n\t\t\t\tset canAppend 1\r\n\t\t\t\t\r\n\t\t\t\t//find lower items\r\n\t\t\t\tif {$myTrue} {\r\n\t\t\t\t\tif {[lsearch {Reithamster} $objclass] > -1} {\r\n\t\t\t\t\t\t//if item is a Reithamster and in inventory is a Hoverboard\r\n\t\t\t\t\t\tif {[inv_find this Hoverboard]  > -1} {\r\n\t\t\t\t\t\t\tset canAppend 0\r\n\t\t\t\t\t\t}\r\n\t\t\t\t\t} elseif {[lsearch {Holzkiepe} $objclass] > -1} {\r\n\t\t\t\t\t\t//if item is a Holzkiepe and in inventory is a Grosse_Holzkiepe\r\n\t\t\t\t\t\tif {[inv_find this Grosse_Holzkiepe]  > -1} {\r\n\t\t\t\t\t\t\tset canAppend 0\r\n\t\t\t\t\t\t}\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t\t\r\n\t\t\t\tif {$canAppend} {\r\n\t\t\t\t\t//remember item\r\n\t\t\t\t\tif {$myTrue} {\r\n\t\t\t\t\t\tlappend lockclasses $objclass\r\n\t\t\t\t\t}\r\n\t\t\t\t\tlappend rememberItems $item\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t}\r\n\t}\r\n\r\n\t//add weapons\r\n\tif {$myTrue} {\r\n\t\tset bestBallistic [get_best_weapon this 1]\r\n\t\tset ballistic [lindex $bestBallistic 0]\r\n\t\tif {$ballistic != -1} {\r\n\t\t\tlappend rememberItems $ballistic\r\n\t\t}\r\n\t\tset bestWeaponShield [get_best_weapon this 0]\r\n\t\tset weapon [lindex $bestWeaponShield 0]\r\n\t\tif {$weapon != -1} {\r\n\t\t\tlappend rememberItems $weapon\r\n\t\t\t//keep fitting amulet\r\n\t\t\tset amuletPos -1\r\n\t\t\tswitch [get_objclass $weapon] {\r\n\t\t\t\tAxt_unq_2 { set amuletPos [inv_find this Amulett_1] }\r\n\t\t\t\tAxt_unq_4 { set amuletPos [inv_find this Amulett_2] }\r\n\t\t\t\tSchwert_2 { set amuletPos [inv_find this Amulett_3] }\r\n\t\t\t\tdefault {}\r\n\t\t\t}\r\n\t\t\tif {$amuletPos != -1} {\r\n\t\t\t\tlappend rememberItems [inv_get this $amuletPos]\r\n\t\t\t}\r\n\t\t}\r\n\t\tset shield [lindex $bestWeaponShield 1]\r\n\t\tif {$shield != -1} {\r\n\t\t\tlappend rememberItems $shield\r\n\t\t}\r\n\t}\r\n\t\r\n\t//keep food (Diggles-RE, 10.11.2026)\r\n\tif {$myFalse} {\r\n\t\tglobal sparetime_eatclasses\r\n\t\tforeach item [inv_list this] {\r\n\t\t\tif {[lsearch $sparetime_eatclasses [get_objclass $item]] > -1} {\r\n\t\t\t\tlappend rememberItems $item\r\n\t\t\t}\r\n\t\t}\r\n\t}\r\n\t\r\n\t//drop all items\r\n\tforeach item [inv_list this] {\r\n\t\tif {[inv_find_obj this $item] >= 0} {\r\n\t\t\tbeamto_world $item [get_roty this]\r\n\t\t}\r\n\t}\r\n\t\r\n\t//get all remembered items\r\n\tforeach item $rememberItems {\r\n\t\ttake_item $item\r\n\t}\r\n\t\r\n}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_procs.tcl:1"
+  }
+ ],
+ "dateien": [],
+ "uebersprungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "zeile": 125,
+   "grund": "Suchtext nicht gefunden (in Steam schon geändert/behoben?)",
+   "alt_anfang": "\t\t\tset_posbottom $invitem [vector_fix $npos]\r\n\t\t\tfrom_wall $item"
+  }
+ ]
+}

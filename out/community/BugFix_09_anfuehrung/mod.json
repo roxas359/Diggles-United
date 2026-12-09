@@ -1,0 +1,19 @@
+{
+ "name": "BugFix 09: Überzähliges Anführungszeichen",
+ "version": "1.5",
+ "beschreibung": "Syntaxfehler in z_work_prod.tcl beseitigt.",
+ "herkunft": "Community-Mod BugFix von cech12 (DigglesMods, GPL-3), umgewandelt mit dre_import.py",
+ "lizenz": "GPL-3.0",
+ "kategorie": "BugFix",
+ "gruppe": "BugFix",
+ "mp": "ungetestet",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_work_prod.tcl",
+   "alt": "// item passt nicht in die Tasche --> fertig\"",
+   "neu": "// item passt nicht in die Tasche --> fertig",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_work_prod.tcl:55"
+  }
+ ]
+}

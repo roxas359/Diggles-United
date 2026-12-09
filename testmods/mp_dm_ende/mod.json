@@ -1,0 +1,15 @@
+{
+ "name": "mp_dm_ende",
+ "beschreibung": "Deathmatch-Ende: Sieg-/Niederlage-Fenster bleibt sichtbar, kein sofortiges Hauptmenü (wie im Modus CW)",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "DMPlayerWin $WinStatus\r\n       \t\t\t\tgui_new_game",
+   "neu": "DMPlayerWin $WinStatus\r\n       \t\t\t\t//gui_new_game",
+   "anzahl": 1
+  }
+ ],
+ "mp": "getestet",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "kategorie": "Mehrspieler"
+}

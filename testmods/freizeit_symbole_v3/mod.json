@@ -1,0 +1,32 @@
+{
+ "name": "freizeit_symbole",
+ "version": "3",
+ "kategorie": "Komfort",
+ "herkunft": "Diggles-RE (eigener Code, Idee: RevisedPlanner C12)",
+ "mp": "alle (nur Anzeige; jeder PC entscheidet mit seinem eigenen Schalter)",
+ "beschreibung": "Freizeit-Symbole: Checkt ein Zwerg in der Freizeit irgendwo ein (Bett, Zelt, Bad, Kneipe, Theater, Disco, Fitness …) oder geht ins Krankenhaus, zeigt er kurz ein Symbol seines Ziels und ein Zustandssymbol über dem Kopf. Ab v3 ein Schalter im Modmanager (Datei diggles_re_freizeit_symbole.txt): nur wer ihn anschaltet, sieht die Symbole – auch die der Partner-Zwerge im Koop. Der Mod selbst ist immer im Pack, der Schalter ändert die Prüfsumme nicht (keine Go-Sperre). Nur Anzeige.",
+ "braucht": [
+  "koop_symbole"
+ ],
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_procs.tcl",
+   "alt": "\t\t\tset sparetime_current_place_ref $placeref\r\n\t\t\tset sparetime_current_place [get_objclass $placeref]\r\n\t\t\treturn 1\r\n",
+   "neu": "\t\t\tset sparetime_current_place_ref $placeref\r\n\t\t\tset sparetime_current_place [get_objclass $placeref]\r\n\t\t\tcatch { set dre_si 9; set dre_kl [string tolower $sparetime_current_place]; if {[string match *bett* $dre_kl] || [string match zelt* $dre_kl]} { set dre_si 1 } elseif {[string match *bad* $dre_kl] || [string match *wanne* $dre_kl]} { set dre_si 8 }; catch { set dre_fs 0; catch { set dre_ff [open diggles_re_freizeit_symbole.txt r]; set dre_fs [string trim [read $dre_ff]]; close $dre_ff }; if {$dre_fs == \"1\"} { if {[info commands dre_ks_orig_i] != \"\"} { dre_ks_orig_i this -1 1 $dre_si 20; dre_ks_orig_w this $sparetime_current_place } else { set_objicon this -1 1 $dre_si 20; set_objworkicons this $sparetime_current_place } }; if {![catch {dre_koop_an} dre_ka] && $dre_ka && int([dre_steuerung [get_ref this]]) == [net localid]} { set dre_ff [open diggles_re_netz_aus.txt a]; puts $dre_ff \"dre_koop_fsym [net localid] [get_ref this] $dre_si $sparetime_current_place\"; close $dre_ff } } }   ;# DRE freizeit_symbole v3 (Nutzer 08.12.): Anzeige nur mit eigenem Schalter (diggles_re_freizeit_symbole.txt = 1, Modmanager), Koop-Partner bekommt die Zeile immer und zeigt sie nur mit SEINEM Schalter - kein Pack-Unterschied, keine Go-Sperre\r\n\t\t\treturn 1\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_procs.tcl",
+   "alt": "\tset sparetime_current_place_ref $hospital\r\n",
+   "neu": "\tset sparetime_current_place_ref $hospital\r\n\tcatch { set dre_fs 0; catch { set dre_ff [open diggles_re_freizeit_symbole.txt r]; set dre_fs [string trim [read $dre_ff]]; close $dre_ff }; if {$dre_fs == \"1\"} { if {[info commands dre_ks_orig_i] != \"\"} { dre_ks_orig_i this -1 1 5 20; dre_ks_orig_w this Krankenhaus } else { set_objicon this -1 1 5 20; set_objworkicons this Krankenhaus } }; if {![catch {dre_koop_an} dre_ka] && $dre_ka && int([dre_steuerung [get_ref this]]) == [net localid]} { set dre_ff [open diggles_re_netz_aus.txt a]; puts $dre_ff \"dre_koop_fsym [net localid] [get_ref this] 5 Krankenhaus\"; close $dre_ff } }   ;# DRE freizeit_symbole v3: rotes Bett + Krankenhaus (nur mit Schalter)\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "proc dre_koop_zsym {args} {",
+   "neu": "# DRE freizeit_symbole v3 (Diggles-RE, eigener Code, Nutzer 08.12.): Freizeit-Symbole eines Partner-Zwergs - nur anzeigen, wenn DIESER PC sie im\n# Modmanager eingeschaltet hat (diggles_re_freizeit_symbole.txt = 1). \"dre_koop_fsym platz nr zustand klasse\". Nur Anzeige.\nproc dre_koop_fsym {args} {\n\tif {[llength $args] != 4 || ![dre_koop_ks_ok [lindex $args 0] [lindex $args 1]]} { return }\n\tforeach {platz nr s kl} $args break\n\tif {![string is integer -strict $s] || $s < 0 || $s > 15 || ![regexp {^[A-Za-z][A-Za-z0-9_]*$} $kl] || [string length $kl] > 40} { return }\n\tset an 0; catch { set f [open diggles_re_freizeit_symbole.txt r]; set an [string trim [read $f]]; close $f }\n\tif {$an != \"1\"} { return }\n\tcatch { set_objicon $nr -1 1 $s 20; set_objworkicons $nr $kl; set ::dre_ksw($nr) [clock seconds] }\n}\nproc dre_koop_zsym {args} {",
+   "anzahl": 1
+  }
+ ],
+ "dateien": []
+}

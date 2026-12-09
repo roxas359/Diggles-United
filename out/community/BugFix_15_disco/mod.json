@@ -1,0 +1,19 @@
+{
+ "name": "BugFix 15: Disco",
+ "version": "1.5",
+ "beschreibung": "Zwerge gehen nicht mehr sofort wieder (Tanzzähler wird zurückgesetzt).",
+ "herkunft": "Community-Mod BugFix von cech12 (DigglesMods, GPL-3), umgewandelt mit dre_import.py",
+ "lizenz": "GPL-3.0",
+ "kategorie": "BugFix",
+ "gruppe": "BugFix",
+ "mp": "ungetestet",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/sparetime/disco.tcl",
+   "alt": "\t\t\tlrep guests $id 0\r\n\t\t\tlrep gueststates $id 0\r\n\t\t\tlrep guesttimer $id 0",
+   "neu": "\t\t\tlrep guests $id 0\r\n\t\t\tlrep gueststates $id 0\r\n\t\t\tlrep guesttimer $id 0\r\n\t\t\tlrep dancecount $id 0",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/sparetime/change_disco.tcl:1"
+  }
+ ]
+}

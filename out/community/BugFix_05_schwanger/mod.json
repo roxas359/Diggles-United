@@ -1,0 +1,26 @@
+{
+ "name": "BugFix 05: Ewig schwanger",
+ "version": "1.5",
+ "beschreibung": "Erzwungene Geburt kam nie an (doppelter Ereignisname); keine Doppelgeburt.",
+ "herkunft": "Community-Mod BugFix von cech12 (DigglesMods, GPL-3), umgewandelt mit dre_import.py",
+ "lizenz": "GPL-3.0",
+ "kategorie": "BugFix",
+ "gruppe": "BugFix",
+ "mp": "ungetestet",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_reprod.tcl",
+   "alt": "\thandle_event evt_zwerg_birth {\r\n\t\tbear_child [event_get this -num1] 1\r\n\t}",
+   "neu": "\thandle_event evt_zwerg_birth_forced {\r\n\t\tbear_child [event_get this -num1] 1\r\n\t}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_reprod.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_reprod.tcl",
+   "alt": "\r\n\t\tif {!$forced&&[get_gnomeposition this]} {",
+   "neu": "\r\n\t\tif {!$reprod_pregnancy||![partner_info getpregnancy this]} {\r\n\t\t\tset reprod_pregnancy 0\r\n\t\t\tpartner_info setpregnancy this 0\r\n\t\t\treturn\r\n\t\t}\r\n\r\n\t\tif {!$forced&&[get_gnomeposition this]} {",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_reprod.tcl:13"
+  }
+ ]
+}

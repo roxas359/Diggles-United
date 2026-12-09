@@ -1,0 +1,15 @@
+{
+ "name": "ctf_gast_flut_v1",
+ "beschreibung": "Capture the Flag: Beim Mitspieler (Gast) entsteht keine Fehler-Flut „ObserverList“ mehr, wenn eine Flagge heimgebracht wird.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/items/mpinfoobjs.tcl",
+   "alt": "\t\t\t\t\tcall_method_static GameObserver ExecuteAt 0 \"call_method this FlagCallback [get_owner $ObjID]\"\r\n",
+   "neu": "\t\t\t\t\tcatch { call_method_static GameObserver ExecuteAt 0 \"call_method this FlagCallback [get_owner $ObjID]\" }   ;# DRE ctf_gast_flut v1 (P1): beim Gast fehlt ObserverList -> Fehler, state_disable nie erreicht (Fehler-Flut); Sieg wertet mp_ctf beim Host\r\n",
+   "anzahl": 1
+  }
+ ],
+ "mp": "ungetestet",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "kategorie": "Mehrspieler"
+}

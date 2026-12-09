@@ -1,0 +1,152 @@
+{
+ "name": "DreIQTrank",
+ "version": "0.3",
+ "beschreibung": "Extra: neuer, teurer Trank aus dem Labor (muss erst erfunden werden). Trinken erhöht die Gehirngröße eines Zwergs um den eingestellten Wert in Prozentpunkten (5: 800 % → 805 %), auch über die Spielgrenze (Original 200 %, ChangeGameSettings „Maximale Erfahrung“) hinaus; mehrere Tränke zählen zusammen, der Wert bleibt nach Speichern und Laden erhalten. Benutzt Modell und Trink-Animation des Jungbrunnentranks und das ungenutzte Original-Symbol „Mitteler_Heiltrank“.",
+ "herkunft": "Diggles-RE (eigener Mod, Einstellungen wählbar)",
+ "lizenz": "",
+ "einstellungen": {
+  "IQ_PLUS": 5,
+  "KRISTALL": 5,
+  "GOLD": 5,
+  "PILZSCHNAPS": 1
+ },
+ "einstellungen_def": [
+  {
+   "id": "IQ_PLUS",
+   "typ": "int",
+   "standard": 5,
+   "min": 1,
+   "max": 100,
+   "name": "Wirkung: Gehirngröße + X Prozentpunkte (5: 800 % → 805 %)",
+   "text": "Geht auch über die Spielgrenze (ChangeGameSettings „Maximale Erfahrung“) hinaus. Mehrere Tränke zählen zusammen.",
+   "optionen": []
+  },
+  {
+   "id": "KRISTALL",
+   "typ": "int",
+   "standard": 5,
+   "min": 0,
+   "max": 10,
+   "name": "Kosten: Kristalle je Trank",
+   "text": "",
+   "optionen": []
+  },
+  {
+   "id": "GOLD",
+   "typ": "int",
+   "standard": 5,
+   "min": 0,
+   "max": 10,
+   "name": "Kosten: Gold je Trank",
+   "text": "",
+   "optionen": []
+  },
+  {
+   "id": "PILZSCHNAPS",
+   "typ": "int",
+   "standard": 1,
+   "min": 0,
+   "max": 3,
+   "name": "Kosten: Pilzschnaps je Trank (alle Kosten 0 → 1 Kristall)",
+   "text": "",
+   "optionen": []
+  }
+ ],
+ "kategorie": "Extras",
+ "mp": "ungetestet",
+ "aenderungen": [
+  {
+   "datei": "data/messages.txt",
+   "alt": "## \"Unverwundbarkeitstrank\"",
+   "neu": "## \"IQ_Trank\"\r\nen \"IQ potion\"\r\ncz \"IQ lektvar\"\r\nde \"IQ-Trank\"\r\nfr \"Potion de QI\"\r\nit \"Pozione del QI\"\r\nnl \"IQ-drankje\"\r\nes \"Elixir de CI\"\r\npl \"Napoj IQ\"\r\nru \"IQ potion\"\r\n## \"Unverwundbarkeitstrank\"",
+   "anzahl": 1,
+   "herkunft": "Data/change_messages.txt:1"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "\t// Meldungen im Newsticker anzeigen",
+   "neu": "\t;# DreIQTrank (Diggles-RE): Das Laden eines Spielstands kappt die Gehirngroesse auf die Grenze aus genattribs.tcl. Der Sollwert aus\r\n\t;# dem IQ-Trank (::dre_iq_soll) wird mit dem Zwerg gespeichert (Mitspieler-Zwerge: mp_parteien DreZwergStand) -> hier wieder setzen,\r\n\t;# die Grenze dafuer kurz anheben und gleich wieder zuruecksetzen.\r\n\tglobal dre_iq_soll\r\n\tif {[info exists dre_iq_soll]} {\r\n\t\tcatch {\r\n\t\t\tset dre_ist [get_attrib this atr_ExpMax]\r\n\t\t\tif {$dre_ist < $dre_iq_soll - 0.0001} {\r\n\t\t\t\tset_attrib this atr_ExpMax 999.0; set dre_cap [get_attrib this atr_ExpMax]; set_attrib this atr_ExpMax $dre_ist\r\n\t\t\t\tset dre_min 0; set dre_std \"\"\r\n\t\t\t\tif {$dre_iq_soll > $dre_cap + 0.0001} {\r\n\t\t\t\t\tcatch { set f [open data/Scripts/misc/genattribs.tcl r]; set t [read $f]; close $f; regexp {def_attrib\\s+atr_ExpMax\\s+(\\S+)\\s+\\S+\\s+(\\S+)} $t - dre_min dre_std }\r\n\t\t\t\t\tif {$dre_std != \"\"} { def_attrib atr_ExpMax $dre_min $dre_iq_soll $dre_std }\r\n\t\t\t\t}\r\n\t\t\t\tset_attrib this atr_ExpMax $dre_iq_soll\r\n\t\t\t\tif {$dre_std != \"\"} { def_attrib atr_ExpMax $dre_min $dre_cap $dre_std }\r\n\t\t\t\tlog \"DRE IQ-Trank: [get_objname this] Gehirngroesse nach dem Laden $dre_ist -> [get_attrib this atr_ExpMax]\"\r\n\t\t\t}\r\n\t\t}\r\n\t}\r\n\t// Meldungen im Newsticker anzeigen",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_events.tcl:2"
+  },
+  {
+   "datei": "data/Scripts/classes/items/magie.tcl",
+   "alt": "def_class Wiederbelebung energy material 2 {} {}",
+   "neu": ";# DreIQTrank (Diggles-RE, Extras): IQ-Trank - erhoeht die Gehirngroesse (atr_ExpMax) eines Zwergs um IQ_PLUS Prozentpunkte. Eigener Code.\r\n;# Modell/Trink-Animation vom Jungbrunnentrank; Symbol = Kopie des ungenutzten Original-Symbols Mitteler_Heiltrank.\r\ndef_class IQ_Trank energy tool 4 {} {\r\n\tcall scripts/misc/autodef.tcl\r\n\tclass_defaultanim jungbrunnentrank.standard\r\n\r\n\tmethod set_animation {animname} {\r\n\t\tif {$animname == \"standard\"} {\r\n\t\t\tset_anim this jungbrunnentrank.standard 0 $ANIM_STILL\r\n\t\t} elseif {$animname == \"drink\"} {\r\n\t\t\tset_anim this jungbrunnentrank.trinken 0 $ANIM_STILL\r\n\t\t} else {\r\n\t\t\tlog \"IQ_Trank : set_animation : illegal Animation\"\r\n\t\t}\r\n\t}\r\n\r\n\tmethod use {user} {\r\n\t\ttasklist_add $user \"drinkpotion [get_ref this]\"\r\n\t}\r\n\r\n\tmethod reaction {user} {\r\n\t\t;# v0.2 (Nutzer 17.11.): Gehirngroesse + IQ_PLUS Prozentpunkte (5 -> 800 % wird 805 %), auch ueber die Spielgrenze hinaus\r\n\t\t;# (genattribs.tcl bzw. ChangeGameSettings MAX_EXP); mehrere Traenke zaehlen zusammen. Der Sollwert ::dre_iq_soll bleibt\r\n\t\t;# beim Zwerg (wird mitgespeichert); das Laden kappt auf die Grenze, z_events stellt den Wert danach wieder her.\r\n\t\tcatch {\r\n\t\t\tset dre_alt [get_attrib $user atr_ExpMax]\r\n\t\t\tset dre_s 0.0; catch { set dre_s [obj_eval $user {if {[info exists ::dre_iq_soll]} {set ::dre_iq_soll} {expr 0.0}}] }\r\n\t\t\tif {$dre_s < $dre_alt} { set dre_s $dre_alt }\r\n\t\t\tset dre_neu [expr {$dre_s + 5 / 100.0}]\r\n\t\t\tobj_eval $user [list set ::dre_iq_soll $dre_neu]\r\n\t\t\t;# Grenze nur fuer diesen einen Wert kurz anheben und danach zuruecksetzen (Kinder erben weiter hoechstens die alte Grenze)\r\n\t\t\tset_attrib $user atr_ExpMax 999.0; set dre_cap [get_attrib $user atr_ExpMax]; set_attrib $user atr_ExpMax $dre_alt\r\n\t\t\tset dre_min 0; set dre_std \"\"\r\n\t\t\tif {$dre_neu > $dre_cap + 0.0001} {\r\n\t\t\t\tcatch { set f [open data/Scripts/misc/genattribs.tcl r]; set t [read $f]; close $f; regexp {def_attrib\\s+atr_ExpMax\\s+(\\S+)\\s+\\S+\\s+(\\S+)} $t - dre_min dre_std }\r\n\t\t\t\tif {$dre_std != \"\"} { def_attrib atr_ExpMax $dre_min $dre_neu $dre_std }\r\n\t\t\t}\r\n\t\t\tset_attrib $user atr_ExpMax $dre_neu\r\n\t\t\tif {$dre_std != \"\"} { def_attrib atr_ExpMax $dre_min $dre_cap $dre_std }\r\n\t\t\tlog \"DRE IQ-Trank: [get_objname $user] Gehirngroesse $dre_alt -> [get_attrib $user atr_ExpMax] (Soll $dre_neu, Grenze $dre_cap)\"\r\n\t\t}\r\n\t\tcreate_particlesource 13 [get_pos $user] {0 -0.1 0.1} 32 2\r\n\t}\r\n\r\n\tobj_init {\r\n\t\tcall scripts/misc/autodef.tcl\r\n\t\tset_anim this jungbrunnentrank.standard 0 $ANIM_STILL\r\n\t}\r\n}\r\n\r\ndef_class Wiederbelebung energy material 2 {} {}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/items/change_magie.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/misc/techtreetunes.tcl",
+   "alt": "\t\tset tttitems_Labor\t\t\t\t\t{Pilzschnaps Grosser_Heiltrank Liebestrank Unverwundbarkeitstrank}",
+   "neu": "\t\tset tttitems_Labor\t\t\t\t\t{Pilzschnaps Grosser_Heiltrank Liebestrank Unverwundbarkeitstrank IQ_Trank}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/misc/change_techtreetunes.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/misc/techtreetunes.tcl",
+   "alt": "\t\"Liebestrank\" {",
+   "neu": "\t\"IQ_Trank\" {\r\n\t\t;# DreIQTrank (Diggles-RE, Extras): teuer, Kosten im Modmanager einstellbar (alle 0 -> 1 Kristall)\r\n\t\tset tttmaterial_IQ_Trank\t\t\t[concat [string repeat \"Kristall \" 5] [string repeat \"Gold \" 5] [string repeat \"Pilzschnaps \" 1]]\r\n\t\tif {[llength $tttmaterial_IQ_Trank] == 0} { set tttmaterial_IQ_Trank {Kristall} }\r\n\t\tset tttinvent_IQ_Trank\t\t\t\t{{exp_Service 0.35} {exp_Energie 0.3}}\r\n\t\tset tttgain_IQ_Trank\t\t\t\t{{exp_Energie 0.03} {exp_Service 0.02}}\r\n\t\tset tttinfluence_IQ_Trank\t\t\t{{exp_Energie 0.3}}\r\n\t}\r\n\t\"Liebestrank\" {",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/misc/change_techtreetunes.tcl:8"
+  }
+ ],
+ "dateien": [
+  {
+   "datei": "data/Scripts/text/doc/fr/tt_IQ_Trank.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/fr/tt_IQ_Trank.tcl",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_IQ_Trank.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/de/tt_IQ_Trank.tcl",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/Scripts/text/doc/cz/tt_IQ_Trank.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/cz/tt_IQ_Trank.tcl",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/Scripts/text/doc/es/tt_IQ_Trank.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/es/tt_IQ_Trank.tcl",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/Scripts/text/doc/nl/tt_IQ_Trank.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/nl/tt_IQ_Trank.tcl",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/Scripts/text/doc/pl/tt_IQ_Trank.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/pl/tt_IQ_Trank.tcl",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/Scripts/text/doc/ru/tt_IQ_Trank.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/ru/tt_IQ_Trank.tcl",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_IQ_Trank.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/en/tt_IQ_Trank.tcl",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/Scripts/text/doc/it/tt_IQ_Trank.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/it/tt_IQ_Trank.tcl",
+   "neu_angelegt": false
+  }
+ ],
+ "uebersprungen": [],
+ "kopien": [
+  {
+   "datei": "data/GUI/icons/IQ_Trank.tga",
+   "von_original": "data/GUI/icons/Mitteler_Heiltrank.tga"
+  },
+  {
+   "datei": "data/Texture/ClassIcons/IQ_Trank.tga",
+   "von_original": "data/Texture/ClassIcons/Mitteler_Heiltrank.tga"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "name": "koop_inv_host",
+ "version": "1",
+ "kategorie": "Koop-Kampagne",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "getestet",
+ "beschreibung": "Koop: Der Host meldet die Inventare seiner Zwerge an den Gast. Der Gast nimmt Gegenstände, die ein Host-Zwerg nicht mehr hat (z. B. eine aufgebaute Kristallleiter), aus seiner Kopie – so verschwindet beim Tod des Zwergs nichts mehr mit (E11).",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "# Gast: Gegenstand aus dem eigenen Inventar ablegen und sperren (Bruecke Schwefelwelt lock_all: Material wird verbaut)\n",
+   "neu": "# DRE koop_inv_host v1 (Diggles-RE, eigener Code, Schicht 01.12., E11): Der Gast fuehrt die Inventare der HOST-Zwerge nur ueber die Engine nach.\n# Baut ein Host-Zwerg einen Gegenstand aus seinem Gepaeck auf (Kristallleiter 672 aus einem geladenen Spielstand), bleibt er beim Gast in dessen\n# inv_list stehen (W2102: inv_find_obj 5 672 = 4, obwohl aufgebaut). Stirbt der Zwerg, loescht die Engine des Gasts die stehende Leiter mit\n# (30.11. 20:03, W2091/W2103). Jetzt meldet der Host die Inventare seiner Zwerge (bei Aenderung, sonst alle 30 s, hoechstens 8 Zeilen je Takt);\n# der Gast nimmt Eintraege, die der Host nicht mehr hat, aus seiner Kopie - die Lage bleibt (wie koop_inv_lage). Nur austragen, nie eintragen.\nproc dre_koop_invh_melden {} {\n\tif {[net localid] != 0} { return }\n\tif {![info exists ::dre_invh_alt]} { set ::dre_invh_alt {} }\n\tset zl [obj_query 0 -class Zwerg -owner 0 -cloaked 1 -limit 200]\n\tif {$zl == 0} { set zl {} }\n\tset neu {}; set gesendet 0\n\tforeach z $zl {\n\t\tset l {}; catch { set l [inv_list $z] }\n\t\tset alt \"-\"; set t 0\n\t\tforeach e $::dre_invh_alt { if {[lindex $e 0] == $z} { set alt [lindex $e 2]; set t [lindex $e 1]; break } }\n\t\tif {$gesendet < 8 && ($l != $alt || [gettime] - $t >= 30 || [gettime] < $t)} {\n\t\t\tset zeile \"dre_koop_invh $z\"; set voll 1\n\t\t\tforeach i $l { if {[string length \"$zeile $i\"] > 390} { set voll 0; break }; append zeile \" $i\" }\n\t\t\tif {$voll} { dre_koop_senden $zeile }   ;# zu lang -> nichts senden (der Gast wuerde sonst zu viel austragen)\n\t\t\tset t [gettime]; incr gesendet; set alt $l\n\t\t}\n\t\tlappend neu [list $z $t $alt]\n\t}\n\tset ::dre_invh_alt $neu\n}\nproc dre_koop_invh {z args} {\n\tif {[net localid] == 0} { return 0 }\n\tif {[catch {obj_valid $z} ok] || !$ok || [catch {get_owner $z} o] || $o != 0} { return 0 }\n\tset alt {}; catch { set alt [inv_list $z] }\n\tif {$alt == 0} { set alt {} }\n\tset n 0\n\tforeach i $alt {\n\t\tif {[lsearch -exact $args $i] >= 0} { continue }\n\t\tset p {}; catch { set p [get_pos $i] }\n\t\tif {![catch {inv_rem $z $i}]} {\n\t\t\tif {[llength $p] == 3 && [lindex $p 0] > -50} { catch { set_pos $i $p } }\n\t\t\tincr n\n\t\t\tcatch { dre_log \"DRE koop_inv_host: $i ([get_objclass $i]) aus der Kopie von Host-Zwerg $z genommen (Host hat es nicht mehr im Gepaeck)\" }\n\t\t}\n\t}\n\treturn $n\n}\n\n# Gast: Gegenstand aus dem eigenen Inventar ablegen und sperren (Bruecke Schwefelwelt lock_all: Material wird verbaut)\n"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\tcatch { dre_koop_kparteien_senden }   ;# v16zj (Nutzer 23.11.): Kampagnen-Werte je Spieler an den Gast (mp_parteien v41)\n",
+   "neu": "\tcatch { dre_koop_kparteien_senden }   ;# v16zj (Nutzer 23.11.): Kampagnen-Werte je Spieler an den Gast (mp_parteien v41)\n\tcatch { dre_koop_invh_melden }   ;# DRE koop_inv_host v1 (E11): Inventare der Host-Zwerge an den Gast\n"
+  }
+ ]
+}

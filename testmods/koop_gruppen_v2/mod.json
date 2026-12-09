@@ -1,0 +1,30 @@
+{
+ "name": "koop_gruppen",
+ "version": "2",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "koop",
+ "beschreibung": "Koop-Kampagne: Die Auswahlgruppen (Strg+1..9) des Mitspielers bleiben ueber das Speichern und Laden erhalten (beim Host war das schon so). v2 (Review): Gruppe Strg+1 (Wert 0) wird mitgenommen; hoechstens 20 Eintraege je Zeile.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\tcatch { dre_koop_aussehen_melden }   ;# v16y\n",
+   "neu": "\tcatch { dre_koop_aussehen_melden }   ;# v16y\n\tcatch { dre_koop_gruppen_melden }   ;# DRE koop_gruppen v1 (N4)\n",
+   "anzahl": 2
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\tcatch { dre_koop_split_beenden }   ;# DRE geister_schutz v2 (K80): Gast sofort aus dem Modus \"stueckweise laden\"\n",
+   "neu": "\tcatch { dre_koop_split_beenden }   ;# DRE geister_schutz v2 (K80): Gast sofort aus dem Modus \"stueckweise laden\"\n\tcatch { unset ::dre_gr_gesetzt }; catch { unset ::dre_gr_alt }; catch { unset ::dre_gr_zeit }   ;# DRE koop_gruppen v1 (N4): nach jedem Laden neu eintragen\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "# Weltwechsel (v4): Objekte, die der Mitspieler steuert, kann der Host nicht loeschen (\"illegal del\") -> der Host bittet den Mitspieler.\n",
+   "neu": "# DRE koop_gruppen v1 (Diggles-RE, eigener Code, Nutzer-Meldung N4 27.11.): Die Auswahlgruppen (Strg+1..9) des Gasts ueberlebten das Laden nicht -\n# der Spielstand kommt vom Host, und dessen Engine kennt nur die eigenen Gruppen. Jetzt meldet der Gast die Gruppen seiner Zwerge (get_user_groups,\n# 0..8 = Tasten 1..9) hoechstens alle 20 s an den Host; der merkt sie in der Variable dre_gruppen seiner Kopie (wird mitgespeichert). Nach dem Laden\n# traegt der Gast sie wieder ein (set_user_groups), nur bei Zwergen ohne Gruppe.\nproc dre_koop_gruppen_text {g} { if {$g == \"\"} { return \"-\" }; return [join $g _] }   ;# v2 (Review 27.11. M6): \"0\" = Gruppe Strg+1, nicht \"keine\"\nproc dre_koop_gruppen_melden {} {\n\tif {[net localid] == 0} { return }\n\tif {[info exists ::dre_gr_zeit] && [clock seconds] - $::dre_gr_zeit < 20 && [clock seconds] >= $::dre_gr_zeit} { return }\n\tset ::dre_gr_zeit [clock seconds]\n\tif {![info exists ::dre_gr_gesetzt]} { dre_koop_gruppen_setzen; if {![info exists ::dre_gr_gesetzt]} { return } }\n\tset zl [obj_query 0 -class Zwerg -owner [net localid] -limit 100 -cloaked 1]; if {$zl == 0 || $zl == \"\"} { return }\n\tset z {}\n\tforeach o $zl {\n\t\tif {[catch {get_user_groups $o} g]} { continue }\n\t\tset gt [dre_koop_gruppen_text $g]\n\t\tif {[info exists ::dre_gr_alt($o)] && $::dre_gr_alt($o) == $gt} { continue }\n\t\tset ::dre_gr_alt($o) $gt\n\t\tcatch { obj_eval $o [list set ::dre_gruppen $gt] }\n\t\tlappend z $o $gt\n\t\tif {[llength $z] >= 20} { dre_koop_senden \"dre_koop_gruppen $z\"; set z {} }\n\t}\n\tif {[llength $z]} { dre_koop_senden \"dre_koop_gruppen $z\" }\n}\nproc dre_koop_gruppen {args} {\n\tif {[catch {net localid} ich] || $ich != 0} { return }\n\tset l $args; if {[llength $l] == 1} { set l [lindex $l 0] }\n\tset n 0\n\tforeach {o gt} $l {\n\t\tif {![string is integer -strict $o] || ![regexp {^(-|[0-8](_[0-8])*)$} $gt] || ![obj_valid $o] || [get_objclass $o] != \"Zwerg\" || [get_owner $o] != 5} { continue }\n\t\tif {![catch { obj_eval $o [list set ::dre_gruppen $gt] }]} { incr n }\n\t}\n\treturn $n\n}\nproc dre_koop_gruppen_setzen {} {\n\tif {[net localid] == 0} { return }\n\tif {[info exists ::dre_koop_geladen] && [gettime] - $::dre_koop_geladen < 5 && [gettime] >= $::dre_koop_geladen} { return }\n\tset ::dre_gr_gesetzt 1\n\tset n 0\n\tset zl [obj_query 0 -class Zwerg -owner [net localid] -limit 100 -cloaked 1]; if {$zl == 0 || $zl == \"\"} { return }\n\tforeach o $zl {\n\t\tif {[catch {obj_eval $o {if {[info exists ::dre_gruppen]} {set ::dre_gruppen} else {list}}} gt] || $gt == \"\" || $gt == \"-\"} { continue }\n\t\tif {[catch {get_user_groups $o} g] || [llength $g]} { continue }   ;# v2: hat schon eine Gruppe (auch nur Strg+1 = \"0\")\n\t\tif {![catch {set_user_groups $o [split $gt _]}]} { incr n; set ::dre_gr_alt($o) $gt }\n\t}\n\tlog \"DRE KOOP koop_gruppen v1: $n Zwerge in ihre Auswahlgruppen zurueck\"\n\tcatch { dre_log \"DRE koop_gruppen: $n Zwerge in ihre Auswahlgruppen zurueck\" }\n}\n# Weltwechsel (v4): Objekte, die der Mitspieler steuert, kann der Host nicht loeschen (\"illegal del\") -> der Host bittet den Mitspieler.\n",
+   "anzahl": 1
+  }
+ ],
+ "dateien": [],
+ "kopien": []
+}

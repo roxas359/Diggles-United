@@ -1,0 +1,6 @@
+{
+ "hinweis": "A9/B9 (Nutzer 08./09.12.): Fehlerberichte per Knopf \"Bericht senden\" an den Discord-Webhook (Kanal fehlerberichte, schreibgeschützt). webhook_x = verschleierte Adresse (dre_modmanager._wh_ver). Wird missbraucht -> neuen Webhook erzeugen, verschleiert hier eintragen, Update verteilen.",
+ "discord": "",
+ "discord_text": "(Discord-Link folgt – bis dahin den Bericht direkt an den Spielleiter schicken)",
+ "webhook_x": "LB0TFx9fXHoKAAcGC18iSwsDCF0DFRtGFA0WLAYIDB9KQmBZUE1QUx1+U19bXUJWVUdcUUcaFCgCKTkPGxA8Cy5VEx8fBwErKiRRJCAjNRkEaR0JNRkTRQwEEwAnV2ByKB45I0YJUzACIAotIBw0NgMqAW0kWCQVNA=="
+}

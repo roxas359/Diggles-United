@@ -1,0 +1,185 @@
+{
+ "name": "PowerPotion",
+ "version": "1.4-dre1",
+ "beschreibung": "Neues Item Powertrank wird dem Spiel hinzugefügt. – Kosten und Wirkung im Modmanager einstellbar (Diggles-RE, GPL-3 wie das Original).",
+ "herkunft": "Community-Mod PowerPotion von Chris1231 (idea: Heidenpast) (DigglesMods, GPL-3), umgewandelt mit dre_import.py",
+ "lizenz": "GPL-3.0",
+ "einstellungen": {
+  "PILZSTAMM": 1,
+  "RAUPE": 6,
+  "PILZHUT": 0,
+  "LAUNE": 50,
+  "NAHRUNG": 5,
+  "WACHHEIT": 50,
+  "GESUNDHEIT": 0
+ },
+ "einstellungen_def": [
+  {
+   "id": "PILZSTAMM",
+   "typ": "int",
+   "standard": 1,
+   "min": 0,
+   "max": 5,
+   "name": "Kosten: Pilzstämme je Trank (Original 1)",
+   "text": "Wie viele Pilzstämme die Brauerei für einen Powertrank braucht. Ergänzt von Diggles-RE.",
+   "optionen": []
+  },
+  {
+   "id": "RAUPE",
+   "typ": "int",
+   "standard": 6,
+   "min": 0,
+   "max": 12,
+   "name": "Kosten: Raupen je Trank (Original 6)",
+   "text": "Wie viele Raupen die Brauerei für einen Powertrank braucht. Ergänzt von Diggles-RE.",
+   "optionen": []
+  },
+  {
+   "id": "PILZHUT",
+   "typ": "int",
+   "standard": 0,
+   "min": 0,
+   "max": 10,
+   "name": "Kosten: Pilzhüte je Trank (Original 0)",
+   "text": "Zusätzliche Pilzhüte je Trank (sind alle Kosten 0, kostet er 1 Raupe). Ergänzt von Diggles-RE.",
+   "optionen": []
+  },
+  {
+   "id": "LAUNE",
+   "typ": "int",
+   "standard": 50,
+   "min": 0,
+   "max": 100,
+   "name": "Wirkung: Laune + Punkte (Original 50)",
+   "text": "So viel steigt die Laune beim Trinken (100 = voller Balken). Ergänzt von Diggles-RE.",
+   "optionen": []
+  },
+  {
+   "id": "NAHRUNG",
+   "typ": "int",
+   "standard": 5,
+   "min": 0,
+   "max": 100,
+   "name": "Wirkung: Nahrung + Punkte (Original 5)",
+   "text": "So viel steigt die Nahrung beim Trinken. Ergänzt von Diggles-RE.",
+   "optionen": []
+  },
+  {
+   "id": "WACHHEIT",
+   "typ": "int",
+   "standard": 50,
+   "min": 0,
+   "max": 100,
+   "name": "Wirkung: Wachheit + Punkte (Original 50)",
+   "text": "So viel steigt die Wachheit beim Trinken. Ergänzt von Diggles-RE.",
+   "optionen": []
+  },
+  {
+   "id": "GESUNDHEIT",
+   "typ": "int",
+   "standard": 0,
+   "min": 0,
+   "max": 100,
+   "name": "Wirkung: Gesundheit + Punkte (Original 0)",
+   "text": "Heilt beim Trinken um so viele Punkte. Ergänzt von Diggles-RE.",
+   "optionen": []
+  }
+ ],
+ "kategorie": "Community",
+ "mp": "ungetestet",
+ "aenderungen": [
+  {
+   "datei": "data/messages.txt",
+   "alt": "## \"Bier\"",
+   "neu": "## \"Powerpotion\"\r\nen \"Power Potion\"\r\ncz \"Power Potion\"\r\nde \"Powertrank\"\r\nfr \"Power Potion\"\r\nit \"Power Potion\"\r\nnl \"Power Potion\"\r\nes \"Power Potion\"\r\npl \"NapÃ³j mocy\"\r\nru \"Power Potion\"\r\n\r\n## \"Bier\"",
+   "anzahl": 1,
+   "herkunft": "Data/change_messages.txt:1"
+  },
+  {
+   "datei": "data/Scripts/classes/items/rohstoffe.tcl",
+   "alt": "def_class Pilzschnaps ",
+   "neu": "def_class Powerpotion food material 1 {} {\r\n\tcall scripts/misc/autodef.tcl\r\n\tcall scripts/classes/items/calls/resources.tcl\r\n\tclass_defaultanim bier.standard\r\n\r\n\tmethod set_animation {animname} {\r\n\t\tif {$animname == \"standard\"} {\r\n\t\t\tset_anim this bier.standard 0 $ANIM_STILL\r\n\t\t} elseif {$animname == \"drink\"} {\r\n\t\t\tset_anim this bier.krug 0 $ANIM_STILL\r\n\t\t} else {\r\n\t\t\tlog \"Powerpotion : set_animation : illegal Animation\"\r\n\t\t}\r\n\t}\r\n\r\n\tmethod use {user} {\r\n\t\ttasklist_add $user \"drinkpotion [get_ref this]\"\r\n\t}\r\n\r\n\tmethod reaction {user} {\r\n\t\tforeach entry $stt_Powerpotion_reaction {\r\n\t\t\teval \"add_attrib $user $entry\"\r\n\t\t}\r\n\t}\r\n\r\n\tobj_init {\r\n\t\tcall scripts/misc/autodef.tcl\r\n\t\tcall scripts/classes/items/calls/resources.tcl\r\n\t\tset_anim this bier.standard 0 $ANIM_STILL\r\n\t\tset sttsection_tocall \"Powerpotion\"\r\n\t\tcall scripts/misc/sparetimetunes.tcl\r\n\t}\r\n}\r\n\r\ndef_class Pilzschnaps ",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/items/change_rohstoffe.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/misc/sparetimetunes.tcl",
+   "alt": "\"Pilzschnaps\"",
+   "neu": "\"Powerpotion\" {\r\n\t\tset stt_Powerpotion_reaction\t\t\t\t\t[list [list atr_Mood [expr {50/100.0}]] [list atr_Nutrition [expr {5/100.0}]] [list atr_Alertness [expr {50/100.0}]] [list atr_Hitpoints [expr {0/100.0}]]] ;# Diggles-RE: Wirkung einstellbar\r\n\t}\r\n\t\"Pilzschnaps\"",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/misc/change_sparetimetunes.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/misc/techtreetunes.tcl",
+   "alt": "\"Pilzschnaps\"",
+   "neu": "\"Powerpotion\" {\r\n\t\tset tttmaterial_Powerpotion\t\t\t\t[concat [string repeat \"Pilzstamm \" 1] [string repeat \"Raupe \" 6] [string repeat \"Pilzhut \" 0]]\r\n\t\tif {[llength $tttmaterial_Powerpotion] == 0} { set tttmaterial_Powerpotion {Raupe} } ;# Diggles-RE: Kosten einstellbar\r\n\t\tset tttinvent_Powerpotion\t\t\t\t\t{{exp_Nahrung 0.3} {exp_Energie 0.15}}\r\n\t\tset tttgain_Powerpotion\t\t\t\t\t{{exp_Nahrung 0.003} {exp_Service 0.002}}\r\n\t\tset tttinfluence_Powerpotion\t\t\t\t{{exp_Nahrung 0.3}}\r\n\t}\r\n\t\"Pilzschnaps\"",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/misc/change_techtreetunes.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/misc/techtreetunes.tcl",
+   "alt": "set tttitems_Brauerei\t\t\t\t{Bier ",
+   "neu": "set tttitems_Brauerei\t\t\t\t{Bier Powerpotion ",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/misc/change_techtreetunes.tcl:15"
+  }
+ ],
+ "dateien": [
+  {
+   "datei": "data/Texture/ClassIcons/Powerpotion.tga",
+   "quelle": "dateien/data/Texture/ClassIcons/Powerpotion.tga",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/GUI/icons/Powerpotion.tga",
+   "quelle": "dateien/data/GUI/icons/Powerpotion.tga",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/Scripts/text/doc/fr/tt_Powerpotion.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/fr/tt_Powerpotion.tcl",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Powerpotion.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/de/tt_Powerpotion.tcl",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/Scripts/text/doc/cz/tt_Powerpotion.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/cz/tt_Powerpotion.tcl",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/Scripts/text/doc/es/tt_Powerpotion.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/es/tt_Powerpotion.tcl",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/Scripts/text/doc/nl/tt_Powerpotion.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/nl/tt_Powerpotion.tcl",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/Scripts/text/doc/pl/tt_Powerpotion.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/pl/tt_Powerpotion.tcl",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/Scripts/text/doc/ru/tt_Powerpotion.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/ru/tt_Powerpotion.tcl",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Powerpotion.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/en/tt_Powerpotion.tcl",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/Scripts/text/doc/it/tt_Powerpotion.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/it/tt_Powerpotion.tcl",
+   "neu_angelegt": false
+  }
+ ],
+ "uebersprungen": []
+}

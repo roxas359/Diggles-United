@@ -1,0 +1,30 @@
+{
+ "name": "waffen_hinweis",
+ "version": "1",
+ "kategorie": "Bugfix",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "Nutzer 06.12. (Vampirkampf: Zwerge kämpften teils mit bloßen Händen): W1 – kämpft ein Zwerg ohne Waffe, obwohl er eine trägt, die er noch nicht führen kann (zu wenig Übung), meldet die Nachrichtenleiste das einmal je Zwerg und 5 min. W3 – Original-Fehler: ein Angriffsklick auf einen nahen Gegner, während der Zwerg schon kämpft, wurde immer verworfen (Vergleich mit dem schon überschriebenen Ziel); jetzt wechselt er das Ziel richtig, und ein Klick auf dasselbe Ziel prüft die Waffe neu.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "\t\t\tlog \"[get_objname this] getting event EVT_TASK_ATTACK\"\r\n\t\t}\r\n\r\n\t\tset attack_item [event_get this -subject1]\r\n",
+   "neu": "\t\t\tlog \"[get_objname this] getting event EVT_TASK_ATTACK\"\r\n\t\t}\r\n\r\n\t\tset dre_altziel 0; catch { set dre_altziel $attack_item }   ;# DRE waffen_hinweis v1 (W3): altes Ziel VOR dem Ueberschreiben merken\r\n\t\tset attack_item [event_get this -subject1]\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "\t\t\t\tset newitem [event_get this -subject1]\r\n\t\t\t\tif { $attack_item == $newitem } {\r\n\t\t\t\t\tif { [vector_dist3d [get_pos this] [get_pos $newitem]] < 3 } {\r\n\t\t\t\t\t\t//Skip\r\n\t\t\t\t\t\tlog \"Skip atkevent\"\r\n",
+   "neu": "\t\t\t\tset newitem [event_get this -subject1]\r\n\t\t\t\tif { $dre_altziel == $newitem } {   ;# DRE waffen_hinweis v1 (W3): Original verglich mit dem schon gesetzten neuen Ziel (immer gleich)\r\n\t\t\t\t\tif { [vector_dist3d [get_pos this] [get_pos $newitem]] < 3 } {\r\n\t\t\t\t\t\t//Skip\r\n\t\t\t\t\t\tcatch { weapon_check }   ;# DRE W3: Klick auf dasselbe Ziel prueft die Waffe neu\r\n\t\t\t\t\t\tlog \"Skip atkevent\"\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/misc/genericfight.tcl",
+   "alt": "\t\tif { $wpn == 0 } {\r\n\t\t\tset wpn_id 0\r\n\t\t} else {\r\n",
+   "neu": "\t\tif { $wpn == 0 } {\r\n\t\t\tset wpn_id 0\r\n\t\t\tcatch {   ;# DRE waffen_hinweis v1 (W1): Waffe im Gepaeck, aber zu wenig Uebung -> einmal je Zwerg und 5 min melden\r\n\t\t\t\tif {[get_objclass this] == \"Zwerg\" && [gettime] > [expr {[info exists ::dre_wh_t] ? $::dre_wh_t : -1}]} {\r\n\t\t\t\t\tforeach dre_i [inv_list this] {\r\n\t\t\t\t\t\tset dre_id [get_weapon_id $dre_i true]\r\n\t\t\t\t\t\tif {$dre_id > 0 && ![check_weapon_exp this $dre_id]} {\r\n\t\t\t\t\t\t\tset ::dre_wh_t [expr {[gettime] + 300}]\r\n\t\t\t\t\t\t\tset dre_n [lmsg [get_objclass $dre_i]]\r\n\t\t\t\t\t\t\tif {[locale] == \"en\"} { set dre_t \"[get_objname this] cannot wield the $dre_n yet (not enough practice) and fights barehanded\" } else { set dre_t \"[get_objname this] kann $dre_n noch nicht f\\u00fchren (zu wenig \\u00dcbung) und k\\u00e4mpft mit blo\\u00dfen H\\u00e4nden\" }\r\n\t\t\t\t\t\t\tnewsticker new [get_owner this] -text $dre_t -time 60\r\n\t\t\t\t\t\t\tbreak\r\n\t\t\t\t\t\t}\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t} else {\r\n",
+   "anzahl": 1
+  }
+ ],
+ "dateien": [],
+ "kopien": []
+}

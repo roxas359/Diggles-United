@@ -1,0 +1,18 @@
+{
+ "name": "objaction_gast",
+ "version": "1",
+ "kategorie": "Bugfix",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "Koop-Fehler (Test 06.12. KS-Portal): Gast-Zwerge gingen nach Rechtsklick nicht durchs Dimensionstor (und andere Objekt-Aktionen an Host-Objekten), sondern blieben davor stehen. objaction_item fragte den Abstand per call_method ab; beim Mitspieler liefert das bei Host-Objekten nichts, der Vergleich brach ab. Jetzt wie in evt_task_objaction_proc (mp_koop v12) Ersatzwert der Klasse.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_work_common.tcl",
+   "alt": "\tset standoffdist [call_method $item get_standoff_dist]\r\n\tif {$standoffdist >= 0} {\r\n\t\tif {[vector_dist3d [get_pos this] [get_pos $item]] > [expr {$standoffdist + 0.3}]} {",
+   "neu": "\tset standoffdist [call_method $item get_standoff_dist]\r\n\t;# DRE objaction_gast v1 (06.12., KS-Portal): beim Mitspieler kommt von Host-Objekten nichts zurueck (\"\" >= 0 bricht ab, der Zwerg\r\n\t;# blieb vor dem Dimensionstor stehen) - wie mp_koop v12 in evt_task_objaction_proc den Wert der Klasse lokal lesen\r\n\tif {$standoffdist == \"\"} { set standoffdist -1; catch { set standoffdist [call_method_static [get_objclass $item] get_standoff_dist] } }\r\n\tif {$standoffdist >= 0} {\r\n\t\tif {[vector_dist3d [get_pos this] [get_pos $item]] > [expr {$standoffdist + 0.3}]} {",
+   "anzahl": 1
+  }
+ ],
+ "dateien": [],
+ "kopien": []
+}

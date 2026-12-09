@@ -1,0 +1,5 @@
+modmanager/fehlerberichte/
+alt/
+__pycache__/
+*.pyc
+testmods/*/erzeugt/

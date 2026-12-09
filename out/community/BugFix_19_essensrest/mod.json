@@ -1,0 +1,19 @@
+{
+ "name": "BugFix 19: Essensrest nach Freizeit",
+ "version": "1.5",
+ "beschreibung": "Übrig gebliebenes Essen wird abgelegt.",
+ "herkunft": "Community-Mod BugFix von cech12 (DigglesMods, GPL-3), umgewandelt mit dre_import.py",
+ "lizenz": "GPL-3.0",
+ "kategorie": "BugFix",
+ "gruppe": "BugFix",
+ "mp": "ungetestet",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_procs.tcl",
+   "alt": "proc sparetime_eat_end {} {\r\n\tglobal sparetime_disappointment sparetime_eat_item\r\n\tset sparetime_eat_item 0\r\n\tsparetime_check_in 0\r\n\tset sparetime_disappointment 0.0",
+   "neu": "proc sparetime_eat_end {} {\r\n\tglobal sparetime_disappointment sparetime_eat_item\r\n\tif {[lsearch [inv_list this] $sparetime_eat_item]!=-1} {\r\n\t\tlog \"mealtime ends, so I will drop my leftovers ([get_objname $sparetime_eat_item])\"\r\n\t\tbeamto_world $sparetime_eat_item\r\n\t}\r\n\tset sparetime_eat_item 0\r\n\tsparetime_check_in 0\r\n\tset sparetime_disappointment 0.0",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_procs.tcl:1"
+  }
+ ]
+}

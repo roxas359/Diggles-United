@@ -1,0 +1,798 @@
+{
+ "name": "DreKampagne",
+ "version": "1.18",
+ "beschreibung": "Nur Kampagne: KI-Völker (Voodoos, Knockers, Brains, Vampyre) beim Entstehen mit Werkzeug/Waffen/Erfahrung/Gehirngröße ausrüsten (auch ihre Kinder); Angriffswellen je Volk (Truppgröße, Abstand, Truppwahl, Nachsetzen – nur gegen Völker, die schon Feind sind; Bauen und Graben bleiben original); mehr Monster. Höchstalter je Volk einstellbar (1.12). Wirkt in neu begonnenen Kampagnen. Mehrspieler und Sandbox bleiben unberührt. 1.14: Die Werte können zur Laufzeit je Schwierigkeitsstufe kommen (Datei diggles_re_stufe.txt: standard/schwer/brutal, Tabelle dre_stufen.tcl aus schwierigkeit.json; ohne Datei gelten diese Einstellungen wie bisher). Im Koop gilt die Stufe des Hosts. 1.15: Das Höchstalter wechselt nicht zur Laufzeit (sonst stürben ältere KI-Zwerge sofort). 1.18 (07.12.): Vorgaben = Stufe „Schwer“; Brutal entschärft (Vampire/Brains Kampf-Zuschlag 0, Angriffe 60/40/30/20 min).",
+ "herkunft": "Diggles-RE (eigener Mod, Einstellungen wählbar)",
+ "lizenz": "",
+ "einstellungen": {
+  "WERKZEUG_VOODOO": 1,
+  "WAFFEN_VOODOO": 1,
+  "ERFAHRUNG_VOODOO": 5,
+  "KAMPF_VOODOO": 5,
+  "GEHIRN_VOODOO": 900,
+  "GEHIRN_MAX_VOODOO": 990,
+  "LAUNE_MIN_VOODOO": 50,
+  "WACH_MIN_VOODOO": 50,
+  "NAHRUNG_MIN_VOODOO": 50,
+  "BEV_VOODOO": 100,
+  "ALTER_VOODOO": 999,
+  "WERKZEUG_KNOCKER": 2,
+  "WAFFEN_KNOCKER": 2,
+  "ERFAHRUNG_KNOCKER": 10,
+  "KAMPF_KNOCKER": 5,
+  "GEHIRN_KNOCKER": 900,
+  "GEHIRN_MAX_KNOCKER": 990,
+  "LAUNE_MIN_KNOCKER": 50,
+  "WACH_MIN_KNOCKER": 50,
+  "NAHRUNG_MIN_KNOCKER": 50,
+  "BEV_KNOCKER": 100,
+  "ALTER_KNOCKER": 999,
+  "WERKZEUG_BRAIN": 3,
+  "WAFFEN_BRAIN": 3,
+  "ERFAHRUNG_BRAIN": 20,
+  "KAMPF_BRAIN": 5,
+  "GEHIRN_BRAIN": 900,
+  "GEHIRN_MAX_BRAIN": 990,
+  "LAUNE_MIN_BRAIN": 50,
+  "WACH_MIN_BRAIN": 50,
+  "NAHRUNG_MIN_BRAIN": 50,
+  "BEV_BRAIN": 100,
+  "ALTER_BRAIN": 999,
+  "WERKZEUG_VAMPYR": 3,
+  "WAFFEN_VAMPYR": 3,
+  "ERFAHRUNG_VAMPYR": 15,
+  "KAMPF_VAMPYR": 5,
+  "GEHIRN_VAMPYR": 900,
+  "GEHIRN_MAX_VAMPYR": 990,
+  "LAUNE_MIN_VAMPYR": 50,
+  "WACH_MIN_VAMPYR": 50,
+  "NAHRUNG_MIN_VAMPYR": 50,
+  "BEV_VAMPYR": 100,
+  "ALTER_VAMPYR": 999,
+  "TRUPP_VOODOO": 3,
+  "ANGRIFF_VOODOO": 60,
+  "TRUPPWAHL_VOODOO": true,
+  "NACHSETZEN_VOODOO": true,
+  "ERSATZ_VOODOO": true,
+  "TRUPP_KNOCKER": 5,
+  "ANGRIFF_KNOCKER": 50,
+  "TRUPPWAHL_KNOCKER": true,
+  "NACHSETZEN_KNOCKER": true,
+  "ERSATZ_KNOCKER": true,
+  "TRUPP_BRAIN": 5,
+  "ANGRIFF_BRAIN": 40,
+  "TRUPPWAHL_BRAIN": true,
+  "NACHSETZEN_BRAIN": true,
+  "ERSATZ_BRAIN": true,
+  "TRUPP_VAMPYR": 7,
+  "ANGRIFF_VAMPYR": 40,
+  "TRUPPWAHL_VAMPYR": true,
+  "NACHSETZEN_VAMPYR": true,
+  "ERSATZ_VAMPYR": true,
+  "MONSTER_MENGE": 60,
+  "KI_ANGRIFF_FIX": true
+ },
+ "einstellungen_def": [
+  {
+   "id": "WERKZEUG_VOODOO",
+   "typ": "int",
+   "standard": 1,
+   "min": 0,
+   "max": 3,
+   "name": "Voodoos: Werkzeug (0 keins, 1 einfach, 2 gut, 3 profi)",
+   "text": "1 = Holzkiepe + Reithamster, 2 = große Kiepe + Reithamster + Presslufthammer, 3 = große Kiepe + Hoverboard + Kristallstrahl",
+   "optionen": []
+  },
+  {
+   "id": "WAFFEN_VOODOO",
+   "typ": "int",
+   "standard": 1,
+   "min": 0,
+   "max": 3,
+   "name": "Voodoos: Waffen (0 keine, 1 einfach, 2 gut, 3 profi)",
+   "text": "1 = Keule, Schild, Steinschleuder; 2 = Schwert, Metallschild, Bogen; 3 = Lichtschwert, Kristallschild, Büchse. Die nötige Mindest-Erfahrung wird gesetzt und gehalten, mit 2 Punkten Puffer: gut = Schwert 9, Abwehr 5, Fernkampf 6 %; profi = Zweihänder 14, Abwehr 8, Fernkampf 12 % (Spielminimum 7/3/4 bzw. 12/6/10)",
+   "optionen": []
+  },
+  {
+   "id": "ERFAHRUNG_VOODOO",
+   "typ": "int",
+   "standard": 5,
+   "min": 0,
+   "max": 100,
+   "name": "Voodoos: Erfahrung + % (alle Fertigkeiten)",
+   "text": "Hebt alle 12 Fertigkeiten an. Die Gehirngröße wird automatisch auf die Summe angehoben, wenn „Start-Gehirngröße“ 0 ist – sonst kürzt das Spiel beim Lernen anteilig auf die Gehirngröße.",
+   "optionen": []
+  },
+  {
+   "id": "KAMPF_VOODOO",
+   "typ": "int",
+   "standard": 5,
+   "min": 0,
+   "max": 100,
+   "name": "Voodoos: Kampf-Fertigkeiten + %",
+   "text": "Zusätzlich zu „Erfahrung + %“ nur auf die 5 Kampf-Fertigkeiten (Faust, Schwert, Zweihänder, Fernkampf, Abwehr), höchstens 100 % je Fertigkeit. Die Mindestwerte der Waffenpakete bleiben gesichert (der höhere Wert gilt).",
+   "optionen": []
+  },
+  {
+   "id": "GEHIRN_VOODOO",
+   "typ": "int",
+   "standard": 900,
+   "min": 0,
+   "max": 99900,
+   "name": "Voodoos: Start-Gehirngröße (0 = Spielstandard)",
+   "text": "Gehirngröße jedes neuen Zwergs dieses Volks in % (100 = normaler Zwerg, gilt auch für Kinder). Ersetzt den Spielstandard bzw. die „Minimale Erfahrung“ von ChangeGameSettings. Über 200 (bzw. CGS-Maximum) hebt der Mod die Spielgrenze an – nur für dieses Volk; die anderen Völker und deine Zwerge behalten die bisherige Grenze. 0 = unverändert.",
+   "optionen": []
+  },
+  {
+   "id": "GEHIRN_MAX_VOODOO",
+   "typ": "int",
+   "standard": 990,
+   "min": 0,
+   "max": 99900,
+   "name": "Voodoos: Höchst-Gehirngröße (0 = keine eigene)",
+   "text": "Gehirngröße der Voodoos-Zwerge höchstens so groß (in %). Sie wächst über Generationen (Kind = größeres Elterngehirn + 20) und durch Bücher (+30). Über 200 nur mit ChangeGameSettings „Maximale Erfahrung“ (das Spiel kappt dort ohnehin).",
+   "optionen": []
+  },
+  {
+   "id": "LAUNE_MIN_VOODOO",
+   "typ": "int",
+   "standard": 50,
+   "min": 0,
+   "max": 90,
+   "name": "Voodoos: Mindest-Laune % (0 = aus)",
+   "text": "Die Laune der Voodoos-Zwerge fällt nie unter diesen Wert. Unter etwa 25–30 % streiken Zwerge (eigene Laune minus ein Zehntel des Volks-Durchschnitts unter 0,2) – ab 30 streiken sie praktisch nie.",
+   "optionen": []
+  },
+  {
+   "id": "WACH_MIN_VOODOO",
+   "typ": "int",
+   "standard": 50,
+   "min": 0,
+   "max": 90,
+   "name": "Voodoos: Mindest-Wachheit % (0 = aus)",
+   "text": "Die Wachheit (Gegenteil von Müdigkeit) der Voodoos-Zwerge fällt nie unter diesen Wert. Unter 40 % gehen Zwerge schlafen, arbeiten langsamer und verlieren Laune, unter 10 % Lebenspunkte – ab 40 schlafen sie nur noch freiwillig.",
+   "optionen": []
+  },
+  {
+   "id": "NAHRUNG_MIN_VOODOO",
+   "typ": "int",
+   "standard": 50,
+   "min": 0,
+   "max": 90,
+   "name": "Voodoos: Mindest-Nahrung % (0 = aus)",
+   "text": "Die Nahrung (Sättigung) der Voodoos-Zwerge fällt nie unter diesen Wert. Unter 40 % verlieren Zwerge Laune und gehen bevorzugt essen, unter 20 % Lebenspunkte (Verhungern) – ab 40 hungern sie nie.",
+   "optionen": []
+  },
+  {
+   "id": "BEV_VOODOO",
+   "typ": "int",
+   "standard": 100,
+   "min": 10,
+   "max": 1000,
+   "name": "Voodoos: Bevölkerungsziel %",
+   "text": "Wie viele Zwerge dieses Kampagnen-Volk anstrebt, in % des Spielziels (7–22 je nach Entwicklung, mit ChangeGameSettings × Maximale Population/22). 100 = Original. Kinder brauchen weiterhin Paare, Freizeit, Laune und Nahrung.",
+   "optionen": []
+  },
+  {
+   "id": "ALTER_VOODOO",
+   "typ": "int",
+   "standard": 999,
+   "min": 2,
+   "max": 999,
+   "name": "Voodoos: Höchstalter (Spieljahre, 24 = Original, 999 = praktisch unendlich)",
+   "text": "Ab diesem Alter sterben die Zwerge dieses Kampagnen-Volks an Altersschwäche (Original: 24 Jahre, ein Spieljahr ≈ 30 min Spielzeit; graue Haare 2 Jahre vorher). Größere Werte lassen sie entsprechend langsamer altern; 999 ≈ 500 Spielstunden, also praktisch nie. Gilt auch für ihre Kinder.",
+   "optionen": []
+  },
+  {
+   "id": "WERKZEUG_KNOCKER",
+   "typ": "int",
+   "standard": 2,
+   "min": 0,
+   "max": 3,
+   "name": "Knockers: Werkzeug (0 keins, 1 einfach, 2 gut, 3 profi)",
+   "text": "1 = Holzkiepe + Reithamster, 2 = große Kiepe + Reithamster + Presslufthammer, 3 = große Kiepe + Hoverboard + Kristallstrahl",
+   "optionen": []
+  },
+  {
+   "id": "WAFFEN_KNOCKER",
+   "typ": "int",
+   "standard": 2,
+   "min": 0,
+   "max": 3,
+   "name": "Knockers: Waffen (0 keine, 1 einfach, 2 gut, 3 profi)",
+   "text": "1 = Keule, Schild, Steinschleuder; 2 = Schwert, Metallschild, Bogen; 3 = Lichtschwert, Kristallschild, Büchse. Die nötige Mindest-Erfahrung wird gesetzt und gehalten, mit 2 Punkten Puffer: gut = Schwert 9, Abwehr 5, Fernkampf 6 %; profi = Zweihänder 14, Abwehr 8, Fernkampf 12 % (Spielminimum 7/3/4 bzw. 12/6/10)",
+   "optionen": []
+  },
+  {
+   "id": "ERFAHRUNG_KNOCKER",
+   "typ": "int",
+   "standard": 10,
+   "min": 0,
+   "max": 100,
+   "name": "Knockers: Erfahrung + % (alle Fertigkeiten)",
+   "text": "Hebt alle 12 Fertigkeiten an. Die Gehirngröße wird automatisch auf die Summe angehoben, wenn „Start-Gehirngröße“ 0 ist – sonst kürzt das Spiel beim Lernen anteilig auf die Gehirngröße.",
+   "optionen": []
+  },
+  {
+   "id": "KAMPF_KNOCKER",
+   "typ": "int",
+   "standard": 5,
+   "min": 0,
+   "max": 100,
+   "name": "Knockers: Kampf-Fertigkeiten + %",
+   "text": "Zusätzlich zu „Erfahrung + %“ nur auf die 5 Kampf-Fertigkeiten (Faust, Schwert, Zweihänder, Fernkampf, Abwehr), höchstens 100 % je Fertigkeit. Die Mindestwerte der Waffenpakete bleiben gesichert (der höhere Wert gilt).",
+   "optionen": []
+  },
+  {
+   "id": "GEHIRN_KNOCKER",
+   "typ": "int",
+   "standard": 900,
+   "min": 0,
+   "max": 99900,
+   "name": "Knockers: Start-Gehirngröße (0 = Spielstandard)",
+   "text": "Gehirngröße jedes neuen Zwergs dieses Volks in % (100 = normaler Zwerg, gilt auch für Kinder). Ersetzt den Spielstandard bzw. die „Minimale Erfahrung“ von ChangeGameSettings. Über 200 (bzw. CGS-Maximum) hebt der Mod die Spielgrenze an – nur für dieses Volk; die anderen Völker und deine Zwerge behalten die bisherige Grenze. 0 = unverändert.",
+   "optionen": []
+  },
+  {
+   "id": "GEHIRN_MAX_KNOCKER",
+   "typ": "int",
+   "standard": 990,
+   "min": 0,
+   "max": 99900,
+   "name": "Knockers: Höchst-Gehirngröße (0 = keine eigene)",
+   "text": "Gehirngröße der Knockers-Zwerge höchstens so groß (in %). Sie wächst über Generationen (Kind = größeres Elterngehirn + 20) und durch Bücher (+30). Über 200 nur mit ChangeGameSettings „Maximale Erfahrung“ (das Spiel kappt dort ohnehin).",
+   "optionen": []
+  },
+  {
+   "id": "LAUNE_MIN_KNOCKER",
+   "typ": "int",
+   "standard": 50,
+   "min": 0,
+   "max": 90,
+   "name": "Knockers: Mindest-Laune % (0 = aus)",
+   "text": "Die Laune der Knockers-Zwerge fällt nie unter diesen Wert. Unter etwa 25–30 % streiken Zwerge (eigene Laune minus ein Zehntel des Volks-Durchschnitts unter 0,2) – ab 30 streiken sie praktisch nie.",
+   "optionen": []
+  },
+  {
+   "id": "WACH_MIN_KNOCKER",
+   "typ": "int",
+   "standard": 50,
+   "min": 0,
+   "max": 90,
+   "name": "Knockers: Mindest-Wachheit % (0 = aus)",
+   "text": "Die Wachheit (Gegenteil von Müdigkeit) der Knockers-Zwerge fällt nie unter diesen Wert. Unter 40 % gehen Zwerge schlafen, arbeiten langsamer und verlieren Laune, unter 10 % Lebenspunkte – ab 40 schlafen sie nur noch freiwillig.",
+   "optionen": []
+  },
+  {
+   "id": "NAHRUNG_MIN_KNOCKER",
+   "typ": "int",
+   "standard": 50,
+   "min": 0,
+   "max": 90,
+   "name": "Knockers: Mindest-Nahrung % (0 = aus)",
+   "text": "Die Nahrung (Sättigung) der Knockers-Zwerge fällt nie unter diesen Wert. Unter 40 % verlieren Zwerge Laune und gehen bevorzugt essen, unter 20 % Lebenspunkte (Verhungern) – ab 40 hungern sie nie.",
+   "optionen": []
+  },
+  {
+   "id": "BEV_KNOCKER",
+   "typ": "int",
+   "standard": 100,
+   "min": 10,
+   "max": 1000,
+   "name": "Knockers: Bevölkerungsziel %",
+   "text": "Wie viele Zwerge dieses Kampagnen-Volk anstrebt, in % des Spielziels (7–22 je nach Entwicklung, mit ChangeGameSettings × Maximale Population/22). 100 = Original. Kinder brauchen weiterhin Paare, Freizeit, Laune und Nahrung.",
+   "optionen": []
+  },
+  {
+   "id": "ALTER_KNOCKER",
+   "typ": "int",
+   "standard": 999,
+   "min": 2,
+   "max": 999,
+   "name": "Knockers: Höchstalter (Spieljahre, 24 = Original, 999 = praktisch unendlich)",
+   "text": "Ab diesem Alter sterben die Zwerge dieses Kampagnen-Volks an Altersschwäche (Original: 24 Jahre, ein Spieljahr ≈ 30 min Spielzeit; graue Haare 2 Jahre vorher). Größere Werte lassen sie entsprechend langsamer altern; 999 ≈ 500 Spielstunden, also praktisch nie. Gilt auch für ihre Kinder.",
+   "optionen": []
+  },
+  {
+   "id": "WERKZEUG_BRAIN",
+   "typ": "int",
+   "standard": 3,
+   "min": 0,
+   "max": 3,
+   "name": "Brains: Werkzeug (0 keins, 1 einfach, 2 gut, 3 profi)",
+   "text": "1 = Holzkiepe + Reithamster, 2 = große Kiepe + Reithamster + Presslufthammer, 3 = große Kiepe + Hoverboard + Kristallstrahl",
+   "optionen": []
+  },
+  {
+   "id": "WAFFEN_BRAIN",
+   "typ": "int",
+   "standard": 3,
+   "min": 0,
+   "max": 3,
+   "name": "Brains: Waffen (0 keine, 1 einfach, 2 gut, 3 profi)",
+   "text": "1 = Keule, Schild, Steinschleuder; 2 = Schwert, Metallschild, Bogen; 3 = Lichtschwert, Kristallschild, Büchse. Die nötige Mindest-Erfahrung wird gesetzt und gehalten, mit 2 Punkten Puffer: gut = Schwert 9, Abwehr 5, Fernkampf 6 %; profi = Zweihänder 14, Abwehr 8, Fernkampf 12 % (Spielminimum 7/3/4 bzw. 12/6/10)",
+   "optionen": []
+  },
+  {
+   "id": "ERFAHRUNG_BRAIN",
+   "typ": "int",
+   "standard": 20,
+   "min": 0,
+   "max": 100,
+   "name": "Brains: Erfahrung + % (alle Fertigkeiten)",
+   "text": "Hebt alle 12 Fertigkeiten an. Die Gehirngröße wird automatisch auf die Summe angehoben, wenn „Start-Gehirngröße“ 0 ist – sonst kürzt das Spiel beim Lernen anteilig auf die Gehirngröße.",
+   "optionen": []
+  },
+  {
+   "id": "KAMPF_BRAIN",
+   "typ": "int",
+   "standard": 5,
+   "min": 0,
+   "max": 100,
+   "name": "Brains: Kampf-Fertigkeiten + %",
+   "text": "Zusätzlich zu „Erfahrung + %“ nur auf die 5 Kampf-Fertigkeiten (Faust, Schwert, Zweihänder, Fernkampf, Abwehr), höchstens 100 % je Fertigkeit. Die Mindestwerte der Waffenpakete bleiben gesichert (der höhere Wert gilt).",
+   "optionen": []
+  },
+  {
+   "id": "GEHIRN_BRAIN",
+   "typ": "int",
+   "standard": 900,
+   "min": 0,
+   "max": 99900,
+   "name": "Brains: Start-Gehirngröße (0 = Spielstandard)",
+   "text": "Gehirngröße jedes neuen Zwergs dieses Volks in % (100 = normaler Zwerg, gilt auch für Kinder). Ersetzt den Spielstandard bzw. die „Minimale Erfahrung“ von ChangeGameSettings. Über 200 (bzw. CGS-Maximum) hebt der Mod die Spielgrenze an – nur für dieses Volk; die anderen Völker und deine Zwerge behalten die bisherige Grenze. 0 = unverändert.",
+   "optionen": []
+  },
+  {
+   "id": "GEHIRN_MAX_BRAIN",
+   "typ": "int",
+   "standard": 990,
+   "min": 0,
+   "max": 99900,
+   "name": "Brains: Höchst-Gehirngröße (0 = keine eigene)",
+   "text": "Gehirngröße der Brains-Zwerge höchstens so groß (in %). Sie wächst über Generationen (Kind = größeres Elterngehirn + 20) und durch Bücher (+30). Über 200 nur mit ChangeGameSettings „Maximale Erfahrung“ (das Spiel kappt dort ohnehin).",
+   "optionen": []
+  },
+  {
+   "id": "LAUNE_MIN_BRAIN",
+   "typ": "int",
+   "standard": 50,
+   "min": 0,
+   "max": 90,
+   "name": "Brains: Mindest-Laune % (0 = aus)",
+   "text": "Die Laune der Brains-Zwerge fällt nie unter diesen Wert. Unter etwa 25–30 % streiken Zwerge (eigene Laune minus ein Zehntel des Volks-Durchschnitts unter 0,2) – ab 30 streiken sie praktisch nie.",
+   "optionen": []
+  },
+  {
+   "id": "WACH_MIN_BRAIN",
+   "typ": "int",
+   "standard": 50,
+   "min": 0,
+   "max": 90,
+   "name": "Brains: Mindest-Wachheit % (0 = aus)",
+   "text": "Die Wachheit (Gegenteil von Müdigkeit) der Brains-Zwerge fällt nie unter diesen Wert. Unter 40 % gehen Zwerge schlafen, arbeiten langsamer und verlieren Laune, unter 10 % Lebenspunkte – ab 40 schlafen sie nur noch freiwillig.",
+   "optionen": []
+  },
+  {
+   "id": "NAHRUNG_MIN_BRAIN",
+   "typ": "int",
+   "standard": 50,
+   "min": 0,
+   "max": 90,
+   "name": "Brains: Mindest-Nahrung % (0 = aus)",
+   "text": "Die Nahrung (Sättigung) der Brains-Zwerge fällt nie unter diesen Wert. Unter 40 % verlieren Zwerge Laune und gehen bevorzugt essen, unter 20 % Lebenspunkte (Verhungern) – ab 40 hungern sie nie.",
+   "optionen": []
+  },
+  {
+   "id": "BEV_BRAIN",
+   "typ": "int",
+   "standard": 100,
+   "min": 10,
+   "max": 1000,
+   "name": "Brains: Bevölkerungsziel %",
+   "text": "Wie viele Zwerge dieses Kampagnen-Volk anstrebt, in % des Spielziels (7–22 je nach Entwicklung, mit ChangeGameSettings × Maximale Population/22). 100 = Original. Kinder brauchen weiterhin Paare, Freizeit, Laune und Nahrung.",
+   "optionen": []
+  },
+  {
+   "id": "ALTER_BRAIN",
+   "typ": "int",
+   "standard": 999,
+   "min": 2,
+   "max": 999,
+   "name": "Brains: Höchstalter (Spieljahre, 24 = Original, 999 = praktisch unendlich)",
+   "text": "Ab diesem Alter sterben die Zwerge dieses Kampagnen-Volks an Altersschwäche (Original: 24 Jahre, ein Spieljahr ≈ 30 min Spielzeit; graue Haare 2 Jahre vorher). Größere Werte lassen sie entsprechend langsamer altern; 999 ≈ 500 Spielstunden, also praktisch nie. Gilt auch für ihre Kinder.",
+   "optionen": []
+  },
+  {
+   "id": "WERKZEUG_VAMPYR",
+   "typ": "int",
+   "standard": 3,
+   "min": 0,
+   "max": 3,
+   "name": "Vampyre: Werkzeug (0 keins, 1 einfach, 2 gut, 3 profi)",
+   "text": "1 = Holzkiepe + Reithamster, 2 = große Kiepe + Reithamster + Presslufthammer, 3 = große Kiepe + Hoverboard + Kristallstrahl",
+   "optionen": []
+  },
+  {
+   "id": "WAFFEN_VAMPYR",
+   "typ": "int",
+   "standard": 3,
+   "min": 0,
+   "max": 3,
+   "name": "Vampyre: Waffen (0 keine, 1 einfach, 2 gut, 3 profi)",
+   "text": "1 = Keule, Schild, Steinschleuder; 2 = Schwert, Metallschild, Bogen; 3 = Lichtschwert, Kristallschild, Büchse. Die nötige Mindest-Erfahrung wird gesetzt und gehalten, mit 2 Punkten Puffer: gut = Schwert 9, Abwehr 5, Fernkampf 6 %; profi = Zweihänder 14, Abwehr 8, Fernkampf 12 % (Spielminimum 7/3/4 bzw. 12/6/10)",
+   "optionen": []
+  },
+  {
+   "id": "ERFAHRUNG_VAMPYR",
+   "typ": "int",
+   "standard": 15,
+   "min": 0,
+   "max": 100,
+   "name": "Vampyre: Erfahrung + % (alle Fertigkeiten)",
+   "text": "Hebt alle 12 Fertigkeiten an. Die Gehirngröße wird automatisch auf die Summe angehoben, wenn „Start-Gehirngröße“ 0 ist – sonst kürzt das Spiel beim Lernen anteilig auf die Gehirngröße.",
+   "optionen": []
+  },
+  {
+   "id": "KAMPF_VAMPYR",
+   "typ": "int",
+   "standard": 5,
+   "min": 0,
+   "max": 100,
+   "name": "Vampyre: Kampf-Fertigkeiten + %",
+   "text": "Zusätzlich zu „Erfahrung + %“ nur auf die 5 Kampf-Fertigkeiten (Faust, Schwert, Zweihänder, Fernkampf, Abwehr), höchstens 100 % je Fertigkeit. Die Mindestwerte der Waffenpakete bleiben gesichert (der höhere Wert gilt).",
+   "optionen": []
+  },
+  {
+   "id": "GEHIRN_VAMPYR",
+   "typ": "int",
+   "standard": 900,
+   "min": 0,
+   "max": 99900,
+   "name": "Vampyre: Start-Gehirngröße (0 = Spielstandard)",
+   "text": "Gehirngröße jedes neuen Zwergs dieses Volks in % (100 = normaler Zwerg, gilt auch für Kinder). Ersetzt den Spielstandard bzw. die „Minimale Erfahrung“ von ChangeGameSettings. Über 200 (bzw. CGS-Maximum) hebt der Mod die Spielgrenze an – nur für dieses Volk; die anderen Völker und deine Zwerge behalten die bisherige Grenze. 0 = unverändert.",
+   "optionen": []
+  },
+  {
+   "id": "GEHIRN_MAX_VAMPYR",
+   "typ": "int",
+   "standard": 990,
+   "min": 0,
+   "max": 99900,
+   "name": "Vampyre: Höchst-Gehirngröße (0 = keine eigene)",
+   "text": "Gehirngröße der Vampyre-Zwerge höchstens so groß (in %). Sie wächst über Generationen (Kind = größeres Elterngehirn + 20) und durch Bücher (+30). Über 200 nur mit ChangeGameSettings „Maximale Erfahrung“ (das Spiel kappt dort ohnehin).",
+   "optionen": []
+  },
+  {
+   "id": "LAUNE_MIN_VAMPYR",
+   "typ": "int",
+   "standard": 50,
+   "min": 0,
+   "max": 90,
+   "name": "Vampyre: Mindest-Laune % (0 = aus)",
+   "text": "Die Laune der Vampyre-Zwerge fällt nie unter diesen Wert. Unter etwa 25–30 % streiken Zwerge (eigene Laune minus ein Zehntel des Volks-Durchschnitts unter 0,2) – ab 30 streiken sie praktisch nie.",
+   "optionen": []
+  },
+  {
+   "id": "WACH_MIN_VAMPYR",
+   "typ": "int",
+   "standard": 50,
+   "min": 0,
+   "max": 90,
+   "name": "Vampyre: Mindest-Wachheit % (0 = aus)",
+   "text": "Die Wachheit (Gegenteil von Müdigkeit) der Vampyre-Zwerge fällt nie unter diesen Wert. Unter 40 % gehen Zwerge schlafen, arbeiten langsamer und verlieren Laune, unter 10 % Lebenspunkte – ab 40 schlafen sie nur noch freiwillig.",
+   "optionen": []
+  },
+  {
+   "id": "NAHRUNG_MIN_VAMPYR",
+   "typ": "int",
+   "standard": 50,
+   "min": 0,
+   "max": 90,
+   "name": "Vampyre: Mindest-Nahrung % (0 = aus)",
+   "text": "Die Nahrung (Sättigung) der Vampyre-Zwerge fällt nie unter diesen Wert. Unter 40 % verlieren Zwerge Laune und gehen bevorzugt essen, unter 20 % Lebenspunkte (Verhungern) – ab 40 hungern sie nie.",
+   "optionen": []
+  },
+  {
+   "id": "BEV_VAMPYR",
+   "typ": "int",
+   "standard": 100,
+   "min": 10,
+   "max": 1000,
+   "name": "Vampyre: Bevölkerungsziel %",
+   "text": "Wie viele Zwerge dieses Kampagnen-Volk anstrebt, in % des Spielziels (7–22 je nach Entwicklung, mit ChangeGameSettings × Maximale Population/22). 100 = Original. Kinder brauchen weiterhin Paare, Freizeit, Laune und Nahrung.",
+   "optionen": []
+  },
+  {
+   "id": "ALTER_VAMPYR",
+   "typ": "int",
+   "standard": 999,
+   "min": 2,
+   "max": 999,
+   "name": "Vampyre: Höchstalter (Spieljahre, 24 = Original, 999 = praktisch unendlich)",
+   "text": "Ab diesem Alter sterben die Zwerge dieses Kampagnen-Volks an Altersschwäche (Original: 24 Jahre, ein Spieljahr ≈ 30 min Spielzeit; graue Haare 2 Jahre vorher). Größere Werte lassen sie entsprechend langsamer altern; 999 ≈ 500 Spielstunden, also praktisch nie. Gilt auch für ihre Kinder.",
+   "optionen": []
+  },
+  {
+   "id": "TRUPP_VOODOO",
+   "typ": "int",
+   "standard": 3,
+   "min": 0,
+   "max": 20,
+   "name": "Voodoos: Truppgröße (0 = original)",
+   "text": "Wie viele Zwerge zu einem Überfall aufbrechen. Überfälle gehen nur gegen Völker, mit denen dieses Volk schon im Krieg ist (die Story entscheidet das); es wird nie Krieg erklärt.",
+   "optionen": []
+  },
+  {
+   "id": "ANGRIFF_VOODOO",
+   "typ": "int",
+   "standard": 60,
+   "min": 0,
+   "max": 120,
+   "name": "Voodoos: Angriff alle N Minuten (0 = original)",
+   "text": "Abstand zwischen zwei Überfällen in Spielminuten (5–120). Nur gegen Völker im Krieg mit diesem Volk (z. B. Vampyre in der Lavawelt, Knockers nach dem Kohlediebstahl).",
+   "optionen": []
+  },
+  {
+   "id": "TRUPPWAHL_VOODOO",
+   "typ": "bool",
+   "standard": true,
+   "min": null,
+   "max": null,
+   "name": "Voodoos: Truppwahl erfahren",
+   "text": "Für den Trupp die Zwerge mit der meisten Kampferfahrung nehmen (wie „Truppauswahl erfahren“ im Mehrspieler).",
+   "optionen": []
+  },
+  {
+   "id": "NACHSETZEN_VOODOO",
+   "typ": "bool",
+   "standard": true,
+   "min": null,
+   "max": null,
+   "name": "Voodoos: Nachsetzen",
+   "text": "Nach dem Sieg weitere feindliche Zwerge in der Nähe angreifen und einmal die Basis des Gegners, dann kontrolliert heimkehren (Kampftrupp v3).",
+   "optionen": []
+  },
+  {
+   "id": "ERSATZ_VOODOO",
+   "typ": "bool",
+   "standard": true,
+   "min": null,
+   "max": null,
+   "name": "Voodoos: Gefallene ersetzen",
+   "text": "Schummelei wie im Mehrspieler: Fällt ein Angreifer, steht 60 s später zu Hause ein neuer Zwerg mit gleicher Ausrüstung und Erfahrung.",
+   "optionen": []
+  },
+  {
+   "id": "TRUPP_KNOCKER",
+   "typ": "int",
+   "standard": 5,
+   "min": 0,
+   "max": 20,
+   "name": "Knockers: Truppgröße (0 = original)",
+   "text": "Wie viele Zwerge zu einem Überfall aufbrechen. Überfälle gehen nur gegen Völker, mit denen dieses Volk schon im Krieg ist (die Story entscheidet das); es wird nie Krieg erklärt.",
+   "optionen": []
+  },
+  {
+   "id": "ANGRIFF_KNOCKER",
+   "typ": "int",
+   "standard": 50,
+   "min": 0,
+   "max": 120,
+   "name": "Knockers: Angriff alle N Minuten (0 = original)",
+   "text": "Abstand zwischen zwei Überfällen in Spielminuten (5–120). Nur gegen Völker im Krieg mit diesem Volk (z. B. Vampyre in der Lavawelt, Knockers nach dem Kohlediebstahl).",
+   "optionen": []
+  },
+  {
+   "id": "TRUPPWAHL_KNOCKER",
+   "typ": "bool",
+   "standard": true,
+   "min": null,
+   "max": null,
+   "name": "Knockers: Truppwahl erfahren",
+   "text": "Für den Trupp die Zwerge mit der meisten Kampferfahrung nehmen (wie „Truppauswahl erfahren“ im Mehrspieler).",
+   "optionen": []
+  },
+  {
+   "id": "NACHSETZEN_KNOCKER",
+   "typ": "bool",
+   "standard": true,
+   "min": null,
+   "max": null,
+   "name": "Knockers: Nachsetzen",
+   "text": "Nach dem Sieg weitere feindliche Zwerge in der Nähe angreifen und einmal die Basis des Gegners, dann kontrolliert heimkehren (Kampftrupp v3).",
+   "optionen": []
+  },
+  {
+   "id": "ERSATZ_KNOCKER",
+   "typ": "bool",
+   "standard": true,
+   "min": null,
+   "max": null,
+   "name": "Knockers: Gefallene ersetzen",
+   "text": "Schummelei wie im Mehrspieler: Fällt ein Angreifer, steht 60 s später zu Hause ein neuer Zwerg mit gleicher Ausrüstung und Erfahrung.",
+   "optionen": []
+  },
+  {
+   "id": "TRUPP_BRAIN",
+   "typ": "int",
+   "standard": 5,
+   "min": 0,
+   "max": 20,
+   "name": "Brains: Truppgröße (0 = original)",
+   "text": "Wie viele Zwerge zu einem Überfall aufbrechen. Überfälle gehen nur gegen Völker, mit denen dieses Volk schon im Krieg ist (die Story entscheidet das); es wird nie Krieg erklärt.",
+   "optionen": []
+  },
+  {
+   "id": "ANGRIFF_BRAIN",
+   "typ": "int",
+   "standard": 40,
+   "min": 0,
+   "max": 120,
+   "name": "Brains: Angriff alle N Minuten (0 = original)",
+   "text": "Abstand zwischen zwei Überfällen in Spielminuten (5–120). Nur gegen Völker im Krieg mit diesem Volk (z. B. Vampyre in der Lavawelt, Knockers nach dem Kohlediebstahl).",
+   "optionen": []
+  },
+  {
+   "id": "TRUPPWAHL_BRAIN",
+   "typ": "bool",
+   "standard": true,
+   "min": null,
+   "max": null,
+   "name": "Brains: Truppwahl erfahren",
+   "text": "Für den Trupp die Zwerge mit der meisten Kampferfahrung nehmen (wie „Truppauswahl erfahren“ im Mehrspieler).",
+   "optionen": []
+  },
+  {
+   "id": "NACHSETZEN_BRAIN",
+   "typ": "bool",
+   "standard": true,
+   "min": null,
+   "max": null,
+   "name": "Brains: Nachsetzen",
+   "text": "Nach dem Sieg weitere feindliche Zwerge in der Nähe angreifen und einmal die Basis des Gegners, dann kontrolliert heimkehren (Kampftrupp v3).",
+   "optionen": []
+  },
+  {
+   "id": "ERSATZ_BRAIN",
+   "typ": "bool",
+   "standard": true,
+   "min": null,
+   "max": null,
+   "name": "Brains: Gefallene ersetzen",
+   "text": "Schummelei wie im Mehrspieler: Fällt ein Angreifer, steht 60 s später zu Hause ein neuer Zwerg mit gleicher Ausrüstung und Erfahrung.",
+   "optionen": []
+  },
+  {
+   "id": "TRUPP_VAMPYR",
+   "typ": "int",
+   "standard": 7,
+   "min": 0,
+   "max": 20,
+   "name": "Vampyre: Truppgröße (0 = original)",
+   "text": "Wie viele Zwerge zu einem Überfall aufbrechen. Überfälle gehen nur gegen Völker, mit denen dieses Volk schon im Krieg ist (die Story entscheidet das); es wird nie Krieg erklärt.",
+   "optionen": []
+  },
+  {
+   "id": "ANGRIFF_VAMPYR",
+   "typ": "int",
+   "standard": 40,
+   "min": 0,
+   "max": 120,
+   "name": "Vampyre: Angriff alle N Minuten (0 = original)",
+   "text": "Abstand zwischen zwei Überfällen in Spielminuten (5–120). Nur gegen Völker im Krieg mit diesem Volk (z. B. Vampyre in der Lavawelt, Knockers nach dem Kohlediebstahl).",
+   "optionen": []
+  },
+  {
+   "id": "TRUPPWAHL_VAMPYR",
+   "typ": "bool",
+   "standard": true,
+   "min": null,
+   "max": null,
+   "name": "Vampyre: Truppwahl erfahren",
+   "text": "Für den Trupp die Zwerge mit der meisten Kampferfahrung nehmen (wie „Truppauswahl erfahren“ im Mehrspieler).",
+   "optionen": []
+  },
+  {
+   "id": "NACHSETZEN_VAMPYR",
+   "typ": "bool",
+   "standard": true,
+   "min": null,
+   "max": null,
+   "name": "Vampyre: Nachsetzen",
+   "text": "Nach dem Sieg weitere feindliche Zwerge in der Nähe angreifen und einmal die Basis des Gegners, dann kontrolliert heimkehren (Kampftrupp v3).",
+   "optionen": []
+  },
+  {
+   "id": "ERSATZ_VAMPYR",
+   "typ": "bool",
+   "standard": true,
+   "min": null,
+   "max": null,
+   "name": "Vampyre: Gefallene ersetzen",
+   "text": "Schummelei wie im Mehrspieler: Fällt ein Angreifer, steht 60 s später zu Hause ein neuer Zwerg mit gleicher Ausrüstung und Erfahrung.",
+   "optionen": []
+  },
+  {
+   "id": "MONSTER_MENGE",
+   "typ": "int",
+   "standard": 60,
+   "min": 50,
+   "max": 100,
+   "name": "Monster-Anzahl in der Kampagne (50 = Original, 100 = alle)",
+   "text": "Jedes Monster eines Kampagnen-Bausteins bleibt nur, wenn die versteckte Schwierigkeit (PlayerAggressivity, Start 0,5) seine Mindestschwelle erreicht. Der Regler hebt nur diese Prüfung an; gilt für Bausteine, die nach dem Einschalten geladen werden.",
+   "optionen": []
+  },
+  {
+   "id": "KI_ANGRIFF_FIX",
+   "typ": "bool",
+   "standard": true,
+   "min": null,
+   "max": null,
+   "name": "KI: Angriffs-Fehler beheben (alle Völker)",
+   "text": "Original-Fehler der KI: Sie fand für Angriffe nie ihre eigenen Schützen und schickte auch angeschlagene Verteidiger. An = behoben (KI greift gezielter an, etwas schwerer). Aus = wie im Original. Schwierigkeit: Standard aus, Schwer/Brutal an.",
+   "optionen": []
+  }
+ ],
+ "kategorie": "Diggles-RE Komfort",
+ "mp": "ungetestet",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/init/classinit.tcl",
+   "alt": "def_attrib PlayerAggressivity 0 1 0.5",
+   "neu": "def_attrib PlayerAggressivity 0 1 0.5\r\ndef_attrib DreKampagne 0 1 0\r\ndef_attrib atr_DreKampAus 0 1 0",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/init/change_classinit.tcl:2"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "\thandle_event evt_zwerg_attribupdate {\r\n\t\tevt_zwerg_attribupdate_proc\r\n\t}",
+   "neu": "\thandle_event evt_zwerg_attribupdate {\r\n\t\tif {![info exists ::dre_kamp_n]} { set ::dre_kamp_n 0 }\r\n\t\tif {$::dre_kamp_n < 5} {\r\n\t\t\tincr ::dre_kamp_n ;# erste 5 s: der erste Takt kommt schon waehrend \"new\", vor set_owner\r\n\t\tcatch {\r\n\t\t\tset dre_o [get_owner this]\r\n\t\t\tif {$dre_o >= 1 && $dre_o <= 4 && [get_owner_attrib 0 DreKampagne] > 0.5 && [get_attrib this atr_DreKampAus] < 0.5} {\r\n\t\t\t\tset_attrib this atr_DreKampAus 1\r\n\t\t\t\tif {[info commands dre_sw4] == {}} { proc dre_sw1 {m k d} { if {[info commands dre_stufe_wert] == {}} { catch {call scripts/misc/dre_stufen.tcl} }; if {[catch {dre_stufe_wert $m $k $d} w]} { return $d }; return $w }; proc dre_sw4 {m k l i} { set d [lindex $l $i]; set v [lindex {- VOODOO KNOCKER BRAIN VAMPYR} $i]; if {$v == {} || $v == {-}} { return $d }; return [dre_sw1 $m ${k}_$v $d] } }   ;# DreKampagne 1.14 (F4): Werte je Schwierigkeitsstufe zur Laufzeit (dre_stufen.tcl)\r\n\t\t\t\tset dre_wz [dre_sw4 DreKampagne WERKZEUG {0 1 2 3 3} $dre_o]\r\n\t\t\t\tset dre_wf [dre_sw4 DreKampagne WAFFEN {0 1 2 3 3} $dre_o]\r\n\t\t\t\tset dre_e [dre_sw4 DreKampagne ERFAHRUNG {0 5 10 20 15} $dre_o]\r\n\t\t\t\tset dre_k [dre_sw4 DreKampagne KAMPF {0 5 5 5 5} $dre_o]\r\n\t\t\t\tset dre_h [dre_sw4 DreKampagne GEHIRN {0 900 900 900 900} $dre_o]\r\n\t\t\t\tset dre_hx [dre_sw4 DreKampagne GEHIRN_MAX {0 990 990 990 990} $dre_o]\r\n\t\t\t\t;# Gehirn ueber der Spielgrenze (200 bzw. ChangeGameSettings MAX_EXP): Grenze anheben (def_attrib wirkt im laufenden Spiel);\r\n\t\t\t\t;# die bisherige Grenze merkt sich DreKampHirnAlt - Voelker ohne eigenen Wert und der Spieler bleiben darauf begrenzt\r\n\t\t\t\tif {$dre_hx > $dre_h} { set dre_hz [expr {$dre_hx / 100.0}] } else { set dre_hz [expr {$dre_h / 100.0}] }\r\n\t\t\t\tif {$dre_hz > 0} {\r\n\t\t\t\t\tset dre_alt [get_attrib this atr_ExpMax]; set_attrib this atr_ExpMax 999.0; set dre_cap [get_attrib this atr_ExpMax]; set_attrib this atr_ExpMax $dre_alt\r\n\t\t\t\t\tif {$dre_hz > $dre_cap + 0.001} {\r\n\t\t\t\t\t\tif {[get_owner_attrib 0 DreKampHirnAlt] <= 0} { set_owner_attrib 0 DreKampHirnAlt $dre_cap }\r\n\t\t\t\t\t\tset dre_t [new Pilzhut]; set dre_std [get_attrib $dre_t atr_ExpMax]; del $dre_t ;# Startwert neuer Objekte beibehalten\r\n\t\t\t\t\t\tdef_attrib atr_ExpMax 0 $dre_hz $dre_std\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t\tif {$dre_h > 0} { set_attrib this atr_ExpMax [expr {$dre_h / 100.0}] }\r\n\t\t\t\tif {$dre_wz > 0 || $dre_wf > 0 || $dre_e > 0 || $dre_k > 0} {\r\n\t\t\t\t\tarray set dre_min {}\r\n\t\t\t\t\tswitch -- $dre_wf {\r\n\t\t\t\t\t\t1 { set dre_kl {Keule Schild Steinschleuder} }\r\n\t\t\t\t\t\t2 { set dre_kl {Schwert Metallschild PfeilUndBogen} ; array set dre_min {exp_F_Sword 0.0903 exp_F_Defense 0.0503 exp_F_Ballistic 0.0603} }\r\n\t\t\t\t\t\t3 { set dre_kl {Lichtschwert Kristallschild Buechse} ; array set dre_min {exp_F_Twohanded 0.1403 exp_F_Defense 0.0803 exp_F_Ballistic 0.1203} }\r\n\t\t\t\t\t\tdefault { set dre_kl {} }\r\n\t\t\t\t\t}\r\n\t\t\t\t\tswitch -- $dre_wz {\r\n\t\t\t\t\t\t1 { set dre_kl [concat $dre_kl {Holzkiepe Reithamster}] }\r\n\t\t\t\t\t\t2 { set dre_kl [concat $dre_kl {Grosse_Holzkiepe Reithamster Presslufthammer}] }\r\n\t\t\t\t\t\t3 { set dre_kl [concat $dre_kl {Grosse_Holzkiepe Hoverboard Kristallstrahl}] }\r\n\t\t\t\t\t}\r\n\t\t\t\t\tforeach dre_kk $dre_kl { catch { set dre_i [new $dre_kk]; set_owner $dre_i $dre_o; if {[inv_check this $dre_i]} { inv_add this $dre_i } else { del $dre_i } } }\r\n\t\t\t\t\tset dre_s 0.0\r\n\t\t\t\t\tforeach dre_a {exp_Holz exp_Metall exp_Stein exp_Service exp_Energie exp_Nahrung exp_Transport exp_F_Kungfu exp_F_Twohanded exp_F_Ballistic exp_F_Defense exp_F_Sword} {\r\n\t\t\t\t\t\tset dre_v [expr {[get_attrib this $dre_a] + $dre_e / 100.0}]\r\n\t\t\t\t\t\tif {[string match exp_F_* $dre_a]} { set dre_v [expr {$dre_v + $dre_k / 100.0}] }\r\n\t\t\t\t\t\tif {[info exists dre_min($dre_a)] && $dre_v < $dre_min($dre_a)} { set dre_v $dre_min($dre_a) }\r\n\t\t\t\t\t\tif {$dre_v > 1.0} { set dre_v 1.0 }\r\n\t\t\t\t\t\tset_attrib this $dre_a $dre_v\r\n\t\t\t\t\t\tset dre_s [expr {$dre_s + $dre_v}]\r\n\t\t\t\t\t}\r\n\t\t\t\t\tif {$dre_h <= 0 && [get_attrib this atr_ExpMax] < $dre_s} { set_attrib this atr_ExpMax $dre_s }\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t}\r\n\t\t}\r\n\t\tevt_zwerg_attribupdate_proc\r\n\t\t;# DreKampagne: Mindest-Laune / -Wachheit / -Nahrung je KI-Volk (nur Kampagne)\r\n\t\tcatch {\r\n\t\t\tset dre_o [get_owner this]\r\n\t\t\tif {$dre_o >= 1 && $dre_o <= 4 && [get_owner_attrib 0 DreKampagne] > 0.5} {\r\n\t\t\t\t;# nach dem Laden eines Spielstands: angehobene Gehirn-Grenze erneut setzen (def_attrib gilt nur bis Spielende);\r\n\t\t\t\t;# Merker ist eine Prozedur (wird nicht gespeichert) - einmal je Zwerg und Sitzung\r\n\t\t\t\tif {[info commands dre_kh_ok] == \"\" && [get_owner_attrib 0 DreKampHirnAlt] > 0} {\r\n\t\t\t\t\tproc dre_kh_ok {} {}\r\n\t\t\t\t\tset dre_hz 0.0\r\n\t\t\t\t\tif {[info commands dre_sw4] == {}} { proc dre_sw1 {m k d} { if {[info commands dre_stufe_wert] == {}} { catch {call scripts/misc/dre_stufen.tcl} }; if {[catch {dre_stufe_wert $m $k $d} w]} { return $d }; return $w }; proc dre_sw4 {m k l i} { set d [lindex $l $i]; set v [lindex {- VOODOO KNOCKER BRAIN VAMPYR} $i]; if {$v == {} || $v == {-}} { return $d }; return [dre_sw1 $m ${k}_$v $d] } }   ;# DreKampagne 1.14 (F4): Werte je Schwierigkeitsstufe zur Laufzeit (dre_stufen.tcl)\r\n\t\t\t\t\tforeach dre_v [list [dre_sw1 DreKampagne GEHIRN_VOODOO 900] [dre_sw1 DreKampagne GEHIRN_KNOCKER 900] [dre_sw1 DreKampagne GEHIRN_BRAIN 900] [dre_sw1 DreKampagne GEHIRN_VAMPYR 900] [dre_sw1 DreKampagne GEHIRN_MAX_VOODOO 990] [dre_sw1 DreKampagne GEHIRN_MAX_KNOCKER 990] [dre_sw1 DreKampagne GEHIRN_MAX_BRAIN 990] [dre_sw1 DreKampagne GEHIRN_MAX_VAMPYR 990]] { if {$dre_v / 100.0 > $dre_hz} { set dre_hz [expr {$dre_v / 100.0}] } }\r\n\t\t\t\t\tif {$dre_hz > [get_owner_attrib 0 DreKampHirnAlt] + 0.001} {\r\n\t\t\t\t\t\tset dre_t [new Pilzhut]; set dre_std [get_attrib $dre_t atr_ExpMax]; set_attrib $dre_t atr_ExpMax 999.0; set dre_cap [get_attrib $dre_t atr_ExpMax]; del $dre_t\r\n\t\t\t\t\t\tif {$dre_hz > $dre_cap + 0.001} { def_attrib atr_ExpMax 0 $dre_hz $dre_std }\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t\tif {[info commands dre_sw4] == {}} { proc dre_sw1 {m k d} { if {[info commands dre_stufe_wert] == {}} { catch {call scripts/misc/dre_stufen.tcl} }; if {[catch {dre_stufe_wert $m $k $d} w]} { return $d }; return $w }; proc dre_sw4 {m k l i} { set d [lindex $l $i]; set v [lindex {- VOODOO KNOCKER BRAIN VAMPYR} $i]; if {$v == {} || $v == {-}} { return $d }; return [dre_sw1 $m ${k}_$v $d] } }   ;# DreKampagne 1.14 (F4): Werte je Schwierigkeitsstufe zur Laufzeit (dre_stufen.tcl)\r\n\t\t\t\tset dre_lm [dre_sw4 DreKampagne LAUNE_MIN {0 50 50 50 50} $dre_o]\r\n\t\t\t\tset dre_wm [dre_sw4 DreKampagne WACH_MIN {0 50 50 50 50} $dre_o]\r\n\t\t\t\tif {$dre_lm > 0 && [get_attrib this atr_Mood] < $dre_lm / 100.0} { set_attrib this atr_Mood [expr {$dre_lm / 100.0}] }\r\n\t\t\t\tif {$dre_wm > 0 && [get_attrib this atr_Alertness] < $dre_wm / 100.0} { set_attrib this atr_Alertness [expr {$dre_wm / 100.0}] }\r\n\t\t\t\tif {[info commands dre_sw4] == {}} { proc dre_sw1 {m k d} { if {[info commands dre_stufe_wert] == {}} { catch {call scripts/misc/dre_stufen.tcl} }; if {[catch {dre_stufe_wert $m $k $d} w]} { return $d }; return $w }; proc dre_sw4 {m k l i} { set d [lindex $l $i]; set v [lindex {- VOODOO KNOCKER BRAIN VAMPYR} $i]; if {$v == {} || $v == {-}} { return $d }; return [dre_sw1 $m ${k}_$v $d] } }   ;# DreKampagne 1.14 (F4): Werte je Schwierigkeitsstufe zur Laufzeit (dre_stufen.tcl)\r\n\t\t\t\tset dre_hm [dre_sw4 DreKampagne GEHIRN_MAX {0 990 990 990 990} $dre_o]\r\n\t\t\t\tset dre_hs [dre_sw4 DreKampagne GEHIRN {0 900 900 900 900} $dre_o]\r\n\t\t\t\tif {$dre_hm <= 0 && $dre_hs <= 0} { set dre_hm [expr {[get_owner_attrib 0 DreKampHirnAlt] * 100.0}] } ;# ohne eigenen Wert: bisherige Spielgrenze\r\n\t\t\t\tif {$dre_hm > 0 && [get_attrib this atr_ExpMax] > $dre_hm / 100.0} { set_attrib this atr_ExpMax [expr {$dre_hm / 100.0}] }\r\n\t\t\t\t;# Mindest-Erfahrung des Waffenpakets halten (das Spiel kuerzt beim Lernen anteilig auf die Gehirngroesse)\r\n\t\t\t\tif {[info commands dre_sw4] == {}} { proc dre_sw1 {m k d} { if {[info commands dre_stufe_wert] == {}} { catch {call scripts/misc/dre_stufen.tcl} }; if {[catch {dre_stufe_wert $m $k $d} w]} { return $d }; return $w }; proc dre_sw4 {m k l i} { set d [lindex $l $i]; set v [lindex {- VOODOO KNOCKER BRAIN VAMPYR} $i]; if {$v == {} || $v == {-}} { return $d }; return [dre_sw1 $m ${k}_$v $d] } }   ;# DreKampagne 1.14 (F4): Werte je Schwierigkeitsstufe zur Laufzeit (dre_stufen.tcl)\r\n\t\t\t\tswitch -- [dre_sw4 DreKampagne WAFFEN {0 1 2 3 3} $dre_o] {\r\n\t\t\t\t\t2 { set dre_mw {exp_F_Sword 0.0903 exp_F_Defense 0.0503 exp_F_Ballistic 0.0603} }\r\n\t\t\t\t\t3 { set dre_mw {exp_F_Twohanded 0.1403 exp_F_Defense 0.0803 exp_F_Ballistic 0.1203} }\r\n\t\t\t\t\tdefault { set dre_mw {} }\r\n\t\t\t\t}\r\n\t\t\t\tforeach {dre_a dre_v} $dre_mw { if {[get_attrib this $dre_a] < $dre_v} { set_attrib this $dre_a [expr {$dre_v + 0.0005}] } }\r\n\t\t\t\tif {[info commands dre_sw4] == {}} { proc dre_sw1 {m k d} { if {[info commands dre_stufe_wert] == {}} { catch {call scripts/misc/dre_stufen.tcl} }; if {[catch {dre_stufe_wert $m $k $d} w]} { return $d }; return $w }; proc dre_sw4 {m k l i} { set d [lindex $l $i]; set v [lindex {- VOODOO KNOCKER BRAIN VAMPYR} $i]; if {$v == {} || $v == {-}} { return $d }; return [dre_sw1 $m ${k}_$v $d] } }   ;# DreKampagne 1.14 (F4): Werte je Schwierigkeitsstufe zur Laufzeit (dre_stufen.tcl)\r\n\t\t\t\tset dre_nm [dre_sw4 DreKampagne NAHRUNG_MIN {0 50 50 50 50} $dre_o]\r\n\t\t\t\tif {$dre_nm > 0 && [get_attrib this atr_Nutrition] < $dre_nm / 100.0} { set_attrib this atr_Nutrition [expr {$dre_nm / 100.0}] }\r\n\t\t\t} elseif {[get_owner_attrib 0 DreKampHirnAlt] > 0 && [get_attrib this atr_ExpMax] > [get_owner_attrib 0 DreKampHirnAlt]} {\r\n\t\t\t\tset_attrib this atr_ExpMax [get_owner_attrib 0 DreKampHirnAlt] ;# Spieler/andere: bisherige Spielgrenze\r\n\t\t\t}\r\n\t\t}\r\n\t}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_events.tcl:6"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "\tset gnome_age [expr {[gettime]-$birthtime}]",
+   "neu": "\tset gnome_age [expr {[gettime]-$birthtime}]\r\n\tif {[info commands dre_sw4] == {}} { proc dre_sw1 {m k d} { if {[info commands dre_stufe_wert] == {}} { catch {call scripts/misc/dre_stufen.tcl} }; if {[catch {dre_stufe_wert $m $k $d} w]} { return $d }; return $w }; proc dre_sw4 {m k l i} { set d [lindex $l $i]; set v [lindex {- VOODOO KNOCKER BRAIN VAMPYR} $i]; if {$v == {} || $v == {-}} { return $d }; return [dre_sw1 $m ${k}_$v $d] } }   ;# DreKampagne 1.14 (F4): Werte je Schwierigkeitsstufe zur Laufzeit (dre_stufen.tcl)\r\n\tcatch { set dre_ow [get_owner this]; if {$dre_ow >= 1 && $dre_ow <= 4 && [get_owner_attrib 0 DreKampagne] > 0.5} { set dre_ha [dre_sw4 DreKampagne ALTER {24 999 999 999 999} $dre_ow]; if {$dre_ha != 24 && $dre_ha > 0} { set gnome_age [expr {$gnome_age * 24.0 / $dre_ha}] } } } ;# DreKampagne Hoechstalter",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_procs.tcl:4"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_main.tcl",
+   "alt": "\t\t\tset popfemales [hmax [gamestats numfemale $own] 1]",
+   "neu": "\t\t\tif {[info commands dre_sw4] == {}} { proc dre_sw1 {m k d} { if {[info commands dre_stufe_wert] == {}} { catch {call scripts/misc/dre_stufen.tcl} }; if {[catch {dre_stufe_wert $m $k $d} w]} { return $d }; return $w }; proc dre_sw4 {m k l i} { set d [lindex $l $i]; set v [lindex {- VOODOO KNOCKER BRAIN VAMPYR} $i]; if {$v == {} || $v == {-}} { return $d }; return [dre_sw1 $m ${k}_$v $d] } }   ;# DreKampagne 1.14 (F4): Werte je Schwierigkeitsstufe zur Laufzeit (dre_stufen.tcl)\r\n\t\t\tcatch { if {$own >= 1 && $own <= 4 && [get_owner_attrib 0 DreKampagne] > 0.5} { set dre_bv [dre_sw4 DreKampagne BEV {100 100 100 100 100} $own]; if {$dre_bv != 100} { set popsoll [expr {$popsoll * $dre_bv / 100.0}] } } } ;# DreKampagne\r\n\t\t\tset popfemales [hmax [gamestats numfemale $own] 1]",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_main.tcl:3"
+  },
+  {
+   "datei": "data/Scripts/gameplay/CampaignInit.tcl",
+   "alt": "set_ownerrace\t4 4",
+   "neu": "set_ownerrace\t4 4\r\nset_owner_attrib 0 DreKampagne 1 ;# DreKampagne",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/gameplay/change_CampaignInit.tcl:2"
+  },
+  {
+   "datei": "data/Scripts/ai/std_ai.tcl",
+   "alt": "proc fight_ai {} {",
+   "neu": ";# DreKampagne 1.9 (Diggles-RE, Nutzer 17.11.): Kampfwerte je Kampagnen-Volk 1-4 - \"\" = original. Nur mit dem Kampagnen-Merker\r\n;# (DreKampagne, setzt CampaignInit beim Kampagnenstart). Nur Kampf: Truppgroesse, Angriffs-Abstand, Truppwahl, Nachsetzen, Gefallene ersetzen (1.10).\r\n;# Ueberfaelle treffen weiter nur Voelker, die schon Feind sind (Story entscheidet); es wird nie Krieg erklaert.\r\nproc dre_kamp_ki {k} {\r\n\tif {[info commands dre_sw4] == {}} { proc dre_sw1 {m k d} { if {[info commands dre_stufe_wert] == {}} { catch {call scripts/misc/dre_stufen.tcl} }; if {[catch {dre_stufe_wert $m $k $d} w]} { return $d }; return $w }; proc dre_sw4 {m k l i} { set d [lindex $l $i]; set v [lindex {- VOODOO KNOCKER BRAIN VAMPYR} $i]; if {$v == {} || $v == {-}} { return $d }; return [dre_sw1 $m ${k}_$v $d] } }   ;# DreKampagne 1.14 (F4): Werte je Schwierigkeitsstufe zur Laufzeit (dre_stufen.tcl)\r\n\tif {![info exists ::iMyOwner] || $::iMyOwner < 1 || $::iMyOwner > 4} { return \"\" }\r\n\tset f 0; catch { set f [get_owner_attrib 0 DreKampagne] }\r\n\tif {$f < 0.5} { return \"\" }\r\n\tset i $::iMyOwner\r\n\tswitch -- $k {\r\n\t\tki_trupp { set w [dre_sw4 DreKampagne TRUPP {0 3 5 5 7} $i]; if {$w > 0} { return $w } }\r\n\t\tki_angriff { set w [dre_sw4 DreKampagne ANGRIFF {0 60 50 40 40} $i]; if {$w > 0} { if {$w < 5} { set w 5 }; return $w } }\r\n\t\tki_truppwahl { if {[string is true -strict [dre_sw4 DreKampagne TRUPPWAHL {0 True True True True} $i]]} { return erfahren } }\r\n\t\tki_nachsetzen { if {[string is true -strict [dre_sw4 DreKampagne NACHSETZEN {0 True True True True} $i]]} { return an } }\r\n\t\tki_ersatz { if {[string is true -strict [dre_sw4 DreKampagne ERSATZ {0 True True True True} $i]]} { return an } }\r\n\t\tki_angreiferfix { if {[string is true -strict [dre_sw1 DreKampagne KI_ANGRIFF_FIX True]]} { return an } }\r\n\t\taktiv { foreach k2 {ki_trupp ki_angriff ki_truppwahl ki_nachsetzen ki_ersatz} { if {[dre_kamp_ki $k2] != \"\"} { return 1 } }; return 0 }\r\n\t}\r\n\treturn \"\"\r\n}\r\nproc fight_ai {} {",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/ai/change_std_ai.tcl:2"
+  },
+  {
+   "datei": "data/Scripts/misc/aggr_events.tcl",
+   "alt": "\t\t\tif {$pa<$playermin||$pa>$playermax} {",
+   "neu": "\t\t\tset dre_pa $pa\r\n\t\t\tif {[info commands dre_sw4] == {}} { proc dre_sw1 {m k d} { if {[info commands dre_stufe_wert] == {}} { catch {call scripts/misc/dre_stufen.tcl} }; if {[catch {dre_stufe_wert $m $k $d} w]} { return $d }; return $w }; proc dre_sw4 {m k l i} { set d [lindex $l $i]; set v [lindex {- VOODOO KNOCKER BRAIN VAMPYR} $i]; if {$v == {} || $v == {-}} { return $d }; return [dre_sw1 $m ${k}_$v $d] } }   ;# DreKampagne 1.14 (F4): Werte je Schwierigkeitsstufe zur Laufzeit (dre_stufen.tcl)\r\n\t\t\tcatch { if {[get_owner_attrib 0 DreKampagne] > 0.5 && $dre_pa < [dre_sw1 DreKampagne MONSTER_MENGE 60] / 100.0} { set dre_pa [expr {[dre_sw1 DreKampagne MONSTER_MENGE 60] / 100.0}] } }\r\n\t\t\tif {$dre_pa<$playermin||$pa>$playermax} {",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/misc/change_aggr_events.tcl:3"
+  }
+ ],
+ "dateien": [
+  {
+   "datei": "data/Scripts/misc/dre_stufen.tcl",
+   "quelle": "dateien/data/Scripts/misc/dre_stufen.tcl",
+   "neu_angelegt": false
+  }
+ ],
+ "uebersprungen": []
+}

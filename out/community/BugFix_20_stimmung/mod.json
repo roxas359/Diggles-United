@@ -1,0 +1,26 @@
+{
+ "name": "BugFix 20: Stimmungs-Ziel bei Freizeit",
+ "version": "1.5",
+ "beschreibung": "Fehlendes Escape-Zeichen ergänzt.",
+ "herkunft": "Community-Mod BugFix von cech12 (DigglesMods, GPL-3), umgewandelt mit dre_import.py",
+ "lizenz": "GPL-3.0",
+ "kategorie": "BugFix",
+ "gruppe": "BugFix",
+ "mp": "ungetestet",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_main.tcl",
+   "alt": "\t\t\t\t\t\tset funposs 1.0\r\n\t\t\t\t\t\tif {$at_Mo>0.5} {\r\n\t\t\t\t\t\t\tif {$funlack+$spt_fun_needs>5} {\r\n\t\t\t\t\t\t\t\tset sparetime_goal \"$at_Mo- $at_Mo >(\\$funlack-$funlack)\"\r\n\t\t\t\t\t\t\t\tset funposs [hmax 1.0 [expr {$funlack-1.0}]]\r\n\t\t\t\t\t\t\t\tset take 0\r\n\t\t\t\t\t\t\t} elseif {$at_Mo<0.95} {\r\n\t\t\t\t\t\t\t\tset sparetime_goal \"\\$at_Mo- $at_Mo >(0.98-$at_Mo)\"\r\n\t\t\t\t\t\t\t\tset take 1\r\n\t\t\t\t\t\t\t} else {\r\n\t\t\t\t\t\t\t\tset sparetime_goal \"$at_Mo- $at_Mo >(-1)\"\r\n\t\t\t\t\t\t\t\tset take 2\r\n\t\t\t\t\t\t\t}\r\n\t\t\t\t\t\t} else {",
+   "neu": "\t\t\t\t\t\tset funposs 1.0\r\n\t\t\t\t\t\tif {$at_Mo>0.5} {\r\n\t\t\t\t\t\t\tif {$funlack+$spt_fun_needs>5} {\r\n\t\t\t\t\t\t\t\tset sparetime_goal \"\\$at_Mo- $at_Mo >(\\$funlack-$funlack)\"\r\n\t\t\t\t\t\t\t\tset funposs [hmax 1.0 [expr {$funlack-1.0}]]\r\n\t\t\t\t\t\t\t\tset take 0\r\n\t\t\t\t\t\t\t} elseif {$at_Mo<0.95} {\r\n\t\t\t\t\t\t\t\tset sparetime_goal \"\\$at_Mo- $at_Mo >(0.98-$at_Mo)\"\r\n\t\t\t\t\t\t\t\tset take 1\r\n\t\t\t\t\t\t\t} else {\r\n\t\t\t\t\t\t\t\tset sparetime_goal \"\\$at_Mo- $at_Mo >(-1)\"\r\n\t\t\t\t\t\t\t\tset take 2\r\n\t\t\t\t\t\t\t}\r\n\t\t\t\t\t\t} else {",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_main.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_main.tcl",
+   "alt": "\t\t\t\t\t\"fun\" {\r\n\t\t\t\t\t\tset funposs 1.0\r\n\t\t\t\t\t\tif {$funlack+$spt_fun_needs>5} {\r\n\t\t\t\t\t\t\tset sparetime_goal \"$at_Mo- $at_Mo >(\\$funlack-$funlack)\"\r\n\t\t\t\t\t\t\tset funposs [hmax 1.0 [expr {$funlack-1.0}]]\r\n\t\t\t\t\t\t\tset take 4\r\n\t\t\t\t\t\t} elseif {$at_Mo<0.95} {\r\n\t\t\t\t\t\t\tset sparetime_goal \"\\$at_Mo- $at_Mo >(0.98-$at_Mo)\"\r\n\t\t\t\t\t\t\tset take 5\r\n\t\t\t\t\t\t} else {\r\n\t\t\t\t\t\t\tset sparetime_goal \"$at_Mo- $at_Mo >(-1)\"\r\n\t\t\t\t\t\t\tset take 6\r\n\t\t\t\t\t\t}\r\n\t\t\t\t\t\tif {[lindex $sparetime_goal 1]>[get_attrib this atr_Mood]+0.01} {",
+   "neu": "\t\t\t\t\t\"fun\" {\r\n\t\t\t\t\t\tset funposs 1.0\r\n\t\t\t\t\t\tif {$funlack+$spt_fun_needs>5} {\r\n\t\t\t\t\t\t\tset sparetime_goal \"\\$at_Mo- $at_Mo >(\\$funlack-$funlack)\"\r\n\t\t\t\t\t\t\tset funposs [hmax 1.0 [expr {$funlack-1.0}]]\r\n\t\t\t\t\t\t\tset take 4\r\n\t\t\t\t\t\t} elseif {$at_Mo<0.95} {\r\n\t\t\t\t\t\t\tset sparetime_goal \"\\$at_Mo- $at_Mo >(0.98-$at_Mo)\"\r\n\t\t\t\t\t\t\tset take 5\r\n\t\t\t\t\t\t} else {\r\n\t\t\t\t\t\t\tset sparetime_goal \"\\$at_Mo- $at_Mo >(-1)\"\r\n\t\t\t\t\t\t\tset take 6\r\n\t\t\t\t\t\t}\r\n\t\t\t\t\t\tif {[lindex $sparetime_goal 1]>[get_attrib this atr_Mood]+0.01} {",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_main.tcl:33"
+  }
+ ]
+}

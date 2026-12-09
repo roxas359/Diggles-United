@@ -1,0 +1,15 @@
+{
+ "name": "volk_muetze",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "beschreibung": "Koop-Kampagne: Beim Volk-Wechsel in der Lade-Lobby (z. B. Wiggles → Voodoo) bekommen die Zwerge neben Kleidung und Haaren jetzt auch die Freizeitmütze des neuen Volks. Arbeitsmützen sind für alle Völker gleich und bleiben. Braucht mp_koop (dre_koop_volk_umziehen).",
+ "mp": "Test 29.11.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\t\tset dre_r 1\n\t}\n\tcatch { unset dre_tl dre_neu }",
+   "neu": "\t\t;# DRE volk_muetze v1 (Diggles-RE, eigener Code, Solo 29.11., Nutzer-Meldung Nr. 15): Freizeitmuetze des alten Volks gegen die des neuen tauschen\n\t\t;# (Dummy_<clanname>Muetze_a/b, get_nameofmuetze_proc z_work_common.tcl; Arbeitsmuetzen sind fuer alle Voelker gleich und bleiben)\n\t\tcatch { global current_muetze_name; set dre_fm [get_nameofmuetze_proc sparetime]; if {[info exists current_muetze_name] && [string match {Dummy_*Muetze_?} $current_muetze_name] && $current_muetze_name != $dre_fm} { sel /obj; create_muetze $dre_fm } }\n\t\tset dre_r 1\n\t}\n\tcatch { unset dre_tl dre_neu dre_fm }"
+  }
+ ]
+}

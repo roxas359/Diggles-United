@@ -1,0 +1,15 @@
+{
+ "name": "pilz_frei",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "egal",
+ "beschreibung": "Natur-Pilze wachsen wieder nach, auch wenn lose Gegenstände (z. B. viele Pilzstämme) um das Myzel liegen. Gebäude in der Nähe verhindern den Nachwuchs weiterhin.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/items/pilz.tcl",
+   "alt": "\t\t\t\t\tset ppos [get_place -center [get_pos this] -circle 2 -random 1 -walldist 4 -rimdist 2]\r\n",
+   "neu": "\t\t\t\t\t;# DRE pilz_frei v1 (Diggles-RE, eigener Code, Solo 25.11., K74): lose Gegenstaende (Pilzstaemme, Steine ...) blockieren den Nachwuchs nicht mehr\r\n\t\t\t\t\t;# (-materials false); Gebaeude blockieren weiter (Pruefung oben). Beleg: 4 Myzele an Feuerstelle 597 fanden keinen Platz (15-52 Staemme im Umkreis 3).\r\n\t\t\t\t\tset ppos [get_place -center [get_pos this] -circle 2 -random 1 -walldist 4 -rimdist 2 -materials false]\r\n"
+  }
+ ]
+}

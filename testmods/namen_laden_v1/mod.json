@@ -1,0 +1,16 @@
+{
+ "name": "namen_laden",
+ "version": "1",
+ "kategorie": "Komfort",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "Nutzer 06.12.: Gegenstände, die entstanden, als das Spiel englisch lief, heißen im deutschen Spiel weiter englisch (z. B. „ring of earth“, „Riding Hamster“) – das Spiel legt den Namen beim Erzeugen fest. Nach jedem Laden stellt die Hülle (ab nacht101b) solche Namen auf die Spielsprache um; nur Namen, die genau dem englischen Klassennamen entsprechen (Story-Namen bleiben). Dazu bekommt Fenris' Krug den neuen Hinweis-Namen (krug_hinweis). Schalter: diggles_re_ohne_namen_laden.",
+ "aenderungen": [],
+ "dateien": [
+  {
+   "datei": "data/Scripts/misc/dre_namen.tcl",
+   "quelle": "dre_namen.tcl"
+  }
+ ],
+ "kopien": []
+}

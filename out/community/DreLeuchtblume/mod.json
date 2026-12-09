@@ -1,0 +1,22 @@
+{
+ "name": "DreLeuchtblume",
+ "version": "0.1",
+ "beschreibung": "Die Leuchtblume am Boden (Dummy_Leuchtblume_boden, z. B. am Voodoo-Wachhaus) überstrahlt in der Steam-Fassung ihre Umgebung weiß. Diese Änderung halbiert ihre Lichtfarbe (0,6/0,45/0,4 → 0,3/0,23/0,2), Reichweite bleibt. Rein optisch, wirkt auf neu geladene Karten/Spielstände (MP-tauglich, auf allen PCs gleich einschalten).",
+ "herkunft": "Diggles-RE (eigener Mod, Einstellungen wählbar)",
+ "lizenz": "",
+ "einstellungen": {},
+ "einstellungen_def": [],
+ "kategorie": "Extras",
+ "mp": "ungetestet",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/deco/dummy_flusslandschaft.tcl",
+   "alt": "\tclass_light {1.3 -2.2 2.5} 4 {0.6 0.45 0.4}\r\n\tclass_defaultanim leuchtblume_boden.standard",
+   "neu": "\tclass_light {1.3 -2.2 2.5} 4 {0.3 0.23 0.2}\r\n\tclass_defaultanim leuchtblume_boden.standard",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/deco/change_dummy_flusslandschaft.tcl:1"
+  }
+ ],
+ "dateien": [],
+ "uebersprungen": []
+}

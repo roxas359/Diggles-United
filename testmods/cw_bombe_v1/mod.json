@@ -1,0 +1,90 @@
+{
+ "name": "cw_bombe_v1",
+ "beschreibung": "Counter Wiggles (Bombenmission): Eine scharfe Bombe, die explodiert, bringt den Terrors jetzt wirklich den Sieg (und eine entschärfte den Counters) – auch wenn ein Mitspieler-Zwerg sie gelegt hat. Sieg- und Verlierer-Meldungen erscheinen je PC nur einmal. Laufschrift „Die Bombe wurde gelegt!“ / „… entschärft!“ jetzt auf allen PCs. Eine scharfe Bombe lässt sich jetzt per Alt-Klick entschärfen (Original bot das nie an); Menütext deutsch („scharf machen“/„entschärfen“). Die englischen Original-Laufschriften „Bomb has been planted/defused“ entfallen (sonst doppelt).",
+ "braucht": [
+  "mp_cw_cf_meldung"
+ ],
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "\t\tproc CheckBomb {} {\r\n\t\t\tglobal BombStatus WinStatus\r\n",
+   "neu": "\t\tproc CheckBomb {} {\r\n\t\t\tglobal BombStatus WinStatus\r\n\t\t\t;# DRE cw_bombe v1 (Test 08.12. 15:50): Die Rueckrufe der Bombe (on_cb/def_cb/exp_cb) stehen nur in der Host-Kopie und liefen beim\r\n\t\t\t;# steuernden PC (Gast-Zwerg traegt die Bombe) ins Leere; ausserdem setzten die Methoden BombXxxCallback nur eine lokale Variable.\r\n\t\t\t;# Folge: explodierte Bombe ohne Sieger. Jetzt liest der Host den Zustand selbst: PilzAge 2 = scharf, danach 1 = entschaerft,\r\n\t\t\t;# scharfe Bombe verschwunden = explodiert.\r\n\t\t\tglobal Bomb dre_bombe_scharf\r\n\t\t\tcatch { if {$BombStatus < 2 && $Bomb != -1 && $Bomb != 0} {\r\n\t\t\t\tif {[obj_valid $Bomb]} {\r\n\t\t\t\t\tset dre_pa [get_attrib $Bomb PilzAge]\r\n\t\t\t\t\tif {$dre_pa > 1.9} {\r\n\t\t\t\t\t\tif {![info exists dre_bombe_scharf]} { call_method this ExecuteAll {if {[get_owner this] == [net localid]} { newsticker new [net localid] -text \"Die Bombe wurde gelegt!\" }} }\r\n\t\t\t\t\t\tset dre_bombe_scharf 1; set BombStatus 1\r\n\t\t\t\t\t} elseif {[info exists dre_bombe_scharf] && $dre_pa > 0.9 && $dre_pa < 1.1} {\r\n\t\t\t\t\t\tset BombStatus 2; call_method this ExecuteAll {if {[get_owner this] == [net localid]} { newsticker new [net localid] -text \"Die Bombe wurde entschärft!\" }}\r\n\t\t\t\t\t}\r\n\t\t\t\t} elseif {[info exists dre_bombe_scharf]} { set BombStatus 3 }\r\n\t\t\t} }\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "\tmethod BombOnCallback {} {\r\n\t\tset BombStatus 1\r\n",
+   "neu": "\tmethod BombOnCallback {} {\r\n\t\tglobal BombStatus   ;# DRE cw_bombe v1: ohne global nur lokal (Original)\r\n\t\tset BombStatus 1\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "\tmethod BombDefCallback {} {\r\n\t\tset BombStatus 2\r\n",
+   "neu": "\tmethod BombDefCallback {} {\r\n\t\tglobal BombStatus   ;# DRE cw_bombe v1: ohne global nur lokal (Original)\r\n\t\tset BombStatus 2\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "\tmethod BombExpCallback {} {\r\n\t\tset BombStatus 3\r\n",
+   "neu": "\tmethod BombExpCallback {} {\r\n\t\tglobal BombStatus   ;# DRE cw_bombe v1: ohne global nur lokal (Original)\r\n\t\tset BombStatus 3\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/items/waffen.tcl",
+   "alt": "    \t\t\teval $on_cb\r\n",
+   "neu": "    \t\t\tcatch {eval $on_cb}   ;# DRE cw_bombe v1: beim Gast unbekannt (nur Host-Kopie)\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/items/waffen.tcl",
+   "alt": "\t\t\teval $def_cb\r\n",
+   "neu": "\t\t\tcatch {eval $def_cb}   ;# DRE cw_bombe v1: beim Gast unbekannt (nur Host-Kopie)\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/items/waffen.tcl",
+   "alt": "\t\t\teval $exp_cb\r\n",
+   "neu": "\t\t\tcatch {eval $exp_cb}   ;# DRE cw_bombe v1: beim Gast unbekannt (nur Host-Kopie)\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "\t\tproc CWPlayerLose {iPlayer} {\r\n",
+   "neu": "\t\tproc CWPlayerLose {iPlayer} {\r\n\t\t\tif {[get_owner this] != [net localid]} { return }   ;# DRE cw_bombe v1: ExecuteAll laeuft ueber alle 8 Beobachter -> nur einmal je PC\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "\t\tproc CWPlayerWin {iPlayer {dre_sieger -}} {\r\n",
+   "neu": "\t\tproc CWPlayerWin {iPlayer {dre_sieger -}} {\r\n\t\t\tif {[get_owner this] != [net localid]} { return }   ;# DRE cw_bombe v1: ExecuteAll laeuft ueber alle 8 Beobachter -> nur einmal je PC\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/init/eventgen.tcl",
+   "alt": "\t\t\t\tif {[get_attrib $subpar PilzAge]==1.0} {\r\n\t\t\t\t\tevtgen_attrib -evtid evt_task_bombe",
+   "neu": "\t\t\t\tif {[get_attrib $subpar PilzAge]==2.0} {   ;# DRE cw_bombe v1: scharf = 2.0 (Bombe.activate), Original fragte 1.0 (= schon entschaerft) -> nie entschaerfbar\r\n\t\t\t\t\tevtgen_attrib -evtid evt_task_bombe",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/messages.txt",
+   "alt": "## \"continue\"\r\nen \"continue\"\r\nde \"weiter\"\r\n",
+   "neu": "## \"enable\"\r\nen \"arm\"\r\nde \"scharf machen:\"\r\n\r\n## \"defuse\"\r\nen \"defuse\"\r\nde \"entschärfen:\"\r\n\r\n## \"Bombe\"\r\nen \"bomb\"\r\nde \"Bombe\"\r\n\r\n## \"continue\"\r\nen \"continue\"\r\nde \"weiter\"\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/items/waffen.tcl",
+   "alt": "newsticker new [net localid] -text \\\"Bomb has been planted\\\" \"",
+   "neu": "\"   ;# DRE cw_bombe v1: englische Laufschrift entfaellt, deutsche kommt vom Host (alle PCs, einmal)",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/items/waffen.tcl",
+   "alt": "newsticker new [net localid] -text \\\"Bomb has been defused\\\"\"",
+   "neu": "\"   ;# DRE cw_bombe v1: englische Laufschrift entfaellt, deutsche kommt vom Host (alle PCs, einmal)",
+   "anzahl": 1
+  }
+ ],
+ "mp": "ungetestet",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "kategorie": "Mehrspieler"
+}

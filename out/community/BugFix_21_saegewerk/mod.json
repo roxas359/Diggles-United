@@ -1,0 +1,33 @@
+{
+ "name": "BugFix 21: Sägewerk",
+ "version": "1.5",
+ "beschreibung": "Hamster als Zutat mit Ablauf, Log-Text, Arbeitspunkt (neue Methode – ändert die Methodenliste des Sägewerks).",
+ "herkunft": "Community-Mod BugFix von cech12 (DigglesMods, GPL-3), umgewandelt mit dre_import.py",
+ "lizenz": "GPL-3.0",
+ "kategorie": "BugFix",
+ "gruppe": "BugFix",
+ "mp": "ungetestet",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/work/saegewerk.tcl",
+   "alt": "schmiede.tcl",
+   "neu": "saegewerk.tcl",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/work/change_saegewerk.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/classes/work/saegewerk.tcl",
+   "alt": "\r\n// Eisenerz\r\n\r\n    method prod_actions_Eisenerz {itemtype exp_infl} {",
+   "neu": "\r\n// Hamster\r\n\r\n\tmethod prod_actions_Hamster {itemtype exp_infl} {\r\n        return [call_method this prod_actions_default $itemtype $exp_infl]\r\n\t}\r\n\r\n\r\n// Eisenerz\r\n\r\n    method prod_actions_Eisenerz {itemtype exp_infl} {",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/work/change_saegewerk.tcl:9"
+  },
+  {
+   "datei": "data/Scripts/classes/work/saegewerk.tcl",
+   "alt": "lappend rlst \"prod_goworkdummy 6\"",
+   "neu": "lappend rlst \"prod_goworkdummy 0\"",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/work/change_saegewerk.tcl:26"
+  }
+ ]
+}

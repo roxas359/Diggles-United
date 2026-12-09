@@ -1,0 +1,56 @@
+{
+ "name": "DreLager_1.3",
+ "version": "1.3",
+ "beschreibung": "Das Lager legt Bücher nur auf einen Stapel mit Büchern derselben Fertigkeit (Schwertkampf, Zweihand, Holz, Steine …). Bücher, die eine Fertigkeit senken würden, bekommen einen eigenen Stapel. Ist kein passendes Fach frei, kommt das Buch wie bisher auf einen anderen Bücherstapel. Im Koop kennt nur der Host die Fertigkeit eines Kartenbuchs; in einem Gast-Lager landen solche Bücher deshalb vorerst auf einem gemeinsamen Stapel „unbekannt“.",
+ "herkunft": "Community-Mod DreLager_1.3 von Diggles-RE (DigglesMods, GPL-3), umgewandelt mit dre_import.py",
+ "lizenz": "GPL-3.0",
+ "einstellungen": {
+  "BUECHER_NACH_FERTIGKEIT": true
+ },
+ "einstellungen_def": [
+  {
+   "id": "BUECHER_NACH_FERTIGKEIT",
+   "typ": "bool",
+   "standard": true,
+   "min": null,
+   "max": null,
+   "name": "Bücher nach Fertigkeit stapeln",
+   "text": "An: je Fertigkeit ein eigener Bücherstapel im Lager. Aus: wie im Original alle Bücher auf einem Stapel.",
+   "optionen": []
+  }
+ ],
+ "kategorie": "Community",
+ "mp": "ungetestet",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_work_prod.tcl",
+   "alt": "\tset slotidx [call_method $current_workplace find_slot_for_storing [get_objclass $next_item]]",
+   "neu": "\tif {[get_objclass $next_item] == \"Schatzbuch\" && [check_method [get_objclass $current_workplace] dre_buch_fach]} { set slotidx [call_method $current_workplace dre_buch_fach $next_item] } else { set slotidx [call_method $current_workplace find_slot_for_storing [get_objclass $next_item]] }   ;# DreLager 1.1: Buch nach Fertigkeit",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_work_prod.tcl:2"
+  },
+  {
+   "datei": "data/Scripts/classes/work/lager.tcl",
+   "alt": "\tmethod find_slot_for_retrieving {itemtype} {",
+   "neu": "\tmethod dre_buch_fach {dre_bitem} {   ;# DreLager 1.1: Fach fuer ein bestimmtes Buch (Methoden kennen keine Vorgabe-Argumente, Parameter sind global)\r\n\t\treturn [dre_buch_fach $dre_bitem]\r\n\t}\r\n\tmethod find_slot_for_retrieving {itemtype} {",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/work/change_lager.tcl:2"
+  },
+  {
+   "datei": "data/Scripts/classes/work/lager.tcl",
+   "alt": "\t\t\tset slidx [find_slot_for_storing [get_objclass $item]]",
+   "neu": "\t\t\tif {[get_objclass $item] == \"Schatzbuch\"} { set slidx [dre_buch_fach $item] } else { set slidx [find_slot_for_storing [get_objclass $item]] }   ;# DreLager 1.1",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/work/change_lager.tcl:11"
+  },
+  {
+   "datei": "data/Scripts/classes/work/lager.tcl",
+   "alt": "\t\tproc find_slot_for_retrieving {itemtype} {",
+   "neu": "\t\t;# DreLager 1.1 (Diggles-RE, eigener Code, Nutzerwunsch 27.11.): Buecher (alle Klasse Schatzbuch) nur zu Buechern derselben Fertigkeit legen.\r\n\t\t;# Die Fertigkeit steht nur im Buch (gain = {Attribut Wert}, gesetzt von Editor_Set_Info beim Host); ohne gain -> Art \"?\" (eigener Stapel).\r\n\t\tproc dre_buchart {item} {\r\n\t\t\tif {[catch {net localid} dre_lid] == 0 && $dre_lid != 0 && (([llength [info commands dre_koop_an]] && [dre_koop_an]) || (![catch {string trim [load_file diggles_re_koop.txt 0]} dre_kv] && $dre_kv == 1)) && [catch {obj_eval $item {set dre_hostwert}}]} { return \"?\" }   ;# 1.3 (Review 27.11. S2: beim Gast steht diggles_re_koop.txt meist auf 0 -> Huellen-Abfrage dre_koop_an ab nacht86f); 1.2 (Review 11 Nr. 3): Koop-Gast - ohne Host-Wert (koop_netz v4) ist gain nur die Vorgabe atr_Mood 0.5\r\n\t\t\tif {[catch {obj_eval $item {set gain}} g] || [catch {llength $g} n] || $n != 2} { return \"?\" }\r\n\t\t\tif {[lindex $g 1] < 0} { return \"[lindex $g 0]-\" }\r\n\t\t\treturn [lindex $g 0]\r\n\t\t}\r\n\t\tproc dre_buch_fach {item} {\r\n\t\t\tglobal max_slots slotlist\r\n\t\t\tset art [dre_buchart $item]; set best -1; set bestn -1; set leer -1\r\n\t\t\tfor {set i 0} {$i < $max_slots} {incr i} {\r\n\t\t\t\tset typ [get_slot_itemtype $i]\r\n\t\t\t\tif {$typ == \"Schatzbuch\" && ![is_slot_full $i] && [dre_buchart [lindex [lindex $slotlist $i] 0]] == $art} {\r\n\t\t\t\t\tset n [get_slot_itemcount $i]; if {$n > $bestn} { set best $i; set bestn $n }\r\n\t\t\t\t}\r\n\t\t\t\tif {$leer == -1 && $typ == 0} { set leer $i }\r\n\t\t\t}\r\n\t\t\tif {$best > -1} { return $best }\r\n\t\t\tif {$leer > -1} { return $leer }\r\n\t\t\treturn [find_slot_for_storing Schatzbuch]\r\n\t\t}\r\n\t\tproc find_slot_for_retrieving {itemtype} {",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/work/change_lager.tcl:17"
+  }
+ ],
+ "dateien": [],
+ "uebersprungen": []
+}

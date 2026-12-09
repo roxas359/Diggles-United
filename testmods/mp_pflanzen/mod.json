@@ -1,0 +1,15 @@
+{
+ "name": "mp_pflanzen",
+ "beschreibung": "Gift-/Fresspflanzen schaden auch Zwergen, die der andere PC steuert",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/characters/pflanzen.tcl",
+   "alt": "if {[call_method $victim get_current_shield_out]} {",
+   "neu": "if {[call_method $victim get_current_shield_out] == 1} {",
+   "anzahl": 2
+  }
+ ],
+ "mp": "getestet",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "kategorie": "Mehrspieler"
+}

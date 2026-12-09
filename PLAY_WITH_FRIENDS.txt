@@ -1,0 +1,22 @@
+How to play with friends
+========================
+
+First (everyone): Mod manager -> same mods (import the host's pack code) -> Apply. Start the game.
+The host opens a game: New game -> Multiplayer -> Host game. The others: New game -> Multiplayer -> search for games.
+
+Way 1 – Home network (everyone on the same Wi-Fi/router)
+  - Usually the game search finds the host by itself; it is listed with "(LAN)".
+  - If not: the host looks up their home-network address in the mod manager under "Play over the network" (e.g. 192.168.178.20)
+    and tells the others. They add it to the host list -> "Save list". The game search then shows the host right away.
+  - "Test connection" tells you in plain words whether the host can be reached.
+
+Way 2 – Internet (friends somewhere else) with Tailscale, no router settings
+  - Everyone installs the free program Tailscale (tailscale.com) and signs in.
+  - The host shares their device with the friends (in Tailscale: device -> "Share"); the friends accept the invitation.
+  - In the mod manager under "Play over the network": "Add Tailscale devices" (adds the host) -> "Save list".
+  - The game search then lists the host with "(Internet)". "Test connection" helps if it does not work.
+  - No port forwarding on the router needed.
+
+Tips
+  - Game and mod manager may run at the same time; the host list works without restarting.
+  - A bug? Mod manager -> "Pack bug report" and send the ZIP file (see the note there).

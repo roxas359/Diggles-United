@@ -1,0 +1,15 @@
+{
+ "name": "f3_inventar",
+ "version": "2",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "beschreibung": "F3-Zwergeliste, Reiter „Inventory“: Mit Schubkarre oder Hamsterkarren hat ein Zwerg mehr als 16 Plätze. Bisher stand dann jeder weitere freie Platz als einzelner Strich in einer eigenen Zeile (z. B. 10 Zeilen untereinander). Jetzt laufen Bilder und freie Plätze in der Zeile weiter und brechen erst am rechten Rand einmal in die nächste Zeile um. Nur Anzeige. | v2 (04.12.): nur noch volle Plaetze; leere Plaetze bricht DwarfStatistics selbst um (alle 15).",
+ "mp": "getestet",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/text/doc/de/info_gnomes.tcl",
+   "alt": "\tforeach cref $clst {\r\n\t\tincr cnt\r\n\t\tset imgname \"/gui/icons/${cref}.tga\"\r\n",
+   "neu": "\tforeach cref $clst {\r\n\t\tincr cnt\r\n\t\tif {$x > 555} { layout print \"/p/(fn0)/(ta80)/(bo-10)\"; set x 90 } ;# DRE f3_inventar v1 (Diggles-RE, eigener Code, Nutzerwunsch 30.11. E12): nach 16 Plaetzen (x > 555) einmal in die naechste Zeile, statt jeden weiteren Platz einzeln umzubrechen\r\n\t\tset imgname \"/gui/icons/${cref}.tga\"\r\n"
+  }
+ ]
+}

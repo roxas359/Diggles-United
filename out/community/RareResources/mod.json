@@ -1,0 +1,329 @@
+{
+ "name": "RareResources",
+ "version": "1.3",
+ "beschreibung": "Diese Mod erm�glicht Rohstoffe herzustellen (z.B. Steinmetz aus 9 Steinen > 1 Eisenerz).",
+ "herkunft": "Community-Mod RareResources von Chris1231 (DigglesMods, GPL-3), umgewandelt mit dre_import.py",
+ "lizenz": "GPL-3.0",
+ "einstellungen": {},
+ "einstellungen_def": [],
+ "kategorie": "Community",
+ "mp": "ungetestet",
+ "aenderungen": [
+  {
+   "datei": "data/messages.txt",
+   "alt": "\r\n## \"Golderz\"",
+   "neu": "## \"Golderz_\"\r\nen \"Gold ore\"\r\ncz \"Zlatá ruda\"\r\nde \"Golderz\"\r\nfr \"Minerai d'or\"\r\nit \"Minerale d'oro\"\r\nnl \"Gouderts\"\r\nes \"Mineral de oro\"\r\npl \"Ruda z³ota\"\r\nru \"Çîëîòàÿ ðóäà\"\r\n\r\n\r\n## \"Golderz\"",
+   "anzahl": 1,
+   "herkunft": "Data/change_messages.txt:1"
+  },
+  {
+   "datei": "data/messages.txt",
+   "alt": "\r\n## \"Eisenerz\"",
+   "neu": "## \"Eisenerz_\"\r\nen \"Iron ore\"\r\ncz \"elezná ruda\"\r\nde \"Eisenerz\"\r\nfr \"Minerai de fer\"\r\nit \"Minerale di ferro\"\r\nnl \"IJzererts\"\r\nes \"Mineral de hierro\"\r\npl \"Ruda ¿elaza\"\r\nru \"Æåëåçíàÿ ðóäà\"\r\n\r\n\r\n## \"Eisenerz\"",
+   "anzahl": 1,
+   "herkunft": "Data/change_messages.txt:21"
+  },
+  {
+   "datei": "data/messages.txt",
+   "alt": "\r\n## \"Kohle\"",
+   "neu": "## \"Kohle_\"\r\nen \"Coal\"\r\ncz \"Uhlí\"\r\nde \"Kohle\"\r\nfr \"Charbon\"\r\nit \"Carbone\"\r\nnl \"Kolen\"\r\nes \"Carbón\"\r\npl \"Wêgiel\"\r\nru \"Óãîëü\"\r\n\r\n\r\n## \"Kohle\"",
+   "anzahl": 1,
+   "herkunft": "Data/change_messages.txt:41"
+  },
+  {
+   "datei": "data/Scripts/classes/items/werkzeuge.tcl",
+   "alt": "\t\tset look [string map {roh eisen half halber_metallbarren stab metallstab rad metallzahnrad blech metallblech gold gold golderz golderz} $look]\r\n\t\tif {$look == \"golderz\"} {\r\n\t\t\tset_anim this \"golderz_0[expr [irandom 3] +1].standard\" 0 $ANIM_STILL\r\n\t\t} else {\r\n\t\t\tset_anim this $look.standard 0 $ANIM_STILL\r\n\t\t}",
+   "neu": "\t\tset look [string map {roh eisen half halber_metallbarren stab metallstab rad metallzahnrad blech metallblech gold gold golderz golderz kohle kohle} $look]\r\n\t\tif {$look == \"golderz\"} {\r\n\t\t\tset_anim this \"golderz_0[expr [irandom 3] +1].standard\" 0 $ANIM_STILL\r\n\t\t} elseif {$look == \"kohle\"} {\r\n\t\t\tset_anim this \"kohle_0[irandom 1 4].standard\" 0 $ANIM_STILL\r\n\t\t} else {\r\n\t\t\tset_anim this $look.standard 0 $ANIM_STILL\r\n\t\t}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/items/change_werkzeuge.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/classes/work/dampfhammer.tcl",
+   "alt": "\r\ndef_class Dampfhammer metal production 2 {} {",
+   "neu": "def_class Eisenerz_ metal material 1 {} {}\r\n\r\n\r\ndef_class Dampfhammer metal production 2 {} {",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/work/change_dampfhammer.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/classes/work/dampfhammer.tcl",
+   "alt": "\t\tset rlst [list]\r\n\r\n        if {[lsearch $BOXED_CLASSES [get_class_type $item]] != -1} {",
+   "neu": "\t\tset rlst [list]\r\n\r\n\t\tif {$item == \"Eisenerz_\"} {\r\n\t\t\tset item Eisenerz\r\n\t\t}\r\n\t\t\r\n        if {[lsearch $BOXED_CLASSES [get_class_type $item]] != -1} {",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/work/change_dampfhammer.tcl:12"
+  },
+  {
+   "datei": "data/Scripts/classes/work/dampfhammer.tcl",
+   "alt": "        foreach material $materiallist {\r\n",
+   "neu": "        foreach material $materiallist {\r\n\r\n\t\t\tif {$item == \"Kristallerz\"} {\r\n\t\t\t\tset material KohleHaemmern\r\n\t\t\t}\r\n",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/work/change_dampfhammer.tcl:28"
+  },
+  {
+   "datei": "data/Scripts/classes/work/dampfhammer.tcl",
+   "alt": "\r\n// Kohle\r\n",
+   "neu": "// Kristallerzherstellung durch Kohle hämmern\r\n\r\n\tmethod prod_actions_KohleHaemmern {itemtype exp_infl} {\r\n\t\tset rlst [list]\r\n\r\n\t\tlappend rlst \"prod_walk_and_hide_itemtype Kohle\"           ;// Kohle holen\r\n\r\n\t\tlappend rlst \"prod_goworkdummy 1\"                        ;// plazieren\r\n\t\tlappend rlst \"prod_turnback\"\r\n\t\tlappend rlst \"prod_beam_itemtype_to_dummypos Kohle 13\"\r\n\r\n\t\tlappend rlst \"prod_changetool Hammer\"                         ;// rumhämmern\r\n\t\tlappend rlst \"prod_anim hammerstart\"\r\n\t\tlappend rlst \"prod_anim_loop_expinfl hammerloopmetall 1 5 $exp_infl\"\r\n\t\tlappend rlst \"prod_anim hammerend\"\r\n\t\tlappend rlst \"prod_changetool 0\"\r\n\r\n\t\tlappend rlst \"prod_go_near_workdummy 1 1 0 0\"\r\n\t\tlappend rlst \"prod_turnback\"\r\n\t\tlappend rlst \"prod_anim kickmachine\"                            ;// Dampfhammer an\r\n\t\tif {[random 1.0] > $exp_infl} {\r\n\t\t\tlappend rlst \"prod_anim scratchhead\"\r\n\t\t\tlappend rlst \"prod_turnright\"\r\n\t\t\tlappend rlst \"prod_anim dontknow\"\r\n\t\t\tlappend rlst \"prod_turnback\"\r\n\t\t\tlappend rlst \"prod_anim kickmachine\"\r\n\t\t}\r\n\t\tlappend rlst \"prod_machineanim dampfhammer.ani start\"\r\n\t\tlappend rlst \"prod_call_method dust 1\"\r\n\r\n\t\tlappend rlst \"prod_goworkdummy 1\"\r\n\t\tlappend rlst \"prod_turnback\"\r\n\t\tlappend rlst \"prod_anim_loop_expinfl workmetall 1 5 $exp_infl\"\r\n\t\tif {[random 1.0] > $exp_infl} {\r\n\t\t\tlappend rlst \"prod_anim kontrol\"\r\n\t\t\tlappend rlst \"prod_anim scratchhead\"\r\n\t\t\tlappend rlst \"prod_changetool Hammer\"                         ;// rumhämmern\r\n\t\t\tlappend rlst \"prod_anim hammerstart\"\r\n\t\t\tlappend rlst \"prod_anim_loop_expinfl hammerloopmetall 1 5 $exp_infl\"\r\n\t\t\tlappend rlst \"prod_anim hammerend\"\r\n\t\t\tlappend rlst \"prod_changetool 0\"\r\n\t\t}\r\n\r\n\t\tlappend rlst \"prod_go_near_workdummy 1 1 0 0\"\r\n\t\tlappend rlst \"prod_turnback\"\r\n\t\tlappend rlst \"prod_anim kickmachine\"                            ;// Dampfhammer aus\r\n\t\tlappend rlst \"prod_call_method dust 0\"\r\n\t\tlappend rlst \"prod_machineanim dampfhammer.standard stop\"\r\n\r\n\t\tlappend rlst \"prod_goworkdummy 1\"\r\n\t\tlappend rlst \"prod_turnback\"\r\n\r\n\t\tlappend rlst \"prod_anim puta\"                           ;// Werkstück abkühlen\r\n\t\tlappend rlst \"prod_hide_itemtype Kohle\"\r\n\t\tlappend rlst \"prod_anim putb\"\r\n\t\tlappend rlst \"prod_consume_from_workplace Kohle\"\r\n\t\tlappend rlst \"prod_turnleft\"\r\n\r\n\t\treturn $rlst\r\n\t}\r\n\r\n\r\n\r\n// Kohle\r\n",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/work/change_dampfhammer.tcl:41"
+  },
+  {
+   "datei": "data/Scripts/classes/work/hochofen.tcl",
+   "alt": "def_class Eisen_ metal material 1 {} {}\r\n",
+   "neu": "def_class Eisen_ metal material 1 {} {}\r\n\r\ndef_class Kohle_ stone material 1 {} {}\r\ndef_class Golderz_ metal material 1 {} {}\r\n",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/work/change_hochofen.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/classes/work/hochofen.tcl",
+   "alt": "\t\tif {$item == \"Eisen_\"} {\r\n\t\t\tset item Eisen\r\n\t\t}\r\n",
+   "neu": "\t\tif {$item == \"Eisen_\"} {\r\n\t\t\tset item Eisen\r\n\t\t}\r\n\t\tif {$item == \"Kohle_\"} {\r\n\t\t\tset item Kohle\r\n\t\t}\r\n\t\tif {$item == \"Golderz_\"} {\r\n\t\t\tset item Golderz\r\n\t\t}\r\n",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/work/change_hochofen.tcl:13"
+  },
+  {
+   "datei": "data/Scripts/classes/work/hochofen.tcl",
+   "alt": "\t\tif {$item == \"Eisen\"} {\r\n\t\t\tlappend rlst \"prod_itemtype_change_look Halbzeug_eisen roh\"\r\n\t\t} elseif {$item == \"Gold\"} {\r\n\t\t\tlappend rlst \"prod_itemtype_change_look Halbzeug_eisen gold\"\r\n\t\t}",
+   "neu": "\t\tif {$item == \"Eisen\"} {\r\n\t\t\tlappend rlst \"prod_itemtype_change_look Halbzeug_eisen roh\"\r\n\t\t} elseif {$item == \"Gold\"} {\r\n\t\t\tlappend rlst \"prod_itemtype_change_look Halbzeug_eisen gold\"\r\n\t\t} elseif {$item == \"Golderz\"} {\r\n\t\t\tlappend rlst \"prod_itemtype_change_look Halbzeug_eisen golderz\"\r\n\t\t} elseif {$item == \"Kohle\"} {\r\n\t\t\tlappend rlst \"prod_itemtype_change_look Halbzeug_eisen kohle\"\r\n\t\t}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/work/change_hochofen.tcl:30"
+  },
+  {
+   "datei": "data/Scripts/classes/work/schmelze.tcl",
+   "alt": "if {$material == \"Pilzstamm\"  ||  $material == \"Kohle\"} {",
+   "neu": "if {$item != \"Kohle\" && ($material == \"Pilzstamm\"  ||  $material == \"Kohle\")} {",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/work/change_schmelze.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/classes/work/schmelze.tcl",
+   "alt": "\r\n\t\t\tif {$material != \"Pilzstamm\"  &&  $material != \"Kohle\"} {",
+   "neu": "\r\n\t\t\tif {$item == \"Kohle\"} {\r\n\t\t\t\tset material PilzstammHaemmern\r\n\t\t\t}\r\n\r\n\t\t\tif {$material != \"Pilzstamm\"  &&  $material != \"Kohle\"} {",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/work/change_schmelze.tcl:10"
+  },
+  {
+   "datei": "data/Scripts/classes/work/schmelze.tcl",
+   "alt": "\r\n// Eisenerz",
+   "neu": "\r\n// Pilzstamm hämmern für Kohlegewinnung\r\n\r\n\tmethod prod_actions_PilzstammHaemmern {itemtype exp_infl} {\r\n\t\tset rlst [list]\r\n\r\n\t\tlappend rlst \"prod_walk_and_hide_itemtype Pilzstamm\"\r\n\r\n\t\tlappend rlst \"prod_goworkdummy 2\"\r\n\t\tlappend rlst \"prod_turnback\"\r\n\t\tlappend rlst \"prod_anim benda\"\r\n\t\tlappend rlst \"prod_beam_itemtype_near_dummypos Pilzstamm 4 -1.0 0 0\"\r\n\t\tlappend rlst \"prod_anim bendb\"\r\n\t\tlappend rlst \"prod_waittime 1\"\r\n\t\tlappend rlst \"prod_anim wait\"\r\n\t\tlappend rlst \"prod_anim_loop_expinfl workfloormetall 1 5 $exp_infl\"\r\n\t\tlappend rlst \"prod_consume_from_workplace Pilzstamm\"\r\n\t\treturn $rlst\r\n\t}\r\n\r\n\r\n// Eisenerz",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/work/change_schmelze.tcl:24"
+  },
+  {
+   "datei": "data/Scripts/misc/techtreetunes.tcl",
+   "alt": "set tttitems_Dampfhammer\t\t\t{",
+   "neu": "set tttitems_Dampfhammer\t\t\t{Eisenerz_ Kristallerz ",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/misc/change_techtreetunes.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/misc/techtreetunes.tcl",
+   "alt": "set tttitems_Hochofen\t\t\t\t{",
+   "neu": "set tttitems_Hochofen\t\t\t\t{Kohle_ Golderz_ ",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/misc/change_techtreetunes.tcl:9"
+  },
+  {
+   "datei": "data/Scripts/misc/techtreetunes.tcl",
+   "alt": "set tttitems_Schmelze\t\t\t\t{",
+   "neu": "set tttitems_Schmelze\t\t\t\t{Kohle Golderz ",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/misc/change_techtreetunes.tcl:17"
+  },
+  {
+   "datei": "data/Scripts/misc/techtreetunes.tcl",
+   "alt": "//# IF FULL\r\n\t\tset tttitems_Steinmetz\t\t\t\t{",
+   "neu": "//# IF FULL\r\n\t\tset tttitems_Steinmetz\t\t\t\t{Eisenerz ",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/misc/change_techtreetunes.tcl:25"
+  },
+  {
+   "datei": "data/Scripts/misc/techtreetunes.tcl",
+   "alt": "\r\n\t\"Gold\" {",
+   "neu": "\t\"Eisenerz_\" {# im Dampfhammer\r\n\t\tset tttmaterial_Eisenerz_         {Stein Stein Stein Stein Stein Stein}\r\n\t\tset tttinvent_Eisenerz_            {{exp_Stein 0.3} {exp_Metall 0.25}}\r\n\t\tset tttgain_Eisenerz_            {{exp_Metall 0.05} {exp_Stein 0.06}}\r\n\t\tset tttinfluence_Eisenerz_         {{exp_Metall 0.5}}\r\n\t}\r\n\t\"Kohle_\" {# im Hochofen\r\n\t\tset tttmaterial_Kohle_            {Pilzstamm Pilzstamm Pilzstamm Pilzstamm Pilzstamm Pilzstamm}\r\n\t\tset tttinvent_Kohle_               {{exp_Holz 0.15} {exp_Stein 0.1}}\r\n\t\tset tttgain_Kohle_               {{exp_Stein 0.05} {exp_Holz 0.1} {exp_Energie 0.016}}\r\n\t\tset tttinfluence_Kohle_            {{exp_Stein 0.6}}\r\n\t}\r\n\t\"Golderz_\" {# im Hochofen\r\n\t\tset tttmaterial_Golderz_            {Eisenerz Eisenerz Eisenerz Eisenerz Eisenerz Eisenerz}\r\n\t\tset tttinvent_Golderz_            {{exp_Metall 0.4} {exp_Stein 0.25} {exp_Energie 0.2}}\r\n\t\tset tttgain_Golderz_               {{exp_Stein 0.07} {exp_Metall 0.12} {exp_Energie 0.028}}\r\n\t\tset tttinfluence_Golderz_         {{exp_Stein 0.6}}\r\n\t}\r\n\t\"Kristallerz\" {# im Dampfhammer\r\n\t\tset tttmaterial_Kristallerz         {Kohle Kohle Kohle Kohle Kohle Kohle}\r\n\t\tset tttinvent_Kristallerz         {{exp_Stein 0.7}}\r\n\t\tset tttgain_Kristallerz            {{exp_Stein 0.3}}\r\n\t\tset tttinfluence_Kristallerz      {{exp_Stein 0.9}}\r\n\t}\r\n\t\"Eisenerz\" {# im Steinmetz\r\n\t\tset tttmaterial_Eisenerz         {Stein Stein Stein Stein Stein Stein Stein Stein Stein}\r\n\t\tset tttinvent_Eisenerz            {{exp_Stein 0.15} {exp_Metall 0.2}}\r\n\t\tset tttgain_Eisenerz            {{exp_Metall 0.05} {exp_Stein 0.06}}\r\n\t\tset tttinfluence_Eisenerz         {{exp_Metall 0.5}}\r\n\t}\r\n\t\"Kohle\" {# in der Schmelze\r\n\t\tset tttmaterial_Kohle           {Pilzstamm Pilzstamm Pilzstamm Pilzstamm Pilzstamm Pilzstamm Pilzstamm Pilzstamm Pilzstamm}\r\n\t\tset tttinvent_Kohle              {{exp_Holz 0.1} {exp_Stein 0.15}}\r\n\t\tset tttgain_Kohle              {{exp_Stein 0.05} {exp_Holz 0.1} {exp_Energie 0.016}}\r\n\t\tset tttinfluence_Kohle            {{exp_Stein 0.6}}\r\n\t}\r\n\t\"Golderz\" {# in der Schmelze\r\n\t\tset tttmaterial_Golderz           {Eisenerz Eisenerz Eisenerz Eisenerz Eisenerz Eisenerz Eisenerz Eisenerz Eisenerz}\r\n\t\tset tttinvent_Golderz            {{exp_Metall 0.25} {exp_Stein 0.15} {exp_Energie 0.2}}\r\n\t\tset tttgain_Golderz               {{exp_Stein 0.07} {exp_Metall 0.12} {exp_Energie 0.028}}\r\n\t\tset tttinfluence_Golderz         {{exp_Stein 0.6}}\r\n\t}\r\n\r\n\t\"Gold\" {",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/misc/change_techtreetunes.tcl:34"
+  }
+ ],
+ "dateien": [
+  {
+   "datei": "data/Scripts/text/doc/fr/tt_Eisenerz.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/fr/tt_Eisenerz.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/fr/tt_Golderz.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/fr/tt_Golderz.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/fr/tt_Kohle.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/fr/tt_Kohle.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/fr/tt_Kristallerz.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/fr/tt_Kristallerz.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Eisenerz.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/de/tt_Eisenerz.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Golderz.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/de/tt_Golderz.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Kohle.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/de/tt_Kohle.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Kristallerz.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/de/tt_Kristallerz.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/cz/tt_Eisenerz.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/cz/tt_Eisenerz.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/cz/tt_Golderz.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/cz/tt_Golderz.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/cz/tt_Kohle.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/cz/tt_Kohle.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/cz/tt_Kristallerz.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/cz/tt_Kristallerz.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/es/tt_Eisenerz.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/es/tt_Eisenerz.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/es/tt_Golderz.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/es/tt_Golderz.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/es/tt_Kohle.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/es/tt_Kohle.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/es/tt_Kristallerz.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/es/tt_Kristallerz.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/nl/tt_Eisenerz.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/nl/tt_Eisenerz.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/nl/tt_Golderz.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/nl/tt_Golderz.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/nl/tt_Kohle.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/nl/tt_Kohle.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/nl/tt_Kristallerz.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/nl/tt_Kristallerz.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/pl/tt_Eisenerz.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/pl/tt_Eisenerz.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/pl/tt_Golderz.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/pl/tt_Golderz.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/pl/tt_Kohle.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/pl/tt_Kohle.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/pl/tt_Kristallerz.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/pl/tt_Kristallerz.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/ru/tt_Eisenerz.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/ru/tt_Eisenerz.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/ru/tt_Golderz.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/ru/tt_Golderz.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/ru/tt_Kohle.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/ru/tt_Kohle.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/ru/tt_Kristallerz.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/ru/tt_Kristallerz.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Eisenerz.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/en/tt_Eisenerz.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Golderz.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/en/tt_Golderz.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Kohle.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/en/tt_Kohle.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Kristallerz.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/en/tt_Kristallerz.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/it/tt_Eisenerz.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/it/tt_Eisenerz.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/it/tt_Golderz.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/it/tt_Golderz.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/it/tt_Kohle.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/it/tt_Kohle.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/it/tt_Kristallerz.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/it/tt_Kristallerz.tcl",
+   "neu_angelegt": true
+  }
+ ],
+ "uebersprungen": []
+}

@@ -1,0 +1,53 @@
+{
+ "name": "DroppingResources",
+ "version": "1.1",
+ "beschreibung": "Ver�ndere die Wahrscheinlichkeit vom Erzabbau und lass bessere Erze in Abh�ngikeit des Zivilisationslevels erscheinen.",
+ "herkunft": "Community-Mod DroppingResources von cech12 (idea: iGilga) (DigglesMods, GPL-3), umgewandelt mit dre_import.py",
+ "lizenz": "GPL-3.0",
+ "einstellungen": {
+  "CIV_DROPS": true,
+  "DROP_CHANCE": 4
+ },
+ "einstellungen_def": [
+  {
+   "id": "CIV_DROPS",
+   "typ": "bool",
+   "standard": true,
+   "min": null,
+   "max": null,
+   "name": "Zivilisations-Drop",
+   "text": "Finde beim Graben bessere Erze in Abh�ngikeit zum Zivilisationslevel.",
+   "optionen": []
+  },
+  {
+   "id": "DROP_CHANCE",
+   "typ": "int",
+   "standard": 4,
+   "min": 1,
+   "max": 100,
+   "name": "Wahrscheinlichkeit",
+   "text": "Wahrscheinlichkeit, dass beim Graben ein Item erscheint (in %)",
+   "optionen": []
+  }
+ ],
+ "kategorie": "Community",
+ "mp": "ungetestet",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_dignwalk.tcl",
+   "alt": "\t\t\t\t\tif {[im_in_campaign]} {\r\n\t\t\t\t\t\tset zone 0\r\n\t\t\t\t\t\tset UMK 0;set UTP 0; set UUM 0\r\n\t\t\t\t\t\tcatch {set UMK [sm_get_event Uebergang_Met_Kris]}\r\n\t\t\t\t\t\tif {$UMK} {\r\n\t\t\t\t\t\t\tset zone 3\r\n\t\t\t\t\t\t} else {\r\n\t\t\t\t\t\t\tcatch {set UTP [sm_get_event Titanic_Pumpe_aktiviert]}\r\n\t\t\t\t\t\t\tif {$UTP} {\r\n\t\t\t\t\t\t\t\tset zone 2\r\n\t\t\t\t\t\t\t} else {\r\n\t\t\t\t\t\t\t\tcatch {set UUM [sm_get_event Uebergang_Urw_Met]}\r\n\t\t\t\t\t\t\t\tif {$UUM} {\r\n\t\t\t\t\t\t\t\t\tset zone 1\r\n\t\t\t\t\t\t\t\t}\r\n\t\t\t\t\t\t\t}\r\n\t\t\t\t\t\t}\r\n\t\t\t\t\t} else {\r\n\t\t\t\t\t\tglobal civ_state\r\n\t\t\t\t\t\tset zone [hmax 0 [hmin [expr {int($civ_state*10.0)}] 3]]\r\n\t\t\t\t\t}",
+   "neu": "\t\t\t\t\tglobal civ_state\r\n\t\t\t\t\tset zone [hmax 0 [hmin [expr {int($civ_state*10.0)}] 3]]",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_dignwalk.tcl:3"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_dignwalk.tcl",
+   "alt": "\t\t\t\tif {[im_in_campaign]} {\r\n\t\t\t\t\tset rndval 0.01\r\n\t\t\t\t} else {\r\n\t\t\t\t\tset rndval 0.04\r\n\t\t\t\t}",
+   "neu": "\t\t\t\tset rndval [expr {4 / 100.0}]",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_dignwalk.tcl:34"
+  }
+ ],
+ "dateien": [],
+ "uebersprungen": []
+}

@@ -1,0 +1,17 @@
+{
+ "name": "farm_eltern_nah",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "Koop W13",
+ "beschreibung": "Hamsterfarm: Die Elterntiere bleiben gesperrt, auch wenn sie kurz aus dem kleinen Farmbereich laufen (bis 6 Felder Abstand). Vorher gab die Farm sie dann frei, und waren keine Jungtiere mehr da, schoss ein Zwerg für die Feuerstelle das Elterntier ab. Danach war die Farm leer und es kam kein Essen mehr nach (Koop-Langlauf W11: Linux-Kolonie verhungert).",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/work/farm.tcl",
+   "alt": "\t\t\t\t\t} else {\r\n\t\t\t\t\t\tif {![is_contained $ham]} {\r\n\t\t\t\t\t\t\tset_lock $ham 0 ;# DRE farm_planer v1 (K66)\r\n\t\t\t\t\t\t\tcatch { set_prodalloclock $ham 0 }\r\n\t\t\t\t\t\t\tcall_method $ham set_farmhamster 0\r\n\t\t\t\t\t\t}\r\n\t\t\t\t\t}\r\n",
+   "neu": "\t\t\t\t\t} else {\r\n\t\t\t\t\t\tif {![is_contained $ham]} {\r\n\t\t\t\t\t\t\t;# DRE farm_eltern_nah v1 (Diggles-RE, eigener Code, Solo 30.11., W11/W12): Ein Elterntier, das nur kurz aus dem kleinen Farmbereich\r\n\t\t\t\t\t\t\t;# (+-2/+-1) laeuft, wurde freigegeben (Sperre, Planer-Sperre, farmed 0) - ohne Jungtiere holte sich die Feuerstelle genau dieses Tier und\r\n\t\t\t\t\t\t\t;# schoss es ab (pickup -> shoot, z_procs.tcl), danach das zweite: Farm leer, kein Essen mehr. Bis 6 Felder bleibt es Elternteil und gesperrt.\r\n\t\t\t\t\t\t\tset dre_nah 0; catch { if {![get_attrib $ham paralyzed] && [vector_dist [get_pos $ham] [get_pos this]] < 6.0} { set dre_nah 1 } }\r\n\t\t\t\t\t\t\tif {$dre_nah} {\r\n\t\t\t\t\t\t\t\tlappend parents $ham\r\n\t\t\t\t\t\t\t\tincr pl\r\n\t\t\t\t\t\t\t\tset_lock $ham 1\r\n\t\t\t\t\t\t\t\tcatch { set_prodalloclock $ham 1 }\r\n\t\t\t\t\t\t\t} else {\r\n\t\t\t\t\t\t\tset_lock $ham 0 ;# DRE farm_planer v1 (K66)\r\n\t\t\t\t\t\t\tcatch { set_prodalloclock $ham 0 }\r\n\t\t\t\t\t\t\tcall_method $ham set_farmhamster 0\r\n\t\t\t\t\t\t\t}\r\n\t\t\t\t\t\t}\r\n\t\t\t\t\t}\r\n",
+   "anzahl": 1
+  }
+ ],
+ "dateien": []
+}

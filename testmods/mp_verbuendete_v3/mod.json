@@ -1,0 +1,71 @@
+{
+ "name": "mp_verbuendete",
+ "version": "3",
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "alle",
+ "beschreibung": "Koop-Hilfen auch im freien Mehrspieler (ein Schalter, Nutzer 27.11., F3): Lager-Inhalt und Auftraege der Gast-Gebaeude an den Host, betaeubte Hamster, Wrack-Kollision, Lade-Reparaturen (Sperre 30 s, Hilfsobjekt-Reste, Partner/Schwangerschaft, Ess-Requisit) fuer alle; fuer Verbuendete (gleiches Lobby-Team) zusaetzlich Bauplatz frei, gemeinsame Karte, Grab-Vorschau. Braucht Huelle ab nacht86d. Aus = wie bisher (nur Koop-Kampagne). v2 (Review 27.11.): Host nimmt Gast-Meldungen nur fuer Gebaeude an, die er nicht selbst steuert (KI); M13 im freien MP vorerst aus. | v3 (28.11., Plan Nr. 2): Werte-Abgleich Gast -> Host auch im freien MP (dre_koop_werte, Huelle ab nacht86l), Schwangerschaft/Partner sofort (dre_koop_schwanger_melden, auch im Koop), M13 wieder an (ab 60 s nach dem Laden).",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "proc dre_koop_invg_melden {} {\n",
+   "anzahl": 1,
+   "neu": "# DRE mp_verbuendete v1 (F3, 27.11.): im FREIEN Mehrspieler mit Schalter (Mod mp_verbuendete, Huelle ab nacht86d) gelten die Gast-Meldungen\n# M1/M2 fuer jeden Gast-Platz (1-7) statt nur Platz 5. dre_mpv_takt (dre_mp_verbuendete.tcl) setzt den Merker alle 3 s.\nproc dre_koop_mpv_aktiv {} { expr {[info exists ::dre_mpv_frei_t] && [clock seconds] - $::dre_mpv_frei_t < 15 && [clock seconds] >= $::dre_mpv_frei_t} }\nproc dre_koop_gastplatz {o} { if {[dre_koop_mpv_aktiv]} { return [expr {$o >= 1 && $o <= 7}] }; return [expr {$o == 5}] }\nproc dre_koop_gastplaetze {} { if {[dre_koop_mpv_aktiv]} { return {1 2 3 4 5 6 7} }; return 5 }\nproc dre_koop_invg_melden {} {\n"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "anzahl": 2,
+   "alt": "\tif {[catch {is_storymgr} sm] || !$sm} { return }\n\tset gl [obj_query 0 -owner $ich -type $::dre_invg_typen -limit 300 -cloaked 1]\n",
+   "neu": "\tif {![dre_koop_mpv_aktiv] && ([catch {is_storymgr} sm] || !$sm)} { return }   ;# mp_verbuendete v1: im freien MP ohne StoryMgr\n\tset gl [obj_query 0 -owner $ich -type $::dre_invg_typen -limit 300 -cloaked 1]\n"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "anzahl": 2,
+   "alt": "[catch {get_owner $g} o] || $o != 5} { return }",
+   "neu": "[catch {get_owner $g} o] || ![dre_koop_gastplatz $o] || ([dre_koop_mpv_aktiv] && ![catch {dre_steuerung $g} dre_st] && int($dre_st) == 0)} { return }"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "anzahl": 1,
+   "alt": "[catch {get_owner $g} o] || $o != 5} { unset ::dre_prod_soll($g); continue }",
+   "neu": "[catch {get_owner $g} o] || ![dre_koop_gastplatz $o]} { unset ::dre_prod_soll($g); continue }"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "anzahl": 1,
+   "alt": "\tset bl [obj_query 0 -owner 5 -type $::dre_invg_typen -limit 300 -cloaked 1]\n",
+   "neu": "\tset bl [obj_query 0 -owner [dre_koop_gastplaetze] -type $::dre_invg_typen -limit 300 -cloaked 1]\n"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "anzahl": 1,
+   "alt": "\tset zl [obj_query 0 -class Zwerg -owner 5 -limit 100 -cloaked 1]\n",
+   "neu": "\tset zl [obj_query 0 -class Zwerg -owner [dre_koop_gastplaetze] -limit 100 -cloaked 1]\n"
+  },
+  {
+   "datei": "data/Scripts/misc/genericprod.tcl",
+   "anzahl": 1,
+   "alt": "catch { if {[string trim [load_file diggles_re_koop.txt 0]] == 1 && ([llength [info commands dre_sitzung]] == 0 || [dre_sitzung])} { set dre_f [open diggles_re_netz_aus.txt a]; puts $dre_f \"dre_mp_wrack [get_ref this] [get_objclass this]\"; close $dre_f } }",
+   "neu": "catch { if {[llength [info commands dre_sitzung]] && [dre_sitzung]} { set dre_f [open diggles_re_netz_aus.txt a]; puts $dre_f \"dre_mp_wrack [get_ref this] [get_objclass this]\"; close $dre_f } }   ;# mp_verbuendete v1 (M5): in jedem Netzspiel (dre_mp_-Zeile)"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "proc dre_koop_werte {nr v args} {\n",
+   "neu": "# DRE mp_verbuendete v3 (28.11., Plan Nr. 2 / Pruefung 27.11. M4): Schwangerschaft und Partner der eigenen Zwerge alle 3 s an den Host,\n# nicht erst mit dem 30-s-Abgleich. Sonst kann der Host in diesem Fenster eine schon erledigte Schwangerschaft speichern -> nach dem Laden\n# ist die Zwergin wieder schwanger (M13 loest dann eine zweite Geburt aus). Eigener Merker ::dre_sm_alt: den ersten Stand nur lernen,\n# danach nur Aenderungen senden (der allgemeine Abgleich dre_koop_werte_senden laeuft unveraendert weiter).\nproc dre_koop_schwanger_melden {} {\n\tif {[catch {net localid} ich] || $ich == 0} { return 0 }\n\tif {[info exists ::dre_sm_zeit] && [clock seconds] - $::dre_sm_zeit < 3 && [clock seconds] >= $::dre_sm_zeit} { return 0 }\n\tset ::dre_sm_zeit [clock seconds]\n\tset l [obj_query 0 -class Zwerg -owner $ich -limit 200 -cloaked 1]; if {$l == 0 || $l == \"\"} { return 0 }\n\tset n 0\n\tforeach o $l {\n\t\tcatch { dre_nr_gen_pruefen ::dre_sm_alt $o }\n\t\tforeach v {reprod_pregnancy reprod_partner} {\n\t\t\tif {[catch {obj_eval $o [list info exists $v]} da] || !$da} { continue }\n\t\t\tif {[catch {obj_eval $o [list set $v]} w]} { continue }\n\t\t\tif {![info exists ::dre_sm_alt($o,$v)]} { set ::dre_sm_alt($o,$v) $w; continue }\n\t\t\tif {$::dre_sm_alt($o,$v) == $w} { continue }\n\t\t\tset ::dre_sm_alt($o,$v) $w\n\t\t\tif {$w == \"\"} { dre_koop_senden \"dre_koop_werte $o $v -leer-\"; incr n; continue }\n\t\t\tif {![regexp {^[A-Za-z0-9_.-]+$} $w]} { continue }\n\t\t\tdre_koop_senden \"dre_koop_werte $o $v $w\"\n\t\t\tincr n\n\t\t}\n\t}\n\tif {$n} { catch { dre_log \"DRE mp_verbuendete v3: $n Schwangerschafts-/Partner-Werte sofort an den Host\" } }\n\treturn $n\n}\nproc dre_koop_werte {nr v args} {\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\tcatch { dre_koop_werte_senden }    ;# v16p\n",
+   "neu": "\tcatch { dre_koop_werte_senden }    ;# v16p\n\tcatch { dre_koop_schwanger_melden }   ;# DRE mp_verbuendete v3: Schwangerschaft/Partner sofort (prueft selbst: alle 3 s)\n",
+   "anzahl": 1
+  }
+ ],
+ "dateien": [
+  {
+   "datei": "data/Scripts/misc/dre_mp_verbuendete.tcl",
+   "quelle": "dre_mp_verbuendete.tcl"
+  }
+ ],
+ "kopien": []
+}

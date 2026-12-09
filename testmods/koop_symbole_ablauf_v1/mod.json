@@ -1,0 +1,33 @@
+{
+ "name": "koop_symbole_ablauf",
+ "version": "1",
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "braucht": [
+  "mp_koop",
+  "koop_symbole"
+ ],
+ "beschreibung": "Koop: Arbeitssymbole über den Zwergen des Mitspielers bleiben nicht mehr für immer stehen. Kam ein Symbol 45 s lang nicht neu, wird es gelöscht (nur Anzeige).",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\tcatch { eval [list set_objworkicons [lindex $args 1]] $l }\n}\n",
+   "neu": "\tcatch { eval [list set_objworkicons [lindex $args 1]] $l }\n\tcatch { if {[llength $l]} { set ::dre_ksw([lindex $args 1]) [clock seconds] } else { catch {unset ::dre_ksw([lindex $args 1])} } }   ;# DRE koop_symbole_ablauf v1 (P12)\n}\n# DRE koop_symbole_ablauf v1 (Diggles-RE, eigener Code, P12, 08.12.): Der steuernde PC schickt das Loeschen eines Arbeitssymbols nur, wenn sein\n# Skript set_objworkicons ohne Namen aufruft - endet die Arbeit anders (Freizeit, Leerlauf), blieb das Symbol beim Partner fuer immer stehen\n# (Langlauf 08.12.: Reihen ueber den Gast-Zwergen beim Host, beim Gast selbst nur ein Buendel). Jetzt: ein Symbol des Partners, das 45 s lang\n# nicht neu kam, wird hier geloescht. Arbeitet der Zwerg weiter in einer Schleife, schickt der Partner es ohnehin wieder. Nur Anzeige.\nproc dre_koop_wsym_ablauf {} {\n\tif {![array exists ::dre_ksw]} { return }\n\tset jetzt [clock seconds]\n\tforeach nr [array names ::dre_ksw] {\n\t\tif {$jetzt - $::dre_ksw($nr) < 45} { continue }\n\t\tunset ::dre_ksw($nr)\n\t\tif {![catch {obj_valid $nr} v] && $v} { catch { set_objworkicons $nr } }\n\t}\n}\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\tcatch { dre_koop_inv_melden }   ;# v10: Inventare der eigenen Zwerge an den Host (Story-Raetsel)\n",
+   "neu": "\tcatch { dre_koop_inv_melden }   ;# v10: Inventare der eigenen Zwerge an den Host (Story-Raetsel)\n\tcatch { dre_koop_wsym_ablauf }   ;# DRE koop_symbole_ablauf v1 (P12)\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\tcatch { dre_koop_snap_pruefen }   ;# v12: wartende Einhaenge-Bitten des Mitspielers\n",
+   "neu": "\tcatch { dre_koop_snap_pruefen }   ;# v12: wartende Einhaenge-Bitten des Mitspielers\n\tcatch { dre_koop_wsym_ablauf }   ;# DRE koop_symbole_ablauf v1 (P12)\n",
+   "anzahl": 1
+  }
+ ],
+ "dateien": []
+}

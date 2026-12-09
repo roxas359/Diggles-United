@@ -1,0 +1,115 @@
+{
+ "name": "ProductionStatistics (MP)",
+ "version": "0.7-dre-mp1",
+ "beschreibung": "F�gt neue Features hinzu, die �ber das Men� Produktion erreichbar sind: Austausch von Waffen/Werkzeugen, Erteilen von mehreren Aufhebe-befehlen auf einmal, Erweiterte Statistik DRE-MP-Fassung: Infofenster sieht nur den eigenen ProductionManager (Test P 19.11.2026).",
+ "herkunft": "Community-Mod ProductionStatistics von zed2000 (DigglesMods, GPL-3), umgewandelt mit dre_import.py",
+ "lizenz": "GPL-3.0",
+ "einstellungen": {},
+ "einstellungen_def": [],
+ "kategorie": "Community",
+ "mp": "ungetestet (Vorschlag v13)",
+ "aenderungen": [],
+ "dateien": [
+  {
+   "datei": "data/Scripts/classes/work/prodman_members_generic.tcl",
+   "quelle": "dateien/data/Scripts/classes/work/prodman_members_generic.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/classes/work/prodman_methods_generic.tcl",
+   "quelle": "dateien/data/Scripts/classes/work/prodman_methods_generic.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/classes/work/prodman_proc.tcl",
+   "quelle": "dateien/data/Scripts/classes/work/prodman_proc.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/classes/work/prodman_proc_generic.tcl",
+   "quelle": "dateien/data/Scripts/classes/work/prodman_proc_generic.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/classes/work/productionmanager.tcl",
+   "quelle": "dateien/data/Scripts/classes/work/productionmanager.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/fr/info_prods.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/fr/info_prods.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/info_prods.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/de/info_prods.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/cz/info_prods.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/cz/info_prods.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/es/info_prods.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/es/info_prods.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/nl/info_prods.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/nl/info_prods.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/pl/info_prods.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/pl/info_prods.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/ru/info_prods.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/ru/info_prods.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/prodmanager/proc_equipment.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/prodmanager/proc_equipment.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/prodmanager/proc_localisation.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/prodmanager/proc_localisation.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/prodmanager/proc_manager.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/prodmanager/proc_manager.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/prodmanager/proc_resources.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/prodmanager/proc_resources.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/prodmanager/proc_standard.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/prodmanager/proc_standard.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/prodmanager/proc_utils.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/prodmanager/proc_utils.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/info_prods.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/en/info_prods.tcl",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/Scripts/text/doc/it/info_prods.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/it/info_prods.tcl",
+   "neu_angelegt": true
+  }
+ ],
+ "uebersprungen": []
+}

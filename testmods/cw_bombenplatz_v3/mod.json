@@ -1,0 +1,28 @@
+{
+ "name": "cw_bombenplatz_v2",
+ "beschreibung": "Counter Wiggles (Bombenmission): Die markierten Bombenplätze sind auf allen PCs zu sehen, dauerhaft im Blick (kleiner aufgedeckter Bereich um jeden Platz, für beide Seiten). Will ein Zwerg die Bombe an einer falschen Stelle scharf machen, erscheint ein Hinweis (vorher weigerte er sich stumm). v3: auch auf der Minikarte aufgedeckt.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/items/mpinfoobjs.tcl",
+   "alt": "def_class CS_BombPlace none info 0 {} {\r\n    class_defaultmaterial modelnozwrite\r\n\tobj_init {\r\n\t\tif { [get_mapedit] } {\r\n\t\t\tset_anim this bombenplatz.standard 0 0\r\n\t\t}\r\n",
+   "neu": "def_class CS_BombPlace none info 0 {} {\r\n    class_defaultmaterial modelnozwrite\r\n\tobj_init {\r\n\t\tif { [get_mapedit] } {\r\n\t\t\tset_anim this bombenplatz.standard 0 0\r\n\t\t}\r\n\t\t;# DRE cw_bombenplatz v1 (Plan P14, Nutzertest 08.12.): Bombenplatz auf ALLEN PCs zeigen (Original nur per StartGame beim Host -> beim Gast\r\n\t\t;# unsichtbar) und auch im unerforschten Gebiet (sonst findet man ihn nicht).\r\n\t\tif { ![get_mapedit] } { catch { set_anim this bombenplatz.standard 0 0 }; catch { set_viewinfog this 1 } }\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "\t\t} else {\r\n\t\t\ttasklist_add this \"play_anim talk[lindex {acngae rengbe} [irandom 2]]\"\r\n\t\t\treturn\r\n\t\t}\r\n",
+   "neu": "\t\t} else {\r\n\t\t\t;# DRE cw_bombenplatz v1: Hinweis statt stummer Weigerung\r\n\t\t\tcatch { if {[get_owner this] == [net localid]} { newsticker new [net localid] -text \"Die Bombe kann nur an einem markierten Bombenplatz scharf gemacht werden\" } }\r\n\t\t\ttasklist_add this \"play_anim talk[lindex {acngae rengbe} [irandom 2]]\"\r\n\t\t\treturn\r\n\t\t}\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "\t\tproc SetStartViewCW {} {\r\n",
+   "neu": "\t\tproc SetStartViewCW {} {\r\n\t\t\t;# DRE cw_bombenplatz v2 (Test 08.12. 15:40): die Markierung ist nur in der Live-Sicht zu sehen (im grau Erkundeten nicht). Jeder PC legt fuer\r\n\t\t\t;# seinen Platz an jedem Bombenplatz einen kleinen Aufdecker an (wie dre_koop_sicht; Sichtweite geht nicht uebers Netz). Nur einmal je PC.\r\n\t\t\tcatch { if {[get_owner this] == [net localid] && ![info exists ::dre_bp_sicht]} {\r\n\t\t\t\tset ::dre_bp_sicht 1\r\n\t\t\t\tset dre_l [obj_query 0 -class CS_BombPlace]\r\n\t\t\t\tif {$dre_l != 0} { foreach dre_b $dre_l { sel /obj; set dre_fr [new FogRemover]; set_pos $dre_fr [get_pos $dre_b]; call_method $dre_fr fog_remove [net localid] 3 2 } }\r\n\t\t\t\t;# v3 (Nutzer 09.12.): auch auf der Minikarte - Zellen als erkundet setzen (remove_black_fog) und die Minikarte dort neu malen lassen\r\n\t\t\t\t;# (Huelle dre_minikarte_neu; der Aufdecker meldet der Minikarte nichts, Huelle nacht83f/98e)\r\n\t\t\t\tif {$dre_l != 0} { foreach dre_b $dre_l { set dre_x [expr {int([lindex [get_pos $dre_b] 0])}]; set dre_y [expr {int([lindex [get_pos $dre_b] 1])}]\r\n\t\t\t\t\tcatch { remove_black_fog [net localid] [expr {$dre_x - 3}] [expr {$dre_y - 2}] [expr {$dre_x + 4}] [expr {$dre_y + 3}] }\r\n\t\t\t\t\tcatch { dre_minikarte_neu [expr {$dre_x - 3}] [expr {$dre_y - 2}] [expr {$dre_x + 4}] [expr {$dre_y + 3}] } } }\r\n\t\t\t\tlog \"DRE cw_bombenplatz: Sicht auf [expr {$dre_l == 0 ? 0 : [llength $dre_l]}] Bombenplatz/-plaetze\"\r\n\t\t\t} }\r\n",
+   "anzahl": 1
+  }
+ ],
+ "mp": "ungetestet",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "kategorie": "Mehrspieler",
+ "version": "3"
+}

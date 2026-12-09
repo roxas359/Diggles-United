@@ -1,0 +1,360 @@
+{
+ "name": "BetterStorage",
+ "version": "1.5",
+ "beschreibung": "Größeres Lager; Rohstoffe einzeln auswählbar; Waffen, Werkzeuge, Holzkiepen sind einlagerbar",
+ "herkunft": "Community-Mod BetterStorage von cech12, Chris1231, Zed2000 (DigglesMods, GPL-3), umgewandelt mit dre_import.py",
+ "lizenz": "GPL-3.0",
+ "einstellungen": {
+  "ITEMS_PER_SLOT": 9,
+  "ADD_STORE_ROW": true
+ },
+ "einstellungen_def": [
+  {
+   "id": "ITEMS_PER_SLOT",
+   "typ": "int",
+   "standard": 9,
+   "min": 1,
+   "max": 20,
+   "name": "Items pro Slot",
+   "text": "Anzahl der Items pro Lager-Slot",
+   "optionen": []
+  },
+  {
+   "id": "ADD_STORE_ROW",
+   "typ": "bool",
+   "standard": true,
+   "min": null,
+   "max": null,
+   "name": "Regal hinzufügen",
+   "text": "Oberes Lagerregal hinzufügen",
+   "optionen": []
+  }
+ ],
+ "kategorie": "Community",
+ "mp": "ungetestet",
+ "aenderungen": [
+  {
+   "datei": "data/messages.txt",
+   "alt": "## \"_Mineralien_einlagern\"",
+   "neu": "## \"_Pilzhut_einlagern\"\r\nen \"store fungus hats\"\r\ncz \"store fungus hats\"\r\nde \"Pilzhüte einlagern\"\r\nfr \"Stocker têtes de champignon\"\r\nit \"immagazzinare cappelli di fungo\"\r\nnl \"paddestoelhoeden opslaan\"\r\nes \"Almacenar sombrerillos de seta\"\r\npl \"Zbieranie grzybich kapeluszy\"\r\nru \"store fungus hats\"\r\n\r\n## \"_Pilzstamm_einlagern\"\r\nen \"store fungus stems\"\r\ncz \"store fungus stems\"\r\nde \"Pilzstämme einlagern\"\r\nfr \"Stocker pieds de champignon\"\r\nit \"immagazzinare tronchi di fungo\"\r\nnl \"paddestoelstammen opslaan\"\r\nes \"Almacenar troncos de seta\"\r\npl \"Zbieranie grzybich nó¿ek\"\r\nru \"store fungus stems\"\r\n\r\n## \"_Stein_einlagern\"\r\nen \"store stones\"\r\ncz \"store stones\"\r\nde \"Steine einlagern\"\r\nfr \"Stocker pierre\"\r\nit \"immagazzinare pietra\"\r\nnl \"steen opslaan\"\r\nes \"Almacenar piedra\"\r\npl \"Zbieranie kamieni\"\r\nru \"store stones\"\r\n\r\n## \"_Kohle_einlagern\"\r\nen \"store coal\"\r\ncz \"store coal\"\r\nde \"Kohle einlagern\"\r\nfr \"Stocker charbon\"\r\nit \"immagazzinare carbone\"\r\nnl \"kolen opslaan\"\r\nes \"Almacenar carbón\"\r\npl \"Zbieranie wêgla\"\r\nru \"store coal\"\r\n\r\n## \"_Eisen_einlagern\"\r\nen \"store iron\"\r\ncz \"store iron\"\r\nde \"Eisen einlagern\"\r\nfr \"Stocker fer\"\r\nit \"immagazzinare ferro\"\r\nnl \"ijzer opslaan\"\r\nes \"Almacenar hierro\"\r\npl \"Zbieranie ¿elaza\"\r\nru \"store iron\"\r\n\r\n## \"_Gold_einlagern\"\r\nen \"store gold\"\r\ncz \"store gold\"\r\nde \"Gold einlagern\"\r\nfr \"Stocker or\"\r\nit \"immagazzinare oro\"\r\nnl \"goud opslaan\"\r\nes \"Almacenar oro\"\r\npl \"Zbieranie z³ota\"\r\nru \"store gold\"\r\n\r\n## \"_Kristall_einlagern\"\r\nen \"store crystals\"\r\ncz \"store crystals\"\r\nde \"Kristall einlagern\"\r\nfr \"Stocker cristal\"\r\nit \"immagazzinare cristallo\"\r\nnl \"kristal opslaan\"\r\nes \"Almacenar cristal\"\r\npl \"Zbieranie kryszta³ów\"\r\nru \"store crystals\"\r\n\r\n## \"_Waffen_einlagern\"\r\nen \"store weapons\"\r\ncz \"store weapons\"\r\nde \"Waffen einlagern\"\r\nfr \"Stocker armes\"\r\nit \"immagazzinare armi\"\r\nnl \"wapens opslaan\"\r\nes \"Almacenar armas\"\r\npl \"Zbieranie broni\"\r\nru \"store weapons\"\r\n\r\n## \"_Werkzeuge_einlagern\"\r\nen \"store tools\"\r\ncz \"store tools\"\r\nde \"Werkzeuge einlagern\"\r\nfr \"Stocker outils\"\r\nit \"immagazzinare attrezzi\"\r\nnl \"gereedschappen opslaan\"\r\nes \"Almacenar herramientas\"\r\npl \"Zbieranie narzêdzi\"\r\nru \"store tools\"\r\n\r\n## \"_Traenke_einlagern\"\r\nen \"store potions\"\r\ncz \"store potions\"\r\nde \"Tränke einlagern\"\r\nfr \"Stocker potions\"\r\nit \"immagazzinare pozioni\"\r\nnl \"drankjes opslaan\"\r\nes \"Almacenar elixires\"\r\npl \"Zbieranie mikstur\"\r\nru \"store potions\"\r\n\r\n## \"_Buecher_einlagern\"\r\nen \"store books\"\r\ncz \"store books\"\r\nde \"Bücher einlagern\"\r\nfr \"Stocker livres\"\r\nit \"immagazzinare libri\"\r\nnl \"boeken opslaan\"\r\nes \"Almacenar libros\"\r\npl \"Zbieranie ksi¹¿ki\"\r\nru \"store books\"\r\n\r\n## \"_Ringe_einlagern\"\r\nen \"store rings\"\r\ncz \"store rings\"\r\nde \"Ringe einlagern\"\r\nfr \"Stocker anneaux\"\r\nit \"immagazzinare anelli\"\r\nnl \"ringen opslaan\"\r\nes \"Almacenar anillos\"\r\npl \"Zbieranie piercieni\"\r\nru \"store rings\"\r\n\r\n## \"_Mineralien_einlagern\"",
+   "anzahl": 1,
+   "herkunft": "Data/change_messages.txt:1"
+  },
+  {
+   "datei": "data/messages.txt",
+   "alt": "## \"Grosse_Holzkiepe\"",
+   "neu": "## \"Grosse_Holzkiepe_\"\r\nen \"big pannier\"\r\ncz \"Velká nùe\"\r\nde \"große Holzkiepe\"\r\nfr \"Grande hotte de bois\"\r\nit \"grande gerla\"\r\nnl \"Grote draagkorf\"\r\nes \"Cuévano grande de madera\"\r\npl \"Du¿y kosz\"\r\nru \"Ðþêçàê\"\r\n\r\n## \"Grosse_Holzkiepe\"",
+   "anzahl": 1,
+   "herkunft": "Data/change_messages.txt:140"
+  },
+  {
+   "datei": "data/messages.txt",
+   "alt": "## \"Holzkiepe\"",
+   "neu": "## \"Holzkiepe_\"\r\nen \"Pannier\"\r\ncz \"Nùe\"\r\nde \"Holzkiepe\"\r\nfr \"Hotte de bois\"\r\nit \"Gerla\"\r\nnl \"Draagkorf\"\r\nes \"Cuévano de madera\"\r\npl \"Kosz\"\r\nru \"Ðþêçà÷îê\"\r\n\r\n## \"Holzkiepe\"",
+   "anzahl": 1,
+   "herkunft": "Data/change_messages.txt:158"
+  },
+  {
+   "datei": "data/messages.txt",
+   "alt": "## \"Schubkarren\"",
+   "neu": "## \"Schubkarren_\"\r\nen \"Barrow\"\r\ncz \"Barrow\"\r\nde \"Schubkarre\"\r\nfr \"Brouette\"\r\nit \"Carrello\"\r\nnl \"Kruiwagen\"\r\nes \"Carretilla\"\r\npl \"Barrow\"\r\nru \"Barrow\"\r\n\r\n## \"Schubkarren\"",
+   "anzahl": 1,
+   "herkunft": "Data/change_messages.txt:177"
+  },
+  {
+   "datei": "data/Scripts/init/animinit.tcl",
+   "alt": "\t\t\tmethod is_weapon {} {}\r\n\t\t\tmethod destroy {} { del this }\r\n\t\t\tobj_init \\\"\r\n\t\t\t\tset_selectable \tthis 1\r\n\t\t\t\tset_hoverable \tthis 1\r\n",
+   "neu": "\t\t\tmethod is_weapon {} {}\r\n\t\t\tmethod destroy {} { del this }\r\n\t\t\tobj_init \\\"\r\n\t\t\t\tset_selectable \tthis 1\r\n\t\t\t\tset_hoverable \tthis 1\r\n\t\t\t\tset_storable \tthis 1\r\n",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/init/change_animinit.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/classes/story/story.tcl",
+   "alt": "\t\t\t\t\t// Verschiebungskrempel\r\n",
+   "neu": "\t\t\t\t\t// Verschiebungskrempel\r\n                    set stores [lnand 0 [obj_query this -class Lager -owner 0]]\r\n\t\t\t\t\tforeach s $stores {\r\n    \t\t\t\t\tset sy [get_posy $s]\r\n    \t\t\t\t\tif { $sy < [lindex $MPos1 1] && ![is_contained $s] } {\r\n    \t\t\t\t\t\t// drop quest items for relocation\r\n\t\t\t\t\t\t\tforeach item [inv_list $s] {\r\n\t\t\t\t\t\t\t\tif {[lsearch {Ring_Der_Erde Ring_Der_Luft Ring_Der_Magie Ring_Des_Feuers Ring_Des_Lebens Ring_Des_Wassers Ring_Des_Wissens Drachenbaby Drachen_Ei} [get_objclass $item]] > -1} {\r\n\t\t\t\t\t\t\t\t\tset newitempos [vector_add [get_pos $item] {0 0 1.5}]\r\n\t\t\t\t\t\t\t\t\tinv_rem $s $item\r\n\t\t\t\t\t\t\t\t\tset_pos $item $newitempos\r\n\t\t\t\t\t\t\t\t\tset_physic $item 1\r\n\t\t\t\t\t\t\t\t\tset_instore $item 0\r\n\t\t\t\t\t\t\t\t}\r\n\t\t\t\t\t\t\t}\r\n    \t\t\t\t\t}\r\n    \t\t\t\t}\r\n",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/story/change_story.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/classes/story/story.tcl",
+   "alt": "if { $ry <= [lindex $MPos1 1] + 1 && ![find_in_inv_of $item $zl] } {",
+   "neu": "if { $ry <= [lindex $MPos1 1] + 1 && ![find_in_inv_of $item $zl] && ![find_in_inv_of $item $stores] } {",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/story/change_story.tcl:26"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_work_prod.tcl",
+   "alt": "tasklist_add this \"state_disable this; walk_action \\\"-target \\{[get_pos $next_item]\\} \\\" {state_enable this}\"",
+   "neu": "tasklist_add this \"state_disable this; walk_action \\\"-target \\{[get_posbottom $next_item]\\} \\\" {state_enable this}\"",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_work_prod.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_work_prod.tcl",
+   "alt": "\ttasklist_add this \"call_method $store retrieve_item $slotidx $item; beamto_inv $item\"",
+   "neu": "\tif {[get_objclass $item] == \"Holzkiepe_\" || [get_objclass $item] == \"Grosse_Holzkiepe_\" || [get_objclass $item] == \"Schubkarren_\"} {\r\n\t\tset pannier [call_method $item get_related_pannier]\r\n\t\ttasklist_add this \"call_method $store retrieve_item $slotidx $item; set_visibility $item 0; del $item; beamto_inv $pannier\"\r\n\t} elseif {[get_objclass $item] == \"Schatzbuch\"} {\r\n\t\ttasklist_add this \"call_method $store retrieve_item $slotidx $item; beamto_inv $item; set_roty $item 0\"\r\n\t} else {\r\n\t\ttasklist_add this \"call_method $store retrieve_item $slotidx $item; beamto_inv $item\"\r\n\t}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_work_prod.tcl:10"
+  },
+  {
+   "datei": "data/Scripts/classes/items/misc_items.tcl",
+   "alt": "\tmethod initiate {pos} {\r\n\t\tglobal color\r\n\t\tlog \"Initiate vom Schatzbuch wurde aufgerufen!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\"\r\n\t\tset_pos this $pos\r\n\t\tset_hoverable this 1\r\n\t\tset_physic this 1\r\n",
+   "neu": "\tmethod initiate {pos} {\r\n\t\tglobal color\r\n\t\tlog \"Initiate vom Schatzbuch wurde aufgerufen!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\"\r\n\t\tset_pos this $pos\r\n\t\tset_hoverable this 1\r\n\t\tset_physic this 1\r\n\t\tset_storable this 1\r\n",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/items/change_misc_items.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/classes/items/transport.tcl",
+   "alt": "def_class Holzkiepe wood transport 1 {} {",
+   "neu": "\r\ndef_class Holzkiepe_ wood tool 1 {} {\r\n\tcall scripts/misc/autodef.tcl\r\n\tclass_defaultanim holzkiepe.standard\r\n\r\n\tmethod set_related_pannier {pannier} {\r\n\t\tif {[obj_valid $pannier] && [get_objclass $pannier] == \"Holzkiepe\"} {\r\n\t\t\tset related_pannier $pannier\r\n\t\t}\r\n\t}\r\n\r\n\tmethod get_related_pannier {} {\r\n\t\tif {![obj_valid $related_pannier] || $related_pannier == -1} {\r\n\t\t\tset related_pannier [new Holzkiepe]\r\n\t\t}\r\n\t\treturn $related_pannier\r\n\t}\r\n\r\n\tobj_init {\r\n\t\tcall scripts/misc/autodef.tcl\r\n\t\tset_anim this holzkiepe.standard 0 $ANIM_STILL\r\n\r\n\t\tset_attrib this weight 0.05\r\n\t\tset_attrib this hitpoints 0.5\r\n\t\t\r\n\t\tset related_pannier -1\r\n\t}\r\n}\r\n\r\n\r\ndef_class Grosse_Holzkiepe_ wood tool 1 {} {\r\n\tcall scripts/misc/autodef.tcl\r\n\tclass_defaultanim big_holzkiepe.standard\r\n\r\n\tmethod set_related_pannier {pannier} {\r\n\t\tif {[obj_valid $pannier] && [get_objclass $pannier] == \"Grosse_Holzkiepe\"} {\r\n\t\t\tset related_pannier $pannier\r\n\t\t}\r\n\t}\r\n\r\n\tmethod get_related_pannier {} {\r\n\t\tif {![obj_valid $related_pannier] || $related_pannier == -1} {\r\n\t\t\tset related_pannier [new Grosse_Holzkiepe]\r\n\t\t}\r\n\t\treturn $related_pannier\r\n\t}\r\n\r\n\tobj_init {\r\n\t\tcall scripts/misc/autodef.tcl\r\n\t\tset_anim this big_holzkiepe.standard 0 $ANIM_STILL\r\n\r\n\t\tset_attrib this weight 0.05\r\n\t\tset_attrib this hitpoints 0.5\r\n\t\t\r\n\t\tset related_pannier -1\r\n\t}\r\n}\r\n\r\n\r\ndef_class Schubkarren_ wood tool 1 {} {\r\n\tcall scripts/misc/autodef.tcl\r\n\tclass_defaultanim schubkarren.standard\r\n\r\n\tmethod set_related_pannier {pannier} {\r\n\t\tif {[obj_valid $pannier] && [get_objclass $pannier] == \"Schubkarren\"} {\r\n\t\t\tset related_pannier $pannier\r\n\t\t}\r\n\t}\r\n\r\n\tmethod get_related_pannier {} {\r\n\t\tif {![obj_valid $related_pannier] || $related_pannier == -1} {\r\n\t\t\tset related_pannier [new Schubkarren]\r\n\t\t}\r\n\t\treturn $related_pannier\r\n\t}\r\n\r\n\tobj_init {\r\n\t\tcall scripts/misc/autodef.tcl\r\n\t\tset_anim this schubkarren.standard 0 $ANIM_STILL\r\n\r\n\t\tset_attrib this weight 0.1\r\n\t\tset_attrib this hitpoints 0.5\r\n\t\t\r\n\t\tset related_pannier -1\r\n\t}\r\n}\r\n\r\n\r\ndef_class Holzkiepe wood transport 1 {} {",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/items/change_transport.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/classes/work/lager.tcl",
+   "alt": "set slot_size 3",
+   "neu": "set slot_size 9",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/work/change_lager.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/classes/work/lager.tcl",
+   "alt": "set max_slots 24",
+   "neu": "set max_slots 30",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/work/change_lager.tcl:12"
+  },
+  {
+   "datei": "data/Scripts/classes/work/lager.tcl",
+   "alt": ";// 4 Zeilen * 6 Spalten",
+   "neu": ";// 5 Zeilen * 6 Spalten",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/work/change_lager.tcl:19"
+  },
+  {
+   "datei": "data/Scripts/classes/work/lager.tcl",
+   "alt": "set sloty {-0.4 -1.15 -1.9 -2.6}",
+   "neu": "set sloty {-0.4 -1.15 -1.9 -2.6 -3.3}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/work/change_lager.tcl:26"
+  },
+  {
+   "datei": "data/Scripts/classes/work/lager.tcl",
+   "alt": "set slotlist  [list 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]",
+   "neu": "set slotlist  [list 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]",
+   "anzahl": 2,
+   "herkunft": "Data/Scripts/classes/work/change_lager.tcl:33"
+  },
+  {
+   "datei": "data/Scripts/classes/work/lager.tcl",
+   "alt": "set slottypes [list 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]",
+   "neu": "set slottypes [list 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]",
+   "anzahl": 2,
+   "herkunft": "Data/Scripts/classes/work/change_lager.tcl:40"
+  },
+  {
+   "datei": "data/Scripts/classes/work/lager.tcl",
+   "alt": "\t\t\tif {$i == 3} {return putjumphighest}\r\n",
+   "neu": "\t\t\tif {$i == 3} {return putjumphighest}\r\n\r\n\t\t\tif {$i == 4} {return putjumphighest}\r\n",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/work/change_lager.tcl:47"
+  },
+  {
+   "datei": "data/Scripts/classes/work/lager.tcl",
+   "alt": "def_class _Mineralien_einlagern \t\t\t\t\tservice material 1 {} {}\r\n",
+   "neu": "def_class _Mineralien_einlagern \t\t\t\t\tservice material 1 {} {}\r\n\r\ndef_class _Pilzhut_einlagern\t\tservice material 1 {} {}\r\ndef_class _Pilzstamm_einlagern\t\tservice material 1 {} {}\r\ndef_class _Stein_einlagern\t\tservice material 1 {} {}\r\ndef_class _Kohle_einlagern\t\tservice material 1 {} {}\r\ndef_class _Eisen_einlagern\t\tservice material 1 {} {}\r\ndef_class _Gold_einlagern\t\tservice material 1 {} {}\r\ndef_class _Kristall_einlagern\t\tservice material 1 {} {}\r\ndef_class _Waffen_einlagern\tservice material 1 {} {}\r\ndef_class _Werkzeuge_einlagern\tservice material 1 {} {}\r\ndef_class _Traenke_einlagern\tservice material 1 {} {}\r\ndef_class _Buecher_einlagern\tservice material 1 {} {}\r\ndef_class _Ringe_einlagern\tservice material 1 {} {}\r\n",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/work/change_lager.tcl:61"
+  },
+  {
+   "datei": "data/Scripts/classes/work/lager.tcl",
+   "alt": "global store_food ",
+   "neu": "global store_food store_mushroomcap store_mushroomtrunk store_stone store_coal store_iron store_gold store_crystal store_weapons store_tools store_potions store_books store_rings ",
+   "anzahl": 2,
+   "herkunft": "Data/Scripts/classes/work/change_lager.tcl:82"
+  },
+  {
+   "datei": "data/Scripts/classes/work/lager.tcl",
+   "alt": "\t\tif {[get_prod_slot_cnt this _Pilze_einlagern] != 0} {\r\n\t\t\t\tset store_mushrooms 1\r\n\t\t}  else {\r\n\t\t\t\tset store_mushrooms 0\r\n\t\t}\r\n\r\n\t\tif {[get_prod_slot_cnt this _Rohmineralien_einlagern] != 0} {\r\n\t\t\t\tset store_rawminerals 1\r\n\t\t}  else {\r\n\t\t\t\tset store_rawminerals 0\r\n\t\t}\r\n\r\n\t\tif {[get_prod_slot_cnt this _Mineralien_einlagern] != 0} {\r\n\t\t\t\tset store_minerals 1\r\n\t\t}  else {\r\n\t\t\t\tset store_minerals 0\r\n\t\t}\r\n",
+   "neu": "\t\tset store_mushrooms 0\r\n\t\tset store_minerals 0\r\n\t\t\r\n\t\tif {[get_prod_slot_cnt this _Pilzhut_einlagern] != 0} {\r\n\t\t\t\tset store_mushroomcap 1\r\n\t\t}  else {\r\n\t\t\t\tset store_mushroomcap 0\r\n\t\t}\r\n\t\tif {[get_prod_slot_cnt this _Pilzstamm_einlagern] != 0} {\r\n\t\t\t\tset store_mushroomtrunk 1\r\n\t\t}  else {\r\n\t\t\t\tset store_mushroomtrunk 0\r\n\t\t}\r\n\t\tif {[get_prod_slot_cnt this _Rohmineralien_einlagern] != 0} {\r\n\t\t\t\tset store_rawminerals 1\r\n\t\t}  else {\r\n\t\t\t\tset store_rawminerals 0\r\n\t\t}\r\n\t\tif {[get_prod_slot_cnt this _Stein_einlagern] != 0} {\r\n\t\t\t\tset store_stone 1\r\n\t\t}  else {\r\n\t\t\t\tset store_stone 0\r\n\t\t}\r\n\t\tif {[get_prod_slot_cnt this _Kohle_einlagern] != 0} {\r\n\t\t\t\tset store_coal 1\r\n\t\t}  else {\r\n\t\t\t\tset store_coal 0\r\n\t\t}\r\n\t\tif {[get_prod_slot_cnt this _Eisen_einlagern] != 0} {\r\n\t\t\t\tset store_iron 1\r\n\t\t}  else {\r\n\t\t\t\tset store_iron 0\r\n\t\t}\r\n\t\tif {[get_prod_slot_cnt this _Gold_einlagern] != 0} {\r\n\t\t\t\tset store_gold 1\r\n\t\t}  else {\r\n\t\t\t\tset store_gold 0\r\n\t\t}\r\n\t\tif {[get_prod_slot_cnt this _Kristall_einlagern] != 0} {\r\n\t\t\t\tset store_crystal 1\r\n\t\t}  else {\r\n\t\t\t\tset store_crystal 0\r\n\t\t}\r\n\t\tif {[get_prod_slot_cnt this _Waffen_einlagern] != 0} {\r\n\t\t\t\tset store_weapons 1\r\n\t\t}  else {\r\n\t\t\t\tset store_weapons 0\r\n\t\t}\r\n\t\tif {[get_prod_slot_cnt this _Werkzeuge_einlagern] != 0} {\r\n\t\t\t\tset store_tools 1\r\n\t\t}  else {\r\n\t\t\t\tset store_tools 0\r\n\t\t}\r\n\t\tif {[get_prod_slot_cnt this _Traenke_einlagern] != 0} {\r\n\t\t\t\tset store_potions 1\r\n\t\t}  else {\r\n\t\t\t\tset store_potions 0\r\n\t\t}\r\n\t\tif {[get_prod_slot_cnt this _Buecher_einlagern] != 0} {\r\n\t\t\t\tset store_books 1\r\n\t\t}  else {\r\n\t\t\t\tset store_books 0\r\n\t\t}\r\n\t\tif {[get_prod_slot_cnt this _Ringe_einlagern] != 0} {\r\n\t\t\t\tset store_rings 1\r\n\t\t}  else {\r\n\t\t\t\tset store_rings 0\r\n\t\t}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/work/change_lager.tcl:89"
+  },
+  {
+   "datei": "data/Scripts/classes/work/lager.tcl",
+   "alt": "\t\tset store_minerals     0\t  ;// Stein Eisen Gold Kristall Kohle\r\n",
+   "neu": "\t\tset store_minerals     0\t  ;// Stein Eisen Gold Kristall Kohle\r\n\t\tset store_mushroomcap    0      ;// Pilzhut\r\n\t\tset store_mushroomtrunk  0      ;// Pilzstamm\r\n\t\tset store_stone\t\t   0\t  ;// Stein\r\n\t\tset store_coal    0      ;// Kohle\r\n\t\tset store_iron  0      ;// Eisen\r\n\t\tset store_gold     0\t  ;// Gold\r\n\t\tset store_crystal\t\t   0\t  ;// Kristall\r\n\t\tset store_weapons\t\t   0\t  ;// Waffen\r\n\t\tset store_tools\t\t   0\t  ;// Werkzeuge\r\n\t\tset store_potions\t\t   0\t  ;// Traenke\r\n\t\tset store_books\t\t   0\t  ;// Buecher\r\n\t\tset store_rings\t\t   0\t  ;// Ringe\r\n",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/work/change_lager.tcl:180"
+  },
+  {
+   "datei": "data/Scripts/classes/work/lager.tcl",
+   "alt": "\t\tset_prod_slot_cnt this _Pilze_einlagern\t \t\t0\r\n\t\tset_prod_slot_cnt this _Mineralien_einlagern \t0\r\n\t\tset_prod_slot_cnt this _Rohmineralien_einlagern 0",
+   "neu": "\t\tset_prod_slot_cnt this _Pilzhut_einlagern\t \t\t0\r\n\t\tset_prod_slot_cnt this _Pilzstamm_einlagern \t0\r\n\t\tset_prod_slot_cnt this _Rohmineralien_einlagern 0\r\n\t\tset_prod_slot_cnt this _Stein_einlagern\t \t\t0\r\n\t\tset_prod_slot_cnt this _Kohle_einlagern \t0\r\n\t\tset_prod_slot_cnt this _Eisen_einlagern 0\r\n\t\tset_prod_slot_cnt this _Gold_einlagern\t \t\t0\r\n\t\tset_prod_slot_cnt this _Kristall_einlagern \t0\r\n\t\tset_prod_slot_cnt this _Waffen_einlagern \t0\r\n\t\tset_prod_slot_cnt this _Werkzeuge_einlagern \t0\r\n\t\tset_prod_slot_cnt this _Traenke_einlagern \t0\r\n\t\tset_prod_slot_cnt this _Buecher_einlagern \t0\r\n\t\tset_prod_slot_cnt this _Ringe_einlagern \t0",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/work/change_lager.tcl:200"
+  },
+  {
+   "datei": "data/Scripts/classes/work/lager.tcl",
+   "alt": "\t\t\tif {$store_minerals} {\r\n\t\t\t\tlappend classes Eisen Gold Kristall Stein Kohle\r\n\t\t\t}\r\n",
+   "neu": "\t\t\tif {$store_minerals} {\r\n\t\t\t\tlappend classes Eisen Gold Kristall Stein Kohle\r\n\t\t\t}\r\n\t\t\tif {$store_mushroomcap} {\r\n\t\t\t\tlappend classes Pilzhut\r\n\t\t\t}\r\n\t\t\tif {$store_mushroomtrunk} {\r\n\t\t\t\tlappend classes Pilzstamm\r\n\t\t\t}\r\n\t\t\tif {$store_rawminerals} {\r\n\t\t\t\tlappend classes Eisenerz Golderz Kristallerz\r\n\t\t\t}\r\n\t\t\tif {$store_stone} {\r\n\t\t\t\tlappend classes Stein\r\n\t\t\t}\r\n\t\t\tif {$store_coal} {\r\n\t\t\t\tlappend classes Kohle\r\n\t\t\t}\r\n\t\t\tif {$store_iron} {\r\n\t\t\t\tlappend classes Eisen\r\n\t\t\t}\r\n\t\t\tif {$store_gold} {\r\n\t\t\t\tlappend classes Gold\r\n\t\t\t}\r\n\t\t\tif {$store_crystal} {\r\n\t\t\t\tlappend classes Kristall\r\n\t\t\t}\r\n\t\t\tif {$store_weapons} {\r\n\t\t\t\tlappend classes Steinschleuder PfeilUndBogen Buechse Schild Schild_1 Schild_2 Metallschild Schild_3 Kristallschild Schild_unq_1 Schild_unq_2 Drachenschuppe Keule Dolch_2 Axt_1 Schwert_1 Axt_unq_1 Schwert Axt_3 Schwert_4  Axt_unq_3 Streitaxt Schwert_2 Axt_2 Axt_unq_2 Schwert_3 Lichtschwert Axt_4 Axt_unq_4 Amulett_1 Amulett_2 Amulett_3\r\n\t\t\t}\r\n\t\t\tif {$store_tools} {\r\n\t\t\t\tlappend classes Reithamster Kettensaege Presslufthammer Hoverboard Kristallstrahl Taucherglocke Holzkiepe Grosse_Holzkiepe Schubkarren\r\n\t\t\t}\r\n\t\t\tif {$store_potions} {\r\n\t\t\t\tlappend classes Heiltrank Kleiner_Heiltrank Grosser_Heiltrank Pilzschnaps Liebestrank Unverwundbarkeitstrank Unsichtbarkeitstrank Jungbrunnentrank Fruchtbarkeitstrank Wiederbelebung\r\n\t\t\t}\r\n\t\t\tif {$store_books} {\r\n\t\t\t\tlappend classes Schatzbuch\r\n\t\t\t}\r\n\t\t\tif {$store_rings} {\r\n\t\t\t\tlappend classes Ring_Der_Erde Ring_Der_Luft Ring_Der_Magie Ring_Des_Feuers Ring_Des_Lebens Ring_Des_Wassers Ring_Des_Wissens\r\n\t\t\t}\r\n",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/work/change_lager.tcl:221"
+  },
+  {
+   "datei": "data/Scripts/classes/work/lager.tcl",
+   "alt": "set classes \"Grillpilz Grillhamster Pilzbrot Raupensuppe Raupenschleimkuchen Gourmetsuppe Hamstershake Bier Pilzstamm Pilzhut Eisenerz Golderz Kristallerz Eisen Gold Kristall Stein Kohle\"",
+   "neu": "set classes [get_classes_to_store]",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/work/change_lager.tcl:272"
+  },
+  {
+   "datei": "data/Scripts/classes/work/lager.tcl",
+   "alt": "    handle_event evt_timer_search {\r\n\t\tglobal items_list old_items_list storable_items_list store_range\r\n//    \tlog \"lager.tcl: Event evt_timer_search\"\r\n",
+   "neu": "    handle_event evt_timer_search {\r\n\t\tglobal items_list old_items_list storable_items_list store_range\r\n//    \tlog \"lager.tcl: Event evt_timer_search\"\r\n \r\n\t\tset classes [get_classes_to_store]\r\n\t\tif {[llength $classes] > 0} {\r\n\t\t\tset items [obj_query this \"-flagneg {instore} -type {tool transport} -class \\{$classes\\} -owner \\{[get_owner this] -1\\} -alloc -1\"]\r\n\t\t\tforeach item $items {\r\n\t\t\t\tif {[get_storable $item] == 0} {\r\n\t\t\t\t\tset_storable $item 1\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t}\r\n",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/work/change_lager.tcl:280"
+  },
+  {
+   "datei": "data/Scripts/classes/work/lager.tcl",
+   "alt": "\tmethod find_slot_for_storing {itemtype} {\r\n\t\treturn [find_slot_for_storing $itemtype]\r\n\t}",
+   "neu": "\tmethod find_slot_for_storing {itemtype} {\r\n\t\tif {$itemtype == \"Holzkiepe\"} {\r\n\t\t\treturn [find_slot_for_storing Holzkiepe_]\r\n\t\t} elseif {$itemtype == \"Grosse_Holzkiepe\"} {\r\n\t\t\treturn [find_slot_for_storing Grosse_Holzkiepe_]\r\n\t\t} elseif {$itemtype == \"Schubkarren\"} {\r\n\t\t\treturn [find_slot_for_storing Schubkarren_]\r\n\t\t}\r\n\t\treturn [find_slot_for_storing $itemtype]\r\n\t}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/work/change_lager.tcl:301"
+  },
+  {
+   "datei": "data/Scripts/classes/work/lager.tcl",
+   "alt": "\t\t\tinv_add this $item",
+   "neu": "\t\t\tif {[get_objtype $item] == \"transport\"} {\r\n\t\t\t\t//Container ausleeren, sonst gehen Items verloren\r\n\t\t\t\tforeach invitem [inv_list $item] {\r\n\t\t\t\t\tinv_rem $item $invitem\r\n\t\t\t\t\tset_visibility $invitem 1\r\n\t\t\t\t\tset_hoverable $invitem 1\r\n\t\t\t\t\tset_posbottom $invitem [vector_fix [get_pos $item]]\r\n\t\t\t\t}\r\n\t\t\t\t\r\n\t\t\t\tif {[get_objclass $item] == \"Holzkiepe\" || [get_objclass $item] == \"Grosse_Holzkiepe\" || [get_objclass $item] == \"Schubkarren\"} {\r\n\t\t\t\t\tif {[get_objclass $item] == \"Holzkiepe\"} {\r\n\t\t\t\t\t\tset pannier [new Holzkiepe_]\r\n\t\t\t\t\t} elseif {[get_objclass $item] == \"Grosse_Holzkiepe\"} {\r\n\t\t\t\t\t\tset pannier [new Grosse_Holzkiepe_]\r\n\t\t\t\t\t} else {\r\n\t\t\t\t\t\tset pannier [new Schubkarren_]\r\n\t\t\t\t\t}\r\n\t\t\t\t\tcall_method $pannier set_related_pannier $item\r\n\t\t\t\t\tset_visibility $item 0\r\n\t\t\t\t\tset_hoverable $item 0\r\n\t\t\t\t\tset_lock $item 1\r\n\t\t\t\t\tset item $pannier\r\n\t\t\t\t}\r\n\t\t\t}\r\n\r\n\t\t\tinv_add this $item",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/work/change_lager.tcl:320"
+  },
+  {
+   "datei": "data/Scripts/classes/work/lager.tcl",
+   "alt": "\t\t\tset_pos $item [vector_add [get_pos this] \"[expr {[lindex $slotx [expr {$slotidx % 6}]] + [random -0.15 0.15]}] [lindex $sloty [expr {$slotidx / 6}]] 0\"]",
+   "neu": "\t\t\tif {[lsearch {Holzkiepe_ Grosse_Holzkiepe_ Schubkarren_ Taucherglocke Ring_Der_Erde Ring_Der_Luft Ring_Der_Magie Ring_Des_Feuers Ring_Des_Lebens Ring_Des_Wassers Ring_Des_Wissens} [get_objclass $item]] > -1} {\r\n\t\t\t\tset_pos $item [vector_add [get_pos this] \"[expr {[lindex $slotx [expr {$slotidx % 6}]] + [random -0.15 0.15]}] [expr {[lindex $sloty [expr {$slotidx / 6}]] - 0.4}] -0.2\"]\r\n\t\t\t} elseif {[lsearch {Schatzbuch} [get_objclass $item]] > -1} {\r\n\t\t\t\tset_pos $item [vector_add [get_pos this] \"[expr {[lindex $slotx [expr {$slotidx % 6}]] + [random -0.15 0.15]}] [expr {[lindex $sloty [expr {$slotidx / 6}]] + 0.6}] -0.2\"]\r\n\t\t\t} else {\r\n\t\t\t\tset_pos $item [vector_add [get_pos this] \"[expr {[lindex $slotx [expr {$slotidx % 6}]] + [random -0.15 0.15]}] [lindex $sloty [expr {$slotidx / 6}]] 0\"]\r\n\t\t\t}\r\n\t\t\t",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/work/change_lager.tcl:353"
+  },
+  {
+   "datei": "data/Scripts/classes/work/lager.tcl",
+   "alt": "\t\t\tset pos [vector_add [get_pos this] \"[expr {[lindex $slotx [expr {$i % 6}]] + [random -0.15 0.15]}] [lindex $sloty [expr {$i / 6}]] 0\"]",
+   "neu": "\t\t\tset item [lindex [lindex $slotlist $i] 0]\r\n\t\t\tif {[lsearch {Holzkiepe_ Grosse_Holzkiepe_ Schubkarren_ Taucherglocke Ring_Der_Erde Ring_Der_Luft Ring_Der_Magie Ring_Des_Feuers Ring_Des_Lebens Ring_Des_Wassers Ring_Des_Wissens} [get_objclass $item]] > -1} {\r\n\t\t\t\tset pos [vector_add [get_pos this] \"[expr {[lindex $slotx [expr {$i % 6}]] + [random -0.15 0.15]}] [expr {[lindex $sloty [expr {$i / 6}]] - 0.4}] -0.2\"]\r\n\t\t\t} elseif {[lsearch {Schatzbuch} [get_objclass $item]] > -1} {\r\n\t\t\t\tset pos [vector_add [get_pos this] \"[expr {[lindex $slotx [expr {$i % 6}]] + [random -0.15 0.15]}] [expr {[lindex $sloty [expr {$i / 6}]] + 0.6}] -0.2\"]\r\n\t\t\t} else {\r\n\t\t\t\tset pos [vector_add [get_pos this] \"[expr {[lindex $slotx [expr {$i % 6}]] + [random -0.15 0.15]}] [lindex $sloty [expr {$i / 6}]] 0\"]\r\n\t\t\t}\r\n\t\t\t",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/work/change_lager.tcl:368"
+  },
+  {
+   "datei": "data/Scripts/classes/work/lager.tcl",
+   "alt": "\t\tproc find_slot_for_storing {itemtype} {\r\n\t\t\tglobal max_slots\r\n\t\t\tfor {set i 0} {$i < $max_slots} {incr i} {\r\n\t\t\t\tif {[get_slot_itemtype $i] == $itemtype} {\r\n\t\t\t\t\tif {[is_slot_full $i] == 0} {\r\n\t\t\t\t\t\treturn $i\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t\tif {[get_slot_itemtype $i] == 0} {\r\n\t\t\t\t\treturn $i\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t\treturn -1\r\n\t\t}",
+   "neu": "\t\tproc find_slot_for_storing {itemtype} {\r\n\t\t\tglobal max_slots\r\n\t\t\t// find slot with highest count of items, which is not full\r\n\t\t\t// if not there return the first empty slot\r\n\t\t\t// if not there return -1\r\n\t\t\tset typeSlot -1\r\n\t\t\tset typeSlotCount -1\r\n\t\t\tset emptySlot -1\r\n\t\t\tfor {set i 0} {$i < $max_slots} {incr i} {\r\n\t\t\t\tif {[get_slot_itemtype $i] == $itemtype && [is_slot_full $i] == 0} {\r\n\t\t\t\t\tset count [get_slot_itemcount $i]\r\n\t\t\t\t\tif {$typeSlot == -1 || $count > $typeSlotCount} {\r\n\t\t\t\t\t\tset typeSlot $i\r\n\t\t\t\t\t\tset typeSlotCount $count\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t\tif {$emptySlot == -1 && [get_slot_itemtype $i] == 0} {\r\n\t\t\t\t\tset emptySlot $i\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t\tif {$typeSlot > -1} {\r\n\t\t\t\treturn $typeSlot\r\n\t\t\t}\r\n\t\t\treturn $emptySlot\r\n\t\t}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/work/change_lager.tcl:384"
+  },
+  {
+   "datei": "data/Scripts/classes/work/lager.tcl",
+   "alt": "\t\tproc find_slot_for_retrieving {itemtype} {\r\n\t\t\tglobal max_slots\r\n\t\t\tfor {set i 0} {$i < $max_slots} {incr i} {\r\n\t\t\t\tif {[get_slot_itemtype $i] == $itemtype} {\r\n\t\t\t\t\treturn $i\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t\treturn -1\r\n\t\t}",
+   "neu": "\t\tproc find_slot_for_retrieving {itemtype} {\r\n\t\t\tglobal max_slots\r\n\t\t\t// find slot with lowest count of items\r\n\t\t\tset slot -1\r\n\t\t\tset slotCount -1\r\n\t\t\tfor {set i 0} {$i < $max_slots} {incr i} {\r\n\t\t\t\tif {[get_slot_itemtype $i] == $itemtype} {\r\n\t\t\t\t\tset count [get_slot_itemcount $i]\r\n\t\t\t\t\tif {$slot == -1 || $count < $slotCount} {\r\n\t\t\t\t\t\tset slot $i\r\n\t\t\t\t\t\tset slotCount $count\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t\treturn $slot\r\n\t\t}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/work/change_lager.tcl:429"
+  },
+  {
+   "datei": "data/Scripts/misc/techtreetunes.tcl",
+   "alt": "\t\tset tttitems_Lager\t\t\t\t\t{_Kisten_einlagern _Nahrung_einlagern _Pilze_einlagern _Rohmineralien_einlagern _Mineralien_einlagern}\r\n\t\tset tttpreinv_Lager\t\t\t\t\t{_Kisten_einlagern _Nahrung_einlagern _Pilze_einlagern _Rohmineralien_einlagern _Mineralien_einlagern}",
+   "neu": "\t\tset tttitems_Lager\t\t\t\t\t{_Kisten_einlagern _Nahrung_einlagern _Pilzhut_einlagern _Pilzstamm_einlagern _Rohmineralien_einlagern _Stein_einlagern _Kohle_einlagern _Eisen_einlagern _Gold_einlagern _Kristall_einlagern _Waffen_einlagern _Werkzeuge_einlagern _Traenke_einlagern _Buecher_einlagern _Ringe_einlagern}\r\n\t\tset tttpreinv_Lager\t\t\t\t\t{_Kisten_einlagern _Nahrung_einlagern _Pilzhut_einlagern _Pilzstamm_einlagern _Rohmineralien_einlagern _Stein_einlagern _Kohle_einlagern _Eisen_einlagern _Gold_einlagern _Kristall_einlagern _Waffen_einlagern _Werkzeuge_einlagern _Traenke_einlagern _Buecher_einlagern _Ringe_einlagern}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/misc/change_techtreetunes.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/misc/techtreetunes.tcl",
+   "alt": "\t\tset tttinfluence__Waffen_Werkzeug_und_Traenke_einlagern\t\t{{exp_Transport 1.0}}\r\n\t}\r\n",
+   "neu": "\t\tset tttinfluence__Waffen_Werkzeug_und_Traenke_einlagern\t\t{{exp_Transport 1.0}}\r\n\t}\r\n\r\n\t\"_Pilzhut_einlagern\" {\r\n\t\tset tttmaterial__Pilzhut_einlagern\t{}\r\n\t\tset tttinvent__Pilzhut_einlagern\t\t{}\r\n\t\tset tttgain__Pilzhut_einlagern\t\t{{exp_Transport 0.001}}\r\n\t\tset tttinfluence__Pilzhut_einlagern\t{{exp_Transport 1.0}}\r\n\t}\r\n\t\"_Pilzstamm_einlagern\" {\r\n\t\tset tttmaterial__Pilzstamm_einlagern\t{}\r\n\t\tset tttinvent__Pilzstamm_einlagern\t\t{}\r\n\t\tset tttgain__Pilzstamm_einlagern\t\t{{exp_Transport 0.001}}\r\n\t\tset tttinfluence__Pilzstamm_einlagern\t{{exp_Transport 1.0}}\r\n\t}\r\n\t\"_Rohmineralien_einlagern\" {\r\n\t\tset tttmaterial__Rohmineralien_einlagern\t{}\r\n\t\tset tttinvent__Rohmineralien_einlagern\t\t{}\r\n\t\tset tttgain__Rohmineralien_einlagern\t\t{{exp_Transport 0.001}}\r\n\t\tset tttinfluence__Rohmineralien_einlagern\t{{exp_Transport 1.0}}\r\n\t}\r\n\t\"_Stein_einlagern\" {\r\n\t\tset tttmaterial__Stein_einlagern\t\t{}\r\n\t\tset tttinvent__Stein_einlagern\t\t\t{}\r\n\t\tset tttgain__Stein_einlagern\t\t\t{{exp_Transport 0.001}}\r\n\t\tset tttinfluence__Stein_einlagern\t\t{{exp_Transport 1.0}}\r\n\t}\r\n\t\"_Kohle_einlagern\" {\r\n\t\tset tttmaterial__Kohle_einlagern\t\t{}\r\n\t\tset tttinvent__Kohle_einlagern\t\t\t{}\r\n\t\tset tttgain__Kohle_einlagern\t\t\t{{exp_Transport 0.001}}\r\n\t\tset tttinfluence__Kohle_einlagern\t\t{{exp_Transport 1.0}}\r\n\t}\r\n\t\"_Eisen_einlagern\" {\r\n\t\tset tttmaterial__Eisen_einlagern\t\t{}\r\n\t\tset tttinvent__Eisen_einlagern\t\t\t{}\r\n\t\tset tttgain__Eisen_einlagern\t\t\t{{exp_Transport 0.001}}\r\n\t\tset tttinfluence__Eisen_einlagern\t\t{{exp_Transport 1.0}}\r\n\t}\r\n\t\"_Gold_einlagern\" {\r\n\t\tset tttmaterial__Gold_einlagern\t\t{}\r\n\t\tset tttinvent__Gold_einlagern\t\t\t{}\r\n\t\tset tttgain__Gold_einlagern\t\t\t{{exp_Transport 0.001}}\r\n\t\tset tttinfluence__Gold_einlagern\t\t{{exp_Transport 1.0}}\r\n\t}\r\n\t\"_Kristall_einlagern\" {\r\n\t\tset tttmaterial__Kristall_einlagern\t\t{}\r\n\t\tset tttinvent__Kristall_einlagern\t\t\t{}\r\n\t\tset tttgain__Kristall_einlagern\t\t\t{{exp_Transport 0.001}}\r\n\t\tset tttinfluence__Kristall_einlagern\t\t{{exp_Transport 1.0}}\r\n\t}\r\n\t\"_Waffen_einlagern\" {\r\n\t\tset tttmaterial__Waffen_einlagern\t\t{}\r\n\t\tset tttinvent__Waffen_einlagern\t\t\t{}\r\n\t\tset tttgain__Waffen_einlagern\t\t\t{{exp_Transport 0.001}}\r\n\t\tset tttinfluence__Waffen_einlagern\t\t{{exp_Transport 1.0}}\r\n\t}\r\n\t\"_Werkzeuge_einlagern\" {\r\n\t\tset tttmaterial__Werkzeuge_einlagern\t\t{}\r\n\t\tset tttinvent__Werkzeuge_einlagern\t\t\t{}\r\n\t\tset tttgain__Werkzeuge_einlagern\t\t\t{{exp_Transport 0.001}}\r\n\t\tset tttinfluence__Werkzeuge_einlagern\t\t{{exp_Transport 1.0}}\r\n\t}\r\n\t\"_Traenke_einlagern\" {\r\n\t\tset tttmaterial__Traenke_einlagern\t\t{}\r\n\t\tset tttinvent__Traenke_einlagern\t\t\t{}\r\n\t\tset tttgain__Traenke_einlagern\t\t\t{{exp_Transport 0.001}}\r\n\t\tset tttinfluence__Traenke_einlagern\t\t{{exp_Transport 1.0}}\r\n\t}\r\n\t\"_Buecher_einlagern\" {\r\n\t\tset tttmaterial__Buecher_einlagern\t\t{}\r\n\t\tset tttinvent__Buecher_einlagern\t\t\t{}\r\n\t\tset tttgain__Buecher_einlagern\t\t\t{{exp_Transport 0.001}}\r\n\t\tset tttinfluence__Buecher_einlagern\t\t{{exp_Transport 1.0}}\r\n\t}\r\n\t\"_Ringe_einlagern\" {\r\n\t\tset tttmaterial__Ringe_einlagern\t\t{}\r\n\t\tset tttinvent__Ringe_einlagern\t\t\t{}\r\n\t\tset tttgain__Ringe_einlagern\t\t\t{{exp_Transport 0.001}}\r\n\t\tset tttinfluence__Ringe_einlagern\t\t{{exp_Transport 1.0}}\r\n\t}\r\n",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/misc/change_techtreetunes.tcl:11"
+  },
+  {
+   "datei": "data/Scripts/misc/techtreetunes.tcl",
+   "alt": "\t\"Holzkiepe\" {",
+   "neu": "\r\n\t\"Holzkiepe_\" {\r\n\t\tset tttmaterial_Holzkiepe\t\t\t{}\r\n\t\tset tttinvent_Holzkiepe\t\t\t\t{}\r\n\t\tset tttgain_Holzkiepe\t\t\t\t{}\r\n\t\tset tttinfluence_Holzkiepe\t\t\t{}\r\n\t}\r\n\t\"Grosse_Holzkiepe_\" {\r\n\t\tset tttmaterial_Grosse_Holzkiepe\t\t\t\t{}\r\n\t\tset tttinvent_Grosse_Holzkiepe\t\t{}\r\n\t\tset tttgain_Grosse_Holzkiepe\t\t{}\r\n\t\tset tttinfluence_Grosse_Holzkiepe\t{}\r\n\t}\r\n\t\"Holzkiepe\" {",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/misc/change_techtreetunes.tcl:100"
+  }
+ ],
+ "dateien": [
+  {
+   "datei": "data/Texture/ClassIcons/Grosse_Holzkiepe_.tga",
+   "quelle": "dateien/data/Texture/ClassIcons/Grosse_Holzkiepe_.tga",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/Texture/ClassIcons/Holzkiepe_.tga",
+   "quelle": "dateien/data/Texture/ClassIcons/Holzkiepe_.tga",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/Texture/ClassIcons/Schubkarren_.tga",
+   "quelle": "dateien/data/Texture/ClassIcons/Schubkarren_.tga",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/GUI/icons/Buecher_einlagern.tga",
+   "quelle": "dateien/data/GUI/icons/Buecher_einlagern.tga",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/GUI/icons/Eisen_einlagern.tga",
+   "quelle": "dateien/data/GUI/icons/Eisen_einlagern.tga",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/GUI/icons/Gold_einlagern.tga",
+   "quelle": "dateien/data/GUI/icons/Gold_einlagern.tga",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/GUI/icons/Kohle_einlagern.tga",
+   "quelle": "dateien/data/GUI/icons/Kohle_einlagern.tga",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/GUI/icons/Kristall_einlagern.tga",
+   "quelle": "dateien/data/GUI/icons/Kristall_einlagern.tga",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/GUI/icons/Pilzhut_einlagern.tga",
+   "quelle": "dateien/data/GUI/icons/Pilzhut_einlagern.tga",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/GUI/icons/Pilzstamm_einlagern.tga",
+   "quelle": "dateien/data/GUI/icons/Pilzstamm_einlagern.tga",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/GUI/icons/Ringe_einlagern.tga",
+   "quelle": "dateien/data/GUI/icons/Ringe_einlagern.tga",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/GUI/icons/Stein_einlagern.tga",
+   "quelle": "dateien/data/GUI/icons/Stein_einlagern.tga",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/GUI/icons/Traenke_einlagern.tga",
+   "quelle": "dateien/data/GUI/icons/Traenke_einlagern.tga",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/GUI/icons/Waffen_einlagern.tga",
+   "quelle": "dateien/data/GUI/icons/Waffen_einlagern.tga",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/GUI/icons/Werkzeuge_einlagern.tga",
+   "quelle": "dateien/data/GUI/icons/Werkzeuge_einlagern.tga",
+   "neu_angelegt": false
+  }
+ ],
+ "uebersprungen": []
+}

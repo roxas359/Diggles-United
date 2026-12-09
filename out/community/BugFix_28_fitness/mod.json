@@ -1,0 +1,16 @@
+{
+ "name": "BugFix 28: Fitnessstudio: Animation beim Verlassen",
+ "version": "1.6.1",
+ "kategorie": "BugFix",
+ "herkunft": "BugFix 1.6.1 (DigglesMods, GPL-3), auf den Diggles-RE-Stand angepasst",
+ "lizenz": "GPL-3.0",
+ "beschreibung": "Die Listensuche beim Verlassen nutzte den Listennamen statt der Liste, dadurch stimmte der Animationszustand nicht. Aus BugFix 1.6.1 übernommen (Prüfung N-a, decomp/N_A_MODS_0112.md).",
+ "mp": "ungetestet",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/sparetime/fitnessstudio.tcl",
+   "alt": "\t\tset stidx [lsearch userstates $gnome]\r\n\t\tif {$stidx<1} {\r\n",
+   "neu": "\t\tset stidx [lsearch $userstates $gnome]   ;# BugFix #33 (GPL-3)\r\n\t\tif {$stidx>0} {\r\n"
+  }
+ ]
+}

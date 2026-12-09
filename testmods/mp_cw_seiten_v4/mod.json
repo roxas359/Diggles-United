@@ -1,0 +1,42 @@
+{
+ "name": "mp_cw_seiten_v4",
+ "beschreibung": "Counter Wiggles: Hat in der Lobby niemand eine Seite gewählt (alle „Counters“), werden die Spieler beim Start abwechselnd auf Counters und Terrors verteilt – sonst endete die Partie sofort mit einem Sieg, weil es keinen Gegner gab. Gleiche Seite = verbündet, andere Seite = Feind. Die Diplomatie wird nach dem Start auf allen PCs nach den Seiten gesetzt (die Engine machte sonst alle zu Verbündeten). Zusätzlich greift die Einzelspieler-Sofortsieg-Prüfung („kein Gegner von Spieler 1 mehr am Leben“) im Mehrspieler nicht mehr.",
+ "braucht": [
+  "mp_teams"
+ ],
+ "aenderungen": [
+  {
+   "datei": "data/GameScripts/multiplayer.tcl",
+   "alt": "// DRE mp_teams: gleiches Team (>= 0) = verbuendet, sonst Feind.",
+   "neu": ";# DRE mp_cw_seiten v1 (Plan P14, Nutzertest 08.12.): Counter Wiggles leitet die Seite aus dem Lobby-Team ab ((Team+1)%2, ohne Team = Counters).\r\n;# Hatte niemand ein Team gewaehlt, waren alle Counters -> kein Gegner -> Sofort-Sieg beim Start. Jetzt: ist eine Seite leer, werden die\r\n;# Spieler in Platzfolge abwechselnd verteilt. Danach gleiche Seite = gleiches Team (Counters 1, Terrors 0) -> mp_teams (unten) macht die\r\n;# eigene Seite zu Verbuendeten und die andere zu Feinden. Laeuft auf allen PCs mit denselben Daten -> ueberall gleich.\r\nif {$GameType == \"CW\"} {\r\n\tset dre_cw_m {}; set dre_cw_z {0 0}\r\n\tfor {set i 0} {$i < 8} {incr i} {\r\n\t\tif {[set PlayerType_$i] == 1} {\r\n\t\t\tlappend dre_cw_m $i\r\n\t\t\tset dre_s [expr {([set PlayerTeam_$i] + 1) % 2}]\r\n\t\t\tset dre_cw_z [lreplace $dre_cw_z $dre_s $dre_s [expr {[lindex $dre_cw_z $dre_s] + 1}]]\r\n\t\t}\r\n\t}\r\n\tset dre_cw_auto [expr {[llength $dre_cw_m] >= 2 && ([lindex $dre_cw_z 0] == 0 || [lindex $dre_cw_z 1] == 0)}]\r\n\tset dre_k 0; set dre_txt {}\r\n\tforeach i $dre_cw_m {\r\n\t\tif {$dre_cw_auto} { set dre_s [expr {$dre_k % 2}]; incr dre_k } else { set dre_s [expr {([set PlayerTeam_$i] + 1) % 2}] }\r\n\t\tset dre_t [expr {$dre_s == 0 ? 1 : 0}]\r\n\t\tset PlayerTeam_$i $dre_t\r\n\t\tset PlayerCWTeam_$i $dre_s\r\n\t\tset dre_e [lreplace [lindex $PlayerData $i] 3 3 $dre_t]\r\n\t\tset PlayerData [lreplace $PlayerData $i $i $dre_e]\r\n\t\tlappend dre_txt \"Spieler [expr {$i + 1}]: [expr {$dre_s == 0 ? {Counters} : {Terrors}}]\"\r\n\t}\r\n\tlog \"DRE mp_cw_seiten: Seiten [expr {$dre_cw_auto ? {automatisch verteilt} : {wie in der Lobby}}] - [join $dre_txt {, }]\"\r\n\tif {$dre_cw_auto} { set ::dre_cw_seiten_text \"Counter Wiggles: Seiten automatisch verteilt - [join $dre_txt {, }]\" }\r\n}\r\n\r\n// DRE mp_teams: gleiches Team (>= 0) = verbuendet, sonst Feind.",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "\t\tproc SetStartViewCW {} {\r\n",
+   "neu": "\t\t;# DRE mp_cw_seiten v3 (W2439): CWPlayerTeams gibt es nur beim Host (InitPlayerData) -> beim Start mitschicken\r\n\t\tproc dre_cw_startview {} {\r\n\t\t\tglobal CWPlayerTeams\r\n\t\t\tcall_method this ExecuteAll \"set ::CWPlayerTeams [list $CWPlayerTeams] ; SetStartViewCW\"\r\n\t\t}\r\n\t\tproc SetStartViewCW {} {\r\n\t\t\t;# DRE mp_cw_seiten v2 (P14, Test 08.12. 15:29): die Engine setzt die Diplomatie nach multiplayer.tcl aus den Lobby-Teams neu (alle\r\n\t\t\t;# \"Counters\" -> verbuendet; get_diplomacy 0 1 = ally trotz mp_teams). Hier - laeuft auf allen PCs nach dem Start - nach den CW-Seiten setzen:\r\n\t\t\t;# gleiche Seite verbuendet, andere Seite Feind. Dazu Laufschrift, auf welcher Seite man spielt.\r\n\t\t\tcatch {\r\n\t\t\t\tif {[info exists ::CWPlayerTeams]} { set dre_cw $::CWPlayerTeams } else { set dre_cw [obj_eval [obj_query this -class GameObserver -owner 0 -limit 1] {set ::CWPlayerTeams}] }\r\n\t\t\t\tfor {set i 0} {$i < 8} {incr i} { for {set j 0} {$j < 8} {incr j} {\r\n\t\t\t\t\tset a [lindex $dre_cw $i]; set b [lindex $dre_cw $j]\r\n\t\t\t\t\tif {$i != $j && $a >= 0 && $b >= 0} { if {$a == $b} { set_diplomacy $i $j ally } else { set_diplomacy $i $j enemy } }\r\n\t\t\t\t} }\r\n\t\t\t\tlog \"DRE mp_cw_seiten: Diplomatie nach CW-Seiten $dre_cw gesetzt\"\r\n\t\t\t\tset dre_s [lindex $dre_cw [net localid]]\r\n\t\t\t\tif {[get_owner this] != [net localid]} { set dre_s -1 }   ;# v4: ExecuteAll laeuft ueber alle 8 Beobachter -> Laufschrift nur einmal\r\n\t\t\t\tif {$dre_s == 0} { newsticker new [net localid] -text \"Du spielst bei den Counters\" } elseif {$dre_s == 1} { newsticker new [net localid] -text \"Du spielst bei den Terrors\" }\r\n\t\t\t}\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "\t\t\tif { $LivingCountDip == 0 } {\r\n\t\t\t\tset WinStatus 0\r\n",
+   "neu": "\t\t\t;# DRE mp_cw_seiten v2 (P14): diese Pruefung (kein lebender Nicht-Verbuendeter von Spieler 0 -> Sieg) ist fuer den Einzelspieler-Skirmish\r\n\t\t\t;# gedacht; im Mehrspieler beendete sie Counter Wiggles beim Start, wenn alle in derselben Seite waren. Mehrspieler-Ende regelt mp_teams unten.\r\n\t\t\tif { $LivingCountDip == 0 && (![info exists ::dre_gomode] || $::dre_gomode == \"SM\") } {\r\n\t\t\t\tset WinStatus 0\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "\tmethod Init {GameMode} {\r\n",
+   "neu": "\tmethod Init {GameMode} {\r\n\t\tset ::dre_gomode $GameMode   ;# DRE mp_cw_seiten v2: Spielart fuer CheckPlayersLiving merken\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "WaitForConfirm \"state_triggerfresh this CounterWigglesState ; SpawnGnomes ; call_method this ExecuteAll SetStartViewCW ; InitPlayerAliveTableCW\"",
+   "neu": "WaitForConfirm \"state_triggerfresh this CounterWigglesState ; SpawnGnomes ; dre_cw_startview ; InitPlayerAliveTableCW\"   ;# DRE mp_cw_seiten v3",
+   "anzahl": 1
+  }
+ ],
+ "mp": "ungetestet",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "kategorie": "Mehrspieler"
+}

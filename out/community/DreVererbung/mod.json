@@ -1,0 +1,71 @@
+{
+ "name": "DreVererbung",
+ "version": "1.0",
+ "beschreibung": "Stellt ein, wie stark Kinder ihre Eltern beerben und wie viel die Schule bringt. Original: Gehirngröße des Kindes = größere der Eltern + 20, jede Fertigkeit = (Mutter + Vater) × 30 %, Lehrer gibt je Unterrichtsrunde 20 % seiner Fertigkeiten weiter (verteilt nach den Neigungen des Kindes). Gilt für alle Völker, Kampagne und Mehrspieler.",
+ "herkunft": "Diggles-RE (eigener Mod, Einstellungen wählbar)",
+ "lizenz": "",
+ "einstellungen": {
+  "GEHIRN_ZUWACHS": 20,
+  "ERBANTEIL": 30,
+  "SCHULE": 20
+ },
+ "einstellungen_def": [
+  {
+   "id": "GEHIRN_ZUWACHS",
+   "typ": "int",
+   "standard": 20,
+   "min": 0,
+   "max": 500,
+   "name": "Gehirn-Zuwachs je Generation (Original 20)",
+   "text": "Kind = größere Gehirngröße der Eltern + dieser Wert (20 = +0,2). Es zählen die echten Werte der Eltern, nicht der Spielstandard. Obergrenze 200 bzw. „Maximale Erfahrung“ von ChangeGameSettings.",
+   "optionen": []
+  },
+  {
+   "id": "ERBANTEIL",
+   "typ": "int",
+   "standard": 30,
+   "min": 0,
+   "max": 100,
+   "name": "Erbanteil der Fertigkeiten in % (Original 30)",
+   "text": "Jede Fertigkeit des Kindes = (Mutter + Vater) × Wert %. Bei 30 bekommt ein Kind zweier Holz-Meister (je 1,0) Holz 0,6.",
+   "optionen": []
+  },
+  {
+   "id": "SCHULE",
+   "typ": "int",
+   "standard": 20,
+   "min": 0,
+   "max": 100,
+   "name": "Schule: Weitergabe je Unterrichtsrunde in % (Original 20)",
+   "text": "Der Lehrer gibt je Runde diesen Anteil seiner Fertigkeiten an jedes Kind weiter, verteilt nach dessen vorhandenen Neigungen. Das Gehirn des Kindes begrenzt die Summe.",
+   "optionen": []
+  }
+ ],
+ "kategorie": "Diggles-RE Komfort",
+ "mp": "ungetestet",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_reprod.tcl",
+   "alt": "[expr {[hmax $mother $father]+0.2}]",
+   "neu": "[expr {[hmax $mother $father]+20/100.0}]",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_reprod.tcl:2"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_reprod.tcl",
+   "alt": "[expr {($mother+$father)*0.3}]",
+   "neu": "[expr {($mother+$father)*30/100.0}]",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_spare_reprod.tcl:9"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_work_prod.tcl",
+   "alt": "\tset transfactor 0.2",
+   "neu": "\tset transfactor [expr {20/100.0}]",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_work_prod.tcl:2"
+  }
+ ],
+ "dateien": [],
+ "uebersprungen": []
+}

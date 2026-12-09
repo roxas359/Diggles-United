@@ -1,0 +1,60 @@
+{
+ "name": "koop_klein",
+ "version": "3",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "Koop",
+ "beschreibung": "Kleine Haertungen aus der Pruefung 27.11.: Ein Ess-Requisit, das ein Zwerg gerade benutzt, wird auf Bitte des Mitspielers nicht geloescht. v2 (Pruefung 28.11. G2/G3): Die alte Tcl-Prozedur dre_koop_an in dre_koop.tcl wird nur noch angelegt, wenn die Huelle den Befehl nicht hat (sonst ueberdeckte sie im Haupt-Interpreter die Huellen-Abfrage mit Sitzungspruefung). dre_seq_koop fragt zuerst die Huelle und erst dann die Koop-Datei. v3 (Pruefung 28.11. R3/R4): Nach einer Geburt setzt der steuernde PC dre_geburt_t auf -1 statt es zu loeschen - so erfaehrt der Host es ueber den Werte-Abgleich (vorher behielt er den alten Termin, ein Spielstand in den ~90 s nach einer neuen Empfaengnis erzwang die Geburt nach dem Laden zu frueh). Die Werte-Sicherung des Gasts vor einem Laden merkt sich die Spielzeit und wird nur eingesetzt, wenn der geladene Stand hoechstens 60 Spielsekunden davon abweicht (Gleichstand, frisch gespeichert) - nicht mehr auf einem aelteren Stand. Nach dem Koop-Game-Over hebt der Gast vor gui_new_game 1 die Schwarzblende auf (Vermutung: das Startmenue oeffnet sich, lag aber unter der Blende; Test noetig).",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\tif {[catch {dre_steuerung $nr} st] || int($st) != [net localid]} { return }\n\tcatch { link_obj $nr }\n\tcatch { set_visibility $nr 0 }\n\tcatch { del $nr }\n\tlog \"DRE KOOP v16zp: Ess-Requisit $nr auf Bitte des Mitspielers geloescht\"\n",
+   "neu": "\tif {[catch {dre_steuerung $nr} st] || int($st) != [net localid]} { return }\n\t;# DRE koop_klein v1 (Review 27.11.): ein Requisit, das ein Zwerg gerade benutzt (current_tool_item/current_lefttool_item), nie auf Bitte loeschen\n\tset dre_t 0; catch { set dre_t [get_linked_to $nr] }\n\tif {$dre_t != 0 && $dre_t != \"\" && ![catch {obj_eval $dre_t {list $::current_tool_item $::current_lefttool_item}} dre_cur] && [lsearch -exact $dre_cur $nr] >= 0} { return }\n\tcatch { link_obj $nr }\n\tcatch { set_visibility $nr 0 }\n\tcatch { del $nr }\n\tlog \"DRE KOOP v16zp: Ess-Requisit $nr auf Bitte des Mitspielers geloescht\"\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "proc dre_koop_an {} {\n\tif {[info exists ::dre_koop_vom_host] && $::dre_koop_vom_host} { return 1 }   ;# v8: Huelle nacht77 - Host hat Koop eingeschaltet\n\tset v 0\n\tcatch { set f [open diggles_re_koop.txt r]; set v [string trim [read $f]]; close $f }\n\treturn [expr {$v == 1}]\n}\n",
+   "neu": "if {[info commands dre_koop_an] == \"\"} {   ;# DRE koop_klein v2 (Pruefung 28.11. G2): nur ohne Huellen-Befehl (ab nacht86f mit Sitzungspruefung)\nproc dre_koop_an {} {\n\tif {[info exists ::dre_koop_vom_host] && $::dre_koop_vom_host} { return 1 }   ;# v8: Huelle nacht77 - Host hat Koop eingeschaltet\n\tset v 0\n\tcatch { set f [open diggles_re_koop.txt r]; set v [string trim [read $f]]; close $f }\n\treturn [expr {$v == 1}]\n}\n}\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/story/sequencer.tcl",
+   "alt": "\t\tset v 0\r\n\t\tif {[catch {set v [string trim [load_file diggles_re_koop.txt 0]]}]} { return 0 }\r\n\t\treturn [expr {[llength [info commands dre_koop_an]] ? [dre_koop_an] : ($v == 1 && ([llength [info commands dre_sitzung]] == 0 || [dre_sitzung]))}]   ;# koop_nur_sitzung v2: Huellen-Abfrage dre_koop_an (ab nacht86f)\r\n",
+   "neu": "\t\tif {[llength [info commands dre_koop_an]]} { return [dre_koop_an] }   ;# DRE koop_klein v2 (Pruefung 28.11. G3): Huelle zuerst, auch ohne Koop-Datei\r\n\t\tset v 0\r\n\t\tif {[catch {set v [string trim [load_file diggles_re_koop.txt 0]]}]} { return 0 }\r\n\t\treturn [expr {$v == 1 && ([llength [info commands dre_sitzung]] == 0 || [dre_sitzung])}]\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop_obj.tcl",
+   "alt": "\t\tset v 0\n\t\tif {[catch {set v [string trim [load_file diggles_re_koop.txt 0]]}]} { return 0 }\n\t\treturn [expr {[llength [info commands dre_koop_an]] ? [dre_koop_an] : ($v == 1 && ([llength [info commands dre_sitzung]] == 0 || [dre_sitzung]))}]   ;# koop_nur_sitzung v2: Huellen-Abfrage dre_koop_an (ab nacht86f)\n",
+   "neu": "\t\tif {[llength [info commands dre_koop_an]]} { return [dre_koop_an] }   ;# DRE koop_klein v2 (Pruefung 28.11. G3): Huelle zuerst, auch ohne Koop-Datei\n\t\tset v 0\n\t\tif {[catch {set v [string trim [load_file diggles_re_koop.txt 0]]}]} { return 0 }\n\t\treturn [expr {$v == 1 && ([llength [info commands dre_sitzung]] == 0 || [dre_sitzung])}]\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\t\tif {$s != 1} { if {$gt != -1} { catch { obj_eval $z {unset ::dre_geburt_t} } }; continue }\n",
+   "neu": "\t\tif {$s != 1} { if {$gt != -1} { catch { obj_eval $z {set ::dre_geburt_t -1} } }; continue }   ;# DRE koop_klein v3 (Pruefung R4): -1 statt unset, damit der Host es ueber dre_koop_werte erfaehrt\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\tcatch { set f [open diggles_re_gast_werte.txt w]; puts $f [list [clock seconds] $z]; close $f }\n",
+   "neu": "\tset dre_st -1; catch { set dre_st [gettime] }   ;# DRE koop_klein v3 (Pruefung R3): Spielzeit der Sicherung\n\tcatch { set f [open diggles_re_gast_werte.txt w]; puts $f [list [clock seconds] $z $dre_st]; close $f }\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\tif {[llength $d] != 2 || [clock seconds] - [lindex $d 0] > 120} { log \"DRE KOOP v16p: Sicherung veraltet - nicht verwendet\"; return 0 }\n",
+   "neu": "\tif {[llength $d] < 2 || [llength $d] > 3 || [clock seconds] - [lindex $d 0] > 120} { log \"DRE KOOP v16p: Sicherung veraltet - nicht verwendet\"; return 0 }\n\tif {[llength $d] == 3 && [string is double -strict [lindex $d 2]] && [lindex $d 2] >= 0 && ![catch {gettime} dre_jt] && abs($dre_jt - [lindex $d 2]) > 60.0} { log \"DRE KOOP koop_klein v3: Sicherung von Spielzeit [lindex $d 2], geladen [format %.0f $dre_jt] - anderer Stand, nicht verwendet\"; return 0 }   ;# Pruefung R3\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\tcatch { gametime stop }\n\tcatch { gui_new_game 1 }\n}\n",
+   "neu": "\tcatch { gametime stop }\n\tcatch { cancel_fade }   ;# DRE koop_klein v3 (Plan 14, Vermutung): die Schwarzblende von \"tod\" (start_fade 2 0) lag sonst ueber dem Startmenue\n\tcatch { gui_new_game 1 }\n}\n",
+   "anzahl": 1
+  }
+ ],
+ "dateien": [],
+ "kopien": []
+}

@@ -1,0 +1,66 @@
+{
+ "name": "pt_wall_v5",
+ "version": "5",
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "Friedenswand (Peacetime-Wall) für eigene Karten aus dem Karteneditor: Fels-Rechtecke, die in der Karte als Friedenswand markiert sind (set dre_ptwall {Minuten {{x y b h} …}}), werden nach der eingestellten Spielzeit (Vorgabe 60 min, Pause hält an, Turbo zählt schneller) auf allen PCs zu grabbarer Erde – genau die Zellen, die das Spiel beim Kartenaufbau dafür zu Fels gemacht hat; Rahmen und anderer Fels bleiben. Laufschrift auf jedem PC in seiner Sprache: Start, alle 10 min die Restzeit, in den letzten 5 min jede Minute, Ende. Der Host zählt (GameObserver, DM/Gefecht/CTF/Counter) und verteilt über GameObserver ExecuteAll; Endzeit und Wand-Stücke stehen im Spielstand, nach dem Laden zählt er weiter. Lücken in der Wand (Zufallshöhlen u. a.) meldet der Host beim Start. Karten ohne Friedenswand: keine Wirkung. Schalter (Spielordner des Hosts): diggles_re_ohne_ptwall = aus, diggles_re_ptwall_min.txt = Minuten statt Kartenwert (z. B. 2 zum Testen). Testkarte „2P PT Test“ (2 min). Braucht Hülle ab nacht98e (dre_material, dre_form, dre_minikarte_neu). Keine neuen Ereignisse/Attribute. v2: Beispielkarte „2P Friedenswand Demo“ (60 min) statt der Testkarte mit 2 min; Lücken-Meldung ohne Umlaut (Ticker). v3 (06.12., Plan E2): Zeit in der Mehrspieler-Lobby einstellbar – bei fester Karte mit Friedenswand zeigt die Lobby (Hülle ab nacht101e) statt „Dichte“ die Zeile „Friedenswand“: Karte (Kartenwert) / 15 / 30 / 45 / 60 / 90 / 120 min; der Host übergibt die Wahl über diggles_re_ptwall_lobby.txt. v4 (Review 07.12.): Merker und Wand-Datei auch vor einer Zufallskarte loeschen (sonst alte Friedenswand-Meldungen nach einer Friedenswand-Partie im selben Programmlauf). | v5 (08.12., N8): Lobby-Stufe „0 min“ (Wand gleich zum Start grabbar, braucht Hülle ab nacht102c); die Startmeldung nennt die Quelle der Zeit („(Lobby)“ bzw. „(Karte)“).",
+ "braucht": [
+  "mp_karten",
+  "mp_huelle"
+ ],
+ "dateien": [
+  {
+   "datei": "data/Scripts/misc/dre_ptwall.tcl",
+   "quelle": "dre_ptwall.tcl"
+  },
+  {
+   "datei": "data/GameScripts/multi_dm_dre_friedenswand_demo.tcl",
+   "quelle": "karten/multi_dm_dre_friedenswand_demo.tcl"
+  }
+ ],
+ "aenderungen": [
+  {
+   "datei": "data/GameScripts/multiplayer.tcl",
+   "alt": "call $GameSave\r\n",
+   "neu": "catch {unset ::dre_ptwall}; catch {file delete diggles_re_ptwall.txt}; call $GameSave; if {[info exists ::dre_ptwall]} { if {[file exists diggles_re_ohne_ptwall]} { unset ::dre_ptwall; log \"DRE pt_wall: Schalter diggles_re_ohne_ptwall - Friedenswand aus\" } else { catch {call data/scripts/misc/dre_ptwall.tcl} } } ;# DRE pt_wall v1 (Host bzw. allein): Friedenswand der Karte\r\n",
+   "anzahl": 2
+  },
+  {
+   "datei": "data/GameScripts/multiplayer.tcl",
+   "alt": "    apply_level $level\r\n    catch { dre_feuer_kiste } ;# DRE mp_karten v6 (Host)\r\n",
+   "neu": "    if {[info exists ::dre_ptwall] && [llength [info commands dre_ptw_apply_level]]} { dre_ptw_apply_level $level $MapW $MapH } else { apply_level $level } ;# DRE pt_wall v1: Bausteine, Messung, Fels, Messung\r\n    catch { dre_feuer_kiste } ;# DRE mp_karten v6 (Host)\r\n"
+  },
+  {
+   "datei": "data/GameScripts/multiplayer.tcl",
+   "alt": "\tlappend level $matlist\r\n\r\n    apply_level $level\r\n\r\n\tshow_loading 0\r\n",
+   "neu": "\tlappend level $matlist\r\n\r\n    if {[info exists ::dre_ptwall] && [llength [info commands dre_ptw_apply_level]]} { dre_ptw_apply_level $level $MapW $MapH } else { apply_level $level } ;# DRE pt_wall v1: Bausteine, Messung, Fels, Messung\r\n\r\n\tshow_loading 0\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "\tstate DeathMatchState {\r\n\t\tcatch {dre_spaeter_tick} ;# DRE mp_karten\r\n",
+   "neu": "\tstate DeathMatchState {\r\n\t\tcatch {dre_spaeter_tick} ;# DRE mp_karten\r\n\t\tglobal dre_ptw_ende; if {[info exists dre_ptw_ende] || [file exists diggles_re_ptwall.txt]} { if {![llength [info commands dre_ptw_takt]]} { catch {call scripts/misc/dre_ptwall.tcl} }; catch {dre_ptw_takt} } ;# DRE pt_wall v1: Friedenswand (nur Host bzw. allein)\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "\tstate SkirmishState {\r\n\t\tcatch {dre_spaeter_tick} ;# DRE mp_karten\r\n",
+   "neu": "\tstate SkirmishState {\r\n\t\tcatch {dre_spaeter_tick} ;# DRE mp_karten\r\n\t\tglobal dre_ptw_ende; if {[info exists dre_ptw_ende] || [file exists diggles_re_ptwall.txt]} { if {![llength [info commands dre_ptw_takt]]} { catch {call scripts/misc/dre_ptwall.tcl} }; catch {dre_ptw_takt} } ;# DRE pt_wall v1: Friedenswand (nur Host bzw. allein)\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "\tstate CounterWigglesState {\r\n",
+   "neu": "\tstate CounterWigglesState {\r\n\t\tglobal dre_ptw_ende; if {[info exists dre_ptw_ende] || [file exists diggles_re_ptwall.txt]} { if {![llength [info commands dre_ptw_takt]]} { catch {call scripts/misc/dre_ptwall.tcl} }; catch {dre_ptw_takt} } ;# DRE pt_wall v1: Friedenswand (nur Host bzw. allein)\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "\tstate CaptureTheFlagState {\r\n",
+   "neu": "\tstate CaptureTheFlagState {\r\n\t\tglobal dre_ptw_ende; if {[info exists dre_ptw_ende] || [file exists diggles_re_ptwall.txt]} { if {![llength [info commands dre_ptw_takt]]} { catch {call scripts/misc/dre_ptwall.tcl} }; catch {dre_ptw_takt} } ;# DRE pt_wall v1: Friedenswand (nur Host bzw. allein)\r\n"
+  },
+  {
+   "datei": "data/GameScripts/multiplayer.tcl",
+   "alt": "\t\tlog \"TODO create starttemplates !!!!!!!!!!!!!!\"\r\n",
+   "neu": "\t\tcatch {unset ::dre_ptwall}; catch {file delete diggles_re_ptwall.txt} ;# DRE pt_wall v4 (Review 07.12.): Zufallskarte - keine Friedenswand einer frueheren Partie im selben Programmlauf\r\n\t\tlog \"TODO create starttemplates !!!!!!!!!!!!!!\"\r\n",
+   "anzahl": 1
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "name": "ki_ziel",
+ "version": "1",
+ "kategorie": "KI",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "ungetestet",
+ "beschreibung": "K53: Die KI wählte als Überfall-Ziel das erste feindliche Objekt nahe einem zufälligen eigenen Zwerg (target_search … 250), auch Türen – z. B. eine alte Tür an einer verlassenen Basis. Jetzt: Schwerpunkt der aufgebauten feindlichen Gebäude (mind. 3) und davon das nächste Gebäude bzw. der nächste Zwerg (ohne Türen/Fallen); sonst wie im Original.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/ai/std_ai.tcl",
+   "alt": "\tset mygnome [ lindex $MyGnomesList [irandom [llength $MyGnomesList]] ]\r\n\tset iRaidingTarget [target_search $mygnome 250]\r\n",
+   "neu": "\tset mygnome [ lindex $MyGnomesList [irandom [llength $MyGnomesList]] ]\r\n\t;# DRE ki_ziel v1 (K53, Solo 25.11.): Original = erstes feindliche Objekt nahe einem zufaelligen eigenen Zwerg (auch Tueren, z. B. an einer\r\n\t;# verlassenen alten Basis). Jetzt: Schwerpunkt der aufgebauten feindlichen Gebaeude (production/energy/store, mind. 3, Umkreis 300) und\r\n\t;# davon das naechste feindliche Gebaeude bzw. der naechste Zwerg (ohne Tueren/Fallen) - sonst wie im Original.\r\n\tset dre_ziel 0\r\n\tcatch {\r\n\t\tset dre_f [get_enemyownerlist]\r\n\t\tif {[llength $dre_f] && $mygnome > 0} {\r\n\t\t\tset dre_g [obj_query $mygnome \"-type {production energy store} -range 300 -owner \\{$dre_f\\} -flagneg {boxed contained} -limit 300\"]\r\n\t\t\tif {$dre_g != 0 && [llength $dre_g] >= 3} {\r\n\t\t\t\tset dre_sx 0.0; set dre_sy 0.0; set dre_sz 0.0; set dre_n 0\r\n\t\t\t\tforeach dre_o $dre_g { set dre_p [get_pos $dre_o]; set dre_sx [expr {$dre_sx + [lindex $dre_p 0]}]; set dre_sy [expr {$dre_sy + [lindex $dre_p 1]}]; set dre_sz [expr {$dre_sz + [lindex $dre_p 2]}]; incr dre_n }\r\n\t\t\t\tset dre_m [list [expr {$dre_sx / $dre_n}] [expr {$dre_sy / $dre_n}] [expr {$dre_sz / $dre_n}]]\r\n\t\t\t\tset dre_t [obj_query 0 \"-pos \\{$dre_m\\} -type {production energy store gnome} -range 80 -owner \\{$dre_f\\} -flagpos hoverable -flagneg {boxed contained} -limit 1\"]\r\n\t\t\t\tif {$dre_t != 0 && $dre_t != \"\"} { set dre_ziel [lindex $dre_t 0]; ai_log \"DRE KI-Ziel: Schwerpunkt der Gegner-Basis [format %.0f [lindex $dre_m 0]]/[format %.0f [lindex $dre_m 1]] ($dre_n Gebaeude) -> Ziel $dre_ziel\" }\r\n\t\t\t}\r\n\t\t}\r\n\t}\r\n\tif {$dre_ziel > 0} { set iRaidingTarget $dre_ziel } else { set iRaidingTarget [target_search $mygnome 250] }\r\n"
+  }
+ ]
+}

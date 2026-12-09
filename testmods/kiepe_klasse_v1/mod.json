@@ -1,0 +1,25 @@
+{
+ "name": "kiepe_klasse",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "ungetestet",
+ "beschreibung": "K61: Eine eingelagerte Kiepe/Schubkarre ist im Lager nur ein Schauobjekt (Holzkiepe_/Grosse_Holzkiepe_/Schubkarren_), das die Nummer der echten, unsichtbar neben dem Lager geparkten Kiepe merkt. Nach einem Weltwechsel ist die echte gelöscht und die Nummer neu vergeben; get_related_pannier prüfte nur obj_valid und gab z. B. eine Kamera-Marke (Info_Pos_Troll), einen Goldbarren oder ein Höhlen-Bauteil heraus. Jetzt mit Klassenprüfung, sonst entsteht eine neue Kiepe.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/items/transport.tcl",
+   "alt": "\t\tif {![obj_valid $related_pannier] || $related_pannier == -1} {\r\n\t\t\tset related_pannier [new Holzkiepe]\r\n",
+   "neu": "\t\t;# DRE kiepe_klasse v1 (K61): auch die Klasse pruefen - nach einem Weltwechsel ist die alte Nummer neu vergeben (Info_Pos_Troll, Gold ...)\r\n\t\tif {$related_pannier == -1 || ![obj_valid $related_pannier] || [get_objclass $related_pannier] != \"Holzkiepe\"} {\r\n\t\t\tset related_pannier [new Holzkiepe]\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/items/transport.tcl",
+   "alt": "\t\tif {![obj_valid $related_pannier] || $related_pannier == -1} {\r\n\t\t\tset related_pannier [new Grosse_Holzkiepe]\r\n",
+   "neu": "\t\t;# DRE kiepe_klasse v1 (K61): auch die Klasse pruefen - nach einem Weltwechsel ist die alte Nummer neu vergeben (Info_Pos_Troll, Gold ...)\r\n\t\tif {$related_pannier == -1 || ![obj_valid $related_pannier] || [get_objclass $related_pannier] != \"Grosse_Holzkiepe\"} {\r\n\t\t\tset related_pannier [new Grosse_Holzkiepe]\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/items/transport.tcl",
+   "alt": "\t\tif {![obj_valid $related_pannier] || $related_pannier == -1} {\r\n\t\t\tset related_pannier [new Schubkarren]\r\n",
+   "neu": "\t\t;# DRE kiepe_klasse v1 (K61): auch die Klasse pruefen - nach einem Weltwechsel ist die alte Nummer neu vergeben (Info_Pos_Troll, Gold ...)\r\n\t\tif {$related_pannier == -1 || ![obj_valid $related_pannier] || [get_objclass $related_pannier] != \"Schubkarren\"} {\r\n\t\t\tset related_pannier [new Schubkarren]\r\n"
+  }
+ ]
+}

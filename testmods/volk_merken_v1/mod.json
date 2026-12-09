@@ -1,0 +1,18 @@
+{
+ "name": "volk_merken",
+ "version": 1,
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "Koop (Langlauf 07.12.): dre_koop_volk_merken schrieb die gemerkten Völker mit \"set dre_koop_voelker 1 0\" (Liste ohne Klammern) in den StoryMgr – das ist ein Tcl-Fehler (5× je Laden im Log), gemerkt wurde nie etwas. Jetzt richtig als Liste. Der Rückfall über das Volk der Zwerge (volk_fix) bleibt.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\tif {$sm != 0 && $sm != \"\"} { catch { obj_eval $sm \"global dre_koop_voelker; set dre_koop_voelker [list $v0 $v5]\" } }",
+   "neu": "\tif {$sm != 0 && $sm != \"\"} { catch { obj_eval $sm [list set ::dre_koop_voelker [list $v0 $v5]] } }   ;# DRE volk_merken v1 (07.12.): vorher ohne Klammern -> \"set dre_koop_voelker 1 0\" = Tcl-Fehler, gemerkt wurde nie etwas",
+   "anzahl": 1
+  }
+ ],
+ "dateien": [],
+ "kopien": []
+}

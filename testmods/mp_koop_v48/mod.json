@@ -1,0 +1,761 @@
+{
+ "name": "mp_koop",
+ "version": "16zs",
+ "beschreibung": "Kampagne zu zweit (Koop) – nur zusammen mit der Hülle (mp_huelle) und dem Modmanager-Schalter „Kampagne zu zweit“ beim Host (der Host schaltet ihn beim Mitspieler selbst ein). Start: Host lädt einen Kampagnen-Spielstand über „Mit Mitspielern laden“ (Lade-Lobby), der Mitspieler tritt bei und bekommt Platz 5, beide „Bereit“, dann Go. Stand v11b (15.11., Sicherungsstand 2): Mitspieler hat eigene Zwerge (in der Startwelt eigener Startbereich rechts neben dem Host), Story-Auslöser reagieren auch auf seine Zwerge, Zwischensequenzen laufen beim Host (Gast-Auslöser bekommen einen Host-Zwerg als Leihdarsteller), der Mitspieler sieht Hinweis und deutsche Untertitel im Ticker, Story-Meldungen und Questbuch auch beim Mitspieler, Inventar seiner Zwerge bleibt beim gemeinsamen Speichern/Laden erhalten, Lavawelt: Dimensionstor wartet auf die Zwerge beider Spieler, gemeinsames Laden der Endkampf-Karte, Schaden auch am Mitspieler, Sieg und Abspann auf beiden PCs. v12: Einhängen von Bildern, Kristallen und Ring durch den Mitspieler (sein Zwerg gibt den Gegenstand am Haken ab, der Host hängt ein). Laser-Emitter drehen und Brains-Hebel gehen auch für den Mitspieler; beim Benutzen von Host-Objekten läuft sein Zwerg hin. Grenzen: die Disco für die Brains zählt nur, wenn der Host sie baut, und die Laserstrahlen sieht nur der Host; ein echter Weltwechsel zu zweit ist noch nicht im Spiel getestet. Im Einzelspieler läuft die Story wie im Original (kleine, harmlose Abweichungen: Bericht Diggles-Abschluss, Review G7/G9). v13 (17.11.): Die Story startet die KI der Knockers (Schwefelwelt) und Vampyre (Lavawelt) nur beim Host. v14 (18.11.): Material bei Gast-Gebäuden bekommt die Steuerung des Gasts (sein Planer nimmt nur eigenes), Zwerge ohne clanname ergänzt (Herstellen beim Gast), Gast legt Deko/Lichter nachgeladener Bausteine selbst an (kommen nie übers Netz). v15 (18.11.): zweites Drachen-Ei für den Gast (swf_116), eigener Eierbecher-Auslöser, Gast legt sein dunkles Drachenbaby selbst an; Schutz (kein Story-Tod, nie feindlich). v15c (Review 18.11.): Gast-Ei am Objektnamen erkannt (keine neuen def_attrib), lnand-Reihenfolge im Eierbecher korrigiert, Ei erst nach bestätigtem Baby entfernt, Material-Übergabe nur für Rohstoffe/Nahrung (Positivliste). v15d: Gast-Ei dunkel gefärbt (Textur-Variante, lokal erzeugt). v16 (Nutzer 18.11.): Sequenzen beim Gast – der Gast schaut mit (Host-Kamera ~5x/s, Kinobalken, Untertitel und Sprechblasen wie beim Host). v16b: Untertitel nur mit Spiel-Option „Untertitel“ (ShowSubText), sonst Ticker wie bisher; kein doppelter Ticker. v16c: Untertitel waehrend des Zuschauens voruebergehend an (Ticker ist im Kinomodus ausgeblendet), danach wie vorher. v16d: Sprachausgabe der Host-Sequenz auch beim Gast (eigene Sprachdatei, Marken nach Namen). v16e: Musikwechsel, Blenden, Geraeusche und Bildwackeln der Sequenz auch beim Gast; Elfen-Texte im Kinobalken. v16f: Effekt-Weitergabe repariert (Kommentar im switch, W715). v16g (Review 18.11.): Kamera-Prozedur umbenannt (die Gast-Kamera nach dem Laden wirkte wieder), Zuschauen endet ueber eine gemeinsame Prozedur (auch ohne Netz, setzt Musik-Lautstaerke zurueck). v16h: Nach dem Zuschauen steht die Kamera des Mitspielers wieder dort, wo sie vor der Sequenz war. v16i (Regressionstest R1): Material-Uebergabe erst, wenn das Objekt (Nummer+Klasse) schon 10 s besteht; Empfaenger prueft die Klasse und versucht es bis 30 s erneut (wiederverwendete Nummern bei Ernte-Ergebnissen). v16j (R2/W749/W750): Der Produktionsplaner kennt nur Gegenstaende, die auf dem eigenen PC angelegt wurden - abgegebenes Material wird daher beim Abgeber geloescht und beim Empfaenger neu angelegt (dre_koop_mat_neu, nur Rohstoffe/Nahrung). v16k (R4/W754): ein Gegenstand bei mehreren Gebaeuden wird je Durchlauf nur einmal abgegeben (sonst Doppel). v16l (Nachtschicht 18./19.11.): Gast baut beim Nachbau nur feste Grafik nach (keine doppelten Story-Ausloeser, Wasser, Tore - Ursache fuer doppelte Ringe, zweite Kiste und Host-Zwerge an der Gast-Lichtung), alte Doppel werden nach dem Laden entfernt; Elfe in Host-Sequenzen beim Gast-Zuschauer sichtbar. v16m: Gast-Lichtung so hell wie die des Hosts (Licht der Oberflaeche nach dem Aufbau und nach jedem gemeinsamen Laden neu gerechnet). v16n: eigene Material-Uebergabe ruht, wenn mp_material installiert ist (Sichtweiten-Regel fuer alle MP-Arten). v16o: nach einem Weltwechsel mit Zuschauen geht die Gast-Kamera auf die eigenen Zwerge statt auf die alte Stelle. v16p: Identitaets-Werte der Gast-Zwerge/Babys (Geschlecht, Geburtszeit, Clan, Aussehen, Eltern, Schwangerschaft) ueberstehen das Gleichstand-Laden (Plan 5); keine Brocken in der alten Uebergabe. v16q: auch Pilze, Zucht-Hamster, Farm und Pilz-Myzel des Gasts geben ihre Tcl-Werte an den Host (Plan 5). v16r (19.11., Test V12): Arbeitszeit der Gast-Zwerge geht an den Host und übersteht den Gleichstand. v16t (20.11., Test V14): Inventare der Gebaeude, die der Gast steuert (Lager, Werkstaetten), werden wie die Zwergen-Inventare an die Host-Kopie gespiegelt - sonst gingen sie bei jedem gemeinsamen Laden verloren (Test L). v16u (20.11., Test V15): Produktionsauftraege der Gast-Gebaeude (Werkstaetten, Bar/Disco/Theater-Schalter) gehen an die Host-Kopie und ueberstehen damit den Gleichstand (W664). v16v (20.11., Test V17): Der Host nimmt einen gemeldeten Gegenstand vor dem Einlegen in eine Gast-Kopie aus allen anderen Gast-Behaeltern (inv_add entfernt nicht aus dem alten Behaelter) - kein Gegenstand doppelt im Spielstand. v16w (20.11., Test V19): Felsband unter der Gast-Lichtung wird zu Erde (Hülle ab nacht79x/nacht80b: dre_material), der Gast kann gerade nach unten graben. v16x (20.11., Test V20): Muetzen der Zwerge von Host und Gast in ihrer Spielerfarbe (wie im Deathmatch), KI-Voelker unveraendert. v16y (20.11., Test V21): Volk aus der Lobby fuer Host und Gast (Huelle ab nacht80e), eigene Zwerge werden umgezogen, Aussehen (Kleidung/Haare) wird an die Gegenseite gemeldet. v16z (20.11., Test V23): Aussehens-Meldung ohne Klammern (wurde von der Huelle verworfen); Volk im Spielstand gemerkt, Lobby zaehlt nur bei ausdruecklicher Wahl != Wiggle. v16za (20.11. abends, Nutzertest V28): der ganze Untergrund unter der Gast-Lichtung wird zu Erde (nicht nur die Säule), auch in laufenden Spielständen nach dem Laden. v16zb (22.11., Testkampagne K1/K1b): Story-Szenen decken den Nebel auch für den Gast auf (der Host schickt jedes „fog_remove“ für Platz 0, der Gast deckt dieselbe Stelle für sich auf – vorher blieben die Schauspieler beim Gast im Nebel); bricht die Host-Kamera beim Zuschauen kurz ab, schaut der Gast wieder zu, sobald sie zurückkommt (vorher blieben Kamera und Untertitel aus). v16zc (22.11., K4): Kollisionskästen um Stützbalken (Info_Coll_*) beim Gast durchsichtig wie beim Host (vorher grüne Säulen, Texturvarianten gehen nicht übers Netz). v16zd (22.11., K7): Erfindungen (Bauplaene) des Gasts gehen an den Host und stehen damit in jedem Spielstand – vorher musste der Gast nach dem gemeinsamen Laden alles seit dem letzten Laden neu erfinden. v16ze (22.11., K8): Mitspieler nimmt den Inhalt von Fass/Schatzkiste aus seiner Behälter-Kopie, sobald der Host ihn herausgibt (braucht mp_schatzbuch v5). v16zf (22.11., K13): Ein Host-Zwerg, der als Darsteller für eine vom Gast ausgelöste Szene einspringt, wird danach immer an seinen Platz zurückgestellt – auch wenn er schon in der Nähe stand (vorher blieb er am Szenenort). v16zg (K24): Diebstahl bei KI-Clans zaehlt im Koop fuer das Team, der Gast meldet ihn an den Host; Warnung/Kriegserklaerung erscheinen auch beim Gast. v16zh (K23): Host haelt die zuletzt gemeldeten Auftraege/Tuer-Faecher der Gast-Gebaeude in seiner Kopie (alle 3 s), damit Autosaves sie nicht verlieren. v16zi (Kampagne 23.11.): Himmel ueber der Gast-Lichtung - nach jedem Laden setzt jeder PC die Sichtweite des Gast-FogRemovers neu und entfernt den schwarzen Nebel fuer Host und Gast ueber der Lichtung bis zur Grasnarbe (Untergrund unberuehrt). v16zi2: zusaetzlich 5 s und 20 s nach dem Laden noch einmal (beim Gast lief es direkt nach dem Laden zu frueh). v16zj (Nutzer 23.11.): Kampagnen-Werte je Spieler (Modmanager Bereich \"Kampagne\") gehen vom Host an den Gast (dre_koop_kparteien, alle 30 s); der Gast schreibt sie nach diggles_re_kparteien_gast.txt, mp_parteien v41 liest sie dort. v16zk (Review 24.11. W2): Kampagnen-Werte des Gasts werden vollstaendig (Hilfsdatei + umbenennen) und nach jedem Laden neu geschrieben, Fehlschlag wird wiederholt. v16zl (Review 2 W1): Host schickt die Kampagnen-Werte gleich nach dem Laden. 16zm (24.11.): Kampagnen-Wert „Geklaute Babys“ (baby_klau) an den Gast. 16zn (24.11., K43/K42): eigene Nummer (myref) und Farm-Verweise der Hamster nach dem Weltwechsel berichtigen; Partner/Schwangerschaft (partner_info) aus den übertragenen Tcl-Werten auf beiden PCs ergänzen, überfällige Geburt neu stellen. 16zo (24.11., K47): Zucht-Hamster weit weg von ihrer Farm freigeben bzw. der Farm zuordnen, in der sie stehen; verwaiste Ess-Requisiten (Hamsterkeulen) an Zwergen entfernen. 16zp (24.11., K47 Test K124): Ess-Aufraeumen erst 30 s nach dem Laden (sonst geht das Loeschen im angehaltenen Abgleich verloren); Requisiten, die der andere PC steuert, loescht dieser auf Bitte (dre_koop_ess_weg). 16zq (24.11., W1413): dre_koop_heilen auch im Gast-Takt (vorher nur Host-Takt, beim Gast nur einmal beim Laden). 16zr (24.11.): Zucht-Hamster nur einer Farm zuordnen, wenn er in deren Kasten liegt; daneben liegende werden freigegeben. 16zs (24.11., K51): ausgepackte Gebaeude mit Sichtweite -1 (z. B. Dojos nach dem Weltwechsel) bekommen ihre Klassen-Sichtweite (tttfow) zurueck.",
+ "mp": "getestet (T96)",
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/story/story.tcl",
+   "alt": "\t\t\tset_ingame_loading 1\r\n\t\t\tcatch { MapTemplateSet $x $y }\r\n\t\t\tset_ingame_loading 0\r\n\r\n\t\t\treturn 1\r\n\t\t}\r\n",
+   "neu": "\t\t\tset_ingame_loading 1\r\n\t\t\tcatch { MapTemplateSet $x $y }\r\n\t\t\tset_ingame_loading 0\r\n\t\t\tcatch { dre_sm_koop \"dre_koop_baustein $template $x $y\" } ;# DRE mp_koop: Gelaende beim Mitspieler nachbauen\r\n\r\n\t\t\treturn 1\r\n\t\t}\r\n\r\n\t\t;# DRE mp_koop (Kampagne zu zweit, Stufe 1): Bausteine beim Host -> Mitspieler bekommt dasselbe Gelaende (Objekte kommen per Abgleich).\r\n\t\t;# Huelle ab nacht50 schickt Zeilen aus diggles_re_netz_aus.txt als Syst 71. Nur mit diggles_re_koop.txt = 1 und nur beim Host.\r\n\t\t;# v3: Besitzer fuer Weltwechsel-Abfragen - im Koop Host (0) und Mitspieler (5), sonst wie Original nur 0\r\n\t\tproc dre_sm_koop_besitzer {} {\r\n\t\t\tset v 0; catch { set f [open diggles_re_koop.txt r]; set v [string trim [read $f]]; close $f }\r\n\t\t\tif {$v == 1} { return {0 5} }\r\n\t\t\treturn 0\r\n\t\t}\r\n\t\tproc dre_sm_koop {cmd} {\r\n\t\t\tset v 0; catch { set f [open diggles_re_koop.txt r]; set v [string trim [read $f]]; close $f }\r\n\t\t\tif {$v != 1 || [net localid] != 0} { return }\r\n\t\t\tcatch { set f [open diggles_re_netz_aus.txt a]; puts $f $cmd; close $f }\r\n\t\t}\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/story.tcl",
+   "alt": "\t\t\t\tmap_template \"data/templates/pmp/split/$pmpfile\" [expr $x + $SplitX] [expr $y + $SplitY]\r\n\t\t\t\tset_ingame_loading 0\r\n",
+   "neu": "\t\t\t\tmap_template \"data/templates/pmp/split/$pmpfile\" [expr $x + $SplitX] [expr $y + $SplitY]\r\n\t\t\t\tset_ingame_loading 0\r\n\t\t\t\tcatch { dre_sm_koop \"dre_koop_pmp $pmpfile [expr $x + $SplitX] [expr $y + $SplitY]\" } ;# DRE mp_koop\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/story.tcl",
+   "alt": "\t\t\t\tcatch { MapTemplateSet [expr $x + $SplitX] [expr $y + $SplitY] }\r\n\t\t\t\tset_ingame_loading 0\r\n",
+   "neu": "\t\t\t\tcatch { MapTemplateSet [expr $x + $SplitX] [expr $y + $SplitY] }\r\n\t\t\t\tset_ingame_loading 0\r\n\t\t\t\tcatch { dre_sm_koop \"dre_koop_teil $temp [expr $x + $SplitX] [expr $y + $SplitY]\" } ;# DRE mp_koop\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/story.tcl",
+   "alt": "set gl [obj_query this -class { Zwerg Baby } -owner player -cloaked 1]",
+   "neu": "set dre_go player; catch { set f [open diggles_re_koop.txt r]; if {[string trim [read $f]] == 1} { set dre_go {0 5} }; close $f } ;# DRE mp_koop: Koop erst verloren, wenn beide Voelker weg sind\r\n\t\t\tset gl [obj_query this -class { Zwerg Baby } -owner $dre_go -cloaked 1]"
+  },
+  {
+   "datei": "data/Scripts/classes/story/sequencer.tcl",
+   "alt": "\t\tcatch { set actuatorlist [trigger get_actuators this] }\r\n",
+   "neu": "\t\tcatch { set actuatorlist [trigger get_actuators this] }\r\n\t\tset dre_fr {}\r\n\t\tcatch { set dre_al {}; foreach dre_a $actuatorlist { if {![dre_seq_fremd $dre_a]} { lappend dre_al $dre_a } else { lappend dre_fr $dre_a } }; set actuatorlist $dre_al } ;# DRE mp_koop (v10: Gast-Ausloeser merken)\r\n\t\tcatch { if {![llength $actuatorlist] && [llength $dre_fr] && [lsearch -exact [dre_seq_ohne_leih] $sequencescript] < 0} { set dre_h [dre_seq_leih_zwerg [get_pos [lindex $dre_fr 0]]]; if {$dre_h != 0} { set actuatorlist [list $dre_h] } } } ;# DRE mp_koop v10: Gast hat ausgeloest -> Host-Leihdarsteller\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/sequencer.tcl",
+   "alt": "\t\t\t\t\t\tforeach item $actorsfound {\r\n\t\t\t\t\t\t\tlog \"--> found: $item [get_objname $item] [get_owner $item]\"\r\n",
+   "neu": "\t\t\t\t\t\tset dre_uebersprungen {}; set dre_vorher [llength $actors] ;# DRE mp_koop v10\r\n\t\t\t\t\t\tforeach item $actorsfound {\r\n\t\t\t\t\t\t\tif {[dre_seq_fremd $item]} { lappend dre_uebersprungen $item; continue } ;# DRE mp_koop (v10: merken)\r\n\t\t\t\t\t\t\tlog \"--> found: $item [get_objname $item] [get_owner $item]\"\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/sequencer.tcl",
+   "alt": "\tproc sq_auto_idle {{SPos \"TriggerPos\"} {classes \"Zwerg Troll Wuker Drachenbaby\"} {range 20}} {\r\n",
+   "neu": "\t;# DRE mp_koop (Kampagne zu zweit): Zwerge/Babys des Mitspielers (Spieler 5, auf seinem PC gesteuert) nie als Darsteller - eine Aktion an\r\n\t;# ihre Host-Kopie fuehrt niemand aus, die Sequenz hinge (KAMPAGNE_KOOP_ANALYSE R1/R2). Nur mit diggles_re_koop.txt = 1.\r\n\tproc dre_seq_fremd {o} {\r\n\t\tif {[catch {get_owner $o} ow] || $ow != 5} { return 0 }\r\n\t\tset v 0\r\n\t\t;# v9: Im Ausloeser-Interpreter ersetzt misc/file_wrapper.tcl den Befehl open (Pseudo-Kanal FW_File_n, read scheitert) -> load_file\r\n\t\tif {[catch {set v [string trim [load_file diggles_re_koop.txt 0]]}]} { catch { set f [open diggles_re_koop.txt r]; set v [string trim [read $f]]; close $f } }\r\n\t\treturn [expr {$v == 1}]\r\n\t}\r\n\r\n\t;# DRE mp_koop v10 (Kampagne zu zweit Stufe 3, decomp/out/kampagne_stufe3/*.md): Hilfen fuer alle Story-Objekte mit sequencer.tcl.\r\n\t;# Achtung: hier ersetzt misc/file_wrapper.tcl den Befehl open (nur lesen) -> Koop-Datei per load_file, Senden ueber den StoryMgr.\r\n\tproc dre_seq_koop {} {\r\n\t\tset v 0\r\n\t\tif {[catch {set v [string trim [load_file diggles_re_koop.txt 0]]}]} { return 0 }\r\n\t\treturn [expr {$v == 1}]\r\n\t}\r\n\tproc dre_spieler {} { if {[dre_seq_koop]} { return {0 5} }; return 0 }\r\n\tproc dre_senden {zeile} {\r\n\t\tif {[net localid] != 0 || ![dre_seq_koop]} { return }\r\n\t\tset sm [obj_query this -class StoryMgr -limit 1]\r\n\t\tif {$sm == 0 || $sm == \"\"} { return }\r\n\t\tcatch { call_method [lindex $sm 0] dre_senden $zeile }\r\n\t}\r\n\t;# DRE mp_koop v16l (N5a, Nutzertest 18.11.): Die Elfe ist kein Spielobjekt (Engine-Befehl elf) - der Gast-Zuschauer sah sie nie.\r\n\t;# Jeder elf-Aufruf der Sequenz beim Host geht zusaetzlich als \"dre_koop_elf ...\" an den Gast (Vektoren als x_y_z; finishcode/say/get nicht).\r\n\tproc dre_elf {args} {\r\n\t\tcatch {\r\n\t\t\tif {[net localid] == 0 && [dre_seq_koop] && [lsearch -exact {set_pos move movescreen crash path action sleep standard hide idle lookat stop texvar unfollowview} [lindex $args 0]] >= 0} {\r\n\t\t\t\tset z \"dre_koop_elf\"; set ok 1\r\n\t\t\t\tforeach w $args { if {[llength $w] > 1} { set w [join $w _] }; if {![regexp {^[A-Za-z0-9_.-]+$} $w]} { set ok 0; break }; append z \" \" $w }\r\n\t\t\t\tif {$ok} { dre_senden $z }\r\n\t\t\t}\r\n\t\t}\r\n\t\treturn [uplevel 1 [linsert $args 0 elf]]\r\n\t}\r\n\tproc dre_sm {} { set sm [obj_query this -class StoryMgr -limit 1]; if {$sm == 0 || $sm == \"\"} { return 0 }; return [lindex $sm 0] }\r\n\t;# Objekte des Gasts darf der Host nicht loeschen (illegal del) -> der Gast-PC loescht sie\r\n\tproc dre_del {o} {\r\n\t\tif {![catch {del $o}]} { return }\r\n\t\tdre_senden \"dre_koop_del $o\"\r\n\t\tset sm [dre_sm]; if {$sm != 0} { catch { call_method $sm dre_inv_weg $o } }\r\n\t}\r\n\t;# Inventar eines Zwergs; beim Gast-Zwerg laut Meldung seines PCs (beim Host ist die Kopie leer bzw. veraltet)\r\n\tproc dre_inv_list {z} {\r\n\t\tif {![catch {get_owner $z} o] && $o == 5 && [dre_seq_koop]} {\r\n\t\t\tset sm [dre_sm]; set l {}\r\n\t\t\tif {$sm != 0} { catch { set l [call_method $sm dre_inv_holen $z] } }\r\n\t\t\treturn $l\r\n\t\t}\r\n\t\treturn [inv_list $z]\r\n\t}\r\n\tproc dre_inv_hat {z klasse} {\r\n\t\tif {[catch {get_owner $z} o] || $o != 5 || ![dre_seq_koop]} { return 0 }\r\n\t\tforeach i [dre_inv_list $z] { if {[get_objclass $i] == $klasse} { return 1 } }\r\n\t\treturn 0\r\n\t}\r\n\t;# Sequenzen ohne Zwergenrolle (nur Elfe/Kamera): kein Leihdarsteller\r\n\tproc dre_seq_ohne_leih {} { return {urw_8100 urw_8101 urw_6a swf_8102 swf_8103 swf_119 kri_137 kri_8104 kri_8105} }\r\n\t;# Leihdarsteller: Host-Zwerg (noch kein Darsteller) nahe pos; steht keiner in r30, wird einer hergeholt und am Ende zurueckgesetzt\r\n\tproc dre_seq_leih_zwerg {pos} {\r\n\t\tglobal actors dre_leih\r\n\t\tif {![dre_seq_koop]} { return 0 }\r\n\t\tif {![info exists actors]} { set actors {} }\r\n\t\tset l [obj_query this \"-class Zwerg -owner 0 -pos \\{$pos\\} -range 30 -cloaked 1\"]\r\n\t\tforeach k [lnand 0 $l] { if {[lsearch $actors $k] == -1 && [get_sequenceactive $k] == 0} { if {![info exists dre_leih]} { set dre_leih {} }; lappend dre_leih [list $k [get_pos $k] {}]; log \"DRE KOOP: Host-Zwerg $k spielt fuer den Gast ([get_objclass this])\"; return $k } } ;# v16zf (Testkampagne 22.11., K13): auch der Host-Zwerg aus der Naehe kommt nach der Szene an seinen Platz zurueck (Frej blieb am Szenenort)\r\n\t\tset h 0\r\n\t\tforeach k [lnand 0 [obj_query this \"-class Zwerg -owner 0 -cloaked 1\"]] { if {[lsearch $actors $k] == -1 && [get_sequenceactive $k] == 0 && ![is_contained $k]} { set h $k; break } } ;# Review M1\r\n\t\tif {$h == 0} { return 0 }\r\n\t\tif {![info exists dre_leih]} { set dre_leih {} }\r\n\t\tlappend dre_leih [list $h [get_pos $h] $pos]\r\n\t\tcatch { remove_parked_obj $h } ;# sequencer_activate hat alle Zwerge geparkt (park_obj_actions) - sonst springt er zurueck\r\n\t\tcatch { action $h wait 0 }\r\n\t\tset_pos $h $pos\r\n\t\tlog \"DRE KOOP: Leihdarsteller $h hergeholt ([get_objclass this])\"\r\n\t\treturn $h\r\n\t}\r\n\tproc dre_seq_leih_setzen {} {   ;# in init_sequencer: Leihdarsteller noch einmal an seine Stelle\r\n\t\tglobal dre_leih\r\n\t\tif {![info exists dre_leih]} { return }\r\n\t\tforeach e $dre_leih { set h [lindex $e 0]; if {[obj_valid $h] && [lindex $e 2] != {}} { catch { remove_parked_obj $h }; catch { set_pos $h [lindex $e 2] } } } ;# v16zf: ohne Ziel (Zwerg aus der Naehe) nicht versetzen\r\n\t}\r\n\tproc dre_seq_leih_zurueck {} {\r\n\t\tglobal dre_leih\r\n\t\tif {![info exists dre_leih]} { return }\r\n\t\tforeach e $dre_leih {\r\n\t\t\tset h [lindex $e 0]\r\n\t\t\tif {[obj_valid $h] && [get_owner $h] == 0} { catch { set_pos $h [lindex $e 1] } }\r\n\t\t}\r\n\t\tset dre_leih {}\r\n\t}\r\n\r\n\tproc sq_auto_idle {{SPos \"TriggerPos\"} {classes \"Zwerg Troll Wuker Drachenbaby\"} {range 20}} {\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/sequencer.tcl",
+   "alt": "\t\t\tforeach item $objlist {\r\n    \t\t\tif { [get_sequenceactive $item] == 0 && [check_method [get_objclass $item] seq_idle] } {\r\n",
+   "neu": "\t\t\tforeach item $objlist {\r\n    \t\t\tif {[dre_seq_fremd $item]} { continue } ;# DRE mp_koop\r\n    \t\t\tif { [get_sequenceactive $item] == 0 && [check_method [get_objclass $item] seq_idle] } {\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/sequencer.tcl",
+   "alt": "\t\t\tset actuator [obj_query this \"-class Zwerg -owner own -range 200 -limit 1 -cloaked 1\"]\r\n",
+   "neu": "\t\t\tset actuator [obj_query this \"-class Zwerg -owner own -range 200 -limit 1 -cloaked 1\"]\r\n\t\t\tcatch { if {[dre_seq_koop] && [lsearch -exact [dre_seq_ohne_leih] $sequencescript] < 0} { set dre_g [obj_query this \"-class Zwerg -owner 5 -range 15 -limit 1 -cloaked 1\"]; if {$dre_g != 0 && $dre_g != \"\" && ($actuator == 0 || [vector_dist3d [get_pos $actuator] [get_pos this]] > 30)} { set dre_h [dre_seq_leih_zwerg [get_pos [lindex $dre_g 0]]]; if {$dre_h != 0} { set actuator $dre_h } } } } ;# DRE mp_koop v10\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/sequencer.tcl",
+   "alt": "\t\t\t\t\t\tlog \"----> obj_query this -class $type -pos $opt4 -range $opt1 -owner $opt3 -flagpos $opt5 -cloaked 1\"\r\n",
+   "neu": "\t\t\t\t\t\tif {$opt3 == 5} { set opt3 6 } ;# DRE mp_koop v10: Statisten der Sequenzen sind Spieler 6 (5 = Mitspieler)\r\n\t\t\t\t\t\tlog \"----> obj_query this -class $type -pos $opt4 -range $opt1 -owner $opt3 -flagpos $opt5 -cloaked 1\"\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/sequencer.tcl",
+   "alt": "\t\t\t\t\t\t\tif { $cnt >= $opt2 } {\r\n\t\t\t\t\t\t\t\tbreak\r\n\t\t\t\t\t\t\t}\r\n\t\t\t\t\t\t}\r\n\t\t\t\t\t}\r\n\t\t\t\"idleanim\" {\r\n",
+   "neu": "\t\t\t\t\t\t\tif { $cnt >= $opt2 } {\r\n\t\t\t\t\t\t\t\tbreak\r\n\t\t\t\t\t\t\t}\r\n\t\t\t\t\t\t}\r\n\t\t\t\t\t\t;# DRE mp_koop v10: Darsteller fehlen nur wegen Gast-Zwergen -> Host-Leihdarsteller\r\n\t\t\t\t\t\tcatch {\r\n\t\t\t\t\t\t\tif {$type == \"Zwerg\" && [dre_seq_koop]} {\r\n\t\t\t\t\t\t\t\tif {$opt3 == 0 && [llength $actors] == $dre_vorher && ![llength $dre_uebersprungen]} { set dre_uebersprungen [lnand 0 [obj_query this -class Zwerg -pos $opt4 -range $opt1 -owner 5 -cloaked 1]] }\r\n\t\t\t\t\t\t\t\tset dre_n [expr {[llength $actors] - $dre_vorher}]\r\n\t\t\t\t\t\t\t\tforeach dre_g $dre_uebersprungen {\r\n\t\t\t\t\t\t\t\t\tif {$dre_n >= $opt2} { break }\r\n\t\t\t\t\t\t\t\t\tset dre_h [dre_seq_leih_zwerg [get_pos $dre_g]]\r\n\t\t\t\t\t\t\t\t\tif {$dre_h == 0 || [lsearch $actors $dre_h] != -1} { break }\r\n\t\t\t\t\t\t\t\t\tadd_actor $dre_h\r\n\t\t\t\t\t\t\t\t\tincr dre_n\r\n\t\t\t\t\t\t\t\t}\r\n\t\t\t\t\t\t\t}\r\n\t\t\t\t\t\t}\r\n\t\t\t\t\t}\r\n\t\t\t\"idleanim\" {\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/sequencer.tcl",
+   "alt": "\t\tset_sequence 1\r\n\t\tset_speechout 0 {{255 255 255} \"\"}\r\n\t\tset_sequenceactive this 1\r\n",
+   "neu": "\t\tset_sequence 1\r\n\t\tset_speechout 0 {{255 255 255} \"\"}\r\n\t\tset_sequenceactive this 1\r\n\t\tcatch { dre_seq_leih_setzen } ;# DRE mp_koop v10\r\n\t\tcatch { global sequencescript; dre_senden \"dre_koop_seq 1 $sequencescript\" } ;# DRE mp_koop v10: Hinweis beim Mitspieler\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/sequencer.tcl",
+   "alt": "\t\tclose $file\r\n\t\ttrigger delete this\r\n",
+   "neu": "\t\tcatch { dre_seq_leih_zurueck } ;# DRE mp_koop v10\r\n\t\tcatch { dre_senden \"dre_koop_seq 0\" }\r\n\t\tclose $file\r\n\t\ttrigger delete this\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/sequencer.tcl",
+   "alt": "\t\t\tset current_textfile ${textfile}_[locale]\r\n",
+   "neu": "\t\t\tcatch { global is_breaked; if {(![info exists is_breaked] || !$is_breaked) && [regexp {^[A-Za-z0-9_]+$} $textfile] && [regexp {^[A-Za-z0-9]+$} $txt]} { dre_senden \"dre_koop_seqtext $textfile $txt\" } } ;# DRE mp_koop v10: Untertitel beim Mitspieler\r\n\t\t\tset current_textfile ${textfile}_[locale]\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/sequencer.tcl",
+   "alt": "\t\t\t\t\t\t\t\tset_owner $object $opt3\r\n",
+   "neu": "\t\t\t\t\t\t\t\tif {$opt3 == 5} { set opt3 6 } ;# DRE mp_koop v10: Statisten = Spieler 6\r\n\t\t\t\t\t\t\t\tset_owner $object $opt3\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/story.tcl",
+   "alt": "\tmethod generate_next {x y} {\r\n",
+   "neu": "\tmethod dre_senden {zeile} { ;# DRE mp_koop v10: Rundsende-Zeile fuer Ausloeser (dort ist open durch file_wrapper ersetzt)\r\n\t\tcatch { dre_sm_koop $zeile }\r\n\t}\r\n\r\n\t;# DRE mp_koop v10: Inventare der Gast-Zwerge (der Host sieht fremde Inventare nicht, NETZWERK.md) - Meldung des Gast-PCs\r\n\tmethod dre_inv_setzen {z liste} {\r\n\t\tglobal dre_ginv\r\n\t\tif {![info exists dre_ginv]} { set dre_ginv {} }\r\n\t\tset neu {}\r\n\t\tforeach e $dre_ginv { if {[lindex $e 0] != $z && [gettime] - [lindex $e 1] < 30} { lappend neu $e } }\r\n\t\tlappend neu [list $z [gettime] $liste]\r\n\t\tset dre_ginv $neu\r\n\t}\r\n\tmethod dre_inv_holen {z} {\r\n\t\tglobal dre_ginv dre_gweg\r\n\t\tif {![info exists dre_ginv]} { return {} }\r\n\t\tif {![info exists dre_gweg]} { set dre_gweg {} }\r\n\t\tforeach e $dre_ginv {\r\n\t\t\tif {[lindex $e 0] != $z || [gettime] - [lindex $e 1] > 20} { continue }\r\n\t\t\tset l {}\r\n\t\t\tforeach i [lindex $e 2] { if {[obj_valid $i] && [lsearch -exact $dre_gweg $i] < 0} { lappend l $i } }\r\n\t\t\treturn $l\r\n\t\t}\r\n\t\treturn {}\r\n\t}\r\n\tmethod dre_inv_weg {i} {   ;# vom Host zum Loeschen geschickt -> nicht mehr mitzaehlen\r\n\t\tglobal dre_gweg\r\n\t\tif {![info exists dre_gweg]} { set dre_gweg {} }\r\n\t\tset dre_gweg [lrange [concat [list $i] $dre_gweg] 0 49]\r\n\t}\r\n\r\n\tmethod generate_next {x y} {\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/story.tcl",
+   "alt": "                    set zl [obj_query this -class { Zwerg Baby } -owner 0 -cloaked 1]\r\n",
+   "neu": "                    set zl [obj_query this -class { Zwerg Baby } -owner [dre_sm_koop_besitzer] -cloaked 1] ;# DRE mp_koop v3: im Koop auch Spieler 5\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/story.tcl",
+   "alt": "                    set pl [lnand 0 [obj_query this -type {production energy protection store elevator} -owner 0]]\r\n",
+   "neu": "                    set pl [lnand 0 [obj_query this -type {production energy protection store elevator} -owner [dre_sm_koop_besitzer]]] ;# DRE mp_koop v3\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/story.tcl",
+   "alt": "\t\t\t\t\tforeach item $zl {\r\n\t\t\t\t\t\tif { [get_objclass $item] == \"Zwerg\" } {\r\n\t\t\t\t\t\t\tset_pos $item $MPos1\r\n",
+   "neu": "\t\t\t\t\tforeach item $zl {\r\n\t\t\t\t\t\tif { [get_objclass $item] == \"Zwerg\" && [get_owner $item] == 0 } { ;# DRE mp_koop v3: nur ein Zwerg des Hosts\r\n\t\t\t\t\t\t\tset_pos $item $MPos1\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/story.tcl",
+   "alt": "                    set zl [obj_query this -class { Zwerg Baby } -owner 0 ]\r\n",
+   "neu": "                    set zl [obj_query this -class { Zwerg Baby } -owner [dre_sm_koop_besitzer] ] ;# DRE mp_koop v3\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/story.tcl",
+   "alt": "\t\t\tshow_loading 1 1.0\r\n\t\t\tshow_loading 0\r\n\r\n\t\t\twait_time 0.8\r\n\t\t\treturn\r\n",
+   "neu": "\t\t\tshow_loading 1 1.0\r\n\t\t\tshow_loading 0\r\n\t\t\tcatch { dre_sm_koop \"dre_koop_gleichstand\" } ;# DRE mp_koop v3: Weltwechsel im Koop -> Host speichert und alle laden gemeinsam (Huelle ab nacht53)\r\n\r\n\t\t\twait_time 0.8\r\n\t\t\treturn\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/story.tcl",
+   "alt": "\t\t\t\t\tdel $item\r\n\t\t\t\t}\r\n\t\t\t}\r\n\r\n\t\t\tset DelList   [list]\r\n",
+   "neu": "\t\t\t\t\tif {[catch {del $item}]} { catch { dre_sm_koop \"dre_koop_del $item\" } } ;# DRE mp_koop v4: Objekte des Mitspielers darf der Host nicht loeschen (illegal del, T100) -> sein PC loescht\r\n\t\t\t\t}\r\n\t\t\t}\r\n\r\n\t\t\tset DelList   [list]\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/story.tcl",
+   "alt": "\t\t\tnewsticker change $newsid -click $clickaction\r\n\r\n\t\t\tlappend newsdata [list $ent \"$newsid\"]\r\n",
+   "neu": "\t\t\tnewsticker change $newsid -click $clickaction\r\n\r\n\t\t\tlappend newsdata [list $ent \"$newsid\"]\r\n\t\t\tcatch { dre_sm_koop \"dre_koop_ticker $ent [dre_sm_werte [gettext $ent] $trg]\" } ;# DRE mp_koop v5: Story-Meldung auch beim Mitspieler (Schluessel, Text holt er selbst)\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/story.tcl",
+   "alt": "\t\t\t\t\t\t\tcatch {sm_set_event $QLEvent}\r\n\t\t\t\t\t\t\tset click \"textwin run diary_15.tcl\"\r\n",
+   "neu": "\t\t\t\t\t\t\tcatch {sm_set_event $QLEvent}\r\n\t\t\t\t\t\t\tcatch { dre_sm_koop \"dre_koop_ql $QLEvent\" } ;# DRE mp_koop v6: Questbuch-Eintrag auch beim Mitspieler\r\n\t\t\t\t\t\t\tset click \"textwin run diary_15.tcl\"\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Urwald.tcl",
+   "alt": "\t\t\tset newhamsters 0\r\n\t\t\tset Rem_H [list]\r\n",
+   "neu": "\t\t\tset newhamsters 0\r\n\t\t\tset Rem_H [list]\r\n\t\t\tset dre_geber \"\" ;# DRE mp_koop v10\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Urwald.tcl",
+   "alt": "\t\t\t\t\tset invlist [inv_list $item]\r\n",
+   "neu": "\t\t\t\t\tset invlist [dre_inv_list $item] ;# DRE mp_koop v10: Gast-Zwerg laut Meldung seines PCs\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Urwald.tcl",
+   "alt": "\t\t\t\t\t\t\tlappend Rem_H $invitem\r\n",
+   "neu": "\t\t\t\t\t\t\tlappend Rem_H $invitem\r\n\t\t\t\t\t\t\tset dre_geber $item ;# DRE mp_koop v10\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Urwald.tcl",
+   "alt": "\t\t\t\t\t\tset Rem_Z [lindex $zl 0]\r\n",
+   "neu": "\t\t\t\t\t\tset Rem_Z [lindex $zl 0]\r\n\t\t\t\t\t\tif {$dre_geber != \"\"} { set Rem_Z $dre_geber } ;# DRE mp_koop v10: Karte an den, der abgegeben hat\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Urwald.tcl",
+   "alt": "\t\t\tif { $Rem_Z != 0 } {\r\n\t\t\t\tinv_rem $Rem_Z $item\r\n\t\t\t}\r\n\t\t\tdel $item\r\n",
+   "neu": "\t\t\tif { $Rem_Z != 0 } {\r\n\t\t\t\tcatch { inv_rem $Rem_Z $item }\r\n\t\t\t}\r\n\t\t\tif {[catch {del $item}]} { catch { dre_del $item } } ;# DRE mp_koop v10: Hamster des Gasts loescht sein PC\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Urwald.tcl",
+   "alt": "\t\t\tinv_add $Rem_Z $imap\r\n",
+   "neu": "\t\t\tif {![catch {get_owner $Rem_Z} dre_o] && $dre_o == 5} { set_pos $imap [get_pos $Rem_Z]; catch { set_physic $imap 1 } } else { inv_add $Rem_Z $imap } ;# DRE mp_koop v10: Gast-Zwerg -> Karte vor die Fuesse\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Urwald.tcl",
+   "alt": "\t\t\t\tset invidx [inv_find $item \"Ring_Des_Lebens\"]\r\n",
+   "neu": "\t\t\t\tif {![catch {dre_inv_hat $item Ring_Des_Lebens} dre_r] && $dre_r} { return 1 } ;# DRE mp_koop v10: Ring im Gast-Zwerg\r\n\t\t\t\tset invidx [inv_find $item \"Ring_Des_Lebens\"]\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Urwald.tcl",
+   "alt": "\t\t\tif { [obj_query this -class Zwerg -owner 0 -range 5 -cloaked 1] == 0 } {\r\n\t\t\t\treturn 0\r\n\t\t\t}\r\n\t\t\tif { ![ringcheck] } {\r\n",
+   "neu": "\t\t\tset dre_ow 0; catch { set dre_ow [dre_spieler] } ;# DRE mp_koop v10: auch Gast-Zwerg\r\n\t\t\tif { [obj_query this -class Zwerg -owner $dre_ow -range 5 -cloaked 1] == 0 } {\r\n\t\t\t\treturn 0\r\n\t\t\t}\r\n\t\t\tif { ![ringcheck] } {\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Schwefel.tcl",
+   "anzahl": 2,
+   "alt": "\t\t\tif {[obj_query this -class Zwerg -owner 0 -range 5 -limit 1 -cloaked 1]==0} {\r\n",
+   "neu": "\t\t\tif {[obj_query this -class Zwerg -owner [dre_spieler] -range 5 -limit 1 -cloaked 1]==0} { ;# DRE mp_koop v10: auch Gast-Zwerg\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Schwefel.tcl",
+   "alt": "\t\t\tif {[obj_query this -class Zwerg -owner 0 -range 7 -limit 1 -cloaked 1]==0} {\r\n",
+   "neu": "\t\t\tif {[obj_query this -class Zwerg -owner [dre_spieler] -range 7 -limit 1 -cloaked 1]==0} { ;# DRE mp_koop v10\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Schwefel.tcl",
+   "alt": "\t\t\tif {[obj_query this -class Zwerg -owner 0 -range 8  -limit 1 -cloaked 1]==0} {\r\n",
+   "neu": "\t\t\tif {[obj_query this -class Zwerg -owner [dre_spieler] -range 8  -limit 1 -cloaked 1]==0} { ;# DRE mp_koop v10\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Schwefel.tcl",
+   "anzahl": 2,
+   "alt": "\t\t\t\tset invlist [inv_list $item]\r\n",
+   "neu": "\t\t\t\tset invlist [dre_inv_list $item] ;# DRE mp_koop v10: Gast-Zwerg laut Meldung seines PCs\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Schwefel.tcl",
+   "alt": "\t\t\t\tset invlist [inv_list $gnome]\r\n",
+   "neu": "\t\t\t\tif {![catch {get_owner $gnome} dre_o] && $dre_o == 5} { foreach dre_i [dre_inv_list $gnome] { if {[lsearch $itemlist $dre_i] >= 0} { dre_senden \"dre_koop_sperren $dre_i\" } }; continue } ;# DRE mp_koop v10: Gast-PC legt ab\r\n\t\t\t\tset invlist [inv_list $gnome]\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Schwefel.tcl",
+   "alt": "\t\t\tforeach item $itemlist {\r\n\t\t\t\tset_hoverable $item 0\r\n",
+   "neu": "\t\t\tforeach item $itemlist {\r\n\t\t\t\tif {![catch {get_owner $item} dre_o] && $dre_o == 5} { continue } ;# DRE mp_koop v10 (sperrt der Gast-PC)\r\n\t\t\t\tset_hoverable $item 0\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Schwefel.tcl",
+   "anzahl": 4,
+   "alt": "\t\t\t\tdel $item\r\n",
+   "neu": "\t\t\t\tif {[catch {del $item}]} { catch { dre_del $item } } ;# DRE mp_koop v10\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Schwefel.tcl",
+   "alt": "\t\t\tdel $ei\r\n",
+   "neu": "\t\t\tforeach dre_e $ei { if {[catch {del $dre_e}]} { catch { dre_del $dre_e } } } ;# DRE mp_koop v10: Ei des Gasts loescht sein PC\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Schwefel.tcl",
+   "alt": "\t\t\tset gnomes [obj_query this \"-class Zwerg -owner 0 -range 5 -cloaked 1\"]\r\n",
+   "neu": "\t\t\tset gnomes [obj_query this \"-class Zwerg -owner \\{[dre_spieler]\\} -range 5 -cloaked 1\"] ;# DRE mp_koop v10\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Schwefel.tcl",
+   "alt": "\t\t\tforeach obj [obj_query this -class Zwerg -range 10 -owner 0] {\r\n",
+   "neu": "\t\t\tforeach obj [lnand 0 [obj_query this -class Zwerg -range 10 -owner [dre_spieler]]] { ;# DRE mp_koop v10\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Schwefel.tcl",
+   "alt": "\t\t\tcall_method $bruecke set_destroyed\r\n\t\t}\r\n\t\tdestroy 1\r\n",
+   "neu": "\t\t\tcall_method $bruecke set_destroyed\r\n\t\t}\r\n\t\tcatch { dre_senden \"dre_koop_feuerkiste\" } ;# DRE mp_koop v10: Gast bekommt eine eigene Feuerstellen-Kiste (swf_704 gibt sie nur Spieler 0)\r\n\t\tdestroy 1\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/characters/drache.tcl",
+   "alt": "if { [get_objclass $evtitem] == \"Zwerg\" && [get_owner $evtitem] == 0 } {",
+   "neu": "if { [get_objclass $evtitem] == \"Zwerg\" && [lsearch -exact {0 5} [get_owner $evtitem]] >= 0 } { ;# DRE mp_koop v10: auch Angriff durch den Mitspieler"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Schwefel.tcl",
+   "alt": "[land [inv_list $g] $kohleliste ]",
+   "neu": "[land [dre_inv_list $g] $kohleliste ]"
+  },
+  {
+   "datei": "data/Scripts/classes/story/story.tcl",
+   "alt": "\t\tproc newsticker_new {ent param trg {clickaction \"\"}} {\r\n",
+   "neu": "\t\t;# DRE mp_koop v10: Werte der Platzhalter [..] eines Tickertexts (wie parse_text), nur einfache Zeichen (Rundsende-Kanal)\r\n\t\tproc dre_sm_werte {txt trg} {\r\n\t\t\tset w {}\r\n\t\t\tset i 0\r\n\t\t\twhile {[set a [string first \"\\[\" $txt $i]] >= 0} {\r\n\t\t\t\tset b [string first \"\\]\" $txt $a]\r\n\t\t\t\tif {$b < 0} { break }\r\n\t\t\t\tset r \"0\"\r\n\t\t\t\tcatch { set r [call_method $trg eval_newsticker [string range $txt [expr {$a + 1}] [expr {$b - 1}]]] }\r\n\t\t\t\tif {![regexp {^[A-Za-z0-9._-]+$} $r]} { set r \"0\" }\r\n\t\t\t\tlappend w $r\r\n\t\t\t\tset i [expr {$b + 1}]\r\n\t\t\t}\r\n\t\t\treturn $w\r\n\t\t}\r\n\r\n\t\tproc newsticker_new {ent param trg {clickaction \"\"}} {\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/story.tcl",
+   "alt": "\t\t\tnewsticker change $id -text $text\r\n",
+   "neu": "\t\t\tnewsticker change $id -text $text\r\n\t\t\tcatch { dre_sm_koop \"dre_koop_tickerupd $ent [dre_sm_werte [gettext $ent] $trg]\" } ;# DRE mp_koop v10\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/story.tcl",
+   "alt": "\t\t\tnewsticker delete $id\r\n\t\t\tlog \"******** newsticker delete $id\"\r\n",
+   "neu": "\t\t\tnewsticker delete $id\r\n\t\t\tlog \"******** newsticker delete $id\"\r\n\t\t\tcatch { dre_sm_koop \"dre_koop_tickerweg $ent\" } ;# DRE mp_koop v10\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/story.tcl",
+   "alt": "\t\t\tnewsticker delete $id\r\n\t\t\tlog \"******** newsticker delete fulfilled $id\"\r\n",
+   "neu": "\t\t\tnewsticker delete $id\r\n\t\t\tlog \"******** newsticker delete fulfilled $id\"\r\n\t\t\tcatch { dre_sm_koop \"dre_koop_tickerweg $ent\" } ;# DRE mp_koop v10\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/story.tcl",
+   "alt": "\"-1- [expr 1 + int(($UR_WarningTimer_0 - [gettime])/60)]\"]",
+   "neu": "\"-1- [expr 1 + int(($UR_WarningTimer_0 - [gettime])/60)]\"]; catch { dre_sm_koop \"dre_koop_umzug [expr 1 + int(($UR_WarningTimer_0 - [gettime])/60)]\" } ;# DRE mp_koop v10"
+  },
+  {
+   "datei": "data/Scripts/classes/story/story.tcl",
+   "alt": "\"-1- [expr 1 + int(($UR_WarningTimer_1 - [gettime])/60)]\"]",
+   "neu": "\"-1- [expr 1 + int(($UR_WarningTimer_1 - [gettime])/60)]\"]; catch { dre_sm_koop \"dre_koop_umzug [expr 1 + int(($UR_WarningTimer_1 - [gettime])/60)]\" } ;# DRE mp_koop v10"
+  },
+  {
+   "datei": "data/Scripts/classes/story/story.tcl",
+   "alt": "\"-1- [expr 1 + int(($UR_WarningTimer_2 - [gettime])/60)]\"]",
+   "neu": "\"-1- [expr 1 + int(($UR_WarningTimer_2 - [gettime])/60)]\"]; catch { dre_sm_koop \"dre_koop_umzug [expr 1 + int(($UR_WarningTimer_2 - [gettime])/60)]\" } ;# DRE mp_koop v10"
+  },
+  {
+   "datei": "data/Scripts/classes/story/story.tcl",
+   "alt": "\"-1- [expr 1 + int(($endtime - [gettime])/60)]\"]",
+   "neu": "\"-1- [expr 1 + int(($endtime - [gettime])/60)]\"]; catch { dre_sm_koop \"dre_koop_umzug [expr 1 + int(($endtime - [gettime])/60)]\" } ;# DRE mp_koop v10"
+  },
+  {
+   "datei": "data/Scripts/classes/story/story.tcl",
+   "alt": "        \tset zl [obj_query this \"-class Zwerg -owner 0\"]",
+   "neu": "        \tset zl [obj_query this -class Zwerg -owner [dre_sm_koop_besitzer]] ;# DRE mp_koop v10: Warnung auch am Gast-Zwerg"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Kristallwelt.tcl",
+   "alt": "\t\t\tset gnomes [obj_query this -class Zwerg -range 5 -owner 0]\r\n",
+   "neu": "\t\t\tset gnomes [obj_query this -class Zwerg -range 5 -owner [dre_spieler]] ;# DRE mp_koop v10: auch Gast-Zwerg\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Kristallwelt.tcl",
+   "alt": "\t\t\t        set inv_liste [inv_list $item]\r\n",
+   "neu": "\t\t\t        set inv_liste [dre_inv_list $item] ;# DRE mp_koop v10\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Kristallwelt.tcl",
+   "alt": "\t\t\t\t\t\t\tinv_rem $item $invitem\r\n\t\t\t\t\t\t\tdel $invitem\r\n",
+   "neu": "\t\t\t\t\t\t\tcatch { inv_rem $item $invitem }\r\n\t\t\t\t\t\t\tif {[catch {del $invitem}]} { catch { dre_del $invitem } } ;# DRE mp_koop v10: Ring des Gasts loescht sein PC\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Kristallwelt.tcl",
+   "alt": "\t\t\t\t\tdel $ring_woanders\r\n",
+   "neu": "\t\t\t\t\tforeach dre_r $ring_woanders { if {[catch {del $dre_r}]} { catch { dre_del $dre_r } } } ;# DRE mp_koop v10\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Lava.tcl",
+   "alt": "\t\t\tif {[obj_query this -class Zwerg -owner 0 -range 3  -limit 1 -cloaked 1]==0} {\r\n",
+   "neu": "\t\t\tif {[obj_query this -class Zwerg -owner [dre_spieler] -range 3  -limit 1 -cloaked 1]==0} { ;# DRE mp_koop v11: auch Gast-Zwerg\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Lava.tcl",
+   "alt": "\t\t\tset gnomes [obj_query this \"-class Zwerg -owner 0 -range 5 -cloaked 1\"]\r\n",
+   "neu": "\t\t\tset gnomes [obj_query this \"-class Zwerg -owner \\{[dre_spieler]\\} -range 5 -cloaked 1\"] ;# DRE mp_koop v11\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Lava.tcl",
+   "alt": "\t\t\t\t\tinv_rem $gnome $idx\r\n\t\t\t\t\tdel $obj\r\n",
+   "neu": "\t\t\t\t\tcatch { inv_rem $gnome $idx }\r\n\t\t\t\t\tif {[catch {del $obj}]} { catch { dre_del $obj } } ;# DRE mp_koop v11: Ei des Gasts loescht sein PC\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Lavawelt.tcl",
+   "alt": "\t\t\tset gnomes [obj_query this -range 8 -class Zwerg -owner 0 -cloaked 1]\r\n",
+   "neu": "\t\t\tset gnomes [obj_query this -range 8 -class Zwerg -owner {0 5} -cloaked 1] ;# DRE mp_koop v11: Ringe auch im Gepaeck des Gasts (Host-Kopie)\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Lavawelt.tcl",
+   "alt": "\t\tset rings [obj_query this -class $ALLRINGS]\r\n\t\tforeach obj $rings {\r\n\t\t\tdel $obj\r\n\t\t}\r\n",
+   "neu": "\t\tcatch { if {[info commands dre_del] == \"\"} { call scripts/misc/dre_koop_obj.tcl } } ;# DRE mp_koop v11\r\n\t\tset rings [obj_query this -class $ALLRINGS]\r\n\t\tforeach obj $rings {\r\n\t\t\tif {[catch {del $obj}]} { catch { dre_del $obj } } ;# DRE mp_koop v11\r\n\t\t}\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Schwefel.tcl",
+   "alt": "\thandle_event evt_timer0 {\r\n\t\tcancel_fade\r\n\t\tset sequencescript \"st019_end_2\"\r\n",
+   "neu": "\thandle_event evt_timer0 {\r\n\t\tcancel_fade\r\n\t\tcatch { dre_senden \"dre_koop_blende_aus\" } ;# DRE mp_koop v11 (T-Ende): Laufschrift beim Gast sichtbar\r\n\t\tcatch { dre_senden \"dre_koop_spielende sieg 460\" } ;# DRE mp_koop v11: Gast - Abspann-Hinweis, eigene Uhr ins Hauptmenue\r\n\t\tset sequencescript \"st019_end_2\"\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Schwefel.tcl",
+   "alt": "\tobj_exit {\r\n\t\tset_sequence 0\r\n\t\tset_view 96 56 1.31 -0.2 0.0\r\n\t\tscroller stop\r\n",
+   "neu": "\tobj_exit {\r\n\t\tif {![catch {net localid} dre_lid] && $dre_lid != 0} { return } ;# DRE mp_koop v11 (S4-1c): obj_exit nur beim Host - beim Gast lief es beim Loeschen seiner Kopie (doppelte Riesenelfe/Objekte)\r\n\t\tcatch { dre_senden \"dre_koop_spielende sieg 0\" } ;# DRE mp_koop v11\r\n\t\tset_sequence 0\r\n\t\tset_view 96 56 1.31 -0.2 0.0\r\n\t\tscroller stop\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Lava.tcl",
+   "alt": "\t\t// GameOver darf ab jetzt nicht mehr passieren... schliesslich haben wir gleich keine Zwerge mehr\r\n",
+   "neu": "\t\tif {![catch {net localid} dre_lid] && $dre_lid != 0} { return } ;# DRE mp_koop v11 (S4-1c): obj_exit nur beim Host - beim Gast lief es beim Loeschen seiner Kopie (doppelte Riesenelfe/Objekte)\r\n\t\tcatch { dre_senden \"dre_koop_blende 1 0\" } ;# DRE mp_koop v11: Gast sieht die alte Karte nicht mehr\r\n\t\t// GameOver darf ab jetzt nicht mehr passieren... schliesslich haben wir gleich keine Zwerge mehr\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/story.tcl",
+   "alt": "        proc GameOver {} {\r\n",
+   "neu": "        proc GameOver {} {\r\n\t\t\tcatch { dre_sm_koop \"dre_koop_spielende tod 25\" } ;# DRE mp_koop v11\r\n"
+  },
+  {
+   "datei": "data/Scripts/sequences/Menue/st019_end_2.tcl",
+   "alt": "scroller start data/gui/scroller3.bin\r\n",
+   "neu": "scroller start data/gui/scroller3.bin\r\ncatch {dre_senden \"dre_koop_scroller scroller3.bin\"}\r\n"
+  },
+  {
+   "datei": "data/Scripts/sequences/Menue/st019_end_2.tcl",
+   "alt": "scroller start data/gui/scroller7.bin\r\n",
+   "neu": "scroller start data/gui/scroller7.bin\r\ncatch {dre_senden \"dre_koop_scroller scroller7.bin\"}\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Lavawelt.tcl",
+   "alt": "def_class Dimensionstor metal tool 0 {} {\r\n\r\n\t// Timer-Event: checkt, ob keine Zwerge mehr vorhanden\r\n\t// es könnte nämlich sein, dass der letzte Zwerg in der Welt stirbt und nie ins Portal geht...\r\n\t\r\n\tdef_event evt_timer_update\r\n\thandle_event evt_timer_update {\r\n\t\tset gnomes [obj_query this -class Zwerg -owner 0]\r\n\t\tif {$gnomes == 0} {\r\n\t\t\tif {[llength [call_method this get_gnomes]] > 0} {\r\n\t\t\t\tjourney\r\n\t\t\t}\r\n\t\t}\r\n\t}\r\n\r\n\r\n\tmethod objaction {user} {\r\n\t\tif {$active == 0} {\r\n\t\t\treturn\r\n\t\t}\r\n\r\n\t\ttasklist_add $user \"walk_pos \\{ [vector_add [get_pos this] {0 0 5}] \\}\"\r\n\t\ttasklist_add $user \"rotate_towards \\{ [vector_add [get_pos this] {0 0 -2}] \\}\"\r\n\t\ttasklist_add $user \"play_anim dimensiongate_in\"\r\n\t\ttasklist_add $user \"call_method [get_ref this] dissolve $user\"\r\n\t}\r\n\r\n\tmethod deactivate {} {\r\n\t\tset_hoverable this 0\r\n\t\tset active 0\r\n\t\ttimer_unset this 0\r\n\t}\r\n\r\n\r\n\tmethod get_standoff_dist {} {\r\n\t\treturn 3\r\n\t}\r\n\t\r\n\t\r\n\tmethod dissolve {gnome} {\r\n\t\tset_visibility $gnome 0\r\n\t\tset_owner $gnome -1\r\n\t\tset_activegameplay $gnome 0\r\n\t\tinv_add this $gnome\r\n\t\tset_pos $gnome -100 -100 0\r\n\r\n\r\n\t\tset remaining [obj_query 0 \"-class Zwerg -owner 0\"]\r\n\t\tif {$remaining == 0} {\r\n\t\t\tjourney\r\n\t\t}\r\n\t}\r\n\r\n\r\n\tmethod get_gnomes {} {\r\n\t\treturn [inv_list this]\r\n\t}\r\n\r\n\r\n\tobj_init {\r\n\t\tset_anim this dimensionstor.standard 0 2\r\n\t\tset_hoverable this 1\r\n\t\tset_visibility this 1\r\n\t\tset_collision this 1\r\n\t\tset_viewinfog this 1\r\n\r\n\t\tset active 1\r\n\r\n\t\ttimer_event this evt_timer_update -repeat -1 -interval 1 -userid 0\r\n\r\n\r\n\t\t// die Reise kann beginnen!\r\n\t\tproc journey {} {\r\n           \tstart_fade 1 0\r\n           \t// GameOverCheck ausschalten, da wir scheinbar (!) keine Zwerge mehr haben\r\n           \tsm_set_event GameOverCheck 0\r\n\t\t\taction this wait 1.0 {sm_send_message this \"alleweg\"}\r\n\t\t}\r\n\r\n\t}\r\n}\r\n",
+   "neu": "def_class Dimensionstor metal tool 0 {} {\r\n\r\n\t// DRE mp_koop v11 (Kampagne zu zweit, Stufe 4; Entwurf decomp/out/kampagne_stufe3/lava_ende.md B5, eigener Code):\r\n\t// Das Tor wartet auf ALLE Zwerge von Host (0) und Mitspieler (5). Gast-Zwerge parken sich selbst (unsichtbar, -100/-100,\r\n\t// Besitz bleibt 5) und melden sich beim Host (dissolve); Host-Zwerge wie im Original ins Tor-Inventar.\r\n\t// Ohne Koop: wie das Original (nur zusaetzlich -cloaked 1, damit unsichtbare Zwerge nicht uebersehen werden).\r\n\r\n\tdef_event evt_timer_update\r\n\thandle_event evt_timer_update {\r\n\t\tif {![catch {net localid} dre_lid] && $dre_lid != 0} { return } ;# DRE mp_koop v11 (Review M2): nur beim Host\r\n\t\tif {[info commands dre_fremd] == \"\"} { call scripts/misc/dre_koop_obj.tcl }\r\n\t\tif {![info exists dre_gast_im_tor]} { set dre_gast_im_tor {} }\r\n\t\tif {[dre_tor_draussen] == 0} {\r\n\t\t\tif {[llength [call_method this get_gnomes]] + [llength $dre_gast_im_tor] > 0} {\r\n\t\t\t\tjourney\r\n\t\t\t}\r\n\t\t}\r\n\t}\r\n\r\n\t;# method_const: laeuft beim PC des Benutzers -> tasklist_add trifft auch einen Gast-Zwerg (sonst nur dessen Host-Kopie)\r\n\tmethod_const objaction {user} {\r\n\t\tif {[info exists active] && $active == 0} {\r\n\t\t\treturn\r\n\t\t}\r\n\t\tset myref [get_ref this]\r\n\t\ttasklist_add $user \"walk_pos \\{ [vector_add [get_pos this] {0 0 5}] \\}\"\r\n\t\ttasklist_add $user \"rotate_towards \\{ [vector_add [get_pos this] {0 0 -2}] \\}\"\r\n\t\ttasklist_add $user \"play_anim dimensiongate_in\"\r\n\t\ttasklist_add $user \"call_method $myref dissolve $user\" ;# Review M3: der Host entscheidet und parkt den Gast-Zwerg selbst (dre_bei_zwerg)\r\n\t}\r\n\r\n\tmethod deactivate {} {\r\n\t\tset_hoverable this 0\r\n\t\tset active 0\r\n\t\ttimer_unset this 0\r\n\t}\r\n\r\n\r\n\tmethod get_standoff_dist {} {\r\n\t\treturn 3\r\n\t}\r\n\r\n\r\n\tmethod dissolve {gnome} {\r\n\t\tif {[info commands dre_fremd] == \"\"} { call scripts/misc/dre_koop_obj.tcl }\r\n\t\tif {![info exists dre_gast_im_tor]} { set dre_gast_im_tor {} }\r\n\t\tif {[info exists active] && $active == 0} { return } ;# Review M3: Tor schon aus (Endkampf)\r\n\t\tif {[dre_fremd $gnome]} {\r\n\t\t\tif {[lsearch $dre_gast_im_tor $gnome] < 0} { lappend dre_gast_im_tor $gnome }\r\n\t\t\tdre_bei_zwerg $gnome \"set_visibility this 0; set_activegameplay this 0; set_pos this -100 -100 0\"\r\n\t\t\tlog \"DRE KOOP: Gast-Zwerg $gnome im Tor ([llength $dre_gast_im_tor])\"\r\n\t\t} else {\r\n\t\t\tset_visibility $gnome 0\r\n\t\t\tset_owner $gnome -1\r\n\t\t\tset_activegameplay $gnome 0\r\n\t\t\tinv_add this $gnome\r\n\t\t\tset_pos $gnome -100 -100 0\r\n\t\t}\r\n\t\tif {[dre_tor_draussen] == 0} {\r\n\t\t\tjourney\r\n\t\t}\r\n\t}\r\n\r\n\r\n\tmethod get_gnomes {} {\r\n\t\treturn [inv_list this]\r\n\t}\r\n\tmethod get_gast_im_tor {} {\r\n\t\tif {[info exists dre_gast_im_tor]} { return $dre_gast_im_tor }\r\n\t\treturn {}\r\n\t}\r\n\t;# Notfall (Befehlskanal): obj_eval <Tor> {call_method this dre_tor_los}\r\n\tmethod dre_tor_los {} {\r\n\t\tset dre_tor_zwang 1\r\n\t\tset dre_journey_n 99\r\n\t\tjourney\r\n\t}\r\n\r\n\r\n\tobj_init {\r\n\t\tset_anim this dimensionstor.standard 0 2\r\n\t\tset_hoverable this 1\r\n\t\tset_visibility this 1\r\n\t\tset_collision this 1\r\n\t\tset_viewinfog this 1\r\n\r\n\t\tset active 1\r\n\t\tset dre_gast_im_tor {}\r\n\t\tcatch { call scripts/misc/dre_koop_obj.tcl }\r\n\r\n\t\ttimer_event this evt_timer_update -repeat -1 -interval 1 -userid 0\r\n\r\n\t\t;# Zwerge von 0 (im Koop 0 und 5), die noch draussen sind\r\n\t\tproc dre_tor_draussen {} {\r\n\t\t\tglobal dre_gast_im_tor dre_tor_zwang\r\n\t\t\tif {[info exists dre_tor_zwang]} { return 0 }\r\n\t\t\tif {![info exists dre_gast_im_tor]} { set dre_gast_im_tor {} }\r\n\t\t\tset n 0\r\n\t\t\tforeach z [lnand 0 [obj_query 0 -class Zwerg -owner [dre_spieler] -cloaked 1]] {\r\n\t\t\t\tif {[string match \"Zwergenk*nig\" [get_objname $z]]} { continue }   ;# Statist aus lav_450 (alte Spielstaende: Besitzer 5)\r\n\t\t\t\tif {[lsearch $dre_gast_im_tor $z] < 0 && !([get_owner $z] == 5 && [lindex [get_pos $z] 0] < -50)} { incr n } ;# Review M3: geparkter Gast zaehlt als drin\r\n\t\t\t}\r\n\t\t\treturn $n\r\n\t\t}\r\n\r\n\t\t// die Reise kann beginnen! (nur einmal; geparkte Gast-Zwerge muessen auch beim Host schon ausserhalb der Karte stehen)\r\n\t\tproc journey {} {\r\n\t\t\tif {![catch {net localid} dre_lid] && $dre_lid != 0} { return } ;# DRE mp_koop v11 (Review M2): nur beim Host\r\n\t\t\tglobal dre_journey_laeuft dre_journey_n dre_gast_im_tor\r\n\t\t\tif {[info exists dre_journey_laeuft]} { return }\r\n\t\t\tif {![info exists dre_journey_n]} { set dre_journey_n 0 }\r\n\t\t\tif {![info exists dre_gast_im_tor]} { set dre_gast_im_tor {} }\r\n\t\t\tforeach z $dre_gast_im_tor {\r\n\t\t\t\tif {[obj_valid $z] && [lindex [get_pos $z] 0] > -50 && [incr dre_journey_n] < 15} { return }\r\n\t\t\t}\r\n\t\t\tset dre_journey_laeuft 1\r\n\t\t\tstart_fade 1 0\r\n\t\t\t// GameOverCheck ausschalten, da wir scheinbar (!) keine Zwerge mehr haben\r\n\t\t\tsm_set_event GameOverCheck 0\r\n\t\t\tcatch { dre_senden \"dre_koop_blende 1 0\" }\r\n\t\t\taction this wait 1.0 {sm_send_message this \"alleweg\"}\r\n\t\t}\r\n\r\n\t}\r\n}\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Urwald.tcl",
+   "alt": "\thandle_event evt_timer0 {\r\n\t\tset tor [obj_query this \"-class Dimensionstor\"]\r\n",
+   "neu": "\thandle_event evt_timer0 {\r\n\t\t;# DRE mp_koop v11 (Stufe 4): erst Gleichstand (Host speichert, beide laden die Endkampf-Karte - reset_map/unq_ende werden nicht\r\n\t\t;# uebertragen), dann die Sequenz. Merker und Zeitgeber stecken im Spielstand.\r\n\t\tglobal dre_gleich\r\n\t\tif {![info exists dre_gleich]} { set dre_gleich 0 }\r\n\t\tif {$dre_gleich == 0 && [dre_seq_koop] && [net localid] == 0} {\r\n\t\t\tset dre_gleich 1\r\n\t\t\tdre_senden \"dre_koop_gleichstand\"\r\n\t\t\ttimer_event this evt_timer0 -repeat 0 -userid 0 -attime [expr [gettime]+8]\r\n\t\t\treturn\r\n\t\t}\r\n\t\tset tor [obj_query this \"-class Dimensionstor\"]\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Urwald.tcl",
+   "alt": "\t\tset elfe [new Riesenelfe]\r\n",
+   "neu": "\t\t;# DRE mp_koop v11 (Stufe 4): Gast-Zwerge (beim Gast geparkt, Besitz 5) neben das Tor holen - beim steuernden PC (shell_eval)\r\n\t\tset dre_gl {}\r\n\t\tcatch { set dre_gl [call_method $tor get_gast_im_tor] }\r\n\t\tset dre_erst 1   ;# v11b (W618): erster Gast-Zwerg bekommt die Kamera des Gasts\r\n\t\tforeach dre_g $dre_gl {\r\n\t\t\tif {![obj_valid $dre_g]} { continue }\r\n\t\t\tset dre_p [get_place -center $gatepos -rect -4 -4 4 4 -nearpos $gatepos]\r\n\t\t\tif {[lindex $dre_p 0] <= 0} { set dre_p $gatepos }\r\n\t\t\tset dre_k \"\"\r\n\t\t\tif {$dre_erst} { set dre_k \"; catch \\{ set_view [lindex $dre_p 0] [lindex $dre_p 1] \\[lindex \\[get_view\\] 2\\] \\}\"; set dre_erst 0 }\r\n\t\t\tcatch { call_method $dre_g shell_eval \"set_pos this \\{$dre_p\\}; set_visibility this 1; set_activegameplay this 1$dre_k\" }\r\n\t\t}\r\n\t\tset elfe [new Riesenelfe]\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/characters/fenris.tcl",
+   "alt": "add_attrib $obj atr_Hitpoints -[random 0.10]",
+   "neu": "if {[catch {net localid} dre_lid] || $dre_lid == 0} { if {![catch {get_owner $obj} dre_o] && $dre_o == 5} { catch { if {[info commands dre_schaden] == \"\"} { call scripts/misc/dre_koop_obj.tcl }; dre_schaden $obj [random 0.10] } } else { add_attrib $obj atr_Hitpoints -[random 0.10] } } ;# DRE mp_koop v11: Schaden nur vom Host aus (Review M5), am Gast-Zwerg beim Gast"
+  },
+  {
+   "datei": "data/Scripts/classes/characters/riesenelfe.tcl",
+   "alt": "add_attrib $obj atr_Hitpoints -[random 0.1 0.2]",
+   "neu": "if {[catch {net localid} dre_lid] || $dre_lid == 0} { if {![catch {get_owner $obj} dre_o] && $dre_o == 5} { catch { if {[info commands dre_schaden] == \"\"} { call scripts/misc/dre_koop_obj.tcl }; dre_schaden $obj [random 0.1 0.2] } } else { add_attrib $obj atr_Hitpoints -[random 0.1 0.2] } } ;# DRE mp_koop v11: Schaden nur vom Host aus (Review M5), am Gast-Zwerg beim Gast"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Lavawelt.tcl",
+   "alt": "add_attrib $obj atr_Hitpoints -0.015",
+   "neu": "if {[catch {net localid} dre_lid] || $dre_lid == 0} { if {![catch {get_owner $obj} dre_o] && $dre_o == 5} { catch { if {[info commands dre_schaden] == \"\"} { call scripts/misc/dre_koop_obj.tcl }; dre_schaden $obj 0.015 } } else { add_attrib $obj atr_Hitpoints -0.015 } } ;# DRE mp_koop v11: Schaden nur vom Host aus (Review M5), am Gast-Zwerg beim Gast"
+  },
+  {
+   "datei": "data/Scripts/classes/characters/riesenelfe.tcl",
+   "alt": "\thandle_event evt_timer0 {\r\n\r\n\t\t// zuerst alle wegpunkte suchen\r\n",
+   "neu": "\thandle_event evt_timer0 {\r\n\t\t;# DRE mp_koop v11 (Test S4-1, W601): beim Gast lief dieser Start auch (Kopie des Host-Objekts) - get_info an Host-Objekte\r\n\t\t;# kommt dort leer zurueck, die while-Schleifen unten liefen endlos (Memory Error). Die Riesenelfe steuert nur der Host.\r\n\t\tif {![catch {net localid} dre_lid] && $dre_lid != 0} { return }\r\n\r\n\t\t// zuerst alle wegpunkte suchen\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/characters/riesenelfe.tcl",
+   "alt": "\t\t\tincr i\r\n\t\t\tlappend waypointlist $waypoint\r\n",
+   "neu": "\t\t\tincr i\r\n\t\t\tlappend waypointlist $waypoint\r\n\t\t\tif {$i > 64} { break } ;# DRE mp_koop v11: Sicherung gegen Endlosschleife\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/characters/riesenelfe.tcl",
+   "alt": "\t\t\tincr i\r\n\t\t\tlappend targetlist $target\r\n",
+   "neu": "\t\t\tincr i\r\n\t\t\tlappend targetlist $target\r\n\t\t\tif {$i > 64} { break } ;# DRE mp_koop v11: Sicherung gegen Endlosschleife\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/characters/riesenelfe.tcl",
+   "alt": "\tmethod report_wing_status {wing hitpoints} {\r\n\t\tglobal winga wingb wingc wingd waypointlist\r\n",
+   "neu": "\tmethod report_wing_status {wing hitpoints} {\r\n\t\tglobal winga wingb wingc wingd waypointlist\r\n\t\t;# DRE mp_koop v11 (Test S4-1b): mit Gast startete die Sieg-Sequenz 1 s nach der Elfe (alle Fluegel \"zerstoert\" gemeldet).\r\n\t\t;# Meldung \"zerstoert\" nur glauben, wenn der Fluegel hier wirklich weg ist oder keine Lebenspunkte mehr hat; falsche merken (Diagnose).\r\n\t\tglobal dre_killme\r\n\t\tif {$hitpoints < 0.01 && ![info exists dre_killme]} {\r\n\t\t\tset dre_w 0\r\n\t\t\tcatch { switch $wing { a {set dre_w $winga} b {set dre_w $wingb} c {set dre_w $wingc} d {set dre_w $wingd} } }\r\n\t\t\tif {$dre_w > 0 && [obj_valid $dre_w] && [get_attrib $dre_w atr_Hitpoints] >= 0.01} {\r\n\t\t\t\tglobal dre_falsch_fluegel\r\n\t\t\t\tif {![info exists dre_falsch_fluegel]} { set dre_falsch_fluegel {} }\r\n\t\t\t\tset dre_falsch_fluegel [lrange [concat [list [list $wing $hitpoints [gettime]]] $dre_falsch_fluegel] 0 19]\r\n\t\t\t\treturn\r\n\t\t\t}\r\n\t\t}\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Lava.tcl",
+   "alt": "\tobj_exit {\r\n\t\tlog \"Abspann gestartet ([get_ref this])!\"\r\n",
+   "neu": "\tobj_exit {\r\n\t\tif {![catch {net localid} dre_lid] && $dre_lid != 0} { return } ;# DRE mp_koop v11 (S4-1c): obj_exit nur beim Host - beim Gast lief es beim Loeschen seiner Kopie (doppelte Riesenelfe/Objekte)\r\n\t\tlog \"Abspann gestartet ([get_ref this])!\"\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Lava.tcl",
+   "alt": "\tobj_exit {\r\n\t\tset gleipnir [new Gleipnir]\r\n",
+   "neu": "\tobj_exit {\r\n\t\tif {![catch {net localid} dre_lid] && $dre_lid != 0} { return } ;# DRE mp_koop v11 (S4-1c): obj_exit nur beim Host - beim Gast lief es beim Loeschen seiner Kopie (doppelte Riesenelfe/Objekte)\r\n\t\tset gleipnir [new Gleipnir]\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Urwald.tcl",
+   "alt": "\tobj_exit {\r\n\t\tlog \"Trigger_Riesenelfe_460a starting ([get_ref this])\"\r\n",
+   "neu": "\tobj_exit {\r\n\t\tif {![catch {net localid} dre_lid] && $dre_lid != 0} { return } ;# DRE mp_koop v11 (S4-1c): obj_exit nur beim Host - beim Gast lief es beim Loeschen seiner Kopie (doppelte Riesenelfe/Objekte)\r\n\t\tlog \"Trigger_Riesenelfe_460a starting ([get_ref this])\"\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Lava.tcl",
+   "alt": "\tobj_exit {\r\n\t\tset i [new Trigger_Lava_450]\r\n",
+   "neu": "\tobj_exit {\r\n\t\tif {![catch {net localid} dre_lid] && $dre_lid != 0} { return } ;# DRE mp_koop v11 (S4-1c): obj_exit nur beim Host - beim Gast lief es beim Loeschen seiner Kopie (doppelte Riesenelfe/Objekte)\r\n\t\tset i [new Trigger_Lava_450]\r\n",
+   "anzahl": 2
+  },
+  {
+   "datei": "data/Scripts/classes/story/sequencer.tcl",
+   "alt": "\tproc sequencer_activate {} {\r\n\t\tglobal actors sequencescript file activated viewpos talkissue_delete object_list\r\n",
+   "neu": "\tproc sequencer_activate {} {\r\n\t\tglobal actors sequencescript file activated viewpos talkissue_delete object_list\r\n\t\tif {![catch {net localid} dre_lid] && $dre_lid != 0} { return 0 } ;# DRE mp_koop v11 (S4-1c): Story-Sequenzen nur beim Host (Zeitgeber von Ausloesern laufen auch beim Gast)\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Urwald.tcl",
+   "alt": "\t\tcancel_fade\r\n\t\t\r\n\t\tset sequencescript \"riesenelfe_460a\"\r\n",
+   "neu": "\t\tcancel_fade\r\n\t\tcatch { dre_senden \"dre_koop_blende_aus\" } ;# DRE mp_koop v11 (S4-1d): auch beim Gast aufhellen\r\n\t\t\r\n\t\tset sequencescript \"riesenelfe_460a\"\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Lavawelt.tcl",
+   "alt": "method objaction {user} {\r\n\t\tif {[get_posx this] < [get_posx $user]} {\r\n",
+   "neu": "method_const objaction {user} {\r\n\t\tif {[get_posx this] < [get_posx $user]} {\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Lavawelt.tcl",
+   "alt": "method oeffnen_overload {requestor time} {\r\n\t\tset mypos [get_pos this]\r\n",
+   "neu": "method_const oeffnen_overload {requestor time} {\r\n\t\tset mypos [get_pos this]\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Lavawelt.tcl",
+   "alt": "method objaction {user} {\r\n\t\ttasklist_add $user \"walk_pos \\{ [get_pos this] \\}\"\r\n",
+   "neu": "method_const objaction {user} {\r\n\t\ttasklist_add $user \"walk_pos \\{ [get_pos this] \\}\"\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Lavawelt.tcl",
+   "alt": "method objaction {user} {\r\n\t\tglobal is_poisoned\r\n",
+   "neu": "method_const objaction {user} {\r\n\t\tglobal is_poisoned\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Lavawelt.tcl",
+   "alt": "\tmethod objaction {user} {\r\n\t\tset myref [get_ref this]\r\n\r\n\t\ttasklist_add $user \"walk_near_item $myref 0.5\"\r\n\t\ttasklist_add $user \"rotate_towards $myref\"\r\n\r\n\t\tif {$active} {\r\n\t\t\ttasklist_add $user \"play_anim pressbutton\"\r\n\t\t\ttasklist_add $user \"call_method $myref squeak\"\r\n\t\t} else {\r\n\t\t\ttasklist_add $user \"play_anim leftright\"\r\n\t\t\ttasklist_add $user \"play_anim dontknow\"\r\n\t\t}\r\n\t}\r\n\r\n\r\n",
+   "neu": "\tmethod_const objaction {user} { ;# DRE mp_koop v11: laeuft beim PC des Benutzers (Gast-Zwerg), active prueft squeak beim Host\r\n\t\tset myref [get_ref this]\r\n\r\n\t\ttasklist_add $user \"walk_near_item $myref 0.5\"\r\n\t\ttasklist_add $user \"rotate_towards $myref\"\r\n\r\n\t\ttasklist_add $user \"play_anim pressbutton\"\r\n\t\ttasklist_add $user \"call_method $myref squeak\"\r\n\t}\r\n\r\n\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Lavawelt.tcl",
+   "alt": "\tmethod squeak {} {\r\n\t\tset fenris [obj_query this \"-class Fenris -range 200 -limit 1\"]\r\n",
+   "neu": "\tmethod squeak {} {\r\n\t\tif {[info exists active] && !$active} { return } ;# DRE mp_koop v11 (vorher in objaction geprueft)\r\n\t\tset fenris [obj_query this \"-class Fenris -range 200 -limit 1\"]\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/characters/fenris.tcl",
+   "alt": "\tmethod objaction {user} {\r\n\t\tlog \"obj_action Fenris_greifen\"\r\n\t\ttasklist_add $user \"walk_near_item $myobj 2.0\"\r\n\t\ttasklist_add $user \"if {\\[vector_dist \\[get_pos $myobj\\] \\[get_pos this\\]\\] > 4.0} {log \\\"tasklist clear\\\"; tasklist_clear this}\"\r\n",
+   "neu": "\tmethod_const objaction {user} { ;# DRE mp_koop v11: laeuft beim PC des Benutzers; myobj fehlt beim Gast -> eigenes Objekt\r\n\t\tlog \"obj_action Fenris_greifen\"\r\n\t\tset dre_mo [get_ref this]; catch { if {$myobj > 0} { set dre_mo $myobj } }\r\n\t\ttasklist_add $user \"walk_near_item $dre_mo 2.0\"\r\n\t\ttasklist_add $user \"if {\\[vector_dist \\[get_pos $dre_mo\\] \\[get_pos this\\]\\] > 4.0} {log \\\"tasklist clear\\\"; tasklist_clear this}\"\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/characters/fenris.tcl",
+   "alt": "\t\tset_selectable $g 0\r\n\t\tset_activegameplay $g 0\r\n\t}\r\n\r\n\tmethod get_guest {} {\r\n",
+   "neu": "\t\tset_selectable $g 0\r\n\t\tset_activegameplay $g 0\r\n\t\tif {[info commands dre_fremd] == \"\"} { catch { call scripts/misc/dre_koop_obj.tcl } }\r\n\t\tcatch { if {[dre_fremd $g]} { dre_bei_zwerg $g \"link_obj this $myobj $mydummy; set_anim this fenrishold 0 2; set_hoverable this 0; set_selectable this 0; set_activegameplay this 0\" } } ;# DRE mp_koop v11: Gast-Zwerg haengt sich beim Gast an\r\n\t}\r\n\r\n\tmethod get_guest {} {\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/characters/fenris.tcl",
+   "alt": "\t\t\tset_activegameplay $zwerg 1\r\n\t\t\tdel $obj\r\n",
+   "neu": "\t\t\tset_activegameplay $zwerg 1\r\n\t\t\tcatch { if {[info commands dre_fremd] == \"\"} { call scripts/misc/dre_koop_obj.tcl }; if {[dre_fremd $zwerg]} { dre_bei_zwerg $zwerg \"link_obj this; set_pos this \\{[get_pos $zwerg]\\}; set_hoverable this 1; set_selectable this 1; set_activegameplay this 1\" } } ;# DRE mp_koop v11: Gast-Zwerg beim Gast loesen\r\n\t\t\tdel $obj\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/characters/riesenelfe.tcl",
+   "alt": "\tmethod killme {} {\r\n\t\tglobal winga wingb wingc wingd \r\n",
+   "neu": "\tmethod killme {} {\r\n\t\tglobal winga wingb wingc wingd \r\n\t\tglobal dre_killme\r\n\t\tset dre_killme 1 ;# DRE mp_koop v11 (Review M6): Test-Abkuerzung trotz Fluegel-Absicherung\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Lorelei.tcl",
+   "alt": "\tmethod snapping_action {user item} {\r\n\t\tglobal snapped_obj\r\n\r\n\t\tset dummypos [vector_add [get_pos this] [get_linkpos this 0]]\r\n\t\tset pos \t [vector_add $dummypos {-0.3 0.9 0}]\r\n\r\n\t\ttasklist_add $user \"walk_pos \\{$pos\\}\"\r\n\t\ttasklist_add $user \"if {\\[get_gnomeposition this\\] == 0} { rotate_towards \\{[vector_add [get_pos this] [get_linkpos this 0]]\\} }\"\r\n\t\ttasklist_add $user \"play_anim \\[putdown_anim\\]\"\r\n\t\ttasklist_add $user \"inv_rem $user [inv_find_obj $user $item]; call_method [get_ref this] snap_obj $item\"\r\n",
+   "neu": "\tmethod_const snapping_action {user item} {\r\n\t\tglobal snapped_obj\r\n\r\n\t\tset dummypos [vector_add [get_pos this] [get_linkpos this 0]]\r\n\t\tset pos \t [vector_add $dummypos {-0.3 0.9 0}]\r\n\r\n\t\ttasklist_add $user \"walk_pos \\{$pos\\}\"\r\n\t\ttasklist_add $user \"if {\\[get_gnomeposition this\\] == 0} { rotate_towards \\{[vector_add [get_pos this] [get_linkpos this 0]]\\} }\"\r\n\t\ttasklist_add $user \"play_anim \\[putdown_anim\\]\"\r\n\t\t;# DRE mp_koop v12 (Kampagne zu zweit, Kristallwelt): laeuft als method_const beim PC des Benutzers. Ein Mitspieler-Zwerg legt den\r\n\t\t;# Gegenstand am Haken ab und gibt ihn dem Host (dre_snap_gast), der haengt ihn ein (dre_koop_snap). Sonst wie im Original.\r\n\t\tif {![catch {net localid} dre_lid] && $dre_lid == 5} {\r\n\t\t\ttasklist_add $user \"inv_rem $user $item; call_method [get_ref this] dre_snap_gast $item\"\r\n\t\t} else {\r\n\t\t\ttasklist_add $user \"inv_rem $user [inv_find_obj $user $item]; call_method [get_ref this] snap_obj $item\"\r\n\t\t}\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Lorelei.tcl",
+   "alt": "\tmethod get_info {name} {\r\n\t\tglobal info_string\r\n\t\tforeach item $info_string {\r\n\t\t\tset inam [lindex $item 0]\r\n\t\t\tset ival [lindex $item 1]\r\n\t\t\tif { $name == $inam } {\r\n\t\t\t\treturn $ival\r\n\t\t\t}\r\n\t\t}\r\n\t\treturn undefined\r\n\t}\r\n\r\n\r\n\tobj_init {\r\n",
+   "neu": "\tmethod get_info {name} {\r\n\t\tglobal info_string\r\n\t\tforeach item $info_string {\r\n\t\t\tset inam [lindex $item 0]\r\n\t\t\tset ival [lindex $item 1]\r\n\t\t\tif { $name == $inam } {\r\n\t\t\t\treturn $ival\r\n\t\t\t}\r\n\t\t}\r\n\t\treturn undefined\r\n\t}\r\n\r\n\r\n\t;# DRE mp_koop v12 (Kampagne zu zweit): Mitspieler-Zwerg gibt den Gegenstand am Haken ab - laeuft beim Mitspieler (method_const).\r\n\t;# Der Host steuert den Gegenstand danach (Besitz -1) und haengt ihn ein, sobald die Zeile dre_koop_snap ankommt.\r\n\tmethod_const dre_snap_gast {item} {\r\n\t\tif {![obj_valid $item]} { return }\r\n\t\tcatch { set_physic $item 0 }\r\n\t\tset_pos $item [vector_add [get_pos this] [get_linkpos this 0]]\r\n\t\tif {[get_objclass $item] == \"Kristall\"} { catch { call_method $item change_owner -1 } } else { catch { set_owner $item -1 } }\r\n\t\tif {[catch { set f [open diggles_re_netz_aus.txt a]; puts $f \"dre_koop_snap [get_ref this] $item\"; close $f } dre_e]} { log \"DRE KOOP: Einhaengen nicht gesendet: $dre_e\" }\r\n\t\tlog \"DRE KOOP: [get_objclass $item] $item am Haken [get_ref this] abgegeben (Mitspieler)\"\r\n\t}\r\n\r\n\tobj_init {\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Lorelei.tcl",
+   "alt": "\tmethod snapping_action {user item} {\r\n\t\tglobal snapped_obj\r\n\r\n\t\ttasklist_add $user \"walk_pos \\{[vector_add [get_pos this] {1 0 -0.5}]\\}\"\r\n\t\ttasklist_add $user \"rotate_toleft\"\r\n\t\ttasklist_add $user \"play_anim putjump\"\r\n\t\ttasklist_add $user \"inv_rem $user [inv_find_obj $user $item]; call_method [get_ref this] snap_obj $item\"\r\n",
+   "neu": "\tmethod_const snapping_action {user item} {\r\n\t\tglobal snapped_obj\r\n\r\n\t\ttasklist_add $user \"walk_pos \\{[vector_add [get_pos this] {1 0 -0.5}]\\}\"\r\n\t\ttasklist_add $user \"rotate_toleft\"\r\n\t\ttasklist_add $user \"play_anim putjump\"\r\n\t\t;# DRE mp_koop v12 (Kampagne zu zweit, Kristallwelt): laeuft als method_const beim PC des Benutzers. Ein Mitspieler-Zwerg legt den\r\n\t\t;# Gegenstand am Haken ab und gibt ihn dem Host (dre_snap_gast), der haengt ihn ein (dre_koop_snap). Sonst wie im Original.\r\n\t\tif {![catch {net localid} dre_lid] && $dre_lid == 5} {\r\n\t\t\ttasklist_add $user \"inv_rem $user $item; call_method [get_ref this] dre_snap_gast $item\"\r\n\t\t} else {\r\n\t\t\ttasklist_add $user \"inv_rem $user [inv_find_obj $user $item]; call_method [get_ref this] snap_obj $item\"\r\n\t\t}\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Lorelei.tcl",
+   "alt": "\tmethod get_snapped_obj {} {\r\n\t\tglobal snapped_obj\r\n\r\n\t\t// genau überprüfen, da Objekt inzwischen evtl. entfernt worden ist!\r\n\t\tif {$snapped_obj != -1} {\r\n\t\t\tif {![obj_valid $snapped_obj]  ||  [get_linked_to $snapped_obj] != [get_ref this]} {\r\n\t\t\t\tset snapped_obj -1\r\n\t\t\t}\r\n\t\t}\r\n\t\treturn $snapped_obj\r\n\t}\r\n\r\n\r\n\tobj_init {\r\n",
+   "neu": "\tmethod get_snapped_obj {} {\r\n\t\tglobal snapped_obj\r\n\r\n\t\t// genau überprüfen, da Objekt inzwischen evtl. entfernt worden ist!\r\n\t\tif {$snapped_obj != -1} {\r\n\t\t\tif {![obj_valid $snapped_obj]  ||  [get_linked_to $snapped_obj] != [get_ref this]} {\r\n\t\t\t\tset snapped_obj -1\r\n\t\t\t}\r\n\t\t}\r\n\t\treturn $snapped_obj\r\n\t}\r\n\r\n\r\n\t;# DRE mp_koop v12 (Kampagne zu zweit): Mitspieler-Zwerg gibt den Gegenstand am Haken ab - laeuft beim Mitspieler (method_const).\r\n\t;# Der Host steuert den Gegenstand danach (Besitz -1) und haengt ihn ein, sobald die Zeile dre_koop_snap ankommt.\r\n\tmethod_const dre_snap_gast {item} {\r\n\t\tif {![obj_valid $item]} { return }\r\n\t\tcatch { set_physic $item 0 }\r\n\t\tset_pos $item [vector_add [get_pos this] [get_linkpos this 0]]\r\n\t\tif {[get_objclass $item] == \"Kristall\"} { catch { call_method $item change_owner -1 } } else { catch { set_owner $item -1 } }\r\n\t\tif {[catch { set f [open diggles_re_netz_aus.txt a]; puts $f \"dre_koop_snap [get_ref this] $item\"; close $f } dre_e]} { log \"DRE KOOP: Einhaengen nicht gesendet: $dre_e\" }\r\n\t\tlog \"DRE KOOP: [get_objclass $item] $item am Haken [get_ref this] abgegeben (Mitspieler)\"\r\n\t}\r\n\r\n\tobj_init {\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Kristallwelt.tcl",
+   "alt": "\tmethod snapping_action {user item} {\r\n\t\tglobal snapped_obj\r\n\r\n\t\ttasklist_add $user \"walk_pos \\{[vector_add [get_pos this] {0 0 -1}]\\}\"\r\n\t\ttasklist_add $user \"rotate_toback\"\r\n\t\ttasklist_add $user \"play_anim putjump\"\r\n\t\ttasklist_add $user \"inv_rem $user [inv_find_obj $user $item]; call_method [get_ref this] snap_obj $item\"\r\n",
+   "neu": "\tmethod_const snapping_action {user item} {\r\n\t\tglobal snapped_obj\r\n\r\n\t\ttasklist_add $user \"walk_pos \\{[vector_add [get_pos this] {0 0 -1}]\\}\"\r\n\t\ttasklist_add $user \"rotate_toback\"\r\n\t\ttasklist_add $user \"play_anim putjump\"\r\n\t\t;# DRE mp_koop v12 (Kampagne zu zweit, Kristallwelt): laeuft als method_const beim PC des Benutzers. Ein Mitspieler-Zwerg legt den\r\n\t\t;# Gegenstand am Haken ab und gibt ihn dem Host (dre_snap_gast), der haengt ihn ein (dre_koop_snap). Sonst wie im Original.\r\n\t\tif {![catch {net localid} dre_lid] && $dre_lid == 5} {\r\n\t\t\ttasklist_add $user \"inv_rem $user $item; call_method [get_ref this] dre_snap_gast $item\"\r\n\t\t} else {\r\n\t\t\ttasklist_add $user \"inv_rem $user [inv_find_obj $user $item]; call_method [get_ref this] snap_obj $item\"\r\n\t\t}\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Kristallwelt.tcl",
+   "alt": "\tmethod get_snapped_obj {} {\r\n\t\tglobal snapped_obj\r\n\r\n\t\t// genau überprüfen, da Objekt inzwischen evtl. entfernt worden ist!\r\n\t\tif {$snapped_obj != -1} {\r\n\t\t\tif {![obj_valid $snapped_obj]  ||  [get_linked_to $snapped_obj] != [get_ref this]} {\r\n\t\t\t\tset snapped_obj -1\r\n\t\t\t}\r\n\t\t}\r\n\t\treturn $snapped_obj\r\n\t}\r\n\r\n\r\n\t// Init-Timer: Bilder in der Nähe einfangen und anhängen\r\n\tdef_event evt_timer0\r\n\thandle_event evt_timer0 {\r\n\t\tset pic [obj_query this \"-class {Bild1 Bild2 Bild3 Bild4 Bild5 Bild6 Bild7 Bild8} -range 1.0 -limit 1\"]\r\n\t\tif {$pic != 0  &&  [obj_valid $pic]} {\r\n\t\t\tcall_method this snap_obj $pic\r\n\t\t}\r\n\t}\r\n\r\n\r\n\tobj_init {\r\n",
+   "neu": "\tmethod get_snapped_obj {} {\r\n\t\tglobal snapped_obj\r\n\r\n\t\t// genau überprüfen, da Objekt inzwischen evtl. entfernt worden ist!\r\n\t\tif {$snapped_obj != -1} {\r\n\t\t\tif {![obj_valid $snapped_obj]  ||  [get_linked_to $snapped_obj] != [get_ref this]} {\r\n\t\t\t\tset snapped_obj -1\r\n\t\t\t}\r\n\t\t}\r\n\t\treturn $snapped_obj\r\n\t}\r\n\r\n\r\n\t// Init-Timer: Bilder in der Nähe einfangen und anhängen\r\n\tdef_event evt_timer0\r\n\thandle_event evt_timer0 {\r\n\t\tset pic [obj_query this \"-class {Bild1 Bild2 Bild3 Bild4 Bild5 Bild6 Bild7 Bild8} -range 1.0 -limit 1\"]\r\n\t\tif {$pic != 0  &&  [obj_valid $pic]} {\r\n\t\t\tcall_method this snap_obj $pic\r\n\t\t}\r\n\t}\r\n\r\n\r\n\t;# DRE mp_koop v12 (Kampagne zu zweit): Mitspieler-Zwerg gibt den Gegenstand am Haken ab - laeuft beim Mitspieler (method_const).\r\n\t;# Der Host steuert den Gegenstand danach (Besitz -1) und haengt ihn ein, sobald die Zeile dre_koop_snap ankommt.\r\n\tmethod_const dre_snap_gast {item} {\r\n\t\tif {![obj_valid $item]} { return }\r\n\t\tcatch { set_physic $item 0 }\r\n\t\tset_pos $item [vector_add [get_pos this] [get_linkpos this 0]]\r\n\t\tif {[get_objclass $item] == \"Kristall\"} { catch { call_method $item change_owner -1 } } else { catch { set_owner $item -1 } }\r\n\t\tif {[catch { set f [open diggles_re_netz_aus.txt a]; puts $f \"dre_koop_snap [get_ref this] $item\"; close $f } dre_e]} { log \"DRE KOOP: Einhaengen nicht gesendet: $dre_e\" }\r\n\t\tlog \"DRE KOOP: [get_objclass $item] $item am Haken [get_ref this] abgegeben (Mitspieler)\"\r\n\t}\r\n\r\n\tobj_init {\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "\t\tif {[call_method $hostitem get_snapped_obj] != -1} {\r\n",
+   "neu": "\t\t;# DRE mp_koop v12: beim Mitspieler liefert der Fernaufruf an den Haken des Hosts \"\" (nicht -1) - dann selbst nachsehen, ob dort\r\n\t\t;# schon ein Bild/Kristall/Ring haengt (Review v12 M1)\r\n\t\tset dre_snap_s [call_method $hostitem get_snapped_obj]\r\n\t\tif {$dre_snap_s == \"\"} {\r\n\t\t\tset dre_snap_s -1\r\n\t\t\tset dre_lp [vector_add [get_pos $hostitem] [get_linkpos $hostitem 0]]\r\n\t\t\tset dre_l [obj_query $hostitem \"-range 3 -class {Bild1 Bild2 Bild3 Bild4 Bild5 Bild6 Bild7 Bild8 Kristall Ring_Der_Magie}\"]\r\n\t\t\tif {$dre_l != 0} { foreach dre_o $dre_l { if {$dre_o != $placeditem && [vector_dist [get_pos $dre_o] $dre_lp] < 0.6} { set dre_snap_s $dre_o } } }\r\n\t\t}\r\n\t\tif {$dre_snap_s != -1} {\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "\t\tset standoffdist [call_method $evtitem get_standoff_dist]\r\n\t\tif {$standoffdist >= 0} {\r\n",
+   "neu": "\t\tset standoffdist [call_method $evtitem get_standoff_dist]\r\n\t\t;# DRE mp_koop v12: Mitspieler - kommt vom Host-Objekt nichts zurueck, den Wert der Klasse lokal lesen (Review v12 B G1)\r\n\t\tif {$standoffdist == \"\"} { set standoffdist -1; catch { set standoffdist [call_method_static [get_objclass $evtitem] get_standoff_dist] } }\r\n\t\tif {$standoffdist >= 0} {\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Lorelei.tcl",
+   "alt": "\tmethod objaction {user} {\r\n\t\ttasklist_add $user \"rotate_towards [get_ref this]\"\r\n",
+   "neu": "\tmethod_const objaction {user} { ;# DRE mp_koop v12: laeuft beim PC des Benutzers (Mitspieler-Zwerg dreht den Emitter per Fernaufruf rotate)\r\n\t\ttasklist_add $user \"rotate_towards [get_ref this]\"\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Kristallwelt.tcl",
+   "alt": "\tmethod objaction {user} {\r\n\t\tglobal status sequencescript\r\n",
+   "neu": "\tmethod_const objaction {user} { ;# DRE mp_koop v12: laeuft beim PC des Benutzers\r\n\t\tglobal status sequencescript\r\n\t\tif {![catch {net localid} dre_lid] && $dre_lid == 5} {\r\n\t\t\t;# Mitspieler: die Story-Ereignisse kennt nur der Host - hinlaufen, buecken, dann entscheidet der Host (dre_gast_hebel)\r\n\t\t\ttasklist_add $user \"walk_pos \\{[vector_fix [vector_add [get_pos this] {0.7 1.0 1.5}]]\\}\"\r\n\t\t\ttasklist_add $user \"rotate_toleft\"\r\n\t\t\ttasklist_add $user \"play_anim bend; call_method [get_ref this] dre_gast_hebel $user\"\r\n\t\t\treturn\r\n\t\t}\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Kristallwelt.tcl",
+   "alt": "\tmethod get_status {} {\r\n\t\tglobal status\r\n\t\treturn $status\r\n\t}\r\n\r\n\tobj_init {\r\n",
+   "neu": "\tmethod get_status {} {\r\n\t\tglobal status\r\n\t\treturn $status\r\n\t}\r\n\r\n\t;# DRE mp_koop v12 (Kampagne zu zweit): Hebel durch einen Mitspieler-Zwerg - laeuft beim Host, Logik wie objaction im Original\r\n\tmethod dre_gast_hebel {user} {\r\n\t\tglobal status sequencescript\r\n\t\tif {[sm_get_event Brains_Disko_aufgebaut] || [get_diplomacy 3 0] == \"enemy\"} {\r\n\t\t\tif {$status == \"on\"} { call_method this switch; log \"DRE KOOP: Brains-Hebel vom Mitspieler-Zwerg $user umgelegt\" }\r\n\t\t} elseif {[sm_get_event Brains_Ring_gestohlen]} {\r\n\t\t\tlog \"DRE KOOP: Brains-Hebel - Ring schon gestohlen\"\r\n\t\t} else {\r\n\t\t\tglobal dre_hebel_t ;# Review v12 M2: keine zweite Sequenz, solange 147 laeuft (der Gast kann waehrenddessen klicken)\r\n\t\t\tif {[info exists dre_hebel_t] && [gettime] - $dre_hebel_t < 90} { log \"DRE KOOP: Brains-Hebel - Sequenz laeuft noch\"; return }\r\n\t\t\tset dre_hebel_t [gettime]\r\n\t\t\tset sequencescript \"brains_hebel_a_147\"\r\n\t\t\tcatch {sequencer_activate}\r\n\t\t\tlog \"DRE KOOP: Brains-Hebel: Sequenz brains_hebel_a_147 (Mitspieler-Zwerg $user)\"\r\n\t\t}\r\n\t}\r\n\r\n\tobj_init {\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/story.tcl",
+   "alt": "\t\t\t\t\tset RTargetPos $MPos2\r\n",
+   "neu": "\t\t\t\t\tset RTargetPos $MPos2\r\n\t\t\t\t\t;# DRE mp_koop v12 (Test B 15.11., echter Weltwechsel): Gast-Zwerge beim Mitspieler anhalten, bevor der Host sie verschiebt (das geschieht\r\n\t\t\t\t\t;# erst nach wait_time 2.0). Sonst ueberschreiben ihre letzten Lage-Meldungen die verschobene Host-Kopie, und der Gleichstand speichert\r\n\t\t\t\t\t;# sie in der alten Hoehe (Zwerg 213 blieb bei y 30).\r\n\t\t\t\t\tcatch {\r\n\t\t\t\t\t\tif {[info commands dre_bei_zwerg] == \"\"} { call scripts/misc/dre_koop_obj.tcl }\r\n\t\t\t\t\t\tforeach dre_z $RelocList { if {![catch {get_owner $dre_z} dre_o] && $dre_o == 5 && [get_objclass $dre_z] == \"Zwerg\"} { dre_bei_zwerg $dre_z \"catch {action this wait 0}; catch {tasklist_clear this}; catch {state_disable this}\"; log \"DRE KOOP: Gast-Zwerg $dre_z fuer den Weltwechsel angehalten\" } }\r\n\t\t\t\t\t}\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/story.tcl",
+   "alt": "\t\t\tset Reloc_count 0\r\n\r\n\t\t\tshow_loading 1 1.0\r\n",
+   "neu": "\t\t\tset Reloc_count 0\r\n\t\t\t;# DRE mp_koop v12 (Test D 15.11.): Lagen der Gast-Zwerge direkt nach dem Verschieben merken. Ihre Lage-Meldungen (der Mitspieler\r\n\t\t\t;# arbeitet weiter) ueberschrieben bis zum Speichern die Host-Kopie - die Huelle setzt sie unmittelbar vor dem Gleichstand-Speichern\r\n\t\t\t;# erneut (dre_koop_vor_gleichstand -> Methode dre_ww_lagen_setzen), im selben Spieltakt.\r\n\t\t\tglobal dre_ww_lagen\r\n\t\t\tset dre_ww_lagen {}\r\n\t\t\tcatch { foreach dre_z [lnand 0 [obj_query this -class {Zwerg Baby Drachenbaby} -owner 5 -cloaked 1]] { lappend dre_ww_lagen [list $dre_z [get_pos $dre_z]] } }\r\n\r\n\t\t\tshow_loading 1 1.0\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/story.tcl",
+   "alt": "\tmethod generate_next {x y} {\r\n",
+   "neu": "\t;# DRE mp_koop v12: Lagen der Gast-Zwerge nach dem Weltwechsel erneut setzen (Huelle, unmittelbar vor dem Gleichstand-Speichern)\r\n\tmethod dre_ww_lagen_setzen {} {\r\n\t\tglobal dre_ww_lagen\r\n\t\tif {![info exists dre_ww_lagen]} { return 0 }\r\n\t\tset n 0\r\n\t\tforeach e $dre_ww_lagen { foreach {z p} $e break; if {[obj_valid $z]} { catch { set_pos $z $p }; incr n } }\r\n\t\tset dre_ww_lagen {}\r\n\t\treturn $n\r\n\t}\r\n\r\n\tmethod generate_next {x y} {\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Schwefel.tcl",
+   "alt": "\t\tai init 2 data/scripts/ai/std_ai.tcl\r\n\t\tai enable 2\r\n",
+   "neu": "\t\t;# DRE mp_koop v13 (17.11.): KI-Volk nur beim Host (bzw. allein) starten - beim Mitspieler liefe sonst eine zweite KI mit\r\n\t\t;# (mp_ki_nur_host deckt nur den Start ueber multiplayer.tcl ab). Ihre Befehle kommen beim Mitspieler als Objekt-Updates an.\r\n\t\tif {[catch {net localid} dre_lid] || $dre_lid == 0} {\r\n\t\t\tai init 2 data/scripts/ai/std_ai.tcl\r\n\t\t\tai enable 2\r\n\t\t}\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Lava.tcl",
+   "alt": "\t\tai init 4 data/scripts/ai/std_ai.tcl\r\n\t\tai enable 4\r\n",
+   "neu": "\t\t;# DRE mp_koop v13 (17.11.): KI-Volk nur beim Host (bzw. allein) starten - beim Mitspieler liefe sonst eine zweite KI mit\r\n\t\t;# (mp_ki_nur_host deckt nur den Start ueber multiplayer.tcl ab). Ihre Befehle kommen beim Mitspieler als Objekt-Updates an.\r\n\t\tif {[catch {net localid} dre_lid] || $dre_lid == 0} {\r\n\t\t\tai init 4 data/scripts/ai/std_ai.tcl\r\n\t\t\tai enable 4\r\n\t\t}\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/sequencer.tcl",
+   "alt": "\tproc dre_inv_hat {z klasse} {\r\n",
+   "neu": "\t;# DRE mp_koop v15 (Nutzer 17.11. E3): zweites Drachen-Ei fuer den Gast. Erkennung am Objektnamen \"DreGastEi\" (steht im Spielstand;\r\n\t;# Review 18.11.: keine neuen def_attrib - die verschoeben womoeglich die Attribut-Nummern alter Spielstaende).\r\n\tproc dre_gastei {} {\r\n\t\tset el [obj_query 0 -class Drachen_Ei -limit 8]\r\n\t\tif {$el == 0 || $el == \"\"} { return 0 }\r\n\t\tforeach e $el { if {![catch {get_objname $e} n] && $n == \"DreGastEi\"} { return $e } }\r\n\t\treturn 0\r\n\t}\r\n\tproc dre_ei2_erzeugen {} {\r\n\t\tif {[net localid] != 0 || ![dre_seq_koop] || [dre_gastei]} { return }\r\n\t\tif {[obj_query 0 -class Drachenbaby -owner 5 -cloaked 1 -limit 1] != 0} { return }   ;# Gast hat schon ein Baby\r\n\t\tset gz [obj_query this -class Zwerg -owner 5 -cloaked 1 -limit 1]; if {$gz == 0 || $gz == \"\"} { return }\r\n\t\tset el [obj_query this -class Drachen_Ei -range 400 -limit 4]; if {$el == 0 || $el == \"\"} { log \"DRE KOOP v15: kein erstes Ei gefunden\"; return }\r\n\t\tset e1 [lindex $el 0]\r\n\t\tset e [new Drachen_Ei]\r\n\t\tset_pos $e [vector_add [get_pos $e1] {1.1 0 0}]\r\n\t\tcatch { set_owner $e -1 }\r\n\t\tcatch { set_physic $e 1 }\r\n\t\tset_objname $e DreGastEi\r\n\t\tcatch { set_texturevariation $e 1 }   ;# v15d: dunkle Schale\r\n\t\tlog \"DRE KOOP v15: zweites Drachen-Ei $e fuer den Gast neben $e1\"\r\n\t\tdre_senden \"dre_koop_hinweis Ein zweites Drachen-Ei - es gehoert dir. Bring es nach dem ersten Schluepfen zum Eierbecher.\"\r\n\t}\r\n\tproc dre_ei_im_umkreis {o r klasse} {   ;# Gegenstaende der Klasse am Boden in r plus im Gepaeck von Zwergen in r (Gast laut Meldung)\r\n\t\tset l [lnand 0 [obj_query $o -class $klasse -range $r]]\r\n\t\tforeach z [lnand 0 [obj_query $o -class Zwerg -range $r -cloaked 1]] { foreach i [dre_inv_list $z] { if {[get_objclass $i] == $klasse} { lappend l $i } } }\r\n\t\treturn $l\r\n\t}\r\n\tproc dre_inv_hat {z klasse} {\r\n"
+  },
+  {
+   "datei": "data/Scripts/sequences/Schwefel/swf_116.tcl",
+   "alt": "+sq_object summon Drachen_Ei EiPos\r\n",
+   "neu": "+sq_object summon Drachen_Ei EiPos\r\n+catch {dre_ei2_erzeugen} ;# DRE mp_koop v15\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Schwefel.tcl",
+   "alt": "\t\t\tset olist [lnand 0 [obj_query this -class $classname -range 5]]\r\n",
+   "neu": "\t\t\tset olist [lnand 0 [obj_query this -class $classname -range 5]]\r\n\t\t\tif {$classname == \"Drachen_Ei\" && ![catch {dre_gastei} dre_g]} { set olist [lnand $dre_g $olist] } ;# DRE mp_koop v15: Gast-Ei schluepft spaeter\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Schwefel.tcl",
+   "alt": "\t\t\t\t\tif { [get_objclass $invitem] == $classname } {\r\n",
+   "neu": "\t\t\t\t\tif { [get_objclass $invitem] == $classname && ([catch {dre_gastei} dre_g] || $invitem != $dre_g) } { ;# DRE mp_koop v15\r\n",
+   "anzahl": 2
+  },
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Schwefel.tcl",
+   "alt": "\t\tproc del_ei {} {\r\n",
+   "neu": "\t\tproc dre_ei2_ausloeser {} {   ;# DRE mp_koop v15: Gast-Eierbecher anlegen (nur Koop, nur wenn das Gast-Ei existiert)\r\n\t\t\tif {[net localid] != 0 || ![dre_gastei]} { return }\r\n\t\t\tif {[obj_query this -class Trigger_dre_eierbecher_gast -range 20 -limit 1] != 0} { return }\r\n\t\t\tset t [new Trigger_dre_eierbecher_gast]\r\n\t\t\tset_pos $t [get_pos this]\r\n\t\t\tlog \"DRE KOOP v15: Gast-Eierbecher $t angelegt\"\r\n\t\t}\r\n\t\tproc del_ei {} {\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Schwefel.tcl",
+   "alt": "\t\ttrigger create this callback \"del_ei;sequencer_activate\"\r\n\t\ttrigger set_callback this \"check\"\r\n\t\ttrigger set_timer this 3\r\n\r\n\t}\r\n}\r\n",
+   "neu": "\t\ttrigger create this callback \"del_ei;sequencer_activate;catch {dre_ei2_ausloeser}\"\r\n\t\ttrigger set_callback this \"check\"\r\n\t\ttrigger set_timer this 3\r\n\r\n\t}\r\n}\r\n\r\n;# DRE mp_koop v15 (Nutzer 17.11. E3): Eierbecher fuer das Gast-Ei. Liegt das Gast-Ei am Becher (Boden oder im Gepaeck) und steht ein Gast-Zwerg\r\n;# in r5, verschwindet das Ei und der Gast-PC legt sein Drachenbaby selbst an (Besitzer 5, dunkel) - nur so rechnet und gehorcht es beim Gast.\r\n;# Nachfordern macht der Becher selbst (alle 8 s); das Ei verschwindet erst, wenn das Baby beim Host angekommen ist.\r\ndef_class Trigger_dre_eierbecher_gast none dummy 0 {} {\r\n\tcall scripts/classes/story/sequencer.tcl\r\n\tdef_event evt_timer0\r\n\tobj_init {\r\n\t\tset_selectable this 0\r\n\t\tset_hoverable this 0\r\n\t\ttimer_event this evt_timer0 -repeat 0 -userid 0 -attime [expr [gettime]+10]\r\n\t\tcall scripts/classes/story/sequencer.tcl\r\n\t\tproc check {} {\r\n\t\t\tif {[net localid] != 0} { return 0 }\r\n\t\t\tset g [dre_gastei]\r\n\t\t\tif {!$g} { return 0 }\r\n\t\t\tif {[lsearch [dre_ei_im_umkreis this 5 Drachen_Ei] $g] < 0} { return 0 }\r\n\t\t\tif {[obj_query this -class Zwerg -owner 5 -range 5 -limit 1 -cloaked 1] == 0} { return 0 }\r\n\t\t\treturn 1\r\n\t\t}\r\n\t\tproc schluepfen {} {\r\n\t\t\tglobal dre_phase dre_p dre_n\r\n\t\t\tset dre_p [vector_add [get_pos this] {0 -0.5 0}]\r\n\t\t\tset dre_phase 2; set dre_n 0\r\n\t\t\tdre_senden \"dre_koop_drachenbaby [format %.2f [lindex $dre_p 0]] [format %.2f [lindex $dre_p 1]] [format %.2f [lindex $dre_p 2]]\"\r\n\t\t\tlog \"DRE KOOP v15: Gast-Ei schluepft bei $dre_p - Baby beim Gast angefordert\"\r\n\t\t\ttimer_event this evt_timer0 -repeat 0 -userid 0 -attime [expr [gettime]+8]\r\n\t\t}\r\n\t\tproc nachsehen {} {   ;# Baby beim Gast angekommen? Dann erst das Ei entfernen. Sonst bis zu 6x erneut anfordern, danach wieder warten.\r\n\t\t\tglobal dre_phase dre_p dre_n\r\n\t\t\tif {[obj_query this -class Drachenbaby -owner 5 -range 400 -limit 1 -cloaked 1] != 0} {\r\n\t\t\t\tset g [dre_gastei]; if {$g} { dre_del $g }\r\n\t\t\t\tlog \"DRE KOOP v15: Gast-Baby ist da - Ei entfernt\"\r\n\t\t\t\tcatch {set_undeletable this 0}; del this; return\r\n\t\t\t}\r\n\t\t\tif {[incr dre_n] > 6} {\r\n\t\t\t\tlog \"DRE KOOP v15: Gast-Baby kam nicht an - Ei bleibt, neuer Versuch, wenn wieder ein Gast-Zwerg am Becher steht\"\r\n\t\t\t\tset dre_phase 1\r\n\t\t\t\ttrigger create this callback \"schluepfen\"\r\n\t\t\t\ttrigger set_callback this \"check\"\r\n\t\t\t\ttrigger set_timer this 3\r\n\t\t\t\treturn\r\n\t\t\t}\r\n\t\t\tdre_senden \"dre_koop_drachenbaby [format %.2f [lindex $dre_p 0]] [format %.2f [lindex $dre_p 1]] [format %.2f [lindex $dre_p 2]]\"\r\n\t\t\ttimer_event this evt_timer0 -repeat 0 -userid 0 -attime [expr [gettime]+8]\r\n\t\t}\r\n\t}\r\n\thandle_event evt_timer0 {\r\n\t\tset_owner this 0\r\n\t\tif {[info exists dre_phase] && $dre_phase == 2} {\r\n\t\t\tnachsehen\r\n\t\t} else {\r\n\t\t\ttrigger create this callback \"schluepfen\"\r\n\t\t\ttrigger set_callback this \"check\"\r\n\t\t\ttrigger set_timer this 3\r\n\t\t}\r\n\t}\r\n}\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/characters/drachenb.tcl",
+   "alt": "\t\t\tcatch { sm_set_event Drachenbaby_tot }\r\n",
+   "neu": "\t\t\tif {[get_owner this] != 5} { catch { sm_set_event Drachenbaby_tot } } ;# DRE mp_koop v15: Tod des Gast-Babys ist kein Story-Ereignis\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/characters/drachenb.tcl",
+   "alt": "        proc get_enemy_classes {} {\r\n",
+   "neu": "        proc get_enemy_classes {} {\r\n\t\t\tif {[get_owner this] == 5} { return \"Troll\" } ;# DRE mp_koop v15: Gast-Baby wird nie feindlich\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/characters/drachenb.tcl",
+   "alt": "\tstate idle {\r\n",
+   "neu": "\tstate idle {\r\n\t\tif {[get_owner this] == 5 && ![info exists dre_farbe]} { set dre_farbe 1; catch { set_texturevariation this 1 } } ;# DRE mp_koop v15: Gast-Baby dunkel (auch nach dem Laden)\r\n"
+  },
+  {
+   "datei": "data/Scripts/init/txtinit.tcl",
+   "alt": "def_texture\t\t\tCharacter_Drache_b_256\tCharacter_Drache_b_256.tga\t\tCharacter_Drache_b_dunkel.tga\t\tCharacter_Drache_b_wounded.tga\r\n",
+   "neu": "def_texture\t\t\tCharacter_Drache_b_256\tCharacter_Drache_b_256.tga\t\tCharacter_Drache_b_dunkel.tga\t\tCharacter_Drache_b_wounded.tga\r\ndef_texture\t\t\tgelbneb_saeule1\t\tgelbneb_saeule1.tga\t\tgelbneb_saeule1_dre_gast.tga\t;# DRE mp_koop v15d: Gast-Drachen-Ei (Variante 1, lokal erzeugt von scripts/gastei_textur.py)\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/sequencer.tcl",
+   "anzahl": 3,
+   "alt": "\t\tset txt [parse_text $txt]\r\n\t\tset txt [string map {| \\n} $txt]\r\n",
+   "neu": "\t\tset dre_key $txt ;# DRE mp_koop v16: Textschluessel fuer die Gast-Sprechblase\r\n\t\tset txt [parse_text $txt]\r\n\t\tset txt [string map {| \\n} $txt]\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/sequencer.tcl",
+   "alt": "\t\t\tset_speechout $time $resstr $bForce\r\n\t\t\tlog \"set_speechout $time $resstr\"\r\n",
+   "neu": "\t\t\tset_speechout $time $resstr $bForce\r\n\t\t\tlog \"set_speechout $time $resstr\"\r\n\t\t\tcatch { global textfile; if {[info exists dre_key] && [regexp {^[A-Za-z0-9_]+$} $textfile] && [regexp {^[A-Za-z0-9]+$} $dre_key]} { dre_senden \"dre_koop_sprech [lindex $actors $who] [format %.1f $time] $textfile $dre_key\" } } ;# DRE mp_koop v16: Sprechblase + Untertitel beim Gast\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/sequencer.tcl",
+   "alt": "parse_audio_file $data\r\n",
+   "neu": "parse_audio_file $data\r\n\t\t\t\t\t\tcatch { if {[regexp {^[A-Za-z0-9_]+$} $data]} { dre_senden \"dre_koop_audio open $data\" } } ;# DRE mp_koop v16d: Sprachausgabe beim Gast-Zuschauer\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/sequencer.tcl",
+   "alt": "\t\t\treturn\r\n\t\t}\r\n\t\tseq_audiostream play $start $stop\r\n",
+   "neu": "\t\t\treturn\r\n\t\t}\r\n\t\tseq_audiostream play $start $stop\r\n\t\tcatch { if {[regexp {^[A-Za-z0-9_]+$} $marker]} { dre_senden \"dre_koop_audio mark $marker $female\" } } ;# DRE mp_koop v16d\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/sequencer.tcl",
+   "anzahl": 3,
+   "alt": "\t\t} else {\r\n\t\t\tseq_audiostream play $start $stop\r\n",
+   "neu": "\t\t} else {\r\n\t\t\tseq_audiostream play $start $stop\r\n\t\t\tcatch { if {[regexp {^[A-Za-z0-9_]+$} $txttime]} { dre_senden \"dre_koop_audio mark $txttime [expr {[info exists female] ? $female : 0}]\" } } ;# DRE mp_koop v16d\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/sequencer.tcl",
+   "alt": "\r\n\t\t\t\t\teval $command\r\n",
+   "neu": "\r\n\t\t\t\t\tcatch { if {[regexp {^adaptive_sound (changetheme|changethemenow|volfact|primary|changemode|stop)( [A-Za-z0-9_.-]+)*$} $command]} { dre_senden \"dre_koop_musik [string range $command 15 end]\" } elseif {[regexp {^(start_fade|cancel_fade|sound play|sq_screenvibe)( [A-Za-z0-9_.-]+)*$} $command]} { dre_senden \"dre_koop_effekt $command\" } } ;# DRE mp_koop v16e: Musik, Blenden, Geraeusche, Wackeln der Sequenz beim Gast-Zuschauer\r\n\t\t\t\t\tif {[string match \"elf *\" $command]} { set command \"dre_elf [string range $command 4 end]\" } ;# DRE mp_koop v16l (N5a): Elfe beim Gast\r\n\t\t\t\t\teval $command\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/sequencer.tcl",
+   "alt": "set eaction \"elf ",
+   "neu": "set eaction \"dre_elf ",
+   "anzahl": 5
+  },
+  {
+   "datei": "data/Scripts/classes/story/sequencer.tcl",
+   "alt": "elf set_pos $pos",
+   "neu": "dre_elf set_pos $pos"
+  },
+  {
+   "datei": "data/Scripts/classes/story/sequencer.tcl",
+   "alt": "elf action $opt1",
+   "neu": "dre_elf action $opt1"
+  },
+  {
+   "datei": "data/Scripts/classes/story/sequencer.tcl",
+   "alt": "{\telf sleep\t}",
+   "neu": "{\tdre_elf sleep\t}"
+  },
+  {
+   "datei": "data/Scripts/classes/story/sequencer.tcl",
+   "alt": "{\telf standard\t}",
+   "neu": "{\tdre_elf standard\t}"
+  },
+  {
+   "datei": "data/Scripts/classes/story/sequencer.tcl",
+   "alt": "{\telf hide\t}",
+   "neu": "{\tdre_elf hide\t}",
+   "anzahl": 2
+  },
+  {
+   "datei": "data/Scripts/classes/story/sequencer.tcl",
+   "alt": "{\telf idle\t}",
+   "neu": "{\tdre_elf idle\t}"
+  },
+  {
+   "datei": "data/Scripts/classes/story/sequencer.tcl",
+   "alt": "\t\t\t\t\t\t\t\telf lookat\r\n",
+   "neu": "\t\t\t\t\t\t\t\tdre_elf lookat\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/sequencer.tcl",
+   "alt": "elf lookat $act",
+   "neu": "dre_elf lookat $act"
+  },
+  {
+   "datei": "data/Scripts/classes/story/sequencer.tcl",
+   "alt": "{ elf lookat }",
+   "neu": "{ dre_elf lookat }"
+  },
+  {
+   "datei": "data/Scripts/classes/items/infoobjs.tcl",
+   "alt": "\tmethod fog_remove {owner xrange yrange} {\r\n\t\tset_owner this $owner\r\n\t\tset_fogofwar this $xrange $yrange\r\n\t}\r\n",
+   "neu": "\tmethod fog_remove {owner xrange yrange} {\r\n\t\tset_owner this $owner\r\n\t\tset_fogofwar this $xrange $yrange\r\n\t\t;# DRE mp_koop v16zb (Diggles-RE, eigener Code, 22.11., Testkampagne K1): Im Koop dieselbe Aufdeckung beim Gast (Platz 5) - Story-Szenen\r\n\t\t;# rufen fog_remove fest fuer Platz 0 auf, beim Gast blieben die Schauspieler im Nebel. Nur Host, nur Koop-Sitzung; Empfaenger dre_koop_sicht.\r\n\t\tcatch { if {$owner == 0 && [net localid] == 0 && [dre_sitzung] && [string trim [load_file diggles_re_koop.txt 0]] == 1} { set dre_p [get_pos this]; set dre_f [open diggles_re_netz_aus.txt a]; puts $dre_f \"dre_koop_sicht [format %.2f [lindex $dre_p 0]] [format %.2f [lindex $dre_p 1]] [format %.2f [lindex $dre_p 2]] $xrange $yrange\"; close $dre_f } }\r\n\t}\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/items/infoobjs.tcl",
+   "alt": "\thandle_event event_activate {\r\n\t\tset_owner this $owner\r\n\t\tset_fogofwar this $xrange $yrange\r\n\t}\r\n",
+   "neu": "\thandle_event event_activate {\r\n\t\tset_owner this $owner\r\n\t\tset_fogofwar this $xrange $yrange\r\n\t\t;# DRE mp_koop v16zb (Diggles-RE, eigener Code, 22.11., Testkampagne K1): Im Koop dieselbe Aufdeckung beim Gast (Platz 5) - Story-Szenen\r\n\t\t;# rufen fog_remove fest fuer Platz 0 auf, beim Gast blieben die Schauspieler im Nebel. Nur Host, nur Koop-Sitzung; Empfaenger dre_koop_sicht.\r\n\t\tcatch { if {$owner == 0 && [net localid] == 0 && [dre_sitzung] && [string trim [load_file diggles_re_koop.txt 0]] == 1} { set dre_p [get_pos this]; set dre_f [open diggles_re_netz_aus.txt a]; puts $dre_f \"dre_koop_sicht [format %.2f [lindex $dre_p 0]] [format %.2f [lindex $dre_p 1]] [format %.2f [lindex $dre_p 2]] $xrange $yrange\"; close $dre_f } }\r\n\t}\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "\t\t\tcatch {\r\n\t\t\t\tai exec $current_owner \"\r\n\t\t\t\t\tset iNeutralGnomeStoleItem $my_owner\r\n\t\t\t\t\tset rStolenItem $item\r\n\t\t\t\t\tset vStolenPos \\{[get_pos this]\\}\r\n\t\t\t\t\"\r\n\t\t\t}\r\n",
+   "neu": "\t\t\t;# DRE mp_koop v16zg (Testkampagne 22.11., K24): Im Koop zaehlt jeder Diebstahl fuer das Team (Partei 0; 5<->N spiegelt der Host aus 0<->N).\r\n\t\t\t;# Die KI laeuft nur beim Host - der Gast meldet seinen Diebstahl per Koop-Zeile (dre_koop_dieb_host), statt ins leere \"ai exec\" zu schreiben.\r\n\t\t\tset dre_kd 0; catch { if {[dre_sitzung] && [is_storymgr]} { set dre_kd 1 } }\r\n\t\t\tif {$dre_kd} {\r\n\t\t\t\tset dre_kiste 0; catch { if {[get_boxed $item]} { set dre_kiste 1 } }\r\n\t\t\t\tset dre_p [get_pos this]\r\n\t\t\t\tif {[net localid] != 0} {\r\n\t\t\t\t\tcatch { set dre_f [open diggles_re_netz_aus.txt a]; puts $dre_f [format \"dre_koop_dieb_host %d %d %.1f %.1f %.1f\" $current_owner $dre_kiste [lindex $dre_p 0] [lindex $dre_p 1] [lindex $dre_p 2]]; close $dre_f }\r\n\t\t\t\t} else {\r\n\t\t\t\t\tcatch { ai exec $current_owner \"set iNeutralGnomeStoleItem 0; set rStolenItem 0; set dre_kd_kiste $dre_kiste; set vStolenPos \\{[lrange $dre_p 0 2]\\}\" }\r\n\t\t\t\t}\r\n\t\t\t} else {\r\n\t\t\t\tcatch {\r\n\t\t\t\t\tai exec $current_owner \"\r\n\t\t\t\t\t\tset iNeutralGnomeStoleItem $my_owner\r\n\t\t\t\t\t\tset rStolenItem $item\r\n\t\t\t\t\t\tset vStolenPos \\{[get_pos this]\\}\r\n\t\t\t\t\t\"\r\n\t\t\t\t}\r\n\t\t\t}\r\n"
+  },
+  {
+   "datei": "data/Scripts/ai/std_ai.tcl",
+   "alt": "\t} else {\r\n\t\tset boxed 0\r\n\t}\r\n\tif {$bIgnoreThieves&&!$boxed} {\r\n",
+   "neu": "\t} else {\r\n\t\tset boxed 0\r\n\t}\r\n\t;# DRE mp_koop v16zg (K24): Kisten-Merker eines Koop-Diebstahls (dre_koop_dieb_host bzw. beamto_inv beim Host); Ticker-Liste fuer den Gast\r\n\tglobal dre_kd_kiste dre_kt_liste\r\n\tif {[info exists dre_kd_kiste] && $dre_kd_kiste >= 0} { if {$iNeutralGnomeStoleItem != -1} { set boxed $dre_kd_kiste }; set dre_kd_kiste -1 }\r\n\tif {$bIgnoreThieves&&!$boxed} {\r\n"
+  },
+  {
+   "datei": "data/Scripts/ai/std_ai.tcl",
+   "alt": "\t\t\tset nttext [lmsg Clantoenemy]\r\n",
+   "neu": "\t\t\tset nttext [lmsg Clantoenemy]\r\n\t\t\tset dre_kt_st 2\r\n"
+  },
+  {
+   "datei": "data/Scripts/ai/std_ai.tcl",
+   "alt": "\t\t\tif {$stolecnt} {\r\n\t\t\t\tset nttext [lmsg Clanwarning1]\r\n",
+   "neu": "\t\t\tset dre_kt_st [expr {$stolecnt ? 1 : 0}]\r\n\t\t\tif {$stolecnt} {\r\n\t\t\t\tset nttext [lmsg Clanwarning1]\r\n"
+  },
+  {
+   "datei": "data/Scripts/ai/std_ai.tcl",
+   "alt": "\t\tset ntID [newsticker new $iNeutralGnomeStoleItem -category fight -color {255 0 0} -text $nttext -priority 5.0 -time 50 -click $clkhdl]\r\n",
+   "neu": "\t\tset ntID [newsticker new $iNeutralGnomeStoleItem -category fight -color {255 0 0} -text $nttext -priority 5.0 -time 50 -click $clkhdl]\r\n\t\tif {![info exists dre_kt_liste]} { set dre_kt_liste {} }; if {[llength $dre_kt_liste] < 20} { lappend dre_kt_liste [list $dre_kt_st $myrace [lindex $vStolenPos 0] [lindex $vStolenPos 1]] }\r\n"
+  }
+ ],
+ "dateien": [
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "quelle": "dre_koop.tcl"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop_obj.tcl",
+   "quelle": "../mp_koop/dre_koop_obj.tcl"
+  },
+  {
+   "datei": "data/Texture/m256/gelbneb_saeule1_dre_gast.tga",
+   "quelle": "../mp_koop/erzeugt/m256/gelbneb_saeule1_dre_gast.tga"
+  },
+  {
+   "datei": "data/Texture/m128/gelbneb_saeule1_dre_gast.tga",
+   "quelle": "../mp_koop/erzeugt/m128/gelbneb_saeule1_dre_gast.tga"
+  },
+  {
+   "datei": "data/Texture/Gray/gelbneb_saeule1_dre_gast.tga",
+   "quelle": "../mp_koop/erzeugt/Gray/gelbneb_saeule1_dre_gast.tga"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "name": "bordell_reset",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Code; Idee aus RevisedPlanner 0.3.0, nur gelesen)",
+ "mp": "Test (02.12.)",
+ "beschreibung": "Bricht die Arbeiterin im Bordell ab (worker_break, z. B. weil sie essen oder schlafen geht), merkte sich das Bordell weiter „Arbeiterin am Platz“ (worker_inplace 1). Jetzt wird der Merker dabei zurückgesetzt, wie es auch beim normalen Ende geschieht. Vermutung (nicht im Spiel beobachtet): Vorher konnte ein Gast so ohne Arbeiterin bedient werden bzw. das Bordell hing.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/sparetime/bordell.tcl",
+   "alt": "\t\tproc worker_break {who} {\r\n\t\t\tglobal progress worker_inplace breaked guest\r\n",
+   "neu": "\t\tproc worker_break {who} {\r\n\t\t\tglobal progress worker_inplace breaked guest\r\n\t\t\tset worker_inplace 0   ;# DRE bordell_reset v1 (Diggles-RE, Idee aus RevisedPlanner 0.3.0 C11): Arbeiterin geht weg -> nicht mehr \"am Platz\"\r\n"
+  }
+ ],
+ "dateien": []
+}

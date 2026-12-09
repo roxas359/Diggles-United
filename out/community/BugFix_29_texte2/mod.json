@@ -1,0 +1,21 @@
+{
+ "name": "BugFix 29: Tätigkeitstexte",
+ "version": "1.6.1",
+ "kategorie": "BugFix",
+ "herkunft": "BugFix 1.6.1 (DigglesMods, GPL-3), auf den Diggles-RE-Stand angepasst",
+ "lizenz": "GPL-3.0",
+ "beschreibung": "Tätigkeitstexte in der Zwergliste: „kampf“ → „kämpft gegen“ (#11), neuer Text „transportiert“ (#36, vorher fehlte er). Nur Anzeige.",
+ "mp": "getestet",
+ "aenderungen": [
+  {
+   "datei": "data/messages.txt",
+   "alt": "## \"fight\"\r\nen \"fight\"\r\nde \"kampf\"\r\n",
+   "neu": "## \"fight\"\r\nen \"fights\"\r\nde \"kämpft gegen\"\r\n"
+  },
+  {
+   "datei": "data/messages.txt",
+   "alt": "## \"TransportPos0\"",
+   "neu": "## \"transport\"\r\nen \"carries\"\r\nde \"transportiert\"\r\nfr \"transporte\"\r\nit \"trasporta\"\r\nnl \"vervoert\"\r\nes \"transporta\"\r\n\r\n## \"TransportPos0\""
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "name": "vampirdorf_dunkel",
+ "version": "1",
+ "kategorie": "Spielregel",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "beschreibung": "Lavawelt: Am Ende der Sequenz mit der Elfe (lav_177, „Hey, bleib!“) deckt das Original zwei große Bereiche um das Vampirdorf auf (zwei Nebel-Entferner mit Weite 10 und 15, Trigger_Lava.tcl elfenarbeit1/2). Mit diesem Mod bleibt das Dorf dunkel und muss selbst erkundet werden. Die Kamera zeigt das Dorf in der Sequenz ohnehin nicht. Wirkt nur auf Sequenzen, die nach dem Einschalten ablaufen. Koop: auf beiden PCs gleich (gleiches Pack).",
+ "mp": "ungetestet",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Lava.tcl",
+   "alt": "\t\tproc elfenarbeit1 {} {\r\n\t\t\tglobal FR\r\n",
+   "neu": "\t\tproc elfenarbeit1 {} {\r\n\t\t\tglobal FR\r\n\t\t\treturn ;# DRE vampirdorf_dunkel v1 (Diggles-RE, eigener Code, Nutzerwunsch 30.11. E8): das Vampirdorf am Ende von lav_177 nicht aufdecken - man soll es selbst erkunden (Original: FogRemover Weite 10)\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Lava.tcl",
+   "alt": "\t\tproc elfenarbeit2 {} {\r\n\t\t\tglobal FR\r\n",
+   "neu": "\t\tproc elfenarbeit2 {} {\r\n\t\t\tglobal FR\r\n\t\t\treturn ;# DRE vampirdorf_dunkel v1 (Diggles-RE, eigener Code, Nutzerwunsch 30.11. E8): das Vampirdorf am Ende von lav_177 nicht aufdecken - man soll es selbst erkunden (Original: FogRemover Weite 15)\r\n"
+  }
+ ]
+}

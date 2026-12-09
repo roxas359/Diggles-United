@@ -1,0 +1,24 @@
+{
+ "name": "lager_sofort",
+ "version": "1",
+ "kategorie": "BugFix",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "alle (Lager rechnet beim Besitzer-PC)",
+ "beschreibung": "Lager nimmt frisch abgelegte Gegenstände sofort an: Schaltet man an einem Lager eine Kategorie ein (z. B. „Bücher einlagern“), werden passende Gegenstände, die schon frei im Umkreis liegen, sofort eingesammelt. Im Original zählte nur die letzte Suche (alle 2 Minuten, ein Gegenstand musste zweimal an derselben Stelle liegen) – der erste Zwerg kam deshalb oft umsonst. Außerdem gilt „liegt still“ jetzt mit kleiner Toleranz (im Koop werden Lagen nachgesendet). Mod aus = wie im Original.",
+ "dateien": [],
+ "kopien": [],
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/work/lager.tcl",
+   "alt": "\t\t// Status des Lagers updaten\r\n\t\tcall_method this find_items_to_store",
+   "neu": "\t\t;# DRE lager_sofort v1 (Diggles-RE, eigener Code, Solo 29.11., Nutzer T2-16 \"Buecher: erster Einlagerversuch scheitert\"): Beim Umschalten\r\n\t\t;# uebernimmt das Original nur die Liste der letzten Suche (alle 120 s, ein Gegenstand muss zweimal an derselben Stelle liegen) - frisch\r\n\t\t;# abgelegte Gegenstaende fehlen dort, der erste Zwerg kam umsonst. Jetzt: passende, frei liegende Gegenstaende im Umkreis sofort lagerbar\r\n\t\t;# (nicht getragen/gesperrt/eingelagert/verplant, nicht unter Wasser, Platz im Lager). Mod aus = wie im Original.\r\n\t\tcatch {\r\n\t\t\tglobal storable_items_list store_range\r\n\t\t\tif {![info exists storable_items_list]} { set storable_items_list [list] }\r\n\t\t\tset dre_kl [get_classes_to_store]\r\n\t\t\tif {[llength $dre_kl] > 0} {\r\n\t\t\t\tset dre_l [obj_query this \"-flagpos storable -flagneg {contained locked instore} -range $store_range -class \\{$dre_kl\\} -visibility playervisible -owner \\{[get_owner this] -1\\} -alloc -1\"]\r\n\t\t\t\tif {$dre_l != 0} {\r\n\t\t\t\t\tset dre_neu {}\r\n\t\t\t\t\tforeach dre_i $dre_l {\r\n\t\t\t\t\t\tif {[lsearch -exact $storable_items_list $dre_i] >= 0} continue\r\n\t\t\t\t\t\tif {[isunderwater [get_pos $dre_i]]} continue\r\n\t\t\t\t\t\tif {![is_storable_itemtypelist [list [get_objclass $dre_i]]]} continue\r\n\t\t\t\t\t\tlappend storable_items_list $dre_i; lappend dre_neu $dre_i\r\n\t\t\t\t\t}\r\n\t\t\t\t\tif {[llength $dre_neu]} { catch { dre_log \"DRE lager_sofort: Lager [get_ref this] nimmt beim Umschalten sofort an: $dre_neu\" } }\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t}\r\n\t\t// Status des Lagers updaten\r\n\t\tcall_method this find_items_to_store",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/work/lager.tcl",
+   "alt": "    \tforeach item [land $old_items_list $items_list] {",
+   "neu": "    \t;# DRE lager_sofort v1: \"liegt noch an derselben Stelle\" mit Toleranz 0,3 statt exaktem Textvergleich (im Koop werden Lagen nachgesendet,\r\n    \t;# winzige Abweichungen verschoben das Einlagern um weitere 2 min).\r\n    \tset dre_gleich [list]\r\n    \tcatch {\r\n    \t\tcatch {unset dre_alt}\r\n    \t\tforeach dre_b $old_items_list { set dre_alt([lindex $dre_b 0]) [lrange $dre_b 1 3] }\r\n    \t\tforeach dre_a $items_list {\r\n    \t\t\tset dre_r [lindex $dre_a 0]\r\n    \t\t\tif {![info exists dre_alt($dre_r)]} continue\r\n    \t\t\tset dre_p $dre_alt($dre_r); set dre_d 0.0\r\n    \t\t\tforeach dre_k {0 1 2} { set dre_d [expr {$dre_d + abs([lindex $dre_a [expr {$dre_k + 1}]] - [lindex $dre_p $dre_k])}] }\r\n    \t\t\tif {$dre_d < 0.3} { lappend dre_gleich $dre_a }\r\n    \t\t}\r\n    \t}\r\n    \tforeach item $dre_gleich {",
+   "anzahl": 1
+  }
+ ]
+}

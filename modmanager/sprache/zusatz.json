@@ -1,0 +1,442 @@
+{
+ "woerter": {
+  "en": {
+   "aus": "off",
+   "an": "on",
+   "nah": "near",
+   "mittel": "medium",
+   "fern": "far",
+   "neuester": "newest",
+   "Brutal": "Brutal",
+   "Standard": "Standard",
+   "×4 (Original)": "×4 (original)",
+   "aggressiv": "aggressive",
+   "ausgewogen": "balanced",
+   "auto": "auto",
+   "defensiv": "defensive",
+   "einfach": "simple",
+   "erfahren": "experienced",
+   "gering": "low",
+   "gut": "good",
+   "keine": "none",
+   "leicht": "light",
+   "neu": "new",
+   "nie": "never",
+   "normal": "normal",
+   "original": "original",
+   "Original": "Original",
+   "profi": "pro",
+   "schnell": "fast",
+   "sehr_schnell": "very fast",
+   "stark": "strong",
+   "ziel": "target",
+   "zivilisation": "civilisation",
+   "welt": "world",
+   "Original (7–22)": "Original (7–22)",
+   "nach Welt (Original-Kampagne)": "by world (original campaign)",
+   "nach Zivilisationsstufe": "by civilisation level"
+  },
+  "pl": {
+   "aus": "wył.",
+   "an": "wł.",
+   "nah": "blisko",
+   "mittel": "średnio",
+   "fern": "daleko",
+   "neuester": "najnowszy",
+   "Brutal": "Brutalny",
+   "Standard": "Standard",
+   "×4 (Original)": "×4 (oryginał)",
+   "aggressiv": "agresywna",
+   "ausgewogen": "zrównoważony",
+   "auto": "auto",
+   "defensiv": "defensywna",
+   "einfach": "proste",
+   "erfahren": "doświadczeni",
+   "gering": "niski",
+   "gut": "dobre",
+   "keine": "brak",
+   "leicht": "lekka",
+   "neu": "nowe",
+   "nie": "nigdy",
+   "normal": "normalna",
+   "original": "oryginał",
+   "Original": "Oryginał",
+   "profi": "profesjonalne",
+   "schnell": "szybko",
+   "sehr_schnell": "bardzo szybko",
+   "stark": "silna",
+   "ziel": "cel",
+   "zivilisation": "cywilizacja",
+   "welt": "świat",
+   "Original (7–22)": "Oryginał (7–22)",
+   "nach Welt (Original-Kampagne)": "wg świata (oryginalna kampania)",
+   "nach Zivilisationsstufe": "wg poziomu cywilizacji"
+  }
+ },
+ "muster": {
+  "en": [
+   [
+    "^(\\d+(?:,\\d)?)× – (\\d+) Felder \\(Maximum\\)$",
+    "$1× – $2 fields (maximum)"
+   ],
+   [
+    "^(\\d+(?:,\\d)?)× – (\\d+) Felder$",
+    "$1× – $2 fields"
+   ],
+   [
+    "^(\\d+) Felder$",
+    "$1 fields"
+   ],
+   [
+    "^(\\d+) von (\\d+) an · (\\d+) immer an$",
+    "$1 of $2 on · $3 always on"
+   ],
+   [
+    "^(\\d+) von (\\d+) an$",
+    "$1 of $2 on"
+   ],
+   [
+    "^(\\d+) immer an$",
+    "$1 always on"
+   ],
+   [
+    "^Was ist alles drin\\? (\\d+) Mods immer an \\((\\d+) davon MP-Pflicht\\)$",
+    "What is inside? $1 mods always on ($2 of them required for MP)"
+   ],
+   [
+    "^Was ist alles drin\\? (\\d+) Mods immer an$",
+    "What is inside? $1 mods always on"
+   ],
+   [
+    "^Auswahl: genau das Basis-Pack \\(alle Schalter an\\) – (\\d+) Mods\\.$",
+    "Selection: exactly the base pack (all switches on) – $1 mods."
+   ],
+   [
+    "^Auswahl: (.+) \\((\\d+) Mods, Reihenfolge fest\\)\\. „Prüfen“ zeigt die Prüfsumme, „Anwenden“ baut ein\\.$",
+    "Selection: $1 ($2 mods, fixed order). “Check” shows the checksum, “Apply” installs it."
+   ],
+   [
+    "^(.+) \\((\\d+) Mods, davon (\\d+) zum Ein-/Ausschalten\\) · Zuordnung$",
+    "$1 ($2 mods, $3 of them switchable) · mapping"
+   ],
+   [
+    "^(.+) · Prüfsumme$",
+    "$1 · checksum"
+   ],
+   [
+    "^Spiel: (.+)$",
+    "Game: $1"
+   ],
+   [
+    "^Heimnetz (.+) · Internet \\(Tailscale\\) (\\S+) – Gerät „(.+)“$",
+    "Home network $1 · Internet (Tailscale) $2 – device “$3”"
+   ],
+   [
+    "^Heimnetz (.+) · Internet \\(Tailscale\\) (\\S+)$",
+    "Home network $1 · Internet (Tailscale) $2"
+   ],
+   [
+    "^Heimnetz (.+) · Tailscale installiert, aber nicht verbunden$",
+    "Home network $1 · Tailscale installed but not connected"
+   ],
+   [
+    "^Heimnetz (.+) · Tailscale nicht installiert \\(nur für Internet nötig\\)$",
+    "Home network $1 · Tailscale not installed (only needed for internet play)"
+   ],
+   [
+    "^Internet \\(Tailscale\\) (\\S+) – Gerät „(.+)“$",
+    "Internet (Tailscale) $1 – device “$2”"
+   ],
+   [
+    "^Standardwert (-?[\\d.,]+) einstellen$",
+    "Set default value $1"
+   ],
+   [
+    "^Originalwert (-?[\\d.,]+) einstellen$",
+    "Set original value $1"
+   ],
+   [
+    "^Standard (-?[\\d.,]+)$",
+    "Default $1"
+   ],
+   [
+    "^Einstellungen \\((\\d+)\\) – (\\d+) geändert$",
+    "Settings ($1) – $2 changed"
+   ],
+   [
+    "^Einstellungen \\((\\d+)\\)$",
+    "Settings ($1)"
+   ],
+   [
+    "^Die Laune der (Brains|Knockers|Vampyre|Voodoos|Wiggles|[A-Za-z]+)-Zwerge fällt nie unter diesen Wert\\. Unter etwa 25–30 % streiken Zwerge \\(eigene Laune minus ein Zehntel des Volks-Durchschnitts unter 0,2\\) – ab 30 streiken sie praktisch nie\\.$",
+    "The mood of the $1 dwarves never drops below this value. Below about 25–30 % dwarves go on strike (own mood minus a tenth of the tribe average below 0.2) – from 30 on they practically never strike."
+   ],
+   [
+    "^Die Nahrung \\(Sättigung\\) der (Brains|Knockers|Vampyre|Voodoos|Wiggles|[A-Za-z]+)-Zwerge fällt nie unter diesen Wert\\. Unter 40 % verlieren Zwerge Laune und gehen bevorzugt essen, unter 20 % Lebenspunkte \\(Verhungern\\) – ab 40 hungern sie nie\\.$",
+    "The food level (saturation) of the $1 dwarves never drops below this value. Below 40 % dwarves lose mood and prefer to go eating, below 20 % they lose hit points (starving) – from 40 on they never go hungry."
+   ],
+   [
+    "^Die Wachheit \\(Gegenteil von Müdigkeit\\) der (Brains|Knockers|Vampyre|Voodoos|Wiggles|[A-Za-z]+)-Zwerge fällt nie unter diesen Wert\\. Unter 40 % gehen Zwerge schlafen, arbeiten langsamer und verlieren Laune, unter 10 % Lebenspunkte – ab 40 schlafen sie nur noch freiwillig\\.$",
+    "The alertness (opposite of tiredness) of the $1 dwarves never drops below this value. Below 40 % dwarves go to sleep, work slower and lose mood, below 10 % they lose hit points – from 40 on they only sleep voluntarily."
+   ],
+   [
+    "^Gehirngröße der (Brains|Knockers|Vampyre|Voodoos|Wiggles|[A-Za-z]+)-Zwerge höchstens so groß \\(in %\\)\\. Sie wächst über Generationen \\(Kind = größeres Elterngehirn \\+ 20\\) und durch Bücher \\(\\+30\\)\\. Über 200 nur mit ChangeGameSettings „Maximale Erfahrung“ \\(das Spiel kappt dort ohnehin\\)\\.$",
+    "Maximum brain size of the $1 dwarves (in %). It grows over generations (child = larger parent brain + 20) and through books (+30). Above 200 only with ChangeGameSettings “Maximum experience” (the game caps there anyway)."
+   ],
+   [
+    "^(\\d+) Zwerge$",
+    "$1 dwarves"
+   ],
+   [
+    "^alle (\\d+) min$",
+    "every $1 min"
+   ],
+   [
+    "^(\\d+)% · (\\d+) T\\.$",
+    "$1% · $2 d"
+   ],
+   [
+    "^(\\d+) je Std\\.$",
+    "$1 per hour"
+   ],
+   [
+    "^höchstens (\\d+)$",
+    "at most $1"
+   ],
+   [
+    "^(\\d+) % Kristallerz$",
+    "$1 % crystal ore"
+   ],
+   [
+    "^Platz (\\d+)$",
+    "Slot $1"
+   ],
+   [
+    "^KI-Platz (\\d+)$",
+    "AI slot $1"
+   ],
+   [
+    "^(\\d+) custom$",
+    "$1 custom"
+   ],
+   [
+    "^\\(Spielstand (.+)\\)$",
+    "(savegame $1)"
+   ],
+   [
+    "^Du hast die neueste Version \\((.+)\\)\\.$",
+    "You have the newest version ($1)."
+   ],
+   [
+    "^Neue Version (.+)$",
+    "New version $1"
+   ],
+   [
+    "^\\(du hast (.+)\\)$",
+    "(you have $1)"
+   ],
+   [
+    "^Aktualisiert auf (.+)$",
+    "Updated to $1"
+   ],
+   [
+    "^\\((\\d+) Dateien; alte Fassung in (.+)\\)\\. Der Modmanager startet neu …$",
+    "($1 files; old version in $2). The mod manager restarts …"
+   ],
+   [
+    "^Danach bitte „Empfohlen“ bzw\\. dein Pack wieder$",
+    "Afterwards please"
+   ],
+   [
+    "^anwenden$",
+    "apply"
+   ],
+   [
+    "^\\(Spiel vorher schließen\\)\\.$",
+    "“Recommended” or your pack again (close the game first)."
+   ]
+  ],
+  "pl": [
+   [
+    "^(\\d+(?:,\\d)?)× – (\\d+) Felder \\(Maximum\\)$",
+    "$1× – $2 pól (maksimum)"
+   ],
+   [
+    "^(\\d+(?:,\\d)?)× – (\\d+) Felder$",
+    "$1× – $2 pól"
+   ],
+   [
+    "^(\\d+) Felder$",
+    "$1 pól"
+   ],
+   [
+    "^(\\d+) von (\\d+) an · (\\d+) immer an$",
+    "$1 z $2 wł. · $3 zawsze wł."
+   ],
+   [
+    "^(\\d+) von (\\d+) an$",
+    "$1 z $2 wł."
+   ],
+   [
+    "^(\\d+) immer an$",
+    "$1 zawsze wł."
+   ],
+   [
+    "^Was ist alles drin\\? (\\d+) Mods immer an \\((\\d+) davon MP-Pflicht\\)$",
+    "Co jest w środku? $1 modów zawsze włączonych (w tym $2 wymaganych w MP)"
+   ],
+   [
+    "^Was ist alles drin\\? (\\d+) Mods immer an$",
+    "Co jest w środku? $1 modów zawsze włączonych"
+   ],
+   [
+    "^Auswahl: genau das Basis-Pack \\(alle Schalter an\\) – (\\d+) Mods\\.$",
+    "Wybór: dokładnie pakiet bazowy (wszystkie przełączniki wł.) – $1 modów."
+   ],
+   [
+    "^Auswahl: (.+) \\((\\d+) Mods, Reihenfolge fest\\)\\. „Prüfen“ zeigt die Prüfsumme, „Anwenden“ baut ein\\.$",
+    "Wybór: $1 ($2 modów, stała kolejność). „Sprawdź” pokazuje sumę kontrolną, „Zastosuj” instaluje."
+   ],
+   [
+    "^(.+) \\((\\d+) Mods, davon (\\d+) zum Ein-/Ausschalten\\) · Zuordnung$",
+    "$1 ($2 modów, w tym $3 do włączania/wyłączania) · przypisanie"
+   ],
+   [
+    "^(.+) · Prüfsumme$",
+    "$1 · suma kontrolna"
+   ],
+   [
+    "^Spiel: (.+)$",
+    "Gra: $1"
+   ],
+   [
+    "^Heimnetz (.+) · Internet \\(Tailscale\\) (\\S+) – Gerät „(.+)“$",
+    "Sieć domowa $1 · Internet (Tailscale) $2 – urządzenie „$3”"
+   ],
+   [
+    "^Heimnetz (.+) · Internet \\(Tailscale\\) (\\S+)$",
+    "Sieć domowa $1 · Internet (Tailscale) $2"
+   ],
+   [
+    "^Heimnetz (.+) · Tailscale installiert, aber nicht verbunden$",
+    "Sieć domowa $1 · Tailscale zainstalowany, ale niepołączony"
+   ],
+   [
+    "^Heimnetz (.+) · Tailscale nicht installiert \\(nur für Internet nötig\\)$",
+    "Sieć domowa $1 · Tailscale niezainstalowany (potrzebny tylko przez internet)"
+   ],
+   [
+    "^Internet \\(Tailscale\\) (\\S+) – Gerät „(.+)“$",
+    "Internet (Tailscale) $1 – urządzenie „$2”"
+   ],
+   [
+    "^Standardwert (-?[\\d.,]+) einstellen$",
+    "Ustaw wartość domyślną $1"
+   ],
+   [
+    "^Originalwert (-?[\\d.,]+) einstellen$",
+    "Ustaw wartość oryginalną $1"
+   ],
+   [
+    "^Standard (-?[\\d.,]+)$",
+    "Domyślnie $1"
+   ],
+   [
+    "^Einstellungen \\((\\d+)\\) – (\\d+) geändert$",
+    "Ustawienia ($1) – zmienione: $2"
+   ],
+   [
+    "^Einstellungen \\((\\d+)\\)$",
+    "Ustawienia ($1)"
+   ],
+   [
+    "^Die Laune der (Brains|Knockers|Vampyre|Voodoos|Wiggles|[A-Za-z]+)-Zwerge fällt nie unter diesen Wert\\. Unter etwa 25–30 % streiken Zwerge \\(eigene Laune minus ein Zehntel des Volks-Durchschnitts unter 0,2\\) – ab 30 streiken sie praktisch nie\\.$",
+    "Nastrój krasnoludów $1 nigdy nie spada poniżej tej wartości. Poniżej ok. 25–30 % krasnoludy strajkują (własny nastrój minus jedna dziesiąta średniej plemienia poniżej 0,2) – od 30 praktycznie nigdy nie strajkują."
+   ],
+   [
+    "^Die Nahrung \\(Sättigung\\) der (Brains|Knockers|Vampyre|Voodoos|Wiggles|[A-Za-z]+)-Zwerge fällt nie unter diesen Wert\\. Unter 40 % verlieren Zwerge Laune und gehen bevorzugt essen, unter 20 % Lebenspunkte \\(Verhungern\\) – ab 40 hungern sie nie\\.$",
+    "Najedzenie (sytość) krasnoludów $1 nigdy nie spada poniżej tej wartości. Poniżej 40 % krasnoludy tracą nastrój i chętniej idą jeść, poniżej 20 % tracą punkty życia (głód) – od 40 nigdy nie głodują."
+   ],
+   [
+    "^Die Wachheit \\(Gegenteil von Müdigkeit\\) der (Brains|Knockers|Vampyre|Voodoos|Wiggles|[A-Za-z]+)-Zwerge fällt nie unter diesen Wert\\. Unter 40 % gehen Zwerge schlafen, arbeiten langsamer und verlieren Laune, unter 10 % Lebenspunkte – ab 40 schlafen sie nur noch freiwillig\\.$",
+    "Czujność (przeciwieństwo zmęczenia) krasnoludów $1 nigdy nie spada poniżej tej wartości. Poniżej 40 % krasnoludy idą spać, pracują wolniej i tracą nastrój, poniżej 10 % tracą punkty życia – od 40 śpią już tylko dobrowolnie."
+   ],
+   [
+    "^Gehirngröße der (Brains|Knockers|Vampyre|Voodoos|Wiggles|[A-Za-z]+)-Zwerge höchstens so groß \\(in %\\)\\. Sie wächst über Generationen \\(Kind = größeres Elterngehirn \\+ 20\\) und durch Bücher \\(\\+30\\)\\. Über 200 nur mit ChangeGameSettings „Maximale Erfahrung“ \\(das Spiel kappt dort ohnehin\\)\\.$",
+    "Maksymalny rozmiar mózgu krasnoludów $1 (w %). Rośnie z pokolenia na pokolenie (dziecko = większy mózg rodzica + 20) i dzięki książkom (+30). Powyżej 200 tylko z ChangeGameSettings „Maksymalne doświadczenie” (gra i tak tam obcina)."
+   ],
+   [
+    "^(\\d+) Zwerge$",
+    "$1 krasnoludów"
+   ],
+   [
+    "^alle (\\d+) min$",
+    "co $1 min"
+   ],
+   [
+    "^(\\d+)% · (\\d+) T\\.$",
+    "$1% · $2 dni"
+   ],
+   [
+    "^(\\d+) je Std\\.$",
+    "$1 na godz."
+   ],
+   [
+    "^höchstens (\\d+)$",
+    "najwyżej $1"
+   ],
+   [
+    "^(\\d+) % Kristallerz$",
+    "$1 % rudy kryształu"
+   ],
+   [
+    "^Platz (\\d+)$",
+    "Miejsce $1"
+   ],
+   [
+    "^KI-Platz (\\d+)$",
+    "Miejsce AI $1"
+   ],
+   [
+    "^(\\d+) custom$",
+    "$1 własnych"
+   ],
+   [
+    "^\\(Spielstand (.+)\\)$",
+    "(zapis gry $1)"
+   ],
+   [
+    "^Du hast die neueste Version \\((.+)\\)\\.$",
+    "Masz najnowszą wersję ($1)."
+   ],
+   [
+    "^Neue Version (.+)$",
+    "Nowa wersja $1"
+   ],
+   [
+    "^\\(du hast (.+)\\)$",
+    "(masz $1)"
+   ],
+   [
+    "^Aktualisiert auf (.+)$",
+    "Zaktualizowano do $1"
+   ],
+   [
+    "^\\((\\d+) Dateien; alte Fassung in (.+)\\)\\. Der Modmanager startet neu …$",
+    "($1 plików; stara wersja w $2). Menedżer modów uruchamia się ponownie …"
+   ],
+   [
+    "^Danach bitte „Empfohlen“ bzw\\. dein Pack wieder$",
+    "Następnie ponownie"
+   ],
+   [
+    "^anwenden$",
+    "zastosuj"
+   ],
+   [
+    "^\\(Spiel vorher schließen\\)\\.$",
+    "„Zalecane” lub swój pakiet (najpierw zamknij grę)."
+   ]
+  ]
+ }
+}
