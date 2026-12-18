@@ -1,0 +1,42 @@
+{
+ "name": "ki_kampagne",
+ "version": "2",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "alle",
+ "beschreibung": "KI der anderen Voelker in der Kampagne (allein und Koop): Original-Fehler, die die KI nach jedem Laden ~2 min stillstehen liessen oder an unbaubaren Kisten festhielten, sind jetzt immer behoben. Der Angriffs-Fix (eigene Schuetzen auswaehlen, keine angeschlagenen Verteidiger) gilt in der Kampagne nur mit DreKampagne 'KI: Angriffs-Fehler beheben' (Standard aus, Schwer/Brutal an). v2: Kommentar aus der einzeiligen Aufraeum-Schleife genommen (v1 leerte die Liste \"Kiste ohne Platz\" bei jedem Takt, Review 27.11.).",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/ai/std_ai.tcl",
+   "alt": "(![info exists ::dre_mp] || [get_attrib $obj atr_Hitpoints] >= ([info exists ::fRetreatHP] ? $::fRetreatHP : 0.35))} { ;# DRE: im MP keine Verteidiger mit wenig LP (wie review_raidingparty)",
+   "neu": "((![info exists ::dre_mp] && [dre_kampf_wert ki_angreiferfix] != \"an\") || [get_attrib $obj atr_Hitpoints] >= ([info exists ::fRetreatHP] ? $::fRetreatHP : 0.35))} { ;# DRE: im MP keine Verteidiger mit wenig LP (wie review_raidingparty); ki_kampagne v1: in der Kampagne mit DreKampagne-Schalter KI_ANGRIFF_FIX",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/ai/std_ai.tcl",
+   "alt": "[isGnomeAvailable $obj] == ([info exists ::dre_mp] ? 1 : -1)} { ;# DRE: Original-Fehler (liefert 1/0, Vergleich < 0) - im MP behoben",
+   "neu": "[isGnomeAvailable $obj] == (([info exists ::dre_mp] || [dre_kampf_wert ki_angreiferfix] == \"an\") ? 1 : -1)} { ;# DRE: Original-Fehler (liefert 1/0, Vergleich < 0) - im MP behoben; ki_kampagne v1: Kampagne mit Schalter KI_ANGRIFF_FIX (Standard aus, Schwer/Brutal an)",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/ai/std_ai.tcl",
+   "alt": "set isspare [expr {[get_remaining_sparetime $gnome]>0.2||(![info exists ::dre_mp] && [get_worktime $gnome nextend]>$ctime-100)}]",
+   "neu": "set isspare [expr {[get_remaining_sparetime $gnome]>0.2}] ;# DRE ki_kampagne v1 (Nutzer 27.11., S3): Original-Fehler (Stunde gegen Sekunden) jetzt auch in der Kampagne behoben - kein ~2-min-Stillstand nach jedem Laden",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/ai/std_ai.tcl",
+   "alt": "if {[info exists ::dre_mp] && $iTickCounter < 10} { set nexthour [expr {int([gethours])%12+11}] }",
+   "neu": "if {$iTickCounter < 10} { set nexthour [expr {int([gethours])%12+11}] } ;# DRE ki_kampagne v1: auch in der Kampagne",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/ai/std_ai.tcl",
+   "alt": "\tif {[info exists ::dre_mp]} { set dre_fb {}; foreach dre_e $failedbuilduptasks {",
+   "neu": "\t;# DRE ki_kampagne v2 (Review 27.11. S1): veraltete Kisten-Eintraege auch in der Kampagne aufraeumen. v1 hatte diesen Kommentar IN der\r\n\t;# einzeiligen Schleife - der Rest der Zeile war Kommentar, failedbuilduptasks wurde bei jedem Durchlauf geleert.\r\n\tif {1} { set dre_fb {}; foreach dre_e $failedbuilduptasks {",
+   "anzahl": 1
+  }
+ ],
+ "dateien": [],
+ "kopien": []
+}

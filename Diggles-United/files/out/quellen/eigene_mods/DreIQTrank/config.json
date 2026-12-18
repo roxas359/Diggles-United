@@ -1,0 +1,77 @@
+{
+ "version": "0.3",
+ "author": "Diggles-RE",
+ "name": {
+  "de": "IQ-Trank",
+  "en": "IQ potion"
+ },
+ "description": {
+  "de": "Extra: neuer, teurer Trank aus dem Labor (muss erst erfunden werden). Trinken erhöht die Gehirngröße eines Zwergs um den eingestellten Wert in Prozentpunkten (5: 800 % → 805 %), auch über die Spielgrenze (Original 200 %, ChangeGameSettings „Maximale Erfahrung“) hinaus; mehrere Tränke zählen zusammen, der Wert bleibt nach Speichern und Laden erhalten. Benutzt Modell und Trink-Animation des Jungbrunnentranks und das ungenutzte Original-Symbol „Mitteler_Heiltrank“.",
+  "en": "Extra: expensive lab potion, raises a dwarf's brain size (atr_ExpMax) by X percentage points, also beyond the game limit."
+ },
+ "dre_kategorie": "Extras",
+ "dre_kopien": [
+  {
+   "datei": "data/GUI/icons/IQ_Trank.tga",
+   "von_original": "data/GUI/icons/Mitteler_Heiltrank.tga"
+  },
+  {
+   "datei": "data/Texture/ClassIcons/IQ_Trank.tga",
+   "von_original": "data/Texture/ClassIcons/Mitteler_Heiltrank.tga"
+  }
+ ],
+ "settings": [
+  {
+   "id": "IQ_PLUS",
+   "type": "int",
+   "default": 5,
+   "min": 1,
+   "max": 100,
+   "name": {
+    "de": "Wirkung: Gehirngröße + X Prozentpunkte (5: 800 % → 805 %)"
+   },
+   "description": {
+    "de": "Geht auch über die Spielgrenze (ChangeGameSettings „Maximale Erfahrung“) hinaus. Mehrere Tränke zählen zusammen."
+   }
+  },
+  {
+   "id": "KRISTALL",
+   "type": "int",
+   "default": 5,
+   "min": 0,
+   "max": 10,
+   "name": {
+    "de": "Kosten: Kristalle je Trank"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "GOLD",
+   "type": "int",
+   "default": 5,
+   "min": 0,
+   "max": 10,
+   "name": {
+    "de": "Kosten: Gold je Trank"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "PILZSCHNAPS",
+   "type": "int",
+   "default": 1,
+   "min": 0,
+   "max": 3,
+   "name": {
+    "de": "Kosten: Pilzschnaps je Trank (alle Kosten 0 → 1 Kristall)"
+   },
+   "description": {
+    "de": ""
+   }
+  }
+ ]
+}

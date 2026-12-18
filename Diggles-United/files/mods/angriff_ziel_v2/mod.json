@@ -1,0 +1,28 @@
+{
+ "name": "angriff_ziel_v2",
+ "version": "2",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "Greift ein Zwerg des ersten Spielers (Host bzw. Einzelspieler) per Befehl ein Ziel an, das die Methode „im_attacking_you“ nicht kennt (z. B. die Kampfpuppe eines Mitspielers), brach der Kampfstart mit Tcl-Fehler ab und der Zwerg griff nie an. Der Aufruf ist nur eine Benachrichtigung des Ziels und wird jetzt bei solchen Zielen übersprungen. v2: Auch der Schadens-Anzeige-Aufruf „show_damage“ und das Zerstören („destroy“) bei Gebäude-Zielen werden abgesichert – trifft ein Kampf ein Ziel ohne diese Methoden, bricht der Kampftick nicht mehr mit Tcl-Fehler ab; das Protokoll nennt die Klasse des Ziels.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/misc/genericfight.tcl",
+   "alt": "\t\t\t\tcall_method $attack_item im_attacking_you\r\n",
+   "neu": "\t\t\t\tcatch {call_method $attack_item im_attacking_you} ;# DRE angriff_ziel v1: Ziele ohne diese Methode (z. B. fremde Kampfpuppe) brachen den Kampfstart ab\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/misc/genericfight.tcl",
+   "alt": "    \t\t\tcall_method $attack_item show_damage\r\n",
+   "neu": "    \t\t\tif {[catch {call_method $attack_item show_damage} dre_sd]} { catch { log \"DRE angriff_ziel: show_damage bei [get_objclass $attack_item] $attack_item fehlgeschlagen ($dre_sd)\" } } ;# DRE angriff_ziel v2\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/misc/genericfight.tcl",
+   "alt": "    \t\t\t\tcall_method $attack_item destroy\r\n",
+   "neu": "    \t\t\t\tif {[catch {call_method $attack_item destroy} dre_sd]} { catch { log \"DRE angriff_ziel: destroy bei [get_objclass $attack_item] $attack_item fehlgeschlagen ($dre_sd)\" } } ;# DRE angriff_ziel v2\r\n",
+   "anzahl": 1
+  }
+ ]
+}

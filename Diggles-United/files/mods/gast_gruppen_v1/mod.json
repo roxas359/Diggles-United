@@ -1,0 +1,23 @@
+{
+ "name": "gast_gruppen_v1",
+ "version": "1",
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "Freie Mehrspieler-Partie (Gefecht/CW/CTF): Die Auswahlgruppen (Strg+1..9) des Gasts bleiben nach dem Laden eines Spielstands erhalten (wie koop_gruppen in der Koop-Kampagne). Notbremse: Datei diggles_re_ohne_gastgruppen_merken im Spielordner.",
+ "braucht": [
+  "mp_material_v52"
+ ],
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/misc/dre_mp_material.tcl",
+   "alt": "proc dre_mp_mat_takt {} {\n\tcatch { dre_mp_muetze_pruefen }",
+   "neu": "proc dre_mp_mat_takt {} {\n\tcatch { dre_mpg_takt }   ;# DRE gast_gruppen v1\n\tcatch { dre_mp_muetze_pruefen }"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_mp_material.tcl",
+   "alt": "set ::dre_mp_material 1\n",
+   "neu": "# DRE gast_gruppen v1 (Diggles-RE, eigener Code, 12.12., Plan 1312 Punkt 14): Auswahlgruppen (Strg+1..9) des Gasts in freien Partien\n# (Gefecht/CW/CTF) ueberleben das Laden. Der Spielstand kommt vom Host, dessen Engine nur die eigenen Gruppen kennt (124b nimmt beim Gast danach\n# die fremden heraus). Wie koop_gruppen v4: Der Gast meldet geaenderte Gruppen seiner Objekte hoechstens alle 20 s (\"dre_mp_gruppen platz nr text ...\");\n# der Host merkt sie in der Variable dre_gruppen seiner Kopie (wird mitgespeichert). Nach einem Laden (keines der eigenen Objekte traegt mehr die\n# Sitzungs-Marke des Gasts) traegt der Gast ~6 s spaeter die gemerkten Gruppen wieder ein - nur bei Objekten ohne Gruppe. Koop: macht koop_gruppen.\n# Notbremse: Datei diggles_re_ohne_gastgruppen_merken im Spielordner.\nproc dre_mpg_text {g} { if {$g == \"\"} { return \"-\" }; return [join $g _] }\nproc dre_mpg_takt {} {\n\tif {[catch {net localid} ich] || $ich == 0} { return }\n\tif {![catch {is_storymgr} sm] && $sm} { return }\n\tif {[file exists diggles_re_ohne_gastgruppen_merken]} { return }\n\tif {![info exists ::dre_mpg_tok]} { set ::dre_mpg_tok \"t[expr {int(rand() * 1000000000)}]\" }\n\tset zl [obj_query 0 -owner $ich -limit 3000 -cloaked 1]; if {$zl == 0 || $zl == \"\"} { return }\n\tset mark 0\n\tforeach o [lrange $zl 0 9] { if {![catch {obj_eval $o {if {[info exists ::dre_mpg_m]} {set ::dre_mpg_m} else {list}}} t] && $t == $::dre_mpg_tok} { set mark 1; break } }\n\tif {!$mark} {\n\t\tif {![info exists ::dre_mpg_neu]} { set ::dre_mpg_neu [clock seconds]; return }\n\t\tif {[clock seconds] - $::dre_mpg_neu < 6 && [clock seconds] >= $::dre_mpg_neu} { return }\n\t\tunset ::dre_mpg_neu; catch { unset ::dre_mpg_alt }; set n 0\n\t\tforeach o $zl {\n\t\t\tcatch { obj_eval $o [list set ::dre_mpg_m $::dre_mpg_tok] }\n\t\t\tif {[catch {obj_eval $o {if {[info exists ::dre_gruppen]} {set ::dre_gruppen} else {list}}} gt] || ![regexp {^[0-8](_[0-8])*$} $gt]} { continue }\n\t\t\tif {[catch {get_user_groups $o} g] || [llength $g]} { continue }\n\t\t\tif {![catch {set_user_groups $o [split $gt _]}]} { incr n; set ::dre_mpg_alt($o) $gt }\n\t\t}\n\t\tcatch { dre_log \"DRE gast_gruppen v1: [llength $zl] eigene Objekte markiert, $n in ihre Auswahlgruppen zurueck\" }\n\t\tset ::dre_mpg_zeit 0\n\t}\n\tif {[info exists ::dre_mpg_zeit] && [clock seconds] - $::dre_mpg_zeit < 20 && [clock seconds] >= $::dre_mpg_zeit} { return }\n\tset ::dre_mpg_zeit [clock seconds]\n\tset z {}\n\tforeach o $zl {\n\t\tif {[catch {get_user_groups $o} g]} { continue }\n\t\tset gt [dre_mpg_text $g]\n\t\tif {[info exists ::dre_mpg_alt($o)] && $::dre_mpg_alt($o) == $gt} { continue }\n\t\tif {![info exists ::dre_mpg_alt($o)] && $gt == \"-\"} { set ::dre_mpg_alt($o) $gt; continue }\n\t\tset ::dre_mpg_alt($o) $gt\n\t\tcatch { obj_eval $o [list set ::dre_gruppen $gt]; obj_eval $o [list set ::dre_mpg_m $::dre_mpg_tok] }\n\t\tlappend z $o $gt\n\t\tif {[llength $z] >= 30} { dre_mpm_senden \"dre_mp_gruppen $ich $z\"; set z {} }\n\t}\n\tif {[llength $z]} { dre_mpm_senden \"dre_mp_gruppen $ich $z\" }\n}\nproc dre_mp_gruppen {pl args} {\n\tif {[catch {net localid} ich] || $ich != 0 || ![string is integer -strict $pl] || $pl < 1} { return 0 }\n\tset n 0\n\tforeach {o gt} $args {\n\t\tif {![string is integer -strict $o] || ![regexp {^(-|[0-8](_[0-8])*)$} $gt] || ![obj_valid $o] || [get_owner $o] != $pl} { continue }\n\t\tif {![catch { obj_eval $o [list set ::dre_gruppen $gt] }]} { incr n }\n\t}\n\treturn $n\n}\nset ::dre_mp_material 1\n"
+  }
+ ]
+}

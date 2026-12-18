@@ -1,0 +1,32 @@
+{
+ "name": "startbesitz_gast",
+ "version": "2",
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "Freies Mehrspiel: Stellt der Host Startplaetze auf einen anderen Spieler um (Startplaetze frei, Teams auf eine Seite, Starter-Karten mit gleicher Startvorlage auf beiden Seiten), macht der Mitspieler jetzt dieselbe Umstellung. Vorher gehoerten die Startpunkte beim Mitspieler weiter dem alten Spieler - er bekam keine Zwerge und sah eine schwarze Karte. v2 (W2624): Beim Mitspieler aendert set_owner nur den Besitzer, nicht den steuernden Spieler - die Startpunkte blieben vom Host gesteuert und StartGame baute keine Zwerge. Jetzt wird auch die Steuerung umgestellt (Huellenbefehl dre_steuerung).",
+ "braucht": [
+  "mp_karten"
+ ],
+ "aenderungen": [
+  {
+   "datei": "data/GameScripts/multiplayer.tcl",
+   "alt": "            log \"DRE mp_karten: Startplatz $n bei $x,$y: Spieler $T -> $P ($z Objekte)\"\r\n",
+   "neu": "            log \"DRE mp_karten: Startplatz $n bei $x,$y: Spieler $T -> $P ($z Objekte)\"\r\n            lappend ::dre_startbesitz [list $x $y $W $H $T $P]   ;# DRE startbesitz_gast v1: dieselbe Umstellung beim Mitspieler\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/GameScripts/multiplayer.tcl",
+   "alt": "    set ::dre_startlog {}\r\n    catch { dre_startplaetze $level } ::dre_startfehler\r\n",
+   "neu": "    set ::dre_startlog {}\r\n    set ::dre_startbesitz {}\r\n    catch { dre_startplaetze $level } ::dre_startfehler\r\n    if {[llength $::dre_startbesitz]} { send_status_msg \"dre_startbesitz $::dre_startbesitz\" }   ;# DRE startbesitz_gast v1 (10.12.): Mitspieler stellt dieselben Startplaetze um\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/GameScripts/multiplayer.tcl",
+   "alt": "\tif { [lindex $sMsg 0] == \"dre_ll_aus\" } {",
+   "neu": "\tif { [lindex $sMsg 0] == \"dre_startbesitz\" } {\r\n\t\t;# DRE startbesitz_gast v2 (Diggles-RE, eigener Code, Nutzertest 10.12.): Der Host hat Startplaetze einem anderen Spieler gegeben\r\n\t\t;# (dre_startplaetze, nur beim Host) - hier dieselbe Umstellung, sonst gehoeren die Startpunkte beim Mitspieler weiter dem alten Spieler.\r\n\t\tlrem sMsg 0; set dre_z 0\r\n\t\tforeach dre_e $sMsg {\r\n\t\t\tforeach {x y W H T P} $dre_e break\r\n\t\t\tset ol [obj_query 0 -owner $T -limit 3000]; if {$ol == 0} { set ol {} }\r\n\t\t\tforeach o $ol { set p [get_pos $o]; if {[lindex $p 0] >= $x - 1 && [lindex $p 0] <= $x + $W + 1 && [lindex $p 1] >= $y - 1 && [lindex $p 1] <= $y + $H + 1} { set_owner $o $P; catch { dre_steuerung $o $P }; incr dre_z } }\r\n\t\t}\r\n\t\tlog \"DRE startbesitz_gast: [llength $sMsg] Startplatz/-plaetze wie beim Host umgestellt ($dre_z Objekte)\"\r\n\t\treturn\r\n\t}\r\n\tif { [lindex $sMsg 0] == \"dre_ll_aus\" } {",
+   "anzahl": 1
+  }
+ ],
+ "dateien": []
+}

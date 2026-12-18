@@ -1,0 +1,15 @@
+{
+ "name": "koop_inv_lage",
+ "version": "1",
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "Koop-Test 25.11.",
+ "beschreibung": "Koop (Host): Wenn der Host sein Abbild eines Gast-Inventars angleicht (dre_koop_inv) und einen abgelegten Gegenstand herausnimmt, bleibt dessen schon empfangene Lage erhalten (vorher sprang er auf die Lage des Gast-Zwergs). Ursache von K71.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\tforeach i $alt { if {[lsearch -exact $args $i] < 0} { catch { inv_rem $z $i }; incr n } }\n",
+   "neu": "\t;# DRE koop_inv_lage v1 (Diggles-RE, eigener Code, Solo 25.11., K71-Ursache): inv_rem legt den Gegenstand auf die Lage des Traegers. Kam die\n\t;# endgueltige Lage vom Gast (ObjU Typ 4) schon VOR dieser Koop-Zeile an, wurde sie damit ueberschrieben (Kiste 40: Gast 443.625, Host 442.845 =\n\t;# Wanja; BEOB-Mitschnitt 08:04:58). Jetzt: Lage vorher merken und danach wieder setzen, wenn sie keine Park-Lage (-100) ist.\n\tforeach i $alt { if {[lsearch -exact $args $i] < 0} { set dre_p {}; catch { set dre_p [get_pos $i] }; catch { inv_rem $z $i }; if {[llength $dre_p] == 3 && [lindex $dre_p 0] > -50} { catch { set_pos $i $dre_p } }; incr n } }\n"
+  }
+ ]
+}

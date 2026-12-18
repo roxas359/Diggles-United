@@ -1,0 +1,20 @@
+{
+ "name": "Rimless",
+ "version": "1.0",
+ "beschreibung": "Diese Mod entfernt den abgerundeten Spielrahmen.",
+ "herkunft": "Community-Mod Rimless von cech12 (DigglesMods, GPL-3), umgewandelt mit dre_import.py",
+ "lizenz": "GPL-3.0",
+ "einstellungen": {},
+ "einstellungen_def": [],
+ "kategorie": "Community",
+ "mp": "getestet",
+ "aenderungen": [],
+ "dateien": [
+  {
+   "datei": "data/Texture/Misc/bordermask.tga",
+   "quelle": "dateien/data/Texture/Misc/bordermask.tga",
+   "neu_angelegt": false
+  }
+ ],
+ "uebersprungen": []
+}

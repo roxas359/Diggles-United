@@ -1,0 +1,16 @@
+{
+ "name": "generator_ohne_spiegel_v1",
+ "version": "1",
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "getestet",
+ "beschreibung": "Der Kartengenerator (Zufallsfüllung bei „Karte generiert“ und bei Karten mit Füllung) nimmt keine gespiegelten Bausteine (*_dres) mehr. Er setzt Bausteine immer auf ein 4er-Gitter; dort lägen die Gänge gespiegelter Bausteine einen halben Block neben dem Grabraster (wie der gemeldete Fehler an den senkrechten Ausgängen). Feste gespiegelte Bausteine der Starterkarten und des Karteneditors bleiben unberührt.",
+ "braucht": [],
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/init/lgtools.tcl",
+   "alt": "\t\t\t\tforeach file $files {\r\n\t\t\t\t\tset idx [string last \"/\" $file]\r\n",
+   "neu": "\t\t\t\tforeach file $files {\r\n\t\t\t\t\tif {[string match \"*_dres*\" $file]} { continue } ;# DRE generator_ohne_spiegel v1: gespiegelte Bausteine nie als Zufallsfuellung (4er-Gitter, Grabraster)\r\n\t\t\t\t\tset idx [string last \"/\" $file]\r\n"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+How to play with friends
+========================
+
+First (everyone): same mods. The host applies their pack and opens a game: New game -> Multiplayer -> Host game.
+The others: mod manager, tab "Multiplayer" -> the host's game card -> "Take over and apply" (close Wiggles first),
+then start the game -> New game -> Multiplayer -> search for games -> choose the host -> Join.
+The "Guide" button in the "Multiplayer" tab explains everything in the mod manager, too.
+
+Way 1 – Home network (everyone on the same Wi-Fi/router)
+  - Usually the game search finds the host by itself; it is listed with "(LAN)".
+  - If not: the host looks up their home-network address in the "Multiplayer" tab under "Your addresses" (e.g. 192.168.1.20)
+    and tells the others. They add it under "Friends" (name + address -> "Add"). The game search then shows the host right away.
+  - "Test connection" tells you in plain words whether the host can be reached.
+
+Way 2 – Internet (friends somewhere else) with Tailscale, no router settings
+  - Everyone installs the free PROGRAM Tailscale (tailscale.com/download) and signs in there.
+    Signing in on the website alone is not enough – without the program there is no connection.
+    If signing in fails ("session expired", "Authentication failed ... SSO provider"): open login.tailscale.com in a
+    private browser window (Firefox Ctrl+Shift+P, Chrome/Edge Ctrl+Shift+N) – no old cookies or ad blockers get in the way there.
+  - The host shares their device with the friends (in Tailscale: device -> "Share"); the friends accept the invitation.
+    Anyone who signs in with a different account (e.g. Google instead of GitHub) is in their own Tailscale network –
+    that is exactly what "Share" is for. "Shared in" under the host's device is just a label, not an error. The host
+    only sees the guest in their list after the first contact.
+  - In the "Multiplayer" tab under "Friends": "Add Tailscale devices" (adds the host) or enter their 100.x address.
+  - The game search then lists the host with "(Internet)". "Test connection" helps if it does not work.
+  - No port forwarding on the router needed.
+
+Way 3 – other VPN programs (Radmin VPN, Hamachi): one player creates a network in the VPN program (name and password), the
+  others join it. The game search usually finds the host there by itself; otherwise add their address from the VPN program
+  (26.x with Radmin, 25.x with Hamachi) under "Friends". If Windows asks about the firewall: "Allow access" (if Windows treats
+  the VPN network as public, tick that too). Radmin VPN is Windows-only.
+
+Tips
+  - Game and mod manager may run at the same time; the friends list works without restarting.
+  - A bug? Mod manager, tab "Bug report" -> "Pack bug report" and send the ZIP file (see the note there).

@@ -1,0 +1,18 @@
+{
+ "name": "lager_ausgang",
+ "version": "1b",
+ "kategorie": "BugFix",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "alle",
+ "beschreibung": "Zwerge bleiben nicht mehr im Lager stecken: Nach dem Einräumen des letzten Gegenstands geht der Zwerg zurück vor das Lager. Vorher endete die Arbeit am Regalfach – das liegt im Kollisionskasten des Lagers, und der Zwerg kam von dort nicht mehr weg (nur ziel_sperre befreite ihn nach einiger Zeit). Mod aus = wie im Original.",
+ "dateien": [],
+ "kopien": [],
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_work_prod.tcl",
+   "alt": "\tif {[llength $itemlist] != 0} {\r\n\t\ttasklist_add this \"prod_store_collected_items \\{$exp_incr\\} $dummy\"\r\n\t}",
+   "neu": "\tif {[llength $itemlist] != 0} {\r\n\t\ttasklist_add this \"prod_store_collected_items \\{$exp_incr\\} $dummy\"\r\n\t} else {\r\n\t\t;# DRE lager_ausgang v1 (Diggles-RE, eigener Code, Solo 29.11. T2-15): nach dem letzten Fach zurueck zum vorderen Arbeitspunkt 7 (dort beginnt die\r\n\t\t;# Lager-Arbeit). Die Fach-Stellen liegen im Kollisionskasten des Lagers (set_collision); endete die Arbeit dort, steckte der Zwerg danach\r\n\t\t;# fest (Langlaeufe 29.11.: 7 von 8 Versetzungen am Lager 5536, x 169,6-171,7, Tiefe 1-9,25, vorher work_dispatch).\r\n\t\tif {[get_objclass $current_workplace] == \"Lager\"} {\r\n\t\t\ttasklist_add this \"prod_goworkdummy 7\"\r\n\t\t\t;# Punkt 7 liegt selbst noch im Kasten (gemessen Tiefe 5,0) -> danach auf eine freie Stelle vor dem Lager (Tiefe 12), wie ziel_sperre spaeter\r\n\t\t\ttasklist_add this {catch { set dre_p [get_pos this]; if {[lindex $dre_p 2] < 10.5} { set dre_c [list [lindex $dre_p 0] [lindex $dre_p 1] 12.0]; set dre_q [get_place -center $dre_c -circle 1.5 -nearpos $dre_c -materials false]; if {[llength $dre_q] >= 3 && [lindex $dre_q 2] >= 10.5} { set_pos this $dre_q } } }}\r\n\t\t}\r\n\t}",
+   "anzahl": 1
+  }
+ ]
+}

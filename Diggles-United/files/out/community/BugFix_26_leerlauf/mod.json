@@ -1,0 +1,26 @@
+{
+ "name": "BugFix 26: Leerlauf-Animationen in der Arbeitszeit",
+ "version": "1.6.1",
+ "kategorie": "BugFix",
+ "herkunft": "BugFix 1.6.1 (DigglesMods, GPL-3), auf den Diggles-RE-Stand angepasst",
+ "lizenz": "GPL-3.0",
+ "beschreibung": "Das Bordell-„bedjump“ wird gefunden (Prozedurname), der Weg zum Werkstattplatz nutzt die richtige Variable, und die Suche nach Werkstätten in der Nähe hat den richtigen Suchkasten (y/z vertauscht) und lässt eingepackte aus. Aus BugFix 1.6.1 übernommen (Prüfung N-a, decomp/N_A_MODS_0112.md).",
+ "mp": "ungetestet",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_work_prodfill.tcl",
+   "alt": "\tproc bedjump {} {\r\n",
+   "neu": "\tproc prodfill_bedjump {} {   ;# BugFix #35 (GPL-3)\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_work_prodfill.tcl",
+   "alt": "\t\ttasklist_add this \"walk_dummy $prod_place 1\"\r\n",
+   "neu": "\t\ttasklist_add this \"walk_dummy $prodplace 1\"\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_work_prodfill.tcl",
+   "alt": "\t\tset prodplace [obj_query this -boundingbox {-4 -7 -1 4 5 1} -type production -limit 1 -owner own]\r\n",
+   "neu": "\t\tset prodplace [obj_query this -boundingbox {-4 -1 -15 4 1 5} -type production -limit 1 -owner own -flagneg boxed]   ;# BugFix #35 (GPL-3)\r\n"
+  }
+ ]
+}

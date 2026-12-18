@@ -1,0 +1,19 @@
+{
+ "name": "koop_kamera_glatt_v3",
+ "version": "3b",
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "Koop: Die Kamera des Gasts folgt der Host-Kamera in Sequenzen weich statt in Sprüngen – über die eingebaute Kamerafahrt der Engine (wie die Original-Sequenzen). Plan 1312 Punkt 12. Notbremse: Datei diggles_re_ohne_kameraglatt im Spielordner.",
+ "braucht": [
+  "mp_koop_v51",
+  "koop_sicht_v3"
+ ],
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\tcatch { set_view $x $y $z $a $b }\n\tcatch { dre_koop_kamsicht $x $y }   ;# DRE koop_sicht v1 (F1d)\n}\n",
+   "neu": "\tif {[catch { dre_kg_ziel $x $y $z $a $b }]} { catch { set_view $x $y $z $a $b } }   ;# DRE koop_kamera_glatt v3\n\tcatch { dre_koop_kamsicht $x $y }   ;# DRE koop_sicht v1 (F1d)\n}\n# DRE koop_kamera_glatt v3 (Diggles-RE, eigener Code, Plan 1312 Punkt 12, 13.12.2026): Die Host-Kamera kommt waehrend einer Sequenz ~5-10x/s\n# (dre_koop_kamera_senden). v1/v2 fuhren die Gast-Kamera selbst in Tcl - die Huelle kann dre_koop_kamera_glatt aber nur ~7x/s ausfuehren\n# (Warteschlange, Messung W2764), das blieb stufig. v3 nutzt die eingebaute Kamerafahrt der Engine wie die Original-Sequenzen\n# (sequencer.tcl: set_view x y zoom dx dy move freeze speed camset): move 1 = die Engine faehrt im Bildtakt weich zum Ziel, jede neue Zeile\n# setzt nur das Ziel neu. Tempo 2,2 (gemessen 13.12.: Tempo 1 ~ 0,35 s Nachlauf, Tempo 4 ~ 0,09 s). Schnitte (grosser Sprung), Pausen > 1,5 s\n# und die Notbremse diggles_re_ohne_kameraglatt setzen die Kamera sofort wie bisher.\nproc dre_kg_ziel {x y z a b} {\n\tset jetzt [clock clicks -milliseconds]\n\tset hart 1\n\tif {[info exists ::dre_kg_zt] && [info exists ::dre_kg_ist] && [llength $::dre_kg_ist] == 5 && $jetzt - $::dre_kg_zt < 1500 && $jetzt >= $::dre_kg_zt} { set hart 0 }\n\tset ::dre_kg_zt $jetzt\n\tif {!$hart && ![file exists diggles_re_ohne_kameraglatt]} {\n\t\tforeach {vx vy vz va vb} $::dre_kg_ist break\n\t\tif {abs($x - $vx) + abs($y - $vy) > 12 || abs($z - $vz) > 1.5 || abs($a - $va) > 0.8 || abs($b - $vb) > 0.8} { set hart 1 }\n\t} else { set hart 1 }\n\tset ::dre_kg_ist [list $x $y $z $a $b]\n\tif {$hart} { set_view $x $y $z $a $b; return }\n\tset_view $x $y $z $a $b 1 0 2.2 0\n\tif {![info exists ::dre_kg_lt] || ![info exists ::dre_kg_n]} { set ::dre_kg_lt $jetzt; set ::dre_kg_n 0 }\n\tincr ::dre_kg_n\n\tif {$jetzt - $::dre_kg_lt >= 10000} { catch { dre_log \"koop_kamera_glatt v3: $::dre_kg_n weiche Fahrten in [expr {($jetzt - $::dre_kg_lt) / 1000}] s\" }; set ::dre_kg_lt $jetzt; set ::dre_kg_n 0 }\n}\n# v3: die Engine faehrt selbst - der Aufruf aus der Huelle (nacht127j) bleibt erlaubt und tut nichts mehr\nproc dre_koop_kamera_glatt {} { return }\n"
+  }
+ ]
+}

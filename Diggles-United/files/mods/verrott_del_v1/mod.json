@@ -1,0 +1,20 @@
+{
+ "name": "verrott_del",
+ "version": "1",
+ "beschreibung": "Mehrspieler: Wenn ein verrottender Pilzhut bzw. eine verrottende Zipfelmütze auf beiden PCs gleichzeitig verschwindet, gibt es keinen Tcl-Fehler „illegal del“ mehr.",
+ "mp": "beide PCs gleich",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "kategorie": "Fehlerbehebung",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/items/pilz.tcl",
+   "alt": "\thandle_event evt_timer_deletion {\r\n\t\tdel this\r\n\t}\r\n",
+   "neu": "\thandle_event evt_timer_deletion {\r\n\t\tcatch {del this} ;# DRE verrott_del v1 (16.12.): im Mehrspieler loescht der andere PC dasselbe Objekt oft Millisekunden vorher (eigener Verrott-Timer) -> sonst \"illegal del\" (W3140)\r\n\t}\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/items/muetzen.tcl",
+   "alt": "\t\tlog \"Zipfelmütze destroyed!\"\r\n\t\tdel this\r\n",
+   "neu": "\t\tlog \"Zipfelmütze destroyed!\"\r\n\t\tcatch {del this} ;# DRE verrott_del v1 (16.12.): im Mehrspieler loescht der andere PC dasselbe Objekt oft Millisekunden vorher (eigener Verrott-Timer) -> sonst \"illegal del\" (W3140)\r\n"
+  }
+ ]
+}

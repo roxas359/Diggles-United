@@ -1,0 +1,25 @@
+{
+ "name": "kampftrupp_tuer",
+ "version": "2",
+ "kategorie": "KI",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "ungetestet",
+ "beschreibung": "K56: KI-Angreifer standen vor einer geschlossenen Tür und schossen höchstens hindurch, statt die Tür anzugreifen. Die Tür-Suche des Kampftrupps (dre_t3_weg_pruefen) sprang nur an, wenn das Ziel mehr als 8 Felder entfernt war und kein Fortschritt kam – Treffer durch die Tür zählten aber als Fortschritt. Jetzt genügt zweimal in Folge Laufergebnis 3 (WS_NOPASSAGE) beim Anführer. | v2 (Review 26.11.): Zaehler \"kein Durchgang\" beim Zielwechsel zuruecksetzen.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/ai/std_ai.tcl",
+   "alt": "\tif {$d > 8.0 && $wr != 2 && $wr != 4} { incr ::dre_t3_wf } else { set ::dre_t3_wf 0 }\r\n",
+   "neu": "\tif {$d > 8.0 && $wr != 2 && $wr != 4} { incr ::dre_t3_wf } else { set ::dre_t3_wf 0 }\r\n\t;# DRE kampftrupp_tuer v1 (K56, Solo 25.11.): Laufergebnis 3 = WS_NOPASSAGE. Steht der Trupp vor einer geschlossenen Tuer und schiesst hindurch,\r\n\t;# zaehlen die Treffer als Fortschritt und das Ziel ist oft naeher als 8 Felder - die Tuer-Suche sprang nie an. Zweimal \"kein Durchgang\" in Folge\r\n\t;# reicht jetzt, unabhaengig von Abstand und Treffern.\r\n\tif {![info exists ::dre_t3_np]} { set ::dre_t3_np 0 }\r\n\tif {$wr == 3} { incr ::dre_t3_np } else { set ::dre_t3_np 0 }\r\n"
+  },
+  {
+   "datei": "data/Scripts/ai/std_ai.tcl",
+   "alt": "\tif {$d > 8.0 && ($::dre_t3_wn >= 3 || ($::dre_t3_wf >= 2 && $::dre_t3_wn >= 2))} {\r\n",
+   "neu": "\tif {($d > 8.0 && ($::dre_t3_wn >= 3 || ($::dre_t3_wf >= 2 && $::dre_t3_wn >= 2))) || $::dre_t3_np >= 2} {\r\n"
+  },
+  {
+   "datei": "data/Scripts/ai/std_ai.tcl",
+   "alt": "set ::dre_t3_wf 0; return }",
+   "neu": "set ::dre_t3_wf 0; set ::dre_t3_np 0; return }"
+  }
+ ]
+}

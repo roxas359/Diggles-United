@@ -1,0 +1,6 @@
+Diggles-United/modmanager/fehlerberichte/
+alt/
+__pycache__/
+*.pyc
+Diggles-United/testmods/*/erzeugt/
+Diggles-United/python/

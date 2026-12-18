@@ -1,0 +1,23 @@
+{
+ "name": "menue_koop",
+ "version": "2",
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "alle (nur Anzeige)",
+ "beschreibung": "Menütexte zum neuen Mehrspieler-Menü (Hülle ab nacht113): „Neues Spiel“ im Hauptmenü heißt jetzt „Einzelspieler“ (englisch „Singleplayer“), passend zu „Mehrspieler“; auf der Spieleliste heißen die Knöpfe „Freies Spiel einleiten“ (englisch „Host free game“, CW/CTF/DM) und „Koop-Kampagne einleiten“ (englisch „Host co-op campaign“). | v2 (Nutzer 13.12.): ohne „einleiten“ – die Knöpfe heißen nur noch „Freies Spiel“ und „Koop-Kampagne“ (englisch „Free game“ / „Co-op campaign“).",
+ "aenderungen": [
+  {
+   "datei": "data/messages.txt",
+   "alt": "## \"New Game\"\r\nen \"New game\"\r\nde \"Neues Spiel\"\r\n",
+   "neu": "## \"New Game\"\r\nen \"Singleplayer\"\r\nde \"Einzelspieler\"\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/messages.txt",
+   "alt": "## \"Host game\"\r\nen \"Host game\"\r\nde \"Spiel einleiten\"\r\n",
+   "neu": "## \"Host co-op campaign\"\r\nen \"Co-op campaign\"\r\nde \"Koop-Kampagne\"\r\n\r\n## \"Host game\"\r\nen \"Free game\"\r\nde \"Freies Spiel\"\r\n",
+   "anzahl": 1
+  }
+ ],
+ "dateien": []
+}

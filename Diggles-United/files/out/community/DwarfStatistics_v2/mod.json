@@ -1,0 +1,254 @@
+{
+ "name": "DwarfStatistics",
+ "version": "1.2-de",
+ "beschreibung": "Diese Mod ändert die GUI im Menü \"Zwerge\".",
+ "herkunft": "Community-Mod DwarfStatistics von zed2000 (DigglesMods, GPL-3), umgewandelt mit dre_import.py",
+ "lizenz": "GPL-3.0",
+ "einstellungen": {},
+ "einstellungen_def": [],
+ "kategorie": "Community",
+ "mp": "ungetestet",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/text/doc/de/info_gnomes.tcl",
+   "alt": "//\tlayout print \"init to standard/p\"",
+   "neu": "}\r\n\r\nif {! [info exists infowin_gnomeOrderMode] } {\r\n\tset infowin_gnomeOrderMode \"name\"",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/text/doc/de/change_info_gnomes.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/info_gnomes.tcl",
+   "alt": "proc centerandselect {gid} {\r\n",
+   "neu": "proc centerandselect {gid} {\r\n\tglobal infowin_gnomemode infowin_gnomeOrderMode\r\n",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/text/doc/de/change_info_gnomes.tcl:12"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/info_gnomes.tcl",
+   "alt": "\r\nproc gnomeinfo_switchto {mode} {",
+   "neu": "\r\nproc gnomeinfo_order_by {mode} {\r\n\tglobal infowin_gnomemode infowin_gnomeOrderMode\r\n\tset infowin_gnomeOrderMode $mode\r\n\tlayout reload\r\n}\r\n\r\n\r\nproc gnomeinfo_switchto {mode} {",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/text/doc/de/change_info_gnomes.tcl:24"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/info_gnomes.tcl",
+   "alt": "proc gnomeinfo_switchto {mode} {\r\n\tglobal infowin_gnomemode",
+   "neu": "proc gnomeinfo_switchto {mode} {\r\n\tglobal infowin_gnomemode infowin_gnomeOrderMode",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/text/doc/de/change_info_gnomes.tcl:39"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/info_gnomes.tcl",
+   "alt": "\r\nproc gnomeinfo_tablehead_switchhead {mode title} {",
+   "neu": "\r\nproc gnomeinfo_switch_sorting {mode title} {\r\n\treturn [layout autoxlink \"gnomeinfo_order_by $mode\" [lmsg $title]]\r\n}\r\n\r\n\r\nproc gnomeinfo_tablehead_switchhead {mode title} {",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/text/doc/de/change_info_gnomes.tcl:48"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/info_gnomes.tcl",
+   "alt": "proc gnomeinfo_tablehead_standard {} {\r\n\tlayout print \"/(fn0)\"\r\n\tset x 10\r\n\tset xi 60\r\n\tlayout print \"/(ta$x)[lmsg Name]\"; set x [expr $x + 90]\r\n\tlayout print \"/(ta$x)[lmsg Ges.]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[lmsg Ern.]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[lmsg Aufm.]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[lmsg Stimm.]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[lmsg Age]\"; set x [expr $x + $xi]\r\n\tlayout print \"/p\"\r\n}",
+   "neu": "proc gnomeinfo_tablehead_standard {} {\r\n\tlayout print \"/(fn0)\"\r\n\tset x 10\r\n\tset xi 55\r\n\tlayout print \"/(ta$x)[gnomeinfo_switch_sorting name Name]\"; set x [expr $x + 90]\r\n\tlayout print \"/(ta$x)[gnomeinfo_switch_sorting atr_Hitpoints Ges.]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[gnomeinfo_switch_sorting atr_Nutrition Ern.]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[gnomeinfo_switch_sorting atr_Alertness Aufm.]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[gnomeinfo_switch_sorting atr_Mood Stimm.]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[gnomeinfo_switch_sorting GnomeAge Age]\"; set x [expr $x + $xi]\r\n\tlayout print \"/p\"\r\n}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/text/doc/de/change_info_gnomes.tcl:62"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/info_gnomes.tcl",
+   "alt": "proc gnomeinfo_tablehead_production {} {\r\n\tlayout print \"/(fn0)\"\r\n\tset x 10\r\n\tset xi 60\r\n\tlayout print \"/(ta$x)[lmsg Name]\"; set x [expr $x + 90]\r\n\tlayout print \"/(ta$x)[lmsg Summe]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[lmsg Nahrung]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[lmsg Holz]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[lmsg Steine]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[lmsg Metalle]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[lmsg Transp.]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[lmsg Alchemie]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[lmsg Service]\"; set x [expr $x + $xi]\r\n\tlayout print \"/p\"\r\n}",
+   "neu": "proc gnomeinfo_tablehead_production {} {\r\n\tlayout print \"/(fn0)\"\r\n\tset x 10\r\n\tset xi 60\r\n\tlayout print \"/(ta$x)[gnomeinfo_switch_sorting name Name]\"; set x [expr $x + 90]\r\n\tlayout print \"/(ta$x)[lmsg Summe]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[gnomeinfo_switch_sorting exp_Nahrung  Nahrung]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[gnomeinfo_switch_sorting exp_Holz Holz]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[gnomeinfo_switch_sorting exp_Stein Steine]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[gnomeinfo_switch_sorting exp_Metall Metalle]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[gnomeinfo_switch_sorting exp_Transport Transp.]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[gnomeinfo_switch_sorting exp_Energie Alchemie]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[gnomeinfo_switch_sorting exp_Service Service]\"; set x [expr $x + $xi]\r\n\tlayout print \"/p\"\r\n}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/text/doc/de/change_info_gnomes.tcl:92"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/info_gnomes.tcl",
+   "alt": "proc gnomeinfo_tablehead_fight {} {\r\n\tlayout print \"/(fn0)\"\r\n\tset x 10\r\n\tset xi 60\r\n\tlayout print \"/(ta$x)[lmsg Name]\"; set x [expr $x + 90]\r\n\tlayout print \"/(ta$x)[lmsg Kampf]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[lmsg Schwertkampf]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[lmsg Zweihand]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[lmsg Verteid.]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[lmsg Ballist.]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[lmsg Kungfu]\"; set x [expr $x + $xi]\r\n\tlayout print \"/p\"\r\n}",
+   "neu": "proc gnomeinfo_tablehead_fight {} {\r\n\tlayout print \"/(fn0)\"\r\n\tset x 10\r\n\tset xi 60\r\n\tlayout print \"/(ta$x)[gnomeinfo_switch_sorting name Name]\"; set x [expr $x + 90]\r\n\tlayout print \"/(ta$x)[gnomeinfo_switch_sorting exp_Kampf Kampf]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[gnomeinfo_switch_sorting exp_F_Sword Schwertkampf]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[gnomeinfo_switch_sorting exp_F_Twohanded Zweihand]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[gnomeinfo_switch_sorting exp_F_Defense Verteid.]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[gnomeinfo_switch_sorting exp_F_Ballistic Ballist.]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[gnomeinfo_switch_sorting exp_F_Kungfu Kungfu]\"; set x [expr $x + $xi]\r\n\tlayout print \"/p\"\r\n}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/text/doc/de/change_info_gnomes.tcl:128"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/info_gnomes.tcl",
+   "alt": "proc gnomeinfo_standard {gid} {\r\n\tlayout print \"/(fn1)\"\r\n\tset x 10\r\n\tset xi 60",
+   "neu": "proc gnomeinfo_standard {gid} {\r\n\tlayout print \"/(fn1)\"\r\n\tset x 10\r\n\tset xi 55",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/text/doc/de/change_info_gnomes.tcl:160"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/info_gnomes.tcl",
+   "alt": "set x [expr $x + 30]",
+   "neu": "set x [expr $x + 20]",
+   "anzahl": 3,
+   "herkunft": "Data/Scripts/text/doc/de/change_info_gnomes.tcl:173"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/info_gnomes.tcl",
+   "alt": "\tset cclst [list]\r\n",
+   "neu": "\tset cclst [list]\r\n\tset weaponlist [list]\r\n",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/text/doc/de/change_info_gnomes.tcl:181"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/info_gnomes.tcl",
+   "alt": "\t\tlappend cclst \"$class $color\"\r\n\t}\r\n\tset cclst [lsort $cclst]\r\n\tforeach item $cclst {\r\n\t\tlappend clst [lindex $item 0]\r\n\t\tlappend colorlst [lindex $item 1]",
+   "neu": "\t\tlappend weaponlist \"$widtrue $widfalse $weaponID\"\r\n\t\tlappend clst $class\r\n\t\tlappend colorlst $color",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/text/doc/de/change_info_gnomes.tcl:191"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/info_gnomes.tcl",
+   "alt": "set gnomelist [lsort -integer $gnomelist]",
+   "neu": "proc compare_by_name {a b} {\r\n\tif {$a == -1} {return -1}\r\n\tif {$b == -1} {return 1}\r\n    return [string compare [get_objname $a] [get_objname $b]]\r\n}\r\n\r\nproc compare_by_attribute {a b} {\r\n\tif {$a == -1} {return -1}\r\n\tif {$b == -1} {return 1}\r\n\t\r\n\tglobal infowin_gnomeOrderMode\r\n\treturn [expr  [get_attrib $a $infowin_gnomeOrderMode] < [get_attrib $b $infowin_gnomeOrderMode]]\r\n}\r\n\r\n if {$infowin_gnomeOrderMode == \"name\" || $infowin_gnomeOrderMode == \"\" } {\r\n\tset gnomelist [lsort -command compare_by_name $gnomelist]\r\n} else {\r\n\tset gnomelist [lsort -command compare_by_attribute $gnomelist]\r\n}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/text/doc/de/change_info_gnomes.tcl:206"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/info_gnomes.tcl",
+   "alt": "proc gnomeinfo_inventory {gid} {\r\n\tlayout print \"/(fn1)\"\r\n\tlayout print \"/(ta10)[gnomename $gid]\"\r\n\tlayout print \"/(fn0)/(ta80)/(bo-10)\"\r\n\tset olst [inv_list $gid]\r\n",
+   "neu": "proc gnomeinfo_inventory {gid} {\r\n\tlayout print \"/(fn1)\"\r\n\tlayout print \"/(ta10)[gnomename $gid]\"\r\n\tlayout print \"/(fn0)/(ta80)/(bo-10)\"\r\n\tset olst [inv_list $gid]\r\n\tset lineCnt 0\r\n",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/text/doc/de/change_info_gnomes.tcl:232"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/info_gnomes.tcl",
+   "alt": "\t\tset x [expr $x + 31]\r\n",
+   "neu": "\t\tset x [expr $x + 31]\r\n\t\tincr lineCnt\r\n\t\tif {$lineCnt > 14} {\r\n\t\t\tset lineCnt 0\r\n\t\t\tset x 90\r\n\t\t\tlayout print \"/p\"\r\n\t\t}\r\n",
+   "anzahl": 4,
+   "herkunft": "Data/Scripts/text/doc/de/change_info_gnomes.tcl:246"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/info_gnomes.tcl",
+   "alt": "//\tlayout print \"init to standard/p\"",
+   "neu": "}\r\n\r\nif {! [info exists infowin_gnomeOrderMode] } {\r\n\tset infowin_gnomeOrderMode \"name\"",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/text/doc/en/change_info_gnomes.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/info_gnomes.tcl",
+   "alt": "proc centerandselect {gid} {\r\n",
+   "neu": "proc centerandselect {gid} {\r\n\tglobal infowin_gnomemode infowin_gnomeOrderMode\r\n",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/text/doc/en/change_info_gnomes.tcl:12"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/info_gnomes.tcl",
+   "alt": "\r\nproc gnomeinfo_switchto {mode} {",
+   "neu": "\r\nproc gnomeinfo_order_by {mode} {\r\n\tglobal infowin_gnomemode infowin_gnomeOrderMode\r\n\tset infowin_gnomeOrderMode $mode\r\n\tlayout reload\r\n}\r\n\r\n\r\nproc gnomeinfo_switchto {mode} {",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/text/doc/en/change_info_gnomes.tcl:24"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/info_gnomes.tcl",
+   "alt": "proc gnomeinfo_switchto {mode} {\r\n\tglobal infowin_gnomemode",
+   "neu": "proc gnomeinfo_switchto {mode} {\r\n\tglobal infowin_gnomemode infowin_gnomeOrderMode",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/text/doc/en/change_info_gnomes.tcl:39"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/info_gnomes.tcl",
+   "alt": "\r\nproc gnomeinfo_tablehead_switchhead {mode title} {",
+   "neu": "\r\nproc gnomeinfo_switch_sorting {mode title} {\r\n\treturn [layout autoxlink \"gnomeinfo_order_by $mode\" [lmsg $title]]\r\n}\r\n\r\n\r\nproc gnomeinfo_tablehead_switchhead {mode title} {",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/text/doc/en/change_info_gnomes.tcl:48"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/info_gnomes.tcl",
+   "alt": "proc gnomeinfo_tablehead_standard {} {\r\n\tlayout print \"/(fn0)\"\r\n\tset x 10\r\n\tset xi 60\r\n\tlayout print \"/(ta$x)[lmsg Name]\"; set x [expr $x + 90]\r\n\tlayout print \"/(ta$x)[lmsg Ges.]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[lmsg Ern.]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[lmsg Aufm.]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[lmsg Stimm.]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[lmsg Age]\"; set x [expr $x + $xi]\r\n\tlayout print \"/p\"\r\n}",
+   "neu": "proc gnomeinfo_tablehead_standard {} {\r\n\tlayout print \"/(fn0)\"\r\n\tset x 10\r\n\tset xi 55\r\n\tlayout print \"/(ta$x)[gnomeinfo_switch_sorting name Name]\"; set x [expr $x + 90]\r\n\tlayout print \"/(ta$x)[gnomeinfo_switch_sorting atr_Hitpoints Ges.]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[gnomeinfo_switch_sorting atr_Nutrition Ern.]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[gnomeinfo_switch_sorting atr_Alertness Aufm.]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[gnomeinfo_switch_sorting atr_Mood Stimm.]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[gnomeinfo_switch_sorting GnomeAge Age]\"; set x [expr $x + $xi]\r\n\tlayout print \"/p\"\r\n}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/text/doc/en/change_info_gnomes.tcl:62"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/info_gnomes.tcl",
+   "alt": "proc gnomeinfo_tablehead_production {} {\r\n\tlayout print \"/(fn0)\"\r\n\tset x 10\r\n\tset xi 60\r\n\tlayout print \"/(ta$x)[lmsg Name]\"; set x [expr $x + 90]\r\n\tlayout print \"/(ta$x)[lmsg Summe]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[lmsg Nahrung]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[lmsg Holz]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[lmsg Steine]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[lmsg Metalle]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[lmsg Transp.]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[lmsg Alchemie]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[lmsg Service]\"; set x [expr $x + $xi]\r\n\tlayout print \"/p\"\r\n}",
+   "neu": "proc gnomeinfo_tablehead_production {} {\r\n\tlayout print \"/(fn0)\"\r\n\tset x 10\r\n\tset xi 60\r\n\tlayout print \"/(ta$x)[gnomeinfo_switch_sorting name Name]\"; set x [expr $x + 90]\r\n\tlayout print \"/(ta$x)[lmsg Summe]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[gnomeinfo_switch_sorting exp_Nahrung  Nahrung]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[gnomeinfo_switch_sorting exp_Holz Holz]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[gnomeinfo_switch_sorting exp_Stein Steine]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[gnomeinfo_switch_sorting exp_Metall Metalle]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[gnomeinfo_switch_sorting exp_Transport Transp.]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[gnomeinfo_switch_sorting exp_Energie Alchemie]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[gnomeinfo_switch_sorting exp_Service Service]\"; set x [expr $x + $xi]\r\n\tlayout print \"/p\"\r\n}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/text/doc/en/change_info_gnomes.tcl:92"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/info_gnomes.tcl",
+   "alt": "proc gnomeinfo_tablehead_fight {} {\r\n\tlayout print \"/(fn0)\"\r\n\tset x 10\r\n\tset xi 60\r\n\tlayout print \"/(ta$x)[lmsg Name]\"; set x [expr $x + 90]\r\n\tlayout print \"/(ta$x)[lmsg Kampf]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[lmsg Schwertkampf]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[lmsg Zweihand]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[lmsg Verteid.]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[lmsg Ballist.]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[lmsg Kungfu]\"; set x [expr $x + $xi]\r\n\tlayout print \"/p\"\r\n}",
+   "neu": "proc gnomeinfo_tablehead_fight {} {\r\n\tlayout print \"/(fn0)\"\r\n\tset x 10\r\n\tset xi 60\r\n\tlayout print \"/(ta$x)[gnomeinfo_switch_sorting name Name]\"; set x [expr $x + 90]\r\n\tlayout print \"/(ta$x)[gnomeinfo_switch_sorting exp_Kampf Kampf]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[gnomeinfo_switch_sorting exp_F_Sword Schwertkampf]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[gnomeinfo_switch_sorting exp_F_Twohanded Zweihand]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[gnomeinfo_switch_sorting exp_F_Defense Verteid.]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[gnomeinfo_switch_sorting exp_F_Ballistic Ballist.]\"; set x [expr $x + $xi]\r\n\tlayout print \"/(ta$x)[gnomeinfo_switch_sorting exp_F_Kungfu Kungfu]\"; set x [expr $x + $xi]\r\n\tlayout print \"/p\"\r\n}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/text/doc/en/change_info_gnomes.tcl:128"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/info_gnomes.tcl",
+   "alt": "proc gnomeinfo_standard {gid} {\r\n\tlayout print \"/(fn1)\"\r\n\tset x 10\r\n\tset xi 60",
+   "neu": "proc gnomeinfo_standard {gid} {\r\n\tlayout print \"/(fn1)\"\r\n\tset x 10\r\n\tset xi 55",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/text/doc/en/change_info_gnomes.tcl:160"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/info_gnomes.tcl",
+   "alt": "set x [expr $x + 30]",
+   "neu": "set x [expr $x + 20]",
+   "anzahl": 3,
+   "herkunft": "Data/Scripts/text/doc/en/change_info_gnomes.tcl:173"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/info_gnomes.tcl",
+   "alt": "\tset cclst [list]\r\n",
+   "neu": "\tset cclst [list]\r\n\tset weaponlist [list]\r\n",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/text/doc/en/change_info_gnomes.tcl:181"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/info_gnomes.tcl",
+   "alt": "\t\tlappend cclst \"$class $color\"\r\n\t}\r\n\tset cclst [lsort $cclst]\r\n\tforeach item $cclst {\r\n\t\tlappend clst [lindex $item 0]\r\n\t\tlappend colorlst [lindex $item 1]",
+   "neu": "\t\tlappend weaponlist \"$widtrue $widfalse $weaponID\"\r\n\t\tlappend clst $class\r\n\t\tlappend colorlst $color",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/text/doc/en/change_info_gnomes.tcl:191"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/info_gnomes.tcl",
+   "alt": "set gnomelist [lsort -integer $gnomelist]",
+   "neu": "proc compare_by_name {a b} {\r\n\tif {$a == -1} {return -1}\r\n\tif {$b == -1} {return 1}\r\n    return [string compare [get_objname $a] [get_objname $b]]\r\n}\r\n\r\nproc compare_by_attribute {a b} {\r\n\tif {$a == -1} {return -1}\r\n\tif {$b == -1} {return 1}\r\n\t\r\n\tglobal infowin_gnomeOrderMode\r\n\treturn [expr  [get_attrib $a $infowin_gnomeOrderMode] < [get_attrib $b $infowin_gnomeOrderMode]]\r\n}\r\n\r\n if {$infowin_gnomeOrderMode == \"name\" || $infowin_gnomeOrderMode == \"\" } {\r\n\tset gnomelist [lsort -command compare_by_name $gnomelist]\r\n} else {\r\n\tset gnomelist [lsort -command compare_by_attribute $gnomelist]\r\n}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/text/doc/en/change_info_gnomes.tcl:206"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/info_gnomes.tcl",
+   "alt": "proc gnomeinfo_inventory {gid} {\r\n\tlayout print \"/(fn1)\"\r\n\tlayout print \"/(ta10)[gnomename $gid]\"\r\n\tlayout print \"/(fn0)/(ta80)/(bo-10)\"\r\n\tset olst [inv_list $gid]\r\n",
+   "neu": "proc gnomeinfo_inventory {gid} {\r\n\tlayout print \"/(fn1)\"\r\n\tlayout print \"/(ta10)[gnomename $gid]\"\r\n\tlayout print \"/(fn0)/(ta80)/(bo-10)\"\r\n\tset olst [inv_list $gid]\r\n\tset lineCnt 0\r\n",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/text/doc/en/change_info_gnomes.tcl:232"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/info_gnomes.tcl",
+   "alt": "\t\tset x [expr $x + 31]\r\n",
+   "neu": "\t\tset x [expr $x + 31]\r\n\t\tincr lineCnt\r\n\t\tif {$lineCnt > 14} {\r\n\t\t\tset lineCnt 0\r\n\t\t\tset x 90\r\n\t\t\tlayout print \"/p\"\r\n\t\t}\r\n",
+   "anzahl": 4,
+   "herkunft": "Data/Scripts/text/doc/en/change_info_gnomes.tcl:246"
+  }
+ ],
+ "dateien": [],
+ "uebersprungen": [
+  {
+   "datei": "Data/Scripts/text/doc/fr/info_gnomes.tcl",
+   "grund": "Zieldatei fehlt in der Steam-Fassung"
+  },
+  {
+   "datei": "Data/Scripts/text/doc/cz/info_gnomes.tcl",
+   "grund": "Zieldatei fehlt in der Steam-Fassung"
+  },
+  {
+   "datei": "Data/Scripts/text/doc/es/info_gnomes.tcl",
+   "grund": "Zieldatei fehlt in der Steam-Fassung"
+  },
+  {
+   "datei": "Data/Scripts/text/doc/nl/info_gnomes.tcl",
+   "grund": "Zieldatei fehlt in der Steam-Fassung"
+  },
+  {
+   "datei": "Data/Scripts/text/doc/pl/info_gnomes.tcl",
+   "grund": "Zieldatei fehlt in der Steam-Fassung"
+  },
+  {
+   "datei": "Data/Scripts/text/doc/ru/info_gnomes.tcl",
+   "grund": "Zieldatei fehlt in der Steam-Fassung"
+  },
+  {
+   "datei": "Data/Scripts/text/doc/it/info_gnomes.tcl",
+   "grund": "Zieldatei fehlt in der Steam-Fassung"
+  }
+ ]
+}

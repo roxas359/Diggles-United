@@ -1,0 +1,23 @@
+{
+ "name": "ki_notfall_bauliste",
+ "version": "1",
+ "beschreibung": "KI-Notfall-Kiste: Die KI bekommt keine Kisten mehr für Gebäude, die ihr Volk nie aufstellt (z. B. Voodoos: Schreinerei, Schmelze, Schmiede). Solche Kisten blieben bisher für immer liegen und sperrten ab zwei Stück jede weitere Notfall-Hilfe.",
+ "mp": "nur Host (KI)",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "kategorie": "Mehrspieler",
+ "braucht": [
+  "mp_ki_nahrung"
+ ],
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/ai/std_ai.tcl",
+   "alt": "\t\tif {$w <= 0} { continue }\r\n\t\tset n [gamestats numitems $owner $k]\r\n",
+   "neu": "\t\tif {$w <= 0} { continue }\r\n\t\tif {[lsearch -exact $::DontBuildList $k] >= 0} { continue } ;# DRE ki_notfall_bauliste v1 (Langlauf 18.12.): Klassen, die dieses Volk nie aufstellt (Voodoos: Schreinerei/Schmelze/Schmiede), bekommen keine Notfall-Kiste\r\n\t\tset n [gamestats numitems $owner $k]\r\n"
+  },
+  {
+   "datei": "data/Scripts/ai/std_ai.tcl",
+   "alt": "\tset kb [obj_query 0 -owner $owner -type {production store energy protection} -flagpos boxed -flagneg contained -limit 5]; if {$kb != 0 && [llength $kb] >= 2} { return }\r\n",
+   "neu": "\tset kb [obj_query 0 -owner $owner -type {production store energy protection} -flagpos boxed -flagneg contained -limit 20]; if {$kb == 0} { set kb {} }\r\n\tset dre_kn 0; foreach dre_o $kb { if {[lsearch -exact $::DontBuildList [get_objclass $dre_o]] < 0} { incr dre_kn } } ;# DRE ki_notfall_bauliste v1: liegengebliebene Kisten aus der Nicht-bauen-Liste sperren die Hilfe nicht mehr\r\n\tif {$dre_kn >= 2} { return }\r\n"
+  }
+ ]
+}

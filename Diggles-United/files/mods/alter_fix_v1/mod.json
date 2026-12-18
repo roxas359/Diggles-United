@@ -1,0 +1,19 @@
+{
+ "name": "alter_fix",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "alle (je PC fuer die eigenen Zwerge)",
+ "voraussetzung": "mp_parteien (calc_age mit dre_partei_zwergwert lebensdauer)",
+ "beschreibung": "Zwerge, die nach einer Aenderung der Lebensdauer (Modmanager) rechnerisch wieder jung sind, verlieren das Merkmal 'alt': normale Haarfarbe, wieder Kinder moeglich, keine falsche Todesmeldung 'Altersschwaeche'. Wird ein Zwerg spaeter wirklich alt, laeuft alles wie im Original.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "\tset gnome_age [expr {$gnome_age * 100.0 / [dre_partei_zwergwert lebensdauer 100]}] ;# DRE mp_parteien: Lebensdauer % je Platz\r\n",
+   "neu": "\tset gnome_age [expr {$gnome_age * 100.0 / [dre_partei_zwergwert lebensdauer 100]}] ;# DRE mp_parteien: Lebensdauer % je Platz\r\n\t;# DRE alter_fix v1 (Solo 26.11., K79): is_old wurde nie zurueckgesetzt. Bis 23.11. galt in der Kampagne die Lebensdauer 100 %, seit V106 gelten die\r\n\t;# Modmanager-Werte (z. B. 300 %) -> damals alte Zwerge sind rechnerisch wieder jung, trugen aber weiter is_old 1..3 (graue Haare, keine Kinder,\r\n\t;# Todesmeldung \"Altersschwaeche\"). Jetzt folgt is_old dem Alter auch nach unten; die Stufen 1/2 setzt danach wie bisher der Code unten.\r\n\tif {$is_old > 0} {\r\n\t\tset dre_ao $is_old; set dre_an $is_old\r\n\t\tif {$gnome_age <= (24 - 2)*1800} {\r\n\t\t\tset is_old 0; set dre_an 0\r\n\t\t\tcatch { global haircolor; if {[info exists haircolor]} { set_textureanimation this 2 $haircolor } }\r\n\t\t} elseif {$gnome_age <= (24 - 1)*1800 && $is_old > 1} {\r\n\t\t\tset is_old 0; set dre_an 1   ;# Stufe 1 samt Haarfarbe setzt der Code unten\r\n\t\t} elseif {$gnome_age <= 24*1800 && $is_old == 3} {\r\n\t\t\tset is_old 2; set dre_an 2\r\n\t\t}\r\n\t\tif {$dre_an != $dre_ao} { catch { dre_log \"DRE alter_fix: [get_objname this] ([get_ref this]) is_old $dre_ao -> $dre_an (Alter [format %.1f [expr {$gnome_age/1800.0}]] von 24 Jahren)\" } }\r\n\t}\r\n"
+  }
+ ],
+ "braucht": [
+  "mp_parteien"
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "name": "mp_ernte",
+ "beschreibung": "Pilze fällen durch Client-Zwerge: kein Besitzwechsel vor 'die' (sonst bleibt der Pilz stehen, keine Hüte/Stämme)",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "\tif {[get_owner $item]==-1} {set_owner $item [get_owner this]}\r\n\tcall_method $item die\r\n",
+   "neu": "\tif {[get_owner $item]==-1 && [get_local_player]==0} {set_owner $item [get_owner this]} ;# dre mp_ernte: auf Clients nicht (Steuerung wuerde wechseln, Umfallen bricht ab)\r\n\tcall_method $item die\r\n",
+   "anzahl": 1
+  }
+ ],
+ "mp": "getestet",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "kategorie": "Mehrspieler"
+}

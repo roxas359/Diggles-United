@@ -1,0 +1,23 @@
+{
+ "name": "gast_kamera_v2",
+ "version": "2",
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet (v1 getestet W2811; v2 zielt auf die Zwerge, W2826)",
+ "beschreibung": "Freie Mehrspieler-Partie: Nach dem Laden eines Spielstands fährt die Kamera des Gasts einmal zur Mitte seiner eigenen Zwerge (ohne Zwerge zur Feuerstelle), statt dort zu stehen, wo der Host beim Speichern war. Notbremse: Datei diggles_re_ohne_gastkamera im Spielordner.",
+ "braucht": [
+  "gast_gruppen_v1"
+ ],
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/misc/dre_mp_material.tcl",
+   "alt": "\t\tcatch { dre_log \"DRE gast_gruppen v1: [llength $zl] eigene Objekte markiert, $n in ihre Auswahlgruppen zurueck\" }\n",
+   "neu": "\t\tcatch { dre_log \"DRE gast_gruppen v1: [llength $zl] eigene Objekte markiert, $n in ihre Auswahlgruppen zurueck\" }\n\t\tcatch { dre_mpg_kamera $ich }   ;# DRE gast_kamera v2\n"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_mp_material.tcl",
+   "alt": "proc dre_mp_gruppen {pl args} {\n",
+   "neu": "# DRE gast_kamera v1 (Diggles-RE, eigener Code, 13.12., Plan 1312 Punkt 0): Nach dem Laden einer freien Partie steht die Kamera des Gasts dort,\n# wo sie im Spielstand des Hosts stand (Test 13.12. 04:17: x 54 statt ~185, bei voller Sicht aus schwarz). Einmal nach dem Laden (gleiche Stelle\n# wie gast_gruppen: keine Sitzungs-Marke mehr) faehrt sie zur eigenen Feuerstelle bzw. zum ersten eigenen Zwerg - nur, wenn sie weit weg steht.\n# Notbremse: Datei diggles_re_ohne_gastkamera im Spielordner.\n# DRE gast_kamera v2 (Diggles-RE, eigener Code, 13.12., Plan 1312 Punkt 0): Nach dem Laden einer freien Partie steht die Kamera des Gasts dort,\n# wo sie im Spielstand des Hosts stand. Einmal nach dem Laden (gleiche Stelle wie gast_gruppen) faehrt sie zur Mitte der eigenen Zwerge\n# (v2, W2826: auf der gespiegelten Seite liegt die Feuerstelle ~20 Felder neben der Gruppe), ohne Zwerge zur eigenen Feuerstelle - nur wenn sie weit weg steht.\n# Notbremse: Datei diggles_re_ohne_gastkamera im Spielordner.\nproc dre_mpg_kamera {ich} {\n\tif {[file exists diggles_re_ohne_gastkamera]} { return }\n\tset sx 0.0; set sy 0.0; set n 0\n\tset zl [obj_query 0 -class Zwerg -owner $ich -limit 50]\n\tif {$zl != 0 && $zl != \"\"} { foreach z $zl { if {![catch {get_pos $z} p]} { set sx [expr {$sx + [lindex $p 0]}]; set sy [expr {$sy + [lindex $p 1]}]; incr n } } }\n\tif {$n} { set x [expr {$sx / $n}]; set y [expr {$sy / $n}]; set ziel \"$n Zwerge\" } else {\n\t\tset f [obj_query 0 -class Feuerstelle -owner $ich -limit 1]\n\t\tif {$f == 0 || $f == \"\" || [catch {get_pos [lindex $f 0]} p]} { return }\n\t\tset x [lindex $p 0]; set y [lindex $p 1]; set ziel \"Feuerstelle\"\n\t}\n\tif {[catch {get_view} v] || [llength $v] < 5} { return }\n\tset dx [expr {abs([lindex $v 0] - $x)}]; set dy [expr {abs([lindex $v 1] - $y)}]\n\tif {$dx < 40 && $dy < 25} { catch { dre_log \"DRE gast_kamera v2: Kamera schon nah (dx [format %.0f $dx], dy [format %.0f $dy])\" }; return }\n\tset_view $x $y [lindex $v 2] [lindex $v 3] [lindex $v 4]\n\tcatch { dre_log \"DRE gast_kamera v2: Kamera von [format %.0f [lindex $v 0]]/[format %.0f [lindex $v 1]] auf $ziel bei [format %.0f $x]/[format %.0f $y]\" }\n}\nproc dre_mp_gruppen {pl args} {\n"
+  }
+ ]
+}

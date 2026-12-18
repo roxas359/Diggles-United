@@ -1,0 +1,59 @@
+{
+ "version": "1.0",
+ "author": "Diggles-RE",
+ "name": {
+  "de": "Vererbung und Schule",
+  "en": "Inheritance and school"
+ },
+ "description": {
+  "de": "Stellt ein, wie stark Kinder ihre Eltern beerben und wie viel die Schule bringt. Original: Gehirngröße des Kindes = größere der Eltern + 20, jede Fertigkeit = (Mutter + Vater) × 30 %, Lehrer gibt je Unterrichtsrunde 20 % seiner Fertigkeiten weiter (verteilt nach den Neigungen des Kindes). Gilt für alle Völker, Kampagne und Mehrspieler.",
+  "en": "Inheritance and school factors."
+ },
+ "settings": [
+  {
+   "id": "GEHIRN_ZUWACHS",
+   "type": "int",
+   "default": 20,
+   "min": 0,
+   "max": 500,
+   "name": {
+    "de": "Gehirn-Zuwachs je Generation (Original 20)",
+    "en": "Brain growth per generation"
+   },
+   "description": {
+    "de": "Kind = größere Gehirngröße der Eltern + dieser Wert (20 = +0,2). Es zählen die echten Werte der Eltern, nicht der Spielstandard. Obergrenze 200 bzw. „Maximale Erfahrung“ von ChangeGameSettings.",
+    "en": "Child brain = max(parents) + value/100."
+   }
+  },
+  {
+   "id": "ERBANTEIL",
+   "type": "int",
+   "default": 30,
+   "min": 0,
+   "max": 100,
+   "name": {
+    "de": "Erbanteil der Fertigkeiten in % (Original 30)",
+    "en": "Skill inheritance %"
+   },
+   "description": {
+    "de": "Jede Fertigkeit des Kindes = (Mutter + Vater) × Wert %. Bei 30 bekommt ein Kind zweier Holz-Meister (je 1,0) Holz 0,6.",
+    "en": "Child skill = (mother + father) × value %."
+   }
+  },
+  {
+   "id": "SCHULE",
+   "type": "int",
+   "default": 20,
+   "min": 0,
+   "max": 100,
+   "name": {
+    "de": "Schule: Weitergabe je Unterrichtsrunde in % (Original 20)",
+    "en": "School transfer %"
+   },
+   "description": {
+    "de": "Der Lehrer gibt je Runde diesen Anteil seiner Fertigkeiten an jedes Kind weiter, verteilt nach dessen vorhandenen Neigungen. Das Gehirn des Kindes begrenzt die Summe.",
+    "en": "Teacher passes this share of skills per round."
+   }
+  }
+ ]
+}

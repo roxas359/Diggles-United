@@ -1,0 +1,2 @@
+Diggles-RE-Fassung von Recycling (GPL-3): Tippfehler "Krisallerz" -> "Kristallerz" im Block INGOTS_TO_ORE behoben
+(17.11.2026). Geschliffene Kristalle werden beim Zerlegen wieder zu Kristallerz. Sonst unverändert.

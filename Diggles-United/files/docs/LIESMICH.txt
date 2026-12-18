@@ -1,0 +1,24 @@
+Diggles United – Mods und Mehrspieler für Diggles / Wiggles (Steam / GOG)
+=======================================================================
+
+1. Ordner irgendwo entpacken.
+2. Diggles beenden. "Diggles-United starten.bat" (Windows) bzw. "Diggles-United starten.sh" (Linux) starten.
+   Windows: Python ist im Ordner "python" dabei, nichts installieren. Linux: Python 3 nötig (meist schon vorhanden).
+   Linux, erster Start: im Ordner ein Terminal öffnen und eingeben: bash "Diggles-United starten.sh"
+   Beim ersten Start nach dem Spielordner fragen lassen (der Ordner mit dem Unterordner "data").
+   Sprache: Reiter "Einstellungen" (Deutsch / English / Polski).
+   Tipp: Reiter "Einstellungen" -> "Verknüpfung auf dem Desktop anlegen" (mit Symbol, auch im Startmenü; dort Rechtsklick -> "An Taskleiste anheften").
+3. Reiter "Mods": "Release-Zustand" klicken, dann "Anwenden". Wer mit einem Host spielt, übernimmt stattdessen dessen Mods:
+   Reiter "Mehrspieler" -> Spielkarte des Hosts -> "Übernehmen und anwenden" (oder "Pack-Code vom Host einfügen"
+   -> Prüfen -> Übernehmen -> Anwenden). Alle Mitspieler brauchen genau dieselben Mods: Die Lobby meldet "Mods gleich" bzw.
+   zeigt die Unterschiede, und der Host kann erst starten, wenn alle gleich sind.
+4. Spiel starten: New game -> Multiplayer. Einer eröffnet ("Host game"), die anderen treten bei.
+   Wie das im Heimnetz und über das Internet geht: MIT_FREUNDEN_SPIELEN.txt bzw. Knopf "Anleitung" im Reiter "Mehrspieler".
+5. Rückbau: Reiter "Mods" -> "Originalzustand" (stellt alle Originaldateien her, Spielstände bleiben).
+
+Extras: Karteneditor (Knopf links), Autosave/Startabstand/volle Sicht/Turbo im Reiter "Einstellungen" (Mehrspieler-Einstellungen),
+Reiter "Parteien" (Startbedingungen für Spieler und KI je Platz, gelten beim Host), Reiter "Fehlerbericht" (ZIP mit Spielstand,
+Pack und Log ohne IP-Adressen – zum Verschicken an den, der die Mods betreut).
+
+Lizenzen: Die Community-Mods in testmods/../out/community stammen aus github.com/DigglesMods (GPL-3, Lizenz und
+Beschreibung jeweils als original_LICENSE/original_README.md beigelegt), umgewandelt in das Format dieses Modmanagers.

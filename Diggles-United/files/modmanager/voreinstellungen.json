@@ -1,0 +1,18 @@
+{
+ "version": 2,
+ "stand": "10.12.2026 – Knopf „Release-Zustand“ (A5, Nutzer 10.12.): alle Schalter des Basis-Packs (einfach.json) an außer der Liste „aus“; Mod-Werte und Parteien aus vorgaben.json.",
+ "hinweis": [
+  "Knopf „Release-Zustand“ in beiden Ansichten (ersetzt „Empfohlen“ und „Standardwerte wiederherstellen“).",
+  "aus: Schalter-Schlüssel (wie in einfach.json), die im Release-Zustand aus sind; alle anderen Schalter sind an. Auch Art „lokal“ (nur dieser PC, z. B. freizeit_symbole) – deren Schalter-Datei wird auf 0 gesetzt.",
+  "Mod-Werte stehen NUR in vorgaben.json (mod_einstellungen), Parteien ebenso – keine eigene Werte-Kopie hier.",
+  "spiel: optionale Spiel-Schalter wie im Pack-Code (z. B. {\"glaetten\": true}); leer = nichts ändern. Persönliches (Spielername, Host-Adressen, Sprache, Autosave, volle Sicht, Turbo) bleibt.",
+  "Die Schlüssel prüft decomp/tools/einfach_pruefen.py gegen das Basis-Pack."
+ ],
+ "release": {
+  "aus": [
+   "freizeit_symbole",
+   "drekampfpuppe"
+  ],
+  "spiel": {}
+ }
+}

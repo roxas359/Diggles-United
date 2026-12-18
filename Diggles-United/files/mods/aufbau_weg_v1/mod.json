@@ -1,0 +1,22 @@
+{
+ "name": "aufbau_weg_v1",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "Ein Zwerg baut ein Gebäude auf, dessen Kiste inzwischen verschwunden oder durch ein anderes Objekt ersetzt ist (z. B. vom anderen Spieler aufgebaut oder verwertet): Statt eines Tcl-Fehlers („invalid reference“ / „unknown method get_buildupstep“) bricht der Aufbau still ab (ebenso, wenn die Kiste im Mehrspieler vom anderen PC gesteuert wird und der Aufbauschritt leer zurückkommt) – das Ergebnis ist dasselbe wie vorher, nur ohne Fehlerzeile.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_work_common.tcl",
+   "alt": "proc prod_buildup_rep {item} {\r\n\tglobal tttgain_buildup\r\n",
+   "neu": "proc prod_buildup_rep {item} {\r\n\tglobal tttgain_buildup\r\n\tif {![obj_valid $item] || [catch {call_method $item get_buildupstep} dre_bs] || ![string is double -strict $dre_bs]} { catch { log \"DRE aufbau_weg: Aufbau von $item abgebrochen (Objekt weg, ersetzt oder vom anderen PC gesteuert)\" }; return } ;# DRE aufbau_weg v1\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_work_common.tcl",
+   "alt": "\ttasklist_add this \"call_method $item set_buildupstep [expr {$bstep + 1}]\"\r\n",
+   "neu": "\ttasklist_add this \"catch {call_method $item set_buildupstep [expr {$bstep + 1}]}\" ;# DRE aufbau_weg v1: Kiste kann bis zur Ausfuehrung verschwinden\r\n",
+   "anzahl": 1
+  }
+ ]
+}

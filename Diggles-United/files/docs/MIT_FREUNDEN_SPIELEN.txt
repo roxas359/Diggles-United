@@ -1,0 +1,36 @@
+So spielst du mit Freunden
+==========================
+
+Vorher (alle): gleiche Mods. Der Host wendet sein Pack an und eröffnet im Spiel: New game -> Multiplayer -> Host game.
+Die anderen: Modmanager, Reiter "Mehrspieler" -> Spielkarte des Hosts -> "Übernehmen und anwenden"
+(Wiggles dafür beenden), dann Spiel starten -> New game -> Multiplayer -> Spiel suchen -> Host wählen -> Join.
+Der Knopf "Anleitung" im Reiter "Mehrspieler" erklärt alles auch im Modmanager.
+
+Weg 1 – Heimnetz (alle im selben WLAN/Router)
+  - Meist findet die Spielsuche den Host von selbst; er steht dort mit "(Heimnetz)".
+  - Findet sie ihn nicht: Der Host liest im Reiter "Mehrspieler" unter "Deine Adressen" seine Heimnetz-Adresse ab (z. B. 192.168.1.20)
+    und sagt sie den anderen. Die tragen sie bei "Freunde" ein (Name + Adresse -> "Hinzufügen"). Die Spielsuche zeigt den Host dann sofort.
+  - "Verbindung prüfen" sagt im Klartext, ob der Host erreichbar ist.
+
+Weg 2 – Internet (Freunde woanders) mit Tailscale, ohne Router-Einstellungen
+  - Alle installieren das kostenlose PROGRAMM Tailscale (tailscale.com/download) und melden sich darin an.
+    Nur auf der Webseite anmelden reicht nicht – ohne das Programm gibt es keine Verbindung.
+    Klappt die Anmeldung nicht ("session expired", "Authentication failed ... SSO provider"): login.tailscale.com in einem
+    privaten Browserfenster öffnen (Firefox Strg+Umschalt+P, Chrome/Edge Strg+Umschalt+N) – dort stören keine alten Cookies
+    oder Werbeblocker.
+  - Der Host teilt sein Gerät mit den Freunden (in Tailscale: Gerät -> "Share"), die Freunde nehmen die Einladung an.
+    Wer sich mit einem anderen Konto anmeldet (z. B. Google statt GitHub), ist in einem eigenen Tailscale-Netz – genau
+    dafür ist das "Share" da. "Shared in" unter dem Gerät des Hosts ist nur ein Hinweis, kein Fehler. Der Host sieht
+    den Gast erst nach dem ersten Kontakt in seiner Liste.
+  - Im Reiter "Mehrspieler" bei "Freunde": "Tailscale-Geräte übernehmen" (trägt den Host ein) oder seine 100.x-Adresse eintragen.
+  - In der Spielsuche steht der Host dann mit "(Internet)". "Verbindung prüfen" hilft, wenn es nicht klappt.
+  - Kein Portfreigeben am Router nötig.
+
+Weg 3 – andere VPN-Programme (Radmin VPN, Hamachi): Einer legt im VPN-Programm ein Netz an (Name und Passwort), die anderen
+  treten bei. Die Spielsuche findet den Host dort meist von selbst; sonst seine Adresse aus dem VPN-Programm (26.x bei Radmin,
+  25.x bei Hamachi) bei "Freunde" eintragen. Fragt Windows nach der Firewall: "Zugriff zulassen" (stuft Windows das VPN-Netz
+  als öffentlich ein, auch dort anhaken). Radmin VPN gibt es nur für Windows.
+
+Tipps
+  - Spiel und Modmanager dürfen gleichzeitig laufen; die Freunde-Liste wirkt ohne Neustart.
+  - Fehler? Modmanager, Reiter "Fehlerbericht" -> "Fehlerbericht packen" und die ZIP-Datei schicken (siehe Hinweis dort).

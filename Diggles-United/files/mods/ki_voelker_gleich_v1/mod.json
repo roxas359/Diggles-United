@@ -1,0 +1,18 @@
+{
+ "name": "ki_voelker_gleich",
+ "version": "1",
+ "beschreibung": "Mehrspieler und Freies Spiel: Alle KI-Völker sind gleich stark – die Bauverbote des Originals entfallen (Voodoos: Schreinerei, Schmelze, Schmiede; Knocker: Dampfhammer, Dampfmaschine, Tischlerei, Sägewerk; Brains: Disco, Fitnessstudio, Tischlerei; Vampyre: Dreherei). Die KI-Ziele (Ausbau, Ausrüstung, Dojos) sind für alle Völker gleich und jetzt auch für Voodoos und Knocker ohne Notfall-Hilfe erreichbar. Kampagne unverändert.",
+ "mp": "nur Host (KI laeuft nur beim Host)",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "kategorie": "KI",
+ "braucht": [
+  "ki_notfall_bauliste"
+ ],
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/ai/std_ai.tcl",
+   "alt": "\t\t\t}\r\n}}\r\nuplevel #0 $::dre_stil_code\r\n",
+   "neu": "\t\t\t}\r\n}\r\n;# DRE ki_voelker_gleich v1 (Nutzer 18.12.): Im Mehrspieler/Freien Spiel (::dre_mp) sind alle KI-Voelker gleich stark - keine Bauverbote\r\n;# (Original: Voodoos nie Schreinerei/Schmelze/Schmiede, Knocker nie Dampfhammer/Dampfmaschine/Tischlerei/Saegewerk, Brains nie Disco/Fitnessstudio\r\n;# und Tischlerei nicht nutzen, Vampyre nie Dreherei). Die Ziel-Liste (dre_ziel_liste) ist fuer alle Voelker gleich und enthielt diese Gebaeude\r\n;# schon - sie wurden nur nie gebaut (Voodoos kamen im Ausbau \"Ziel\" nur ueber die Notfall-Hilfe zum Dojo). Kampagne: Original.\r\nif {[info exists ::dre_mp]} { if {$DontBuildList != \"\" || $DontUseList != \"\"} { ai_log \"DRE ki_voelker_gleich: Bauverbote aufgehoben ($DontBuildList / $DontUseList)\" }; set DontBuildList {}; set DontUseList {} }\r\n}\r\nuplevel #0 $::dre_stil_code\r\n"
+  }
+ ]
+}

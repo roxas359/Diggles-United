@@ -1,0 +1,33 @@
+{
+	"felder_je_s_je_einheit": 0.048,
+	"beleg": "Gemessen 15.11.2026 (Zwerg, Gast-Messungen 14./15.11.): Felder/s ~ Laenge des Bewegungsvektors x 0,048, unabhaengig von der Bildanzahl",
+	"anims": {
+		"drache01_stehen_laufen_loop": {
+			"tempo": "LAUF_TEMPO"
+		},
+		"drache01_stehen_laufen_start": {
+			"wie": "drache01_stehen_laufen_loop"
+		},
+		"drache01_stehen_laufen_end": {
+			"wie": "drache01_stehen_laufen_loop"
+		},
+		"drache01_stehen_hoppsen_loop": {
+			"tempo": "LAUF_TEMPO"
+		},
+		"drache01_stehen_hoppsen_start": {
+			"wie": "drache01_stehen_hoppsen_loop"
+		},
+		"drache01_stehen_hoppsen_end": {
+			"wie": "drache01_stehen_hoppsen_loop"
+		},
+		"drache01_stehen_schweben_loop": {
+			"tempo": "KLETTER_TEMPO"
+		},
+		"drache01_stehen_schweben_oben_loop": {
+			"tempo": "KLETTER_TEMPO"
+		},
+		"drache01_stehen_schweben_unten_loop": {
+			"tempo": "KLETTER_TEMPO"
+		}
+	}
+}

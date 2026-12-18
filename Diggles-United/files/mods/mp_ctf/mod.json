@@ -1,0 +1,45 @@
+{
+ "name": "mp_ctf",
+ "version": "4",
+ "beschreibung": "Capture the Flag im Mehrspieler spielbar: Flaggen reagieren auf Zwerge (Abstand in der Ebene statt 3D), Sieg beim Heimbringen erkennt der Host selbst.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "\tstate CaptureTheFlagState {\r\n\r\n\t\tCheckPlayersLiving\r\n\t\tCFWinCondition\r\n",
+   "neu": "\tstate CaptureTheFlagState {\r\n\r\n\t\tCheckPlayersLiving\r\n\t\tcatch {dre_spaeter_tick} ;# DRE mp_karten: vorgemerkte Host-Objekte (Flaggen-/Abgabepunkte aus dem Editor)\r\n\t\t;# DRE mp_ctf: Sieg entscheidet der Host selbst: Die Rueckmeldung der\r\n\t\t;# Flagge (call_method_static GameObserver ExecuteAt) kam vom Mitspieler nie an (Test 71, WinStatus blieb -1).\r\n\t\t;# Sieg fuer P: fremde Flagge haengt an einem Zwerg von P (get_linked_to), P's Flagge steht frei, beide <= 2 Felder\r\n\t\t;# an P's Abgabepunkt (CF_FlagRescuePoint).\r\n\t\tglobal FlagStatus dre_ctf_takt\r\n\t\tif {![info exists dre_ctf_takt]} { set dre_ctf_takt 0 }\r\n\t\tincr dre_ctf_takt\r\n\t\tset dre_fl [obj_query this -class Flagge -owner any]\r\n\t\tif {$dre_fl == 0} { set dre_fl {} }\r\n\t\tif {$FlagStatus < 0} {\r\n\t\t\tforeach dre_f $dre_fl {\r\n\t\t\t\tset dre_rc [catch {\r\n\t\t\t\t\tset dre_t [get_linked_to $dre_f]\r\n\t\t\t\t\tif {$dre_t < 0 || ![obj_valid $dre_t]} { continue }\r\n\t\t\t\t\tset dre_p [get_owner $dre_t]\r\n\t\t\t\t\tif {$dre_p < 0 || $dre_p == [get_owner $dre_f]} { continue }\r\n\t\t\t\t\tset dre_rp [lindex [obj_query this -class CF_FlagRescuePoint -owner $dre_p -limit 1] 0]\r\n\t\t\t\t\tif {$dre_rp == 0 || $dre_rp == \"\"} { continue }\r\n\t\t\t\t\tset dre_rpos [get_pos $dre_rp]\r\n\t\t\t\t\tset dre_ok 0\r\n\t\t\t\t\tforeach dre_e $dre_fl {\r\n\t\t\t\t\t\tif {[get_owner $dre_e] == $dre_p && [get_linked_to $dre_e] < 0} {\r\n\t\t\t\t\t\t\tset dre_ep [get_pos $dre_e]\r\n\t\t\t\t\t\t\tif {abs([lindex $dre_ep 0] - [lindex $dre_rpos 0]) <= 2 && abs([lindex $dre_ep 1] - [lindex $dre_rpos 1]) <= 2} { set dre_ok 1 }\r\n\t\t\t\t\t\t}\r\n\t\t\t\t\t}\r\n\t\t\t\t\tset dre_fp [get_pos $dre_f]\r\n\t\t\t\t\tif {$dre_ok && abs([lindex $dre_fp 0] - [lindex $dre_rpos 0]) <= 2 && abs([lindex $dre_fp 1] - [lindex $dre_rpos 1]) <= 2} {\r\n\t\t\t\t\t\tlog \"DRE mp_ctf: Spieler $dre_p hat die Flagge $dre_f heimgebracht\"\r\n\t\t\t\t\t\tset FlagStatus $dre_p\r\n\t\t\t\t\t}\r\n\t\t\t\t} dre_err]\r\n\t\t\t\tif {$dre_rc == 1} { log \"DRE mp_ctf: $dre_err\" }\r\n\t\t\t\tif {$FlagStatus >= 0} { break }\r\n\t\t\t}\r\n\t\t}\r\n\t\tCFWinCondition\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/items/mpinfoobjs.tcl",
+   "alt": "\t\tset CallbackID -1\r\n\t\tset OrgPos {0 0 0}\r\n",
+   "neu": "\t\tset CallbackID -1\r\n\t\tset OrgPos {0 0 0}\r\n\t\t;# DRE mp_ctf: obj_query -range misst mit Tiefe (z); Flaggen/Abgabepunkte z 7-9, Zwerge laufen bei z 10-14 -> mit\r\n\t\t;# -range 2 kam nie ein Zwerg nah genug (Test 72, W255). Groesser suchen, dann in der Ebene (x/y <= 2) filtern.\r\n\t\tproc dre_2d {l} {\r\n\t\t\tif {$l == 0} { return 0 }\r\n\t\t\tset p [get_pos this]; set r {}\r\n\t\t\tforeach o $l { set q [get_pos $o]; if {abs([lindex $q 0] - [lindex $p 0]) <= 2 && abs([lindex $q 1] - [lindex $p 1]) <= 2} { lappend r $o } }\r\n\t\t\tif {$r == \"\"} { return 0 }\r\n\t\t\treturn $r\r\n\t\t}\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/items/mpinfoobjs.tcl",
+   "alt": "set rp [obj_query this -class CF_FlagRescuePoint -owner [get_owner $ObjID] -range 2]",
+   "neu": "set rp [dre_2d [obj_query this -class CF_FlagRescuePoint -owner [get_owner $ObjID] -range 7]]"
+  },
+  {
+   "datei": "data/Scripts/classes/items/mpinfoobjs.tcl",
+   "alt": "set fl [obj_query this -class Flagge -owner [get_owner $ObjID] -range 2]",
+   "neu": "set fl [dre_2d [obj_query this -class Flagge -owner [get_owner $ObjID] -range 7]]"
+  },
+  {
+   "datei": "data/Scripts/classes/items/mpinfoobjs.tcl",
+   "alt": "set zl [obj_query this -class Zwerg -owner other -range 2]",
+   "neu": "set zl [dre_2d [obj_query this -class Zwerg -owner other -range 7]]"
+  },
+  {
+   "datei": "data/Scripts/classes/items/mpinfoobjs.tcl",
+   "alt": "set zl [obj_query this -class Zwerg -owner own -range 2]",
+   "neu": "set zl [dre_2d [obj_query this -class Zwerg -owner own -range 7]]"
+  },
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "\t\tproc CFPlayerWin {iPlayer} {\r\n\t\t\tif {[net localid] == $iPlayer} {\r\n\t\t\t\tloadtextwin Win_CF\r\n\t\t\t} else {\r\n",
+   "neu": "\t\tproc CFPlayerWin {iPlayer} {\r\n\t\t\t;# DRE mp_ctf: Capture the Flag entscheidet die Runde - alle anderen haben verloren (Original: nur Tickerzeile)\r\n\t\t\tcatch {log \"DRE mp_ctf: CFPlayerWin $iPlayer (ich [net localid])\"}\r\n\t\t\tif {[net localid] == $iPlayer} {\r\n\t\t\t\tloadtextwin Win_CF\r\n\t\t\t} else {\r\n\t\t\t\tcatch {loadtextwin Lose_CF}\r\n"
+  }
+ ],
+ "mp": "getestet",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "kategorie": "Mehrspieler"
+}

@@ -1,0 +1,34 @@
+{
+ "name": "meldungen_text_v1",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "beschreibung": "Drei Tippfehler in den Original-Spieltexten (messages.txt): deutsch erschien der Lava-Hammer als „Hammer in Stein\"=2“, spanisch „Carretill“, niederländisch „onbeken“ (fehlendes Anführungszeichen – die Engine schneidet das letzte Zeichen ab). Englisch fehlten die beiden Sprechblasen der Menü-Szene mit dem Lichtschwert („Luke! … Ich bin dein Vater.“, start_005.tcl) – sie kamen leer. Nur Anzeigetexte.",
+ "mp": "teilgetestet",
+ "aenderungen": [
+  {
+   "datei": "data/messages.txt",
+   "alt": "de \"Hammer in Stein\"=20\r\n",
+   "neu": "de \"Hammer in Stein\"\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/messages.txt",
+   "alt": "es \"Carretilla\r\n",
+   "neu": "es \"Carretilla\"\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/messages.txt",
+   "alt": "nl \"onbekend\r\n",
+   "neu": "nl \"onbekend\"\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/text/sequences/Urwald_en.txt",
+   "alt": "8101b LISTEN TO ME NOW! Get your Diggles through the gate!|The gatekeeper is just about to close it!\r\n",
+   "neu": "8101b LISTEN TO ME NOW! Get your Diggles through the gate!|The gatekeeper is just about to close it!\r\n\r\n005ma Luke! *wheeze*\r\n005mb I am your father.\r\n",
+   "anzahl": 1
+  }
+ ]
+}

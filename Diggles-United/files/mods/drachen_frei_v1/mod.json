@@ -1,0 +1,20 @@
+{
+ "name": "drachen_frei",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "ungetestet",
+ "beschreibung": "Drachenbabys blockieren keine Gebäude mehr (Nutzer 24.11.: „sollen sich wie Zwerge verhalten – wenn einer im Weg steht, soll das dem Gebäude egal sein“). Drachenbabys sind Art monster mit Kollision; der Bauplatz-Test check_ghost_coll objects zählt sie als festes Hindernis (Zwerge werden dagegen aus dem Bauplatz geschickt). Jetzt ohne Kollision – auch Drachenbabys aus Spielständen: jeder Zwerg setzt alle 30 s die Drachenbabys im Umkreis 40 auf dem PC, der ihn steuert, auf Kollision 0.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/characters/drachenb.tcl",
+   "alt": "\t\tset_collision this 1\r\n",
+   "neu": "\t\t;# DRE drachen_frei v1 (K60): ohne Kollision - Drachenbabys blockieren keine Bauplaetze (wie Zwerge)\r\n\t\tset_collision this 0\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "\t\tevt_zwerg_attribupdate_proc\r\n",
+   "neu": "\t\t;# DRE drachen_frei v1 (K60): Drachenbabys in der Naehe ohne Kollision - auch aus Spielstaenden (gespeicherte Merkmale kommen nach obj_init zurueck)\r\n\t\tglobal dre_df_t\r\n\t\tif {![info exists dre_df_t] || [gettime] - $dre_df_t > 30 || [gettime] < $dre_df_t} {\r\n\t\t\tset dre_df_t [gettime]\r\n\t\t\tcatch { foreach dre_d [obj_query this -class Drachenbaby -range 40 -limit 30] { if {$dre_d != 0} { set_collision $dre_d 0 } } }\r\n\t\t}\r\n\t\tevt_zwerg_attribupdate_proc\r\n"
+  }
+ ]
+}

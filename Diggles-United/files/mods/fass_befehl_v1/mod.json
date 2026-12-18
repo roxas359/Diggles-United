@@ -1,0 +1,35 @@
+{
+ "name": "fass_befehl",
+ "version": "1",
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "Fässer und Schatzkisten öffnen die Zwerge nur noch auf Befehl (Klick) – in Counter Wiggles hatten Zwerge beider Seiten sie dauernd von selbst geöffnet, auch mit Autoplanung aus. KI-Völker öffnen nahe Fässer weiterhin selbst.",
+ "nach": [
+  "mp_ki_nahrung"
+ ],
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/init/eventgen.tcl",
+   "alt": "-evtid evt_task_open_box -subject1 $subpar",
+   "neu": "-evtid evt_task_open_box -text1 userevent -subject1 $subpar",
+   "anzahl": 4
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "\thandle_event  evt_task_open_box {\r\n\t\tevt_task_open_box_proc\r\n",
+   "neu": "\thandle_event  evt_task_open_box {\r\n\t\t;# DRE fass_befehl v1 (Nutzer 09.12.): Faesser/Kisten nur auf Befehl oeffnen. Klick (eventgen) und KI (std_ai) kennzeichnen ihren Auftrag;\r\n\t\t;# ein Auftrag ohne Kennzeichen (in Counter Wiggles oeffneten Zwerge beider Seiten die Faesser von selbst) wird ignoriert.\r\n\t\tset dre_fk \"\"; catch { set dre_fk [get_objclass [event_get this -subject1]] }\r\n\t\tif {[string match Schatz* $dre_fk] && $dre_fk != \"Schatzbuch\" && [lsearch -exact {userevent kievent} [event_get this -text1]] < 0} { catch { log \"DRE fass_befehl: [get_objname this] - automatisches Oeffnen von $dre_fk ignoriert\" }; return }\r\n\t\tevt_task_open_box_proc\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/ai/std_ai.tcl",
+   "alt": "timer_event $dre_b evt_task_open_box -subject1 $dre_t",
+   "neu": "timer_event $dre_b evt_task_open_box -text1 kievent -subject1 $dre_t",
+   "anzahl": 1
+  }
+ ],
+ "dateien": [],
+ "braucht": [
+  "mp_ki_nahrung"
+ ]
+}

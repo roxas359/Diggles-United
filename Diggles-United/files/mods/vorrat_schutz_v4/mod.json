@@ -1,0 +1,49 @@
+{
+ "name": "vorrat_schutz",
+ "version": "4",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "egal (lokal, je PC für die selbst gesteuerten Objekte)",
+ "voraussetzung": "material_wache_v1 (Auslöser und Hilfsprozeduren dre_mw_ich/dre_mw_selbst)",
+ "beschreibung": "Material, das der Spieler einem Zwerg per Befehl ins Inventar legt (und beim Laden Material im Inventar ohne Arbeitsauftrag), gilt als Vorrat: Der Planer darf es nicht mehr in Werkstätten bringen (Auftrag wird abgelehnt, Gegenstand für den Planer gesperrt). Sobald der Gegenstand das Zwerg-Inventar verlässt, sind Markierung und Sperre wieder weg. Meldungen „DRE vorrat_schutz“ im Hüllen-Log. v2: Beim Laden wird Essen nie als Vorrat markiert; die einmalige Lade-Markierung läuft nur noch einmal je Laden (fester ausführender Zwerg aus material_wache v2). v3: Beim Arbeiten (prod_putdown) legt der Zwerg zuerst Material ab, das kein Vorrat ist (vorher nahm er das erste passende Stück, oft den Vorrat). Beim Laden zählen nur Zwerge ganz ohne Arbeitsauftrag (v2 nahm auch grabende/bauende Zwerge mit). | v4 (Review 26.11.): KI-Zwerge markieren nie (std_ai schickt selbst evt_task_pickup); Merker nach gescheitertem Aufheben bzw. bei Planer-Auftrag geloescht; Lade-Markierung nur fuer Spieler-Zwerge und Merker in allen eigenen Zwergen.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "\t\tset res [pickup $evtitem]\r\n",
+   "neu": "\t\tglobal dre_vorrat_auf; set dre_vorrat_auf $evtitem   ;# DRE vorrat_schutz v1 (K77): vom Spieler befohlenes Aufheben merken (Markierung in beamto_inv)\r\n\t\tset dre_vli -1; catch { set dre_vli [net localid] }; if {[get_owner this] != $dre_vli} { set dre_vorrat_auf 0 }   ;# v4: KI-Zwerge (Befehl von std_ai) nie\r\n\t\tset res [pickup $evtitem]\r\n\t\tif {$res == \"false\"} { set dre_vorrat_auf 0 }   ;# v4: gescheitert -> Merker weg\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "\tunlock_item\r\n\tinv_add this $item\r\n\tset_prodalloclock $item 0\r\n",
+   "neu": "\tunlock_item\r\n\tinv_add this $item\r\n\tset_prodalloclock $item 0\r\n\t;# DRE vorrat_schutz v1 (Diggles-RE, eigener Code, Solo 25.11., K77): Material, das der Spieler einem Zwerg per Befehl ins Inventar legt\r\n\t;# (Sicherheits-Hamster, Story-Kristalle, Eisenbarren ...), als Vorrat markieren - der Planer darf es nicht in Werkstaetten bringen.\r\n\tglobal dre_vorrat_auf\r\n\tif {[info exists dre_vorrat_auf] && $dre_vorrat_auf == $item} {\r\n\t\tset dre_vorrat_auf 0\r\n\t\tcatch { if {[get_class_type [get_objclass $item]] == \"material\"} { ref_set $item dre_vorrat 1; catch { dre_log \"DRE vorrat_schutz: [get_objname this] hebt [get_objclass $item] $item auf Befehl auf - als Vorrat markiert\" } } }\r\n\t}\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "\t\tif {[inv_find_obj this $workitem] < 0} {\r\n\t\t\tgnome_failed_work this\r\n\t\t\treturn\r\n\t\t}\r\n",
+   "neu": "\t\tif {[inv_find_obj this $workitem] < 0} {\r\n\t\t\tgnome_failed_work this\r\n\t\t\treturn\r\n\t\t}\r\n\t\t;# DRE vorrat_schutz v1 (K77): Vorrat des Spielers (markiert in beamto_inv bzw. beim Laden) nicht in die Werkstatt bringen. Der Gegenstand wird\r\n\t\t;# fuer den Material-Zuteiler gesperrt (sonst kaeme derselbe Auftrag immer wieder), dre_vorrat_pflege hebt die Sperre auf, sobald er das Inventar verlaesst.\r\n\t\tset dre_v 0; catch { set dre_v [ref_get $workitem dre_vorrat] }\r\n\t\tif {$dre_v == 1} {\r\n\t\t\tcatch { set_prodalloclock $workitem 1; ref_set $workitem dre_vorrat_pa 1 }\r\n\t\t\tcatch { dre_log \"DRE vorrat_schutz: [get_objname this] soll Vorrat [get_objclass $workitem] $workitem an Werkstatt $workplace liefern - abgelehnt, fuer den Planer gesperrt\" }\r\n\t\t\tgnome_failed_work this\r\n\t\t\treturn\r\n\t\t}\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "proc from_wall {item} {\r\n",
+   "neu": ";# DRE vorrat_schutz v1 (Diggles-RE, eigener Code, Solo 25.11., K77) - alle 60 s im ersten Zwerg des eigenen Volks (Ausloeser von material_wache):\r\n;# (a) einmal nach dem Laden: Material im Inventar eigener Zwerge ganz ohne Arbeitsauftrag (current_worktask leer) gilt als Vorrat;\r\n;# (b) markierte Gegenstaende, die in keinem Zwerg-Inventar mehr liegen (abgelegt, eingelagert, verbaut), verlieren Markierung und Planer-Sperre.\r\nproc dre_vorrat_pflege {} {\r\n\tset dre_ich [dre_mw_ich]\r\n\tset dre_inv {}\r\n\tset dre_zl [obj_query 0 -class {Zwerg Baby} -limit 600]\r\n\tif {$dre_zl == 0} { set dre_zl {} }\r\n\tforeach dre_z $dre_zl { if {$dre_z != 0} { set dre_il [inv_list $dre_z]; if {$dre_il != 0} { set dre_inv [concat $dre_inv $dre_il] } } }\r\n\tif {[info commands dre_vp_ok] == \"\" && [get_owner this] == $dre_ich} {   ;# v4: nur fuer die Zwerge des Spielers an diesem PC (nicht KI)\r\n\t\tproc dre_vp_ok {} {}\r\n\t\tcatch { foreach dre_z0 [obj_query 0 -class Zwerg -owner [get_owner this] -limit 400] { if {$dre_z0 != 0 && $dre_z0 != [get_ref this]} { catch { obj_eval $dre_z0 {proc dre_vp_ok {} {}} } } } }   ;# v4: Merker in allen eigenen Zwergen (Ausfuehrender kann wechseln)\r\n\t\tset dre_neu {}\r\n\t\tforeach dre_z [obj_query 0 -class Zwerg -owner [get_owner this] -limit 400] {\r\n\t\t\tif {$dre_z == 0 || ![dre_mw_selbst $dre_z $dre_ich]} continue\r\n\t\t\tset dre_wt \"\"; catch { set dre_wt [obj_eval $dre_z {set ::current_worktask}] }\r\n\t\t\tif {$dre_wt != \"\" && $dre_wt != \"0\"} continue   ;# v3: nur Zwerge ganz ohne Arbeitsauftrag (v2 nahm auch mine/harvest/buildup ... mit)\r\n\t\t\tset dre_il [inv_list $dre_z]; if {$dre_il == 0} continue\r\n\t\t\tforeach dre_i $dre_il {\r\n\t\t\t\tif {[catch {get_class_type [get_objclass $dre_i]} dre_t] || $dre_t != \"material\"} continue\r\n\t\t\t\tif {[lsearch -exact {Grillpilz Grillhamster Pilzbrot Raupensuppe Raupenschleimkuchen Gourmetsuppe Hamstershake} [get_objclass $dre_i]] >= 0} continue   ;# v2: Essen nie (Zwerge tragen es zum Essen)\r\n\t\t\t\tset dre_v 0; catch { set dre_v [ref_get $dre_i dre_vorrat] }\r\n\t\t\t\tif {$dre_v != 1} { catch { ref_set $dre_i dre_vorrat 1 }; lappend dre_neu \"[get_objclass $dre_i] $dre_i ([get_objname $dre_z])\" }\r\n\t\t\t}\r\n\t\t}\r\n\t\tif {[llength $dre_neu]} { catch { dre_log \"DRE vorrat_schutz: nach dem Laden als Vorrat markiert: [join $dre_neu {, }]\" } }\r\n\t}\r\n\tset dre_l [obj_query 0 -type material -limit 8000 -cloaked 1]\r\n\tif {$dre_l == 0} { return }\r\n\tforeach dre_o $dre_l {\r\n\t\tif {$dre_o == 0} continue\r\n\t\tset dre_v 0; catch { set dre_v [ref_get $dre_o dre_vorrat] }\r\n\t\tif {$dre_v != 1 || [lsearch -exact $dre_inv $dre_o] >= 0 || ![dre_mw_selbst $dre_o $dre_ich]} continue\r\n\t\tcatch { ref_set $dre_o dre_vorrat 0 }\r\n\t\tset dre_pa 0; catch { set dre_pa [ref_get $dre_o dre_vorrat_pa] }\r\n\t\tif {$dre_pa == 1} { catch { set_prodalloclock $dre_o 0; ref_set $dre_o dre_vorrat_pa 0 } }\r\n\t\tcatch { dre_log \"DRE vorrat_schutz: [get_objclass $dre_o] $dre_o liegt nicht mehr im Inventar - Vorrat-Markierung aufgehoben\" }\r\n\t}\r\n}\r\n\r\nproc from_wall {item} {\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "catch { dre_wand_rettung }; catch { dre_abhol_waechter } } }",
+   "neu": "catch { dre_wand_rettung }; catch { dre_abhol_waechter }; catch { dre_vorrat_pflege } } }"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_work_prod.tcl",
+   "alt": "proc prod_putdown {itemtype} {\r\n\tset idx [inv_find this $itemtype]\r\n\tif { $idx != -1 } {\r\n\t\tputdown [inv_get this $idx]\r\n",
+   "neu": "proc prod_putdown {itemtype} {\r\n\tset idx [inv_find this $itemtype]\r\n\t;# DRE vorrat_schutz v3 (K77): inv_find nimmt das ERSTE passende Stueck - oft den Vorrat des Spielers statt des eben aus der Werkstatt\r\n\t;# geholten Materials (Test 25.11.: Eisen 240 von Galatea). Daher das letzte passende Stueck ohne Vorrat-Markierung nehmen.\r\n\tset dre_il [inv_list this]; set dre_wahl -1\r\n\tfor {set dre_n [expr {[llength $dre_il] - 1}]} {$dre_n >= 0} {incr dre_n -1} {\r\n\t\tset dre_i [lindex $dre_il $dre_n]\r\n\t\tif {[get_objclass $dre_i] != $itemtype} continue\r\n\t\tset dre_v 0; catch { set dre_v [ref_get $dre_i dre_vorrat] }\r\n\t\tif {$dre_v != 1} { set dre_wahl $dre_n; break }\r\n\t}\r\n\tif {$dre_wahl >= 0} { set idx $dre_wahl } elseif {$idx != -1} { catch { dre_log \"DRE vorrat_schutz: [get_objname this] verbraucht Vorrat [get_objclass [inv_get this $idx]] [inv_get this $idx] (kein anderes Stueck im Inventar)\" } }\r\n\tif { $idx != -1 } {\r\n\t\tputdown [inv_get this $idx]\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "proc notify_autoevent {} {\r\n\tglobal last_eventtype\r\n",
+   "neu": "proc notify_autoevent {} {\r\n\tglobal last_eventtype\r\n\tglobal dre_vorrat_auf; set dre_vorrat_auf 0   ;# DRE vorrat_schutz v4: Planer-Auftrag beginnt -> befohlenes Aufheben ist vorbei\r\n"
+  }
+ ],
+ "braucht": [
+  "material_wache"
+ ]
+}

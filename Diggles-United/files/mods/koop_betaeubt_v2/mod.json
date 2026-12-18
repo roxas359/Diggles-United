@@ -1,0 +1,24 @@
+{
+ "name": "koop_betaeubt",
+ "version": "2",
+ "kategorie": "Koop",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "Koop",
+ "voraussetzung": "mp_koop (dre_koop.tcl)",
+ "beschreibung": "Im Koop wird der Betäubt-Zustand eines Hamsters (Steinschleuder, Lorelei-Eis, Inventar) samt Lage an den anderen PC gemeldet. Dessen Kopie hält dann ebenfalls still an derselben Stelle, statt weiterzulaufen. Damit sieht der Planer des anderen PCs den Hamster dort, wo er wirklich liegt. v2: Meldung im Sekundentakt des Hamsters (nur beim steuernden PC) nach jeder Änderung dreimal, nicht beim Laden/Anlegen.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/characters/hamster.tcl",
+   "alt": "\t\tproc evt_timer0_proc {} {\r\n\t\t\tglobal is_paralyzed is_farmed gnomesensor\r\n\t\t\tif { $is_paralyzed } { return }\r\n",
+   "neu": "\t\tproc evt_timer0_proc {} {\r\n\t\t\tglobal is_paralyzed is_farmed gnomesensor\r\n\t\t\t;# DRE koop_betaeubt v2 (K50): Zustand \"betaeubt/im Inventar\" im eigenen Takt (laeuft nur beim steuernden PC) an den anderen PC melden -\r\n\t\t\t;# nach jeder Aenderung dreimal (v1 meldete in set_paralyzed: beim Laden Flut mit Lage 0, und die Zeile kam vor dem neuen Objekt an).\r\n\t\t\tglobal dre_kb_zust dre_kb_n\r\n\t\t\tset dre_c 0; catch { set dre_c [is_contained this] }; set dre_z \"$is_paralyzed,$dre_c\"\r\n\t\t\tif {![info exists dre_kb_zust]} { set dre_kb_zust \"0,$dre_c\"; set dre_kb_n 0 }\r\n\t\t\tif {$dre_kb_zust != $dre_z} { set dre_kb_zust $dre_z; set dre_kb_n 3 }\r\n\t\t\tif {$dre_kb_n > 0 && !$dre_c} { incr dre_kb_n -1; catch { if {[dre_sitzung] && int([dre_steuerung [get_ref this]]) == [net localid]} { set dre_p [get_pos this]; set dre_f [open diggles_re_netz_aus.txt a]; puts $dre_f [format \"dre_koop_betaeubt %d %d %.3f %.3f %.3f\" [get_ref this] [expr {$is_paralyzed ? 1 : 0}] [lindex $dre_p 0] [lindex $dre_p 1] [lindex $dre_p 2]]; close $dre_f } } }\r\n\t\t\tif { $is_paralyzed } { return }\r\n"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "proc dre_koop_snap ",
+   "neu": "# koop_betaeubt v1/v2 (Diggles-RE, eigener Code, Solo 25.11. abends, K50): Der steuernde PC meldet \"Hamster betaeubt/wach\" samt Lage; die Kopie hier\n# haelt dann an (wie do_paralyzed, aber ohne Zeitgeber/Physik - die gehoeren dem steuernden PC) bzw. laeuft wieder.\nproc dre_koop_betaeubt {nr b x y z} {\n\tif {![string is integer -strict $nr] || ![obj_valid $nr] || [get_objclass $nr] != \"Hamster\"} { return }\n\tforeach v [list $b $x $y $z] { if {![string is double -strict $v]} { return } }\n\tif {![catch {dre_steuerung $nr} st] && int($st) == [net localid]} { return }\n\tif {$x <= 0 || $y <= 0} { return }   ;# v2: nur mit gueltiger Lage\n\tif {$b} {\n\t\tcatch { obj_eval $nr { global is_paralyzed; set is_paralyzed 1; set_attrib this paralyzed 1; tasklist_clear this; state_disable this } }\n\t\tif {$x > 0 && $y > 0} { catch { set_pos $nr [list $x $y $z] } }\n\t} else {\n\t\tcatch { obj_eval $nr { global is_paralyzed; set is_paralyzed 0; set_attrib this paralyzed 0; state_enable this; state_triggerfresh this idle } }\n\t}\n\tcatch { dre_log \"DRE koop_betaeubt: Hamster $nr [expr {$b ? {betaeubt} : {wach}}] (vom anderen PC, $x $y $z)\" }\n}\nproc dre_koop_snap "
+  }
+ ],
+ "braucht": [
+  "mp_koop"
+ ]
+}

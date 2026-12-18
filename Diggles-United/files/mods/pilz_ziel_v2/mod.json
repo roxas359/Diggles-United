@@ -1,0 +1,22 @@
+{
+ "name": "pilz_ziel_v2",
+ "version": "2",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "Fällt ein anderer Zwerg denselben Pilz zuerst, vergibt das Spiel die Nummer des Pilzes oft sofort an einen der neuen Pilzstämme. Der erste Zwerg hackte dann auf das neue Objekt ein (Tcl-Fehler „unknown method attr_add“ und danach „die“). Jetzt hört er auf wie bei einem verschwundenen Pilz. v2: Zusätzlich prüft jeder einzelne Axt-/Sägeschlag, ob der Pilz noch da ist – vorher stand die Prüfung nur im Schritt davor, und fällte ein anderer Zwerg den Pilz genau dazwischen, kam „invalid reference“.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "proc check_pilz_valid {item} {\r\n\tif {![obj_valid $item]} {\r\n",
+   "neu": "proc check_pilz_valid {item} {\r\n\tif {![obj_valid $item] || [get_objclass $item] != \"Pilz\"} { ;# DRE pilz_ziel v1: Nummer kann schon einem neuen Pilzstamm gehoeren\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "\t\t\ttasklist_add this \"call_method $item attr_add atr_Hitpoints $damage;$cmd this exp_Holz $exp_incr\"\r\n",
+   "neu": "\t\t\ttasklist_add this \"if {\\[obj_valid $item\\] && \\[get_objclass $item\\] == {Pilz}} {call_method $item attr_add atr_Hitpoints $damage};$cmd this exp_Holz $exp_incr\" ;# DRE pilz_ziel v2: Pilz kann zwischen Pruefung und Schlag verschwinden\r\n",
+   "anzahl": 2
+  }
+ ]
+}

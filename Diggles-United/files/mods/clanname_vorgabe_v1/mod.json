@@ -1,0 +1,15 @@
+{
+ "name": "clanname_vorgabe",
+ "version": "1",
+ "beschreibung": "Zwerge: Fragt ein Zwerg nach seiner Freizeitmütze, bevor er fertig initialisiert ist, gibt es keinen Tcl-Fehler „clanname“ mehr – der Volksname wird wie bei der Initialisierung aus seinem Volk bestimmt.",
+ "mp": "egal (lokal)",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "kategorie": "Fehlerbehebung",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_work_common.tcl",
+   "alt": "proc get_nameofmuetze_proc {category {force 0}} {\r\n\t;#nicht vergessen erfahrung und Geschlecht\r\n\tglobal gnome_gender clanname\r\n",
+   "neu": "proc get_nameofmuetze_proc {category {force 0}} {\r\n\t;#nicht vergessen erfahrung und Geschlecht\r\n\tglobal gnome_gender clanname\r\n\tif {![info exists clanname]} { set clanname \"\"; catch { set clanname [lindex {\"\" Voodoo_ Knocker_ Brain_ Vampir_} [get_objrace this]] } } ;# DRE clanname_vorgabe v1 (16.12.): Zwerg vor seiner Initialisierung (W3139: 10x \"can't read clanname\", 13.12.) -> Volk wie z_methods.tcl\r\n"
+  }
+ ]
+}

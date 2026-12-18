@@ -1,0 +1,20 @@
+{
+ "name": "seq_enable_grenze_v1",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "Sequenzen: Darsteller ohne Platz in der Freigabeliste werden übersprungen statt einen Tcl-Fehler zu melden (trat in der Menüwelt beim Beitreten auf).",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/story/sequencer.tcl",
+   "alt": "\t\t\tlrep enable_list $who 0\r\n",
+   "neu": "\t\t\tif {$who < [llength $enable_list]} { lrep enable_list $who 0 } ;# DRE seq_enable_grenze v1 (14.12.): Menuewelt beim Gastbeitritt - enable_list kuerzer als die Darstellerliste (\"index to high: 1\", einmal je Beitritt)\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/sequencer.tcl",
+   "alt": "\t\t\tlrep enable_list $who 1\r\n",
+   "neu": "\t\t\tif {$who < [llength $enable_list]} { lrep enable_list $who 1 } ;# DRE seq_enable_grenze v1 (14.12.): Menuewelt beim Gastbeitritt - enable_list kuerzer als die Darstellerliste (\"index to high: 1\", einmal je Beitritt)\r\n"
+  }
+ ]
+}

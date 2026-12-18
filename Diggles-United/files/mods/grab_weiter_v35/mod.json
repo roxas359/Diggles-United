@@ -1,0 +1,25 @@
+{
+ "name": "grab_weiter",
+ "version": "2",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "ungetestet",
+ "beschreibung": "Grabende Zwerge geben nicht mehr auf, wenn die naechste markierte Gruppe hinter einer Luecke liegt: Unter den naechsten Kandidaten (dig_next) suchen sie einen mit offener Seite (wie dig_check), laufen dorthin und graben weiter, statt ~30 s bis Minuten untaetig zu warten. Hoechstens 2 Neuansaetze ohne gegrabene Zelle dazwischen.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_dignwalk.tcl",
+   "alt": "\t\t\t// weitermachen\r\n",
+   "neu": "\t\t\t// weitermachen\r\n\t\t\tglobal dre_gw_n; set dre_gw_n 0\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_dignwalk.tcl",
+   "alt": "\t\t} else {\r\n\t\t\t// Ende\r\n\t\t//\tlog \"dig_notcontinue ($digpoint) $try $hastorotate\"\r\n\t\t\tdig_endanim\r\n\t\t\tdig_resetid this\r\n\t\t\tstate_triggerfresh this work_idle\r\n\t\t\treturn true\r\n\t\t}\r\n",
+   "neu": "\t\t} else {\r\n\t\t\t// Ende\r\n\t\t//\tlog \"dig_notcontinue ($digpoint) $try $hastorotate\"\r\n\t\t\tdig_endanim\r\n\t\t\tdig_resetid this\r\n\t\t\tglobal dre_gw_n walkfail_tasks; if {![info exists dre_gw_n]} {set dre_gw_n 0}\r\n\t\t\t;# DRE grab_weiter v2 (Diggles-RE, eigener Code, 21.11.): dig_check prueft nur vom aktuellen Standort aus. Liegt die naechste\r\n\t\t\t;# markierte Gruppe hinter einer Luecke (Koop-Test 21.11., W983/W985: Zwerg unten im Loch, naechste Zellen nur von oben grabbar),\r\n\t\t\t;# gab er auf und wartete ~30 s auf neue Arbeit. Jetzt: unter den naechsten Kandidaten (dig_next) einen mit offener Seite suchen,\r\n\t\t\t;# dorthin laufen und weitergraben. Hoechstens 2 Neuansaetze ohne gegrabene Zelle dazwischen.\r\n\t\t\tif {$dre_gw_n < 2} {\r\n\t\t\t\tfor {set dre_gw_t 0} {$dre_gw_t < 6} {incr dre_gw_t} {\r\n\t\t\t\t\tif {[catch {dig_next [get_pos this] this $dre_gw_t} dre_gw_p] || [llength $dre_gw_p] < 2 || [lindex $dre_gw_p 1] <= 0} break\r\n\t\t\t\t\tset dre_gw_p [vector_add $dre_gw_p {0 0 -1}]\r\n\t\t\t\t\tset dre_gw_s [dre_gw_seite $dre_gw_p]\r\n\t\t\t\t\tif {![llength $dre_gw_s]} continue\r\n\t\t\t\t\tincr dre_gw_n\r\n\t\t\t\t\tset dre_gw_w [vector_fixdig $dre_gw_p [vector_add $dre_gw_p $dre_gw_s]]\r\n\t\t\t\t\tlog \"DRE grab_weiter: [get_objname this] setzt neu an: Zelle $dre_gw_p von Seite $dre_gw_s, Standort $dre_gw_w (Versuch $dre_gw_n)\"\r\n\t\t\t\t\tset walkfail_tasks \"\"\r\n\t\t\t\t\ttasklist_add this \"walk_pos_dig \\{$dre_gw_w\\} \\{$dre_gw_p\\}\"\r\n\t\t\t\t\ttasklist_add this \"dig_continue\"\r\n\t\t\t\t\treturn true\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t\tset dre_gw_n 0\r\n\t\t\tstate_triggerfresh this work_idle\r\n\t\t\treturn true\r\n\t\t}\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_dignwalk.tcl",
+   "alt": "proc dig_execute {digpoint} {\r\n",
+   "neu": "proc dre_gw_seite {p} {\r\n\t;# DRE grab_weiter v2: offene Seite der Zelle p wie dig_check (mehr als 1 freie Nachbarzelle), Reihenfolge oben, links, rechts, unten.\r\n\t;# Rueckgabe: Versatz fuer einen gedachten Standort auf dieser Seite (fuer vector_fixdig), leer = keine offene Seite.\r\n\tset x [lindex $p 0]; set y [lindex $p 1]\r\n\tforeach {xl yl off} {{0.0 -1.0 1.0} {-1.0 -1.0 -1.0} {0 -1.5 0} {-1.0 -1.0 -1.0} {0.0 -1.0 1.0} {-1.5 0 0} {1.0 1.0 1.0} {0.0 -1.0 1.0} {1.5 0 0} {0.0 -1.0 1.0} {1.0 1.0 1.0} {0 1.5 0}} {\r\n\t\tset f 0\r\n\t\tforeach dx $xl dy $yl { if {[get_hmap [expr {$x+$dx}] [expr {$y+$dy}]] < 13} {incr f} }\r\n\t\tif {$f > 1} {return $off}\r\n\t}\r\n\treturn {}\r\n}\r\n\r\nproc dig_execute {digpoint} {\r\n"
+  }
+ ]
+}

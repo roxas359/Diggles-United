@@ -1,0 +1,23 @@
+{
+ "name": "gefecht_karten",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "nur Gefecht allein",
+ "beschreibung": "Gefecht allein (Freies Spiel): Eigene Karten aus dem Karteneditor (ohne Füllung) starten jetzt mit Welt und Zwergen. Ein leerer Lauf des Kartengenerators wird wiederholt (wie im Mehrspieler).",
+ "aenderungen": [
+  {
+   "datei": "data/GameScripts/multiplayer.tcl",
+   "alt": "\t\t\tlg_add_preset \"[lindex $item 2].tcl\" [lindex $item 0] [lindex $item 1]\r\n",
+   "neu": "\t\t\tset dre_gv 0; if {[string match \"*multi_dm_dre_*\" $GameSave]} { set dre_gv 16 }   ;# DRE gefecht_karten v1: eigene Karten (Karteneditor) wie im Mehrspieler um 16 zurueck\r\n\t\t\tlg_add_preset \"[lindex $item 2].tcl\" [expr {[lindex $item 0] - $dre_gv}] [expr {[lindex $item 1] - $dre_gv}]\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/GameScripts/multiplayer.tcl",
+   "alt": "\tset level [lg_get_level]\r\n\r\n\tlappend level $matlist",
+   "neu": "\tset level [lg_get_level]\r\n\t;# DRE gefecht_karten v1 (Diggles-RE, eigener Code, 08.12.): Gefecht allein wie der Mehrspieler-Zweig (mp_karten) - Karten ohne Fuellung\r\n\t;# (Karteneditor, Fuellung 0) aus den festen Bausteinen bauen, leere Generator-Laeufe (~1/4) wiederholen. Vorher blieb die Welt leer\r\n\t;# (nur GameObserver, SpawnGnomes: \"unknown method StartGame\", Test 19:16/19:27).\r\n\tif {$TempRatio == 0} { set level {} }\r\n\tset dre_n 0\r\n\twhile {[llength $level] == 0 && $dre_n < 10 && $TempRatio > 0} {\r\n\t\tincr dre_n\r\n\t\tlog \"DRE gefecht_karten: Generator lieferte nichts, Versuch [expr $dre_n + 1]\"\r\n\t\tlg_tp_clear\r\n\t\tlg_tp_addtemplatesets \" $Zone.Std \"\r\n\t\tlg_set_templateratio 0 $TempRatio 1.0\r\n\t\tlg_set_area 16 16 [expr $MapW - 16] [expr $MapH - 16]\r\n\t\tforeach item $temp_list { if { [lindex $item 0] != \"mat\" } { set dre_gv 0; if {[string match \"*multi_dm_dre_*\" $GameSave]} { set dre_gv 16 }; lg_add_preset \"[lindex $item 2].tcl\" [expr {[lindex $item 0] - $dre_gv}] [expr {[lindex $item 1] - $dre_gv}] } }\r\n\t\tlg_set_leveltype base\r\n\t\tlg_start\r\n\t\tset level [lg_get_level]\r\n\t}\r\n\tif {[llength $level] == 0} {\r\n\t\tlog \"DRE gefecht_karten: feste Bausteine ohne Generator (Fuellung $TempRatio)\"\r\n\t\tforeach item $temp_list { if { [lindex $item 0] != \"mat\" } { lappend level [list \"[lindex $item 2].tcl\" [lindex $item 0] [lindex $item 1]] } }\r\n\t}\r\n\r\n\tlappend level $matlist",
+   "anzahl": 1
+  }
+ ],
+ "dateien": []
+}

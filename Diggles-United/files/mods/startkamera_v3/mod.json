@@ -1,0 +1,19 @@
+{
+ "name": "startkamera_v3",
+ "version": "3",
+ "beschreibung": "Diggles-RE (eigener Code, 07.12./10.12.2026): Startkamera auf den ersten eigenen Zwerg - bei Host und Gast. v1: Gast-Kamera im Kartenursprung 0/0 -> auf den Zwerg. v2: Gast wie Host auf die eigene Feuerstelle. v3 (Nutzertest 10.12. 14:38, 3v3 640, W2632): Die Feuerstelle liegt je nach Startplatz-Vorlage 12-20 Felder neben den Zwergen im Dunkeln - die Kamera zeigte ein schwarzes Bild. Jetzt (Nutzer 14:50) immer auf den ersten eigenen Zwerg der Liste - dort ist sicher Sicht (ohne Zwerge: Feuerstelle), auch in GameObserver SetStartView (Host).",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "\tproc evt_zwerg_attribupdate_proc {} {\r\n",
+   "neu": "\tproc evt_zwerg_attribupdate_proc {} {\r\n\t\t;# DRE startkamera v1 (Koop-Test 07.12. W2346): Auf Zufallskarten stand die Kamera beim Gast im Kartenursprung 0/0 (schwarzes Bild) - GameObserver\r\n\t\t;# SetStartView sucht die eigenen Objekte, bevor sie vom Host angekommen sind. Einmal je Zwerg: steht die Kamera noch bei 0/0, auf diesen eigenen Zwerg setzen.\r\n\t\t;# v2/v3 (Nutzertests 10.12., W2632): SetStartView laeuft nur beim Host -> Gast (net localid > 0) in den ersten 30 s Spielzeit auf den ersten eigenen Zwerg\r\n\t\t;# (die Feuerstelle liegt je nach Vorlage abseits im Dunkeln; beim Zwerg ist sicher Sicht).\r\n\t\tglobal dre_sv_ok\r\n\t\tif {![info exists dre_sv_ok]} { set dre_sv_ok 1; catch { if {[get_owner this] == [net localid]} { set dre_v [get_view]\r\n\t\t\tif {[net localid] > 0 && [gettime] < 30} {\r\n\t\t\t\tset dre_l [obj_query 0 -owner [net localid] -class Zwerg -limit 1]\r\n\t\t\t\tif {$dre_l != 0} { set dre_x [get_posx [lindex $dre_l 0]]; set dre_y [get_posy [lindex $dre_l 0]] } else { set dre_x [get_posx this]; set dre_y [get_posy this] }\r\n\t\t\t\tif {$dre_x > 1.0 && (abs([lindex $dre_v 0] - $dre_x) > 8.0 || abs([lindex $dre_v 1] - $dre_y) > 6.0)} { set_view $dre_x $dre_y 1.5 -0.425 0; log \"DRE startkamera v3: Gast-Kamera auf ersten Zwerg $dre_x $dre_y\" }\r\n\t\t\t} elseif {abs([lindex $dre_v 0]) < 1.0 && abs([lindex $dre_v 1]) < 1.0 && [get_posx this] > 1.0} { set_view [get_posx this] [get_posy this] 1.5 -0.425 0; log \"DRE startkamera: Kamera von 0/0 auf [get_objname this]\" } } } }\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "\t\tproc SetStartView {} {\r\n\t\t\tset l [obj_query 0 -owner [net localid] -class Feuerstelle]\r\n\t\t\tif {$l==0} {\r\n\t\t\t\tset l [obj_query 0 -owner [net localid] -class Zwerg]\r\n\t\t\t}\r\n\t\t\tset_view [get_posx [lindex $l 0]] [get_posy [lindex $l 0]] 1.5 -0.425 0\r\n\t\t}\r\n",
+   "neu": "\t\tproc SetStartView {} {\r\n\t\t\t;# DRE startkamera v3 (Nutzertest 10.12., W2632): erster eigener Zwerg statt Feuerstelle (liegt je nach Startplatz-Vorlage abseits im Dunkeln)\r\n\t\t\tset l [obj_query 0 -owner [net localid] -class Zwerg -limit 1]\r\n\t\t\tif {$l==0} {\r\n\t\t\t\tset l [obj_query 0 -owner [net localid] -class Feuerstelle]\r\n\t\t\t}\r\n\t\t\tif {$l==0} { return }\r\n\t\t\tset_view [get_posx [lindex $l 0]] [get_posy [lindex $l 0]] 1.5 -0.425 0\r\n\t\t}\r\n",
+   "anzahl": 1
+  }
+ ]
+}

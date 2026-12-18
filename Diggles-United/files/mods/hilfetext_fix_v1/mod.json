@@ -1,0 +1,71 @@
+{
+ "name": "hilfetext_fix_v1",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Korrekturen der deutschen Seiten aus BugFix 1.6.1 (DigglesMods, GPL-3), englische Waffenfabrik Diggles-RE",
+ "lizenz": "GPL-3.0",
+ "beschreibung": "Hilfeseiten: deutsch brach die Seite zum Luxus-Wohnzimmer mit einem Tcl-Fehler ab (Anführungszeichen im Text), dazu acht Tippfehler (Dampfaufzug, Heiltrank, Kristallstrahl, Kristalltür, Metalltür, Waffenschmiede, Tagebuch); die Waffenfabrik braucht einen Reaktor, nicht die Dampfmaschine (deutsch und englisch). Nur Anzeige.",
+ "mp": "teilgetestet",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/text/doc/de/diary_15.tcl",
+   "alt": "einem andere Problem",
+   "neu": "einem anderen Problem",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Dampfaufzug.tcl",
+   "alt": "Dampfaufzug ein",
+   "neu": "Dampfaufzug ist ein",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Kleiner_Heiltrank.tcl",
+   "alt": "verbessert sie",
+   "neu": "verbessert sich",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Kristallstrahl.tcl",
+   "alt": "Ein Höhle",
+   "neu": "Eine Höhle",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Kristalltuer.tcl",
+   "alt": "Schütz",
+   "neu": "Schutz",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Luxuswohnzimmer.tcl",
+   "alt": "\"Schneewittchen und die sieben Zwerge\" (Dokumentarfilm) \"Ich und mein Hamster\" (Kochsendung) \"Im Land der Elfen\" (Horrorfilm)",
+   "neu": "\\\"Schneewittchen und die sieben Zwerge\\\" (Dokumentarfilm), \\\"Ich und mein Hamster\\\" (Kochsendung) und \\\"Im Land der Elfen\\\" (Horrorfilm)",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Metalltuer.tcl",
+   "alt": "gefährlicher Substanzen",
+   "neu": "gefährlichere Substanzen",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Waffenfabrik.tcl",
+   "alt": "eine Dampfmaschine",
+   "neu": "einen Reaktor",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Waffenschmiede.tcl",
+   "alt": "eine Laufrad",
+   "neu": "ein Laufrad",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Waffenfabrik.tcl",
+   "alt": "at least one steam engine as an energy supply",
+   "neu": "at least one reactor as an energy supply",
+   "anzahl": 1
+  }
+ ]
+}

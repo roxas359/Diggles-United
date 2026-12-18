@@ -1,0 +1,238 @@
+{
+ "name": "DreKampfpuppe",
+ "version": "1.4",
+ "beschreibung": "Neues Gebäude „Kampfpuppe“: wird in der Schmiede für 4 Pilzstämme, 1 Pilzhut und 2 Steine hergestellt (sofort baubar, ohne Erfindung) und wie jedes Gebäude aufgestellt, zugewiesen (Alt+Klick) und über den Einpack-Schalter wieder eingepackt. Ein Zwerg trainiert daran seine Kampffertigkeit (je nach bester Waffe: Kungfu, Einhand, Zweihand oder Fernkampf) und seine Verteidigung – genauso schnell wie im Dojo (einstellbar). Die Puppe schlägt zurück und kostet etwas Gesundheit; unter 30 % Gesundheit verschnauft der Zwerg, ab 60 % trainiert er weiter. Andere Zwerge werden nicht in den Kampf verwickelt. Wahlweise liegt zum Start eine Kampfpuppe als Kiste neben der Start-Feuerstelle (Mehrspieler/Gefecht) und selten eine in Schatztonnen und Schatzkisten. Neue Spielstand-Werte (5) stehen ganz am Ende – vor einer Kampagne einschalten und dabei bleiben.",
+ "herkunft": "Diggles-RE (eigener Mod, Einstellungen wählbar)",
+ "lizenz": "",
+ "einstellungen": {
+  "BAUBAR": true,
+  "TEMPO": 100,
+  "SCHADEN": 100,
+  "START": false,
+  "FASS": false,
+  "FASS_CHANCE": 3
+ },
+ "einstellungen_def": [
+  {
+   "id": "BAUBAR",
+   "typ": "bool",
+   "standard": true,
+   "min": null,
+   "max": null,
+   "name": "In der Schmiede baubar",
+   "text": "An: Die Schmiede stellt die Kampfpuppe her (4 Pilzstämme, 1 Pilzhut, 2 Steine). Aus: Kein Eintrag in der Schmiede – Kampfpuppen gibt es dann nur als Start-Kiste bzw. aus Schatztonnen/-kisten (wenn eingeschaltet). Schon aufgestellte Puppen bleiben.",
+   "optionen": []
+  },
+  {
+   "id": "TEMPO",
+   "typ": "int",
+   "standard": 100,
+   "min": 5,
+   "max": 1000,
+   "name": "Trainings-Tempo in % (100 = so schnell wie das Dojo)",
+   "text": "100 = die Kampffertigkeit wächst pro Spielminute so schnell wie beim Training im Dojo (gemessen mit Laufwegen und Pausen); Verteidigung wächst nebenbei mit einem Fünftel davon. 50 = halb so schnell, 200 = doppelt. Der Faktor „KI-Training“ der Partei gilt wie im Dojo. 5–1000.",
+   "optionen": []
+  },
+  {
+   "id": "SCHADEN",
+   "typ": "int",
+   "standard": 100,
+   "min": 0,
+   "max": 300,
+   "name": "Rückschlag der Puppe in %",
+   "text": "Wie viel Gesundheit eine Trainingsrunde kostet (100 = etwa 1,2 %, mit hoher Verteidigung weniger). 0 = die Puppe schlägt nicht zurück.",
+   "optionen": []
+  },
+  {
+   "id": "START",
+   "typ": "bool",
+   "standard": false,
+   "min": null,
+   "max": null,
+   "name": "Kampfpuppe als Kiste neben der Start-Feuerstelle",
+   "text": "Mehrspieler und Gefecht: Jede Partei bekommt zum Start eine eingepackte Kampfpuppe neben ihre Feuerstellen-Kiste.",
+   "optionen": []
+  },
+  {
+   "id": "FASS",
+   "typ": "bool",
+   "standard": false,
+   "min": null,
+   "max": null,
+   "name": "Selten in Schatztonnen und Schatzkisten",
+   "text": "Beim Öffnen einer Schatztonne oder Schatzkiste liegt mit der eingestellten Wahrscheinlichkeit zusätzlich eine eingepackte Kampfpuppe darin.",
+   "optionen": []
+  },
+  {
+   "id": "FASS_CHANCE",
+   "typ": "int",
+   "standard": 3,
+   "min": 1,
+   "max": 25,
+   "name": "Wahrscheinlichkeit in Tonnen/Kisten in %",
+   "text": "Gilt nur, wenn „Selten in Schatztonnen und Schatzkisten“ an ist.",
+   "optionen": []
+  }
+ ],
+ "kategorie": "Extras",
+ "mp": "ungetestet",
+ "aenderungen": [
+  {
+   "datei": "data/messages.txt",
+   "alt": "## \"Grenzstein\"",
+   "neu": "## \"Kampfpuppe\"\r\nen \"Training dummy\"\r\ncz \"Training dummy\"\r\nde \"Kampfpuppe\"\r\nfr \"Training dummy\"\r\nit \"Training dummy\"\r\nnl \"Training dummy\"\r\nes \"Training dummy\"\r\npl \"Manekin treningowy\"\r\nru \"Training dummy\"\r\n\r\n## \"_Puppentraining\"\r\nen \"dummy training\"\r\ncz \"dummy training\"\r\nde \"Puppen-Training\"\r\nfr \"dummy training\"\r\nit \"dummy training\"\r\nnl \"dummy training\"\r\nes \"dummy training\"\r\npl \"trening na manekinie\"\r\nru \"dummy training\"\r\n\r\n## \"Grenzstein\"",
+   "anzahl": 1,
+   "herkunft": "Data/change_messages.txt:2"
+  },
+  {
+   "datei": "data/systeminit.tcl",
+   "alt": "call scripts/init/makettree.tcl",
+   "neu": ";# DreKampfpuppe (Diggles-RE): Klasse VOR dem Techtree anlegen (makettree.tcl/init_techtree brauchen sie als Schmiede-Erzeugnis;\r\n;# sonst \"unknown class Kampfpuppe\" und die Initialisierung brach ab). Ihre Spielstand-Attribute legt erst das Ende von fight.tcl an.\r\nif {[catch { call scripts/classes/dre/kampfpuppe.tcl } dre_kp_f]} { log \"DreKampfpuppe: Klasse nicht angelegt: $dre_kp_f\" }\r\ncall scripts/init/makettree.tcl",
+   "anzahl": 1,
+   "herkunft": "Data/change_systeminit.tcl:2"
+  },
+  {
+   "datei": "data/Scripts/init/eventgen.tcl",
+   "alt": "\t\t\tif {$can_attack==1 || [string match -nocase \"*puppe*\" $subclass]} {",
+   "neu": "\t\t\t;# DreKampfpuppe 1.1 (Nutzer 14.12.): \"*puppe*\" machte auch die EIGENE Kampfpuppe zum Angriffsziel (Alt-Zeiger Angriff, echter Kampf\r\n\t\t\t;# gegen das eigene Gebaeude). Eigene Kampfpuppe -> weiter unten wie jedes Arbeitsgebaeude (Alt = zuweisen); fremde bleibt angreifbar.\r\n\t\t\tif {$can_attack==1 || ([string match -nocase \"*puppe*\" $subclass] && !($subclass == \"Kampfpuppe\" && [get_owner $subpar] == [get_owner $objpar]))} {",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/init/change_eventgen.tcl:2"
+  },
+  {
+   "datei": "data/Scripts/init/fight.tcl",
+   "alt": "def_hp_ratio Spinne\t\t\tall \t1.5\t\t0.0\t\t;# Spinne war 1.0",
+   "neu": "def_hp_ratio Spinne\t\t\tall \t1.5\t\t0.0\t\t;# Spinne war 1.0\r\n;# DreKampfpuppe (Diggles-RE): Attribute der Kampfpuppe erst hier, ganz am Ende der Init (nach classinit.tcl und allen Attributen von\r\n;# fight.tcl/DreWaffenkammer) - ihre neuen Spielstand-Attribute (Kampfpuppe, Bp_Puppentraining, At_Puppentraining, BpKampfpuppe,\r\n;# AtKampfpuppe) bekommen die letzten Nummern und verschieben keine frueheren. BpKampfpuppe Standard 1 = sofort baubar.\r\ndef_attrib Kampfpuppe 0 10000 0\r\ndef_attrib Bp_Puppentraining 0 1 0\r\ndef_attrib At_Puppentraining 0 1 0\r\ndef_attrib Bp_Puppentraining 0 1 1\r\ndef_attrib BpKampfpuppe 0 1 1\r\ndef_attrib AtKampfpuppe 0 1 0\r\nfor {set dre_kp_i 0} {$dre_kp_i < 8} {incr dre_kp_i} { catch { set_owner_attrib $dre_kp_i BpKampfpuppe 1; set_owner_attrib $dre_kp_i Bp_Puppentraining 1 } }",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/init/change_fight.tcl:2"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "\thandle_event evt_task_prodattack {\r\n\t\tevt_task_prodattack_proc\r\n\t}",
+   "neu": "\thandle_event evt_task_prodattack {\r\n\t\t;# DreKampfpuppe 1.1 (Diggles-RE, Nutzertest 14.12.): Alt+Klick auf eine Kampfpuppe schickt die Engine als \"Gebaeude angreifen\" -\r\n\t\t;# daraus wurde ein echter Kampf (Nachbarn halfen mit, Fehlerflut \"can't change own diplomacy state\" in genericfight.tcl).\r\n\t\t;# Sicherung zu change_eventgen: kommt der Angriff auf die EIGENE Puppe trotzdem (z. B. Skript), wird daraus Zuweisen; fremde Puppe = Angriff.\r\n\t\tif {![catch {get_objclass [event_get this -subject1]} dre_pk] && $dre_pk == \"Kampfpuppe\" && [get_owner [event_get this -subject1]] == [get_owner this]} {\r\n\t\t\tevt_task_workprod_prefer_proc\r\n\t\t} else {\r\n\t\t\tevt_task_prodattack_proc\r\n\t\t}\r\n\t}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_events.tcl:2"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_work_prod.tcl",
+   "alt": "proc prod_Dojo_anfaenger {item } {",
+   "neu": ";# DreKampfpuppe (Diggles-RE): Trainingsrunde an der Kampfpuppe (Arbeit in scripts/misc/dre_kampfpuppe.tcl, bei Bedarf geladen)\r\nproc prod_dre_puppe {puppe} {\r\n\tif {![llength [info commands dre_kp_training]]} { call scripts/misc/dre_kampfpuppe.tcl }\r\n\treturn [dre_kp_training $puppe]\r\n}\r\nproc prod_Dojo_anfaenger {item } {",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_work_prod.tcl:2"
+  },
+  {
+   "datei": "data/Scripts/classes/items/misc_items.tcl",
+   "alt": "\t\tset_attrib this PilzAge 1\r\n\t\taction this anim goldkiste.oeffnen",
+   "neu": "\t\tcatch {call scripts/misc/dre_kampfpuppe.tcl; dre_kp_tonne} ;# DreKampfpuppe: selten eine Kampfpuppe dazu\r\n\t\tset_attrib this PilzAge 1\r\n\t\taction this anim goldkiste.oeffnen",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/items/change_misc_items.tcl:2"
+  },
+  {
+   "datei": "data/Scripts/classes/items/misc_items.tcl",
+   "alt": "\t\tset_attrib this PilzAge 1\r\n\t\tset cpos [get_pos this]",
+   "neu": "\t\tcatch {call scripts/misc/dre_kampfpuppe.tcl; dre_kp_tonne} ;# DreKampfpuppe: selten eine Kampfpuppe dazu\r\n\t\tset_attrib this PilzAge 1\r\n\t\tset cpos [get_pos this]",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/items/change_misc_items.tcl:10"
+  },
+  {
+   "datei": "data/Scripts/misc/genericfight.tcl",
+   "alt": "\t\tif { [call_method $attack_item check_first_strike [get_ref this]] == 0 } {",
+   "neu": "\t\tif {$ecname == \"Kampfpuppe\"} { catch { set_attackinprogress $attack_item 0 } } ;# DreKampfpuppe 1.2: Merker \"steckt im Kampf\" der Puppe beim Angreifer loesen (Mehrspieler: check_first_strike laeuft per RPC beim steuernden PC, die eigene Kopie blieb gesperrt)\r\n\t\tif { [call_method $attack_item check_first_strike [get_ref this]] == 0 } {",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/misc/change_genericfight.tcl:2"
+  },
+  {
+   "datei": "data/Scripts/misc/genericprod.tcl",
+   "alt": "\tproc add_prod_item item {\r\n\t\tdef_attrib Bp$item 0 1 0",
+   "neu": "\tproc add_prod_item item {\r\n\t\tif {$item == \"Kampfpuppe\" || $item == \"_Puppentraining\"} { return } ;# DreKampfpuppe: Bp/At erst am Ende von fight.tcl (Spielstand-Nummern)\r\n\t\tdef_attrib Bp$item 0 1 0",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/misc/change_genericprod.tcl:2"
+  },
+  {
+   "datei": "data/Scripts/misc/genericprod.tcl",
+   "alt": "\tdef_attrib [get_class_name] 0 10000 0",
+   "neu": "\tif {[get_class_name] != \"Kampfpuppe\"} { def_attrib [get_class_name] 0 10000 0 } ;# DreKampfpuppe: Klassenzaehler erst am Ende von fight.tcl",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/misc/change_genericprod.tcl:11"
+  },
+  {
+   "datei": "data/Scripts/misc/genericprod.tcl",
+   "alt": "\t\t\tdef_attrib Bp$itemtype 0 1 1",
+   "neu": "\t\t\tif {$itemtype != \"_Puppentraining\"} { def_attrib Bp$itemtype 0 1 1 } ;# DreKampfpuppe: erst am Ende von fight.tcl",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/misc/change_genericprod.tcl:17"
+  },
+  {
+   "datei": "data/Scripts/misc/techtreetunes.tcl",
+   "alt": "\t\tset tttpreinv_Schmiede\t\t\t\t{Schild}",
+   "neu": "\t\tset tttpreinv_Schmiede\t\t\t\t{Schild}\r\n\t\tif {[string is true -strict \"True\"]} { lappend tttitems_Schmiede Kampfpuppe } ;# DreKampfpuppe: nach der Original-Liste (Bp/At legt fight.tcl am Ende an); Einstellung BAUBAR (In der Schmiede baubar)",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/misc/change_techtreetunes.tcl:2"
+  },
+  {
+   "datei": "data/Scripts/misc/techtreetunes.tcl",
+   "alt": "\t\"Grenzstein\" {",
+   "neu": "\t\"Kampfpuppe\" {\r\n\t\t;# DreKampfpuppe (Diggles-RE): in der Schmiede fuer 4 Pilzstaemme, 1 Pilzhut, 2 Steine (Nutzer 14.12.), ohne Erfindung\r\n\t\tset tttmaterial_Kampfpuppe\t\t\t{Pilzstamm Pilzstamm Pilzstamm Pilzstamm Pilzhut Stein Stein}\r\n\t\tset tttinvent_Kampfpuppe\t\t\t{}\r\n\t\tset tttgain_Kampfpuppe\t\t\t\t{{exp_Holz 0.02}}\r\n\t\tset tttinfluence_Kampfpuppe\t\t\t{{exp_Holz 0.3} {exp_Kampf 0.1}}\r\n\t\tset tttitems_Kampfpuppe\t\t\t\t{_Puppentraining}\r\n\t\tset tttpreinv_Kampfpuppe\t\t\t{_Puppentraining}\r\n\t\tset tttfow_x\t\t\t\t\t\t8\r\n\t\tset tttfow_y\t\t\t\t\t\t8\r\n\t}\r\n\t\"_Puppentraining\" {\r\n\t\tset tttmaterial__Puppentraining\t\t{}\r\n\t\tset tttinvent__Puppentraining\t\t{}\r\n\t\tset tttgain__Puppentraining\t\t\t{}\r\n\t\tset tttinfluence__Puppentraining\t{}\r\n\t}\r\n\t\"Grenzstein\" {",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/misc/change_techtreetunes.tcl:9"
+  }
+ ],
+ "dateien": [
+  {
+   "datei": "data/Texture/ClassIcons/Kampfpuppe.tga",
+   "quelle": "dateien/data/Texture/ClassIcons/Kampfpuppe.tga",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/Texture/ClassIcons/Kampfpuppe_u.tga",
+   "quelle": "dateien/data/Texture/ClassIcons/Kampfpuppe_u.tga",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/Texture/ClassIcons/Puppentraining.tga",
+   "quelle": "dateien/data/Texture/ClassIcons/Puppentraining.tga",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/GUI/icons/Kampfpuppe.tga",
+   "quelle": "dateien/data/GUI/icons/Kampfpuppe.tga",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/GUI/icons/Puppentraining.tga",
+   "quelle": "dateien/data/GUI/icons/Puppentraining.tga",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/GUI/docpix/Info_Kampfpuppe.tga",
+   "quelle": "dateien/data/GUI/docpix/Info_Kampfpuppe.tga",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/Scripts/classes/dre/kampfpuppe.tcl",
+   "quelle": "dateien/data/Scripts/classes/dre/kampfpuppe.tcl",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Kampfpuppe.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/de/tt_Kampfpuppe.tcl",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/Scripts/text/doc/pl/tt_Kampfpuppe.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/pl/tt_Kampfpuppe.tcl",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Kampfpuppe.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/en/tt_Kampfpuppe.tcl",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/Scripts/misc/dre_kampfpuppe.tcl",
+   "quelle": "dateien/data/Scripts/misc/dre_kampfpuppe.tcl",
+   "neu_angelegt": false
+  }
+ ],
+ "uebersprungen": [],
+ "quelle_rel": "../../quellen/eigene_mods/DreKampfpuppe"
+}

@@ -1,0 +1,58 @@
+{
+ "version": "3",
+ "author": "Diggles-RE",
+ "dre_kategorie": "Mehrspieler",
+ "name": {
+  "de": "Schonzone um die Startbasen",
+  "en": "Safe zone around start bases"
+ },
+ "description": {
+  "de": "Nur freies Spiel (Gefecht, Mehrspieler, Gefecht allein), nie in der Kampagne: Beim Kartenstart entfernt der Host wilde Monster (Lavabrut, Kristallbrut, Spinne, Troll, Wuker, Fresspflanze, Riesenhamster) im Umkreis jeder Startbasis – für alle Spieler und KIs gleich. Grund: Auf manchen Karten liegt eine Monsterhöhle direkt neben einer Startbasis (2v2 512: 6 Lavabruten 46–55 Felder von der Mitte); die KI grub hinein und wurde ausgelöscht. Bosse, Drachenbabys und Tiere bleiben. Monster, die später von außen hereinlaufen, bleiben (die Zone soll das Spiel nicht zu leicht machen).",
+  "en": "Free play only (never in the campaign): at map start the host removes wild monsters within a radius of every start base, equally for all players and AIs. Bosses, dragon babies and animals stay."
+ },
+ "settings": [
+  {
+   "id": "GROESSE",
+   "type": "select",
+   "default": 60,
+   "name": {
+    "de": "Größe der Schonzone",
+    "en": "Safe zone size"
+   },
+   "description": {
+    "de": "Umkreis um die Mitte der Startbasis in Feldern. Eine Startbasis ist etwa 25 Felder breit. Mittel reicht für die Lava-Höhlen neben den Basen der Starterkarten.",
+    "en": "Radius around the start base centre in fields."
+   },
+   "possibleValues": [
+    {
+     "value": 0,
+     "name": {
+      "de": "Aus",
+      "en": "Off"
+     }
+    },
+    {
+     "value": 40,
+     "name": {
+      "de": "Klein (40 Felder)",
+      "en": "Small (40)"
+     }
+    },
+    {
+     "value": 60,
+     "name": {
+      "de": "Mittel (60 Felder, Standard)",
+      "en": "Medium (60, default)"
+     }
+    },
+    {
+     "value": 80,
+     "name": {
+      "de": "Groß (80 Felder)",
+      "en": "Large (80)"
+     }
+    }
+   ]
+  }
+ ]
+}

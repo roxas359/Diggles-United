@@ -1,0 +1,54 @@
+{
+ "name": "lorelei_fix",
+ "version": "3",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "alle (Host und Gast)",
+ "voraussetzung": "lorelei_inventar v1, lorelei_gast v2, verweis_schutz v3, koop_review4 v2 (Texte darauf abgestimmt)",
+ "beschreibung": "Lorelei: (1) Beim Entfuehren werden sichtbare Inventar-Teile (Kiepe, Schubkarren) mit ausgeblendet und beim Einfrieren bzw. bei der Befreiung wieder eingeblendet (seit lorelei_inventar behalten die Maenner ihr Inventar). (2) Ein Mann in der Freizeit (z. B. im Zelt) beendet sie vor dem Entfuehren sauber (Platz frei, Arbeitszustand), sonst blieb er am Zelt und stand nach der Befreiung still. (3) Gast-Seite: switch -- $anim (anim -1 brach die Prozedur ab). v2: Kommentar aus dem switch-Rumpf genommen (W1770: brach die Gast-Seite ab); Muetze bei der Befreiung gleich wieder aufsetzen. | v3 (Review 11 Nr. 1): keine Muetze bei Taucherglocke/Counterwiggle (wie das Original)",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/story/Lorelei.tcl",
+   "alt": "set_event $gnome evt_zwerg_break -target $gnome\r\n\t\t\t\taction $gnome wait 2 {}\r\n\t\t\t\tset_owner $gnome -1\r\n\t\t\t\tset_hoverable $gnome 0\r\n\t\t\t\tset_visibility $gnome 1\r\n",
+   "neu": "catch { obj_eval $gnome { if {[info exists sparetime_is_on] && $sparetime_is_on} { catch {sparetime_state_end}; set ::dre_lv_frei 1 } } }; catch { if {[obj_eval $gnome {info exists ::dre_lv_frei}]} { obj_eval $gnome {unset ::dre_lv_frei}; state_triggerfresh $gnome work_idle } }   ;# DRE lorelei_fix v2 (K86b): Freizeit (Zelt) sauber beenden, sonst bleibt der Mann am Zelt und haengt danach\r\n\t\t\t\tset_event $gnome evt_zwerg_break -target $gnome\r\n\t\t\t\taction $gnome wait 2 {}\r\n\t\t\t\tset_owner $gnome -1\r\n\t\t\t\tset_hoverable $gnome 0\r\n\t\t\t\tset_visibility $gnome 1\r\n\t\t\t\tcatch { obj_eval $gnome { if {[info exists ::dre_lv_aus]} { foreach dre_i $::dre_lv_aus { catch { if {[inv_find_obj this $dre_i] >= 0} { set_visibility $dre_i 1 } } }; unset ::dre_lv_aus } } }   ;# DRE lorelei_fix v2 (K86): wieder einblenden\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Lorelei.tcl",
+   "alt": "set_event $gnome evt_zwerg_break -target $gnome\r\n\t\t\t\taction $gnome wait 2 {}\r\n\t\t\t\tset_owner $gnome -1\r\n\t\t\t\tset_hoverable $gnome 0\r\n\t\t\t\tset_activegameplay $gnome 0\r\n\t\t\t\tset_visibility $gnome 0\r\n",
+   "neu": "catch { obj_eval $gnome { if {[info exists sparetime_is_on] && $sparetime_is_on} { catch {sparetime_state_end}; set ::dre_lv_frei 1 } } }; catch { if {[obj_eval $gnome {info exists ::dre_lv_frei}]} { obj_eval $gnome {unset ::dre_lv_frei}; state_triggerfresh $gnome work_idle } }   ;# DRE lorelei_fix v2 (K86b): Freizeit (Zelt) sauber beenden, sonst bleibt der Mann am Zelt und haengt danach\r\n\t\t\t\tset_event $gnome evt_zwerg_break -target $gnome\r\n\t\t\t\taction $gnome wait 2 {}\r\n\t\t\t\tset_owner $gnome -1\r\n\t\t\t\tset_hoverable $gnome 0\r\n\t\t\t\tset_activegameplay $gnome 0\r\n\t\t\t\tset_visibility $gnome 0\r\n\t\t\t\tcatch { foreach dre_i [inv_list $gnome] { if {[get_visibility $dre_i]} { set_visibility $dre_i 0; obj_eval $gnome \"lappend ::dre_lv_aus $dre_i\" } } }   ;# DRE lorelei_fix v2 (K86): sichtbare Inventar-Teile (Kiepe, Schubkarren) mit ausblenden\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Lorelei.tcl",
+   "alt": "set_hoverable $gnome 1\r\n",
+   "neu": "set_hoverable $gnome 1\r\n\t\t\tcatch { obj_eval $gnome { if {[info exists ::dre_lv_aus]} { foreach dre_i $::dre_lv_aus { catch { if {[inv_find_obj this $dre_i] >= 0} { set_visibility $dre_i 1 } } }; unset ::dre_lv_aus } } }   ;# DRE lorelei_fix v2 (K86): wieder einblenden\r\n\t\t\tcatch { obj_eval $gnome { if {($current_muetze_ref == 0 || ![obj_valid $current_muetze_ref]) && !([info exists is_wearing_divingbell] && $is_wearing_divingbell) && !([info exists is_counterwiggle] && $is_counterwiggle)} { catch {create_muetze [call_method this get_nameofmuetze arbeitslos]} } } }   ;# DRE lorelei_fix v2 (K86b): Muetze gleich wieder aufsetzen (die Entfuehrung loescht sie, Original setzte sie erst bei der naechsten Arbeit)\r\n"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\tswitch $anim {",
+   "neu": "\t;# DRE lorelei_fix v2 (W1763/W1770): \"switch --\", weil anim -1 sonst als Option gilt (Kommentar NICHT in den switch-Rumpf, dort waere er Muster/Rumpf)\n\tswitch -- $anim {"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\tset_event $g evt_zwerg_break -target $g\n\taction $g wait 2 {}\n",
+   "neu": "\tset_event $g evt_zwerg_break -target $g\n\tcatch { obj_eval $g { if {[info exists sparetime_is_on] && $sparetime_is_on} { catch {sparetime_state_end}; set ::dre_lv_frei 1 } } }; catch { if {[obj_eval $g {info exists ::dre_lv_frei}]} { obj_eval $g {unset ::dre_lv_frei}; state_triggerfresh $g work_idle } }   ;# DRE lorelei_fix v2 (K86b): Freizeit (Zelt) sauber beenden, sonst bleibt der Mann am Zelt und haengt danach\n\taction $g wait 2 {}\n"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\tset_visibility $g [expr {$sicht ? 1 : 0}]\n",
+   "neu": "\tset_visibility $g [expr {$sicht ? 1 : 0}]\n\tif {$sicht} {\n\t\tcatch { obj_eval $g { if {[info exists ::dre_lv_aus]} { foreach dre_i $::dre_lv_aus { catch { if {[inv_find_obj this $dre_i] >= 0} { set_visibility $dre_i 1 } } }; unset ::dre_lv_aus } } }   ;# DRE lorelei_fix v2 (K86): wieder einblenden\n\t} else {\n\t\tcatch { foreach dre_i [inv_list $g] { if {[get_visibility $dre_i]} { set_visibility $dre_i 0; obj_eval $g \"lappend ::dre_lv_aus $dre_i\" } } }   ;# DRE lorelei_fix v2 (K86): sichtbare Inventar-Teile (Kiepe, Schubkarren) mit ausblenden\n\t}\n"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\tset_hoverable $g 1\n\tset_visibility $g 1\n\tset_event $g evt_zwerg_break -target $g\n",
+   "neu": "\tset_hoverable $g 1\n\tset_visibility $g 1\n\tcatch { obj_eval $g { if {[info exists ::dre_lv_aus]} { foreach dre_i $::dre_lv_aus { catch { if {[inv_find_obj this $dre_i] >= 0} { set_visibility $dre_i 1 } } }; unset ::dre_lv_aus } } }   ;# DRE lorelei_fix v2 (K86): wieder einblenden\n\tcatch { obj_eval $g { if {($current_muetze_ref == 0 || ![obj_valid $current_muetze_ref]) && !([info exists is_wearing_divingbell] && $is_wearing_divingbell) && !([info exists is_counterwiggle] && $is_counterwiggle)} { catch {create_muetze [call_method this get_nameofmuetze arbeitslos]} } } }   ;# DRE lorelei_fix v2 (K86b): Muetze gleich wieder aufsetzen (die Entfuehrung loescht sie, Original setzte sie erst bei der naechsten Arbeit)\n\tset_event $g evt_zwerg_break -target $g\n"
+  }
+ ],
+ "dateien": [],
+ "kopien": [],
+ "braucht": [
+  "lorelei_inventar",
+  "lorelei_gast",
+  "verweis_schutz",
+  "koop_review4"
+ ]
+}

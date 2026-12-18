@@ -1,0 +1,18 @@
+{
+ "name": "startplatz_frei_v1",
+ "version": "1",
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "Fehlerbehebung (11.12.): Auf Karten mit mehr Startplätzen als Spielern bekamen die freien Startplätze Startzwerge für einen unbenutzten Spieler (meist Spieler 8). Der galt dann immer als lebendig – ein Gefecht endete nie dadurch, dass alle Gegner ausgeschieden sind, und in der Partie-Statistik stand ein „Spieler 8“. Jetzt werden die Zwergen-Startpunkte freier Startplätze beim Kartenaufbau entfernt.",
+ "braucht": [
+  "mp_karten"
+ ],
+ "aenderungen": [
+  {
+   "datei": "data/GameScripts/multiplayer.tcl",
+   "alt": "        ;# Startplatz-Form 012_a hat (Original) keine Feuerstelle",
+   "neu": "        ;# DRE startplatz_frei v1 (Diggles-RE, 11.12.): Freie Startplaetze gehen an den freien Besitzer $leer. Dessen Startpunkte (GnomeStartPoint)\r\n        ;# bekamen im GameObserver Startzwerge -> \"Spieler [expr {$leer + 1}]\" lebte immer und ein Gefecht endete nie durch Ausscheiden\r\n        ;# (Test 11.12. 02:45, 2v2 512: 5 Zwerge Besitzer 7). Startpunkte des freien Besitzers entfernen; Gebaeude/Fahnenpunkte bleiben.\r\n        if {$leer >= 0 && [lsearch $ids $leer] < 0} {\r\n            set dre_gp [obj_query 0 -class GnomeStartPoint -owner $leer -limit 300]; if {$dre_gp == 0} { set dre_gp {} }\r\n            foreach dre_o $dre_gp { catch { del $dre_o } }\r\n            if {[llength $dre_gp]} { log \"DRE startplatz_frei v1: [llength $dre_gp] Startpunkte des freien Besitzers $leer entfernt (keine Startzwerge)\" }\r\n        }\r\n        ;# Startplatz-Form 012_a hat (Original) keine Feuerstelle"
+  }
+ ]
+}

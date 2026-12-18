@@ -1,0 +1,18 @@
+{
+ "name": "partie_statistik",
+ "version": "4",
+ "kategorie": "Komfort",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "Partie-Statistik je Spieler, allein und im Mehrspieler (zählt nur der Host): Spielzeit, Zwerge jetzt und höchstens, Geburten, Tode, verarbeitete Pilzstämme, Eisenerz, Golderz und Kristallerz (zählt, wenn ein getragenes Stück in Produktion oder Bau verbraucht wird), Gebäude jetzt und höchstens, Erfindungen. Gezählt wird alle 5 s durch Abgleich der Objektlisten je Partei (keine neuen Ereignisse/Attribute). Der Stand reist als <spielstand>.sav.stat neben dem Spielstand mit. Anzeige im Modmanager unter „Letzte Partien“ (auch während der Partie), mit Knopf „Als Bild kopieren“. Braucht Hülle ab nacht117. Schalter: diggles_re_ohne_statistik. | v3: aufgegebene Parteien zählen mit 0 Zwergen (Partie endete vor dem Entfernen). | v4: im Mehrspieler stehen alle Lobby-Parteien in der Statistik, auch ohne gezählte Zwerge (sofort aufgegeben).",
+ "braucht": [
+  "mp_huelle"
+ ],
+ "aenderungen": [],
+ "dateien": [
+  {
+   "datei": "data/Scripts/misc/dre_stat.tcl",
+   "quelle": "dre_stat.tcl"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "name": "koop_ei_v2",
+ "version": 2,
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "ungetestet",
+ "beschreibung": "K59: Schlüpft das Drachenbaby des Gasts, blieb das schwarze Ei noch ~8 s im Inventar des Gast-Zwergs (der Host darf es nicht löschen und bat erst beim Nachsehen per dre_koop_del). Jetzt entfernt der Gast-PC das Ei sofort, wenn er sein Baby anlegt (ein Ei, nur vom Gast gesteuert, Umkreis 6). v2 (05.12.): Review-Fund behoben – Ei aus dem Inventar nur bei Zwergen entfernen, die dieser PC steuert.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\tlog \"DRE KOOP v15: eigenes Drachenbaby $o bei $x $y $z angelegt\"\n",
+   "neu": "\tlog \"DRE KOOP v15: eigenes Drachenbaby $o bei $x $y $z angelegt\"\n\t;# DRE koop_ei v1 (K59, Solo 25.11.): Das Ei sofort beim Gast entfernen. Es liegt im Inventar des Gast-Zwergs am Becher; der Host darf es nicht\n\t;# loeschen und schickte dre_koop_del erst nach ~8 s (Trigger_dre_eierbecher_gast nachsehen). Nur ein Ei, nur vom Gast gesteuert. v2 (05.12., Review 26.11.): auch beim Inventar-Weg nur Zwerge, die dieser PC steuert.\n\tset dre_weg 0\n\tcatch { foreach dre_z [obj_query $o -class Zwerg -owner [net localid] -range 6 -cloaked 1] { if {$dre_z == 0 || $dre_weg} { continue }; if {[catch {dre_steuerung $dre_z} dre_st] || int($dre_st) != [net localid]} { continue }; foreach dre_i [inv_list $dre_z] { if {!$dre_weg && [get_objclass $dre_i] == \"Drachen_Ei\"} { inv_rem $dre_z $dre_i; del $dre_i; set dre_weg $dre_i } } } }\n\tif {!$dre_weg} { catch { foreach dre_e [obj_query $o -class Drachen_Ei -range 6 -cloaked 1] { if {$dre_e != 0 && !$dre_weg && [dre_steuerung $dre_e] == [net localid]} { del $dre_e; set dre_weg $dre_e } } } }\n\tif {$dre_weg} { log \"DRE KOOP koop_ei v2: Ei $dre_weg beim Schluepfen entfernt\" }\n"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "name": "haar_neu",
+ "version": "1",
+ "beschreibung": "Voodoo-Zwerge, deren Haare verloren gegangen sind (z. B. nach einem Weltwechsel im Koop), bekommen bei der nächsten Verweis-Prüfung (30 s nach dem Laden, dann regelmäßig) wieder Haare – wie bei der Geburt.",
+ "mp": "nur der steuernde PC (Verweis-Pruefung laeuft im Zwerg-Skript); neue Haare kommen wie neue Objekte beim anderen PC an",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "kategorie": "Fehlerbehebung",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "\tif {[info exists current_lock_obj] && [string is integer -strict $current_lock_obj] && $current_lock_obj > 0 && ![obj_valid $current_lock_obj]} { lappend raus \"sperre=$current_lock_obj\"; set current_lock_obj 0 }\r\n",
+   "neu": "\t;# DRE haar_neu v1 (16.12.): Lebender Voodoo-Zwerg ohne gueltige Haare (z. B. Filippa nach dem Weltwechsel 06.12.: Verweis auf eine fremde Nummer,\r\n\t;# die Haare selbst waren weg) -> neue Haare wie bei der Geburt (z_methods.tcl: male1 Dummy_Voodoo_haare_a, female1 _b, link_obj ... 4)\r\n\tif {[info exists myhairs] && $myhairs == 0 && [get_objclass this] == \"Zwerg\"} { catch { global gnome_gender; if {[get_objrace this] == 1 && [get_attrib this atr_Hitpoints] > 0.01 && ($gnome_gender == \"male\" || $gnome_gender == \"female\")} { sel /obj; set myhairs [new [expr {$gnome_gender == \"male\" ? \"Dummy_Voodoo_haare_a\" : \"Dummy_Voodoo_haare_b\"}]]; link_obj $myhairs this 4; lappend raus \"haare_neu=$myhairs\" } } }\r\n\tif {[info exists current_lock_obj] && [string is integer -strict $current_lock_obj] && $current_lock_obj > 0 && ![obj_valid $current_lock_obj]} { lappend raus \"sperre=$current_lock_obj\"; set current_lock_obj 0 }\r\n"
+  }
+ ]
+}

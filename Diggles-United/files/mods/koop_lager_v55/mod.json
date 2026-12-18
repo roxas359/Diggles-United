@@ -1,0 +1,20 @@
+{
+ "name": "koop_lager",
+ "version": "1",
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "Koop-Test 22.11.",
+ "beschreibung": "Koop-Weltwechsel: Ringe und Drachenei in einem Lager des Gasts oberhalb der Linie werden wie beim Host herausgeworfen und mitgenommen (Nutzerwunsch N6). BetterStorage räumte nur Host-Lager aus; Gast-Lager oberhalb der Linie werden beim Wechsel gelöscht – samt Inhalt. Der Gast-PC wirft die Gegenstände selbst heraus (Fernaufruf über einen Gast-Zwerg), die Host-Kopie ebenso; ihre Lage wird vor dem Gleichstand-Speichern erneut gesetzt. Braucht BetterStorage (Anker auf dessen Zeile) und mp_koop v12.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/story/story.tcl",
+   "alt": "                    set stores [lnand 0 [obj_query this -class Lager -owner 0]]\r\n",
+   "neu": "                    set stores [lnand 0 [obj_query this -class Lager -owner [dre_sm_koop_besitzer]]] ;# DRE koop_lager (N6): im Koop auch die Lager des Gasts\r\n\t\t\t\t\t;# DRE koop_lager (Diggles-RE, eigener Code, 22.11., Nutzerwunsch N6): Ringe und Drachenei in einem Gast-Lager oberhalb der Linie\r\n\t\t\t\t\t;# wirft auch der GAST-PC heraus (er steuert das Lager; Fernaufruf ueber einen Gast-Zwerg). Die Host-Kopie raeumt die Schleife unten\r\n\t\t\t\t\t;# aus, verschoben wird wie beim Host. Die herausgeworfenen Gegenstaende kommen in dre_ww_ringe und werden wie die Gast-Zwerge unmittelbar\r\n\t\t\t\t\t;# vor dem Gleichstand-Speichern erneut gesetzt (dre_ww_lagen), damit ihre alte Lage vom Gast die verschobene Host-Kopie nicht ueberschreibt.\r\n\t\t\t\t\tglobal dre_ww_ringe; set dre_ww_ringe {}\r\n\t\t\t\t\tif {[dre_sm_koop_besitzer] != 0} {\r\n\t\t\t\t\t\tcatch {\r\n\t\t\t\t\t\t\tif {[info commands dre_bei_zwerg] == \"\"} { call scripts/misc/dre_koop_obj.tcl }\r\n\t\t\t\t\t\t\tset dre_gz [lindex [lnand 0 [obj_query this -class Zwerg -owner 5 -limit 1]] 0]\r\n\t\t\t\t\t\t\tset dre_kl {Ring_Der_Erde Ring_Der_Luft Ring_Der_Magie Ring_Des_Feuers Ring_Des_Lebens Ring_Des_Wassers Ring_Des_Wissens Drachenbaby Drachen_Ei}\r\n\t\t\t\t\t\t\tset dre_c {foreach dre_i [inv_list %S] { if {[lsearch {%K} [get_objclass $dre_i]] > -1} { set dre_p [vector_add [get_pos $dre_i] {0 0 1.5}]; inv_rem %S $dre_i; set_pos $dre_i $dre_p; set_physic $dre_i 1; set_instore $dre_i 0 } }}\r\n\t\t\t\t\t\t\tforeach dre_s [lnand 0 [obj_query this -class Lager -owner 5]] {\r\n\t\t\t\t\t\t\t\tif {[get_posy $dre_s] < [lindex $MPos1 1] && ![is_contained $dre_s]} {\r\n\t\t\t\t\t\t\t\t\tforeach dre_i [inv_list $dre_s] { if {[lsearch $dre_kl [get_objclass $dre_i]] > -1} { lappend dre_ww_ringe $dre_i } }\r\n\t\t\t\t\t\t\t\t\tif {$dre_gz != \"\"} { dre_bei_zwerg $dre_gz [string map [list %S $dre_s %K $dre_kl] $dre_c] }\r\n\t\t\t\t\t\t\t\t\tlog \"DRE koop_lager: Gast-Lager $dre_s oberhalb der Linie, Story-Gegenstaende: $dre_ww_ringe\"\r\n\t\t\t\t\t\t\t\t}\r\n\t\t\t\t\t\t\t}\r\n\t\t\t\t\t\t}\r\n\t\t\t\t\t}\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/story.tcl",
+   "alt": "\t\t\tcatch { foreach dre_z [lnand 0 [obj_query this -class {Zwerg Baby Drachenbaby} -owner 5 -cloaked 1]] { lappend dre_ww_lagen [list $dre_z [get_pos $dre_z]] } }\r\n",
+   "neu": "\t\t\tcatch { foreach dre_z [lnand 0 [obj_query this -class {Zwerg Baby Drachenbaby} -owner 5 -cloaked 1]] { lappend dre_ww_lagen [list $dre_z [get_pos $dre_z]] } }\r\n\t\t\tglobal dre_ww_ringe; catch { foreach dre_r $dre_ww_ringe { if {[obj_valid $dre_r]} { lappend dre_ww_lagen [list $dre_r [get_pos $dre_r]] } } } ;# DRE koop_lager (N6)\r\n"
+  }
+ ]
+}

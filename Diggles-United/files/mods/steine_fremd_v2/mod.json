@@ -1,0 +1,28 @@
+{
+ "name": "steine_fremd",
+ "version": "2",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "alle MP (dre_mp_*)",
+ "voraussetzung": "steine_fix, review8 v2/v3 (Zeile in dre_fund_befreien), mp_material (dre_mp_material.tcl)",
+ "beschreibung": "Steckt ein Fund fest, den der andere PC steuert, bittet der Zwerg diesen PC per Netzzeile, ihn freizulegen (hoechstens einmal je Minute). Nur der steuernde PC setzt ihn um. | v2 (Review 11 Nr. 8): Sperre auch bei zurueckspringender Spielzeit lösen",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_dignwalk.tcl",
+   "alt": "int($dre_st) != $dre_ich} {return 0}",
+   "neu": "int($dre_st) != $dre_ich} { if {![info exists ::dre_ff_zeit] || [catch {expr {[gettime] - $::dre_ff_zeit}} dre_d] || $dre_d > 60 || $dre_d < 0} { set ::dre_ff_zeit [gettime]; catch { set dre_f [open diggles_re_netz_aus.txt a]; puts $dre_f \"dre_mp_fund_frei $item\"; close $dre_f } }; return 0}   ;# DRE steine_fremd v1 (Plan 13): steuernden PC bitten, den feststeckenden Fund zu befreien (hoechstens 1x je Minute und Zwerg)"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_mp_material.tcl",
+   "alt": "set ::dre_mp_material 1",
+   "neu": "# DRE steine_fremd v1 (Diggles-RE, eigener Code, Solo 27.11., Plan 13): Ein Zwerg des anderen PCs kommt an einen Fund (Stein, Kohle, Erz) nicht heran,\n# den DIESER PC steuert - er meldet \"dre_mp_fund_frei nr\". Nur der Steuernde setzt den Fund um (wie dre_fund_befreien in z_dignwalk.tcl), sonst\n# wiche die Lage ab. Ungueltige Zeilen werden still verworfen.\nproc dre_mp_fund_frei {nr} {\n\tif {![string is integer -strict $nr] || ![obj_valid $nr]} { return }\n\tif {[lsearch {Stein Kohle Eisenerz Golderz Kristallerz} [get_objclass $nr]] < 0} { return }\n\tif {[catch {dre_steuerung $nr} st] || int($st) != [net localid]} { return }\n\tif {[get_instore $nr] || [is_contained $nr]} { return }\n\tset ip [get_pos $nr]\n\tset p [get_place -center $ip -circle 3 -nearpos $ip]\n\tif {[lindex $p 0] < 0} { set p [get_place -center $ip -circle 3 -nearpos $ip -materials false] }\n\tif {[lindex $p 0] < 0} { return }\n\tset_posbottom $nr $p\n\tcatch { dre_log \"DRE steine_fremd: [get_objclass $nr] $nr auf Bitte des Mitspielers von ($ip) nach ($p) versetzt\" }\n}\nset ::dre_mp_material 1"
+  }
+ ],
+ "dateien": [],
+ "kopien": [],
+ "braucht": [
+  "steine_fix",
+  "review8",
+  "mp_material"
+ ]
+}

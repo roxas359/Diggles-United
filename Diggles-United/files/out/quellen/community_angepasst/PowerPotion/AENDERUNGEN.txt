@@ -1,0 +1,2 @@
+Diggles-RE-Fassung von PowerPotion (GPL-3): Kosten (PILZSTAMM, RAUPE, PILZHUT) und Wirkung (LAUNE, NAHRUNG, WACHHEIT, GESUNDHEIT)
+als Einstellungen (13.11.2026), Standardwerte = Original. Sonst unverändert.

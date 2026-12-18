@@ -1,0 +1,21 @@
+{
+ "name": "ueberfall_abstand_v1",
+ "beschreibung": "KI-Überfälle (Vampire und andere KI-Völker): Die Pause bis zum nächsten Überfall zählt jetzt ab dem Ende des letzten Überfalls (Trupp aufgerieben, kein Ziel mehr oder 5 Minuten ohne Fortschritt), nicht mehr ab dessen Beginn.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/ai/std_ai.tcl",
+   "alt": "\t\tif {$iRaidState == $RS_NONE} {\r\n\t\t\tset bRaidInProgress 0\r\n\t\t\tsend_raidingparty_home\r\n\t\t}\r\n",
+   "neu": "\t\tif {$iRaidState == $RS_NONE} {\r\n\t\t\tset bRaidInProgress 0\r\n\t\t\tsend_raidingparty_home\r\n\t\t}\r\n\t\tif {!$bRaidInProgress} { set ::dre_raid_ende [gettime]; ai_log \"DRE ueberfall_abstand: Ueberfall beendet - naechster fruehestens in [expr {int($iTimeBetweenRaids/60)}] min\" }   ;# DRE ueberfall_abstand v1 (A2, Nutzer 08.12.)\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/ai/std_ai.tcl",
+   "alt": "\t\tif {[gettime] >= [expr {$iLastRaidTime + $iTimeBetweenRaids}] && ",
+   "neu": "\t\tset dre_ab $iLastRaidTime; if {[info exists ::dre_raid_ende] && $::dre_raid_ende > $dre_ab} { set dre_ab $::dre_raid_ende }   ;# DRE ueberfall_abstand v1 (A2): Abstand ab dem Ende des letzten Ueberfalls\r\n\t\tif {[gettime] >= [expr {$dre_ab + $iTimeBetweenRaids}] && ",
+   "anzahl": 1
+  }
+ ],
+ "mp": "ungetestet",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "kategorie": "KI"
+}

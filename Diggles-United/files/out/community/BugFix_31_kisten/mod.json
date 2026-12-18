@@ -1,0 +1,26 @@
+{
+ "name": "BugFix 31: Kisten über dem Lager",
+ "version": "1.6.1",
+ "kategorie": "BugFix",
+ "herkunft": "BugFix 1.6.1 (DigglesMods, GPL-3), Diggles-RE: ohne neues Ereignis",
+ "lizenz": "GPL-3.0",
+ "beschreibung": "Eingepackte Gebäude (Kisten) behielten das unsichtbare Baustellen-Modell. Dessen Kollision blockierte z. B. im oberen Lagerfach das Bauen im Stockwerk darüber. Beim Einpacken und 2 s nach dem Anlegen einer neuen Kiste bekommt sie jetzt das Kistenmodell (#34). Abweichung von BugFix: Statt eines neuen Ereignisses (unsere Ereignisnamen sind am Limit 125, ein neues würde das Erwachsenwerden der Babys verhindern) dient das vom Original nie ausgelöste evt_paralympics. Schon betroffene Kisten: einmal aufbauen und wieder einpacken.",
+ "mp": "ungetestet",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/misc/genericprod.tcl",
+   "alt": "\t\tfor {set index 0} {$index<16} {incr index} { free_particlesource this $index }\r\n\t\tset_boxed this 1\r\n",
+   "neu": "\t\tfor {set index 0} {$index<16} {incr index} { free_particlesource this $index }\r\n\t\tset_boxed this 1\r\n\t\t;# BugFix #34 (DigglesMods 1.6.1, GPL-3; Diggles-RE: ohne neues Ereignis): Kiste bekommt das Kistenmodell - sonst behaelt sie das unsichtbare Baustellen-Modell, dessen Kollision\r\n\t\t;# z. B. im oberen Lagerfach das Bauen im Stockwerk darueber blockiert. Abfluss: Modell nur in obj_init, kleiner als die Kiste.\r\n\t\tif {[get_objclass this] != \"Abfluss\"} { set_anim this kiste.standard 0 0 }\r\n"
+  },
+  {
+   "datei": "data/Scripts/misc/genericprod.tcl",
+   "alt": "\tdef_event evt_timer_init\r\n",
+   "neu": "\t;# BugFix #34 (DigglesMods 1.6.1, GPL-3; Diggles-RE: ohne neues Ereignis): neue Kisten bekommen 2 s nach dem Anlegen ebenfalls das Kistenmodell (und Gebaeude-Kisten die Kollision\r\n\t;# eines eingepackten Gebaeudes). BugFix legt dafuer ein neues Ereignis an - bei uns sind die Ereignisnamen am Limit (125),\r\n\t;# deshalb das vom Original nie ausgeloeste evt_paralympics (wie mp_schatzbuch fuer Zwerge).\r\n\tdef_event evt_paralympics\r\n\thandle_event evt_paralympics {\r\n\t\tif {[get_boxed this]} {\r\n\t\t\tif {[get_objclass this] != \"Abfluss\"} { set_anim this kiste.standard 0 0 }\r\n\t\t\tif {[lsearch {production energy} [get_objtype this]] != -1} { set_collision this 1 }\r\n\t\t}\r\n\t}\r\n\r\n\tdef_event evt_timer_init\r\n"
+  },
+  {
+   "datei": "data/Scripts/misc/genericprod.tcl",
+   "alt": "\tset_buildupstate this 1\r\n#\tset_collision this 1\r\n",
+   "neu": "\tset_buildupstate this 1\r\n#\tset_collision this 1\r\n\t;# BugFix #34 (DigglesMods 1.6.1, GPL-3; Diggles-RE: ohne neues Ereignis): nach obj_init der Klasse und ihren verzoegerten Inits\r\n\ttimer_event this evt_paralympics -attime [expr {[gettime]+2}]\r\n"
+  }
+ ]
+}

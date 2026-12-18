@@ -1,0 +1,43 @@
+{
+ "name": "baustein_aend_v1",
+ "version": "1",
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "Karteneditor, Baustein-Lupe Stufe 2: Objekte, die ein Baustein mitbringt (Pilze, Steine, Stützen, Deko …), in einer eigenen Karte verschieben, löschen, ändern (z. B. Pilz-Alter) oder zusätzlich setzen. Host und Mitspieler bauen die Karte gleich auf; der Host schickt die Änderungen vor der Kartenliste mit.",
+ "braucht": [
+  "mp_karten"
+ ],
+ "aenderungen": [
+  {
+   "datei": "data/GameScripts/multiplayer.tcl",
+   "alt": "set GameSave \t\"Data/GameScripts/[lindex $GameData 0]\"\r\n",
+   "neu": "set GameSave \t\"Data/GameScripts/[lindex $GameData 0]\"\r\ncatch {unset ::dre_bs_aend} ;# DRE baustein_aend v1: keine Aenderungsliste einer frueheren Karte/Partie mitnehmen (Host: Kartendatei setzt sie neu, Gast: kommt per dre_bsaend)\r\n"
+  },
+  {
+   "datei": "data/Scripts/misc/mp_tools.tcl",
+   "alt": "proc apply_level {level} {\r\n\tglobal temppos wassplit\r\n\tforeach nexttemp $level {\r\n",
+   "neu": "proc apply_level {level} {\r\n\tglobal temppos wassplit\r\n\tcatch {dre_bs_vorher $level} ;# DRE baustein_aend v1\r\n\tforeach nexttemp $level {\r\n"
+  },
+  {
+   "datei": "data/Scripts/misc/mp_tools.tcl",
+   "alt": "\t\tset temppos \"$x $y\"\r\n\t\tcall \"data/templates/tcl/$template\"\r\n",
+   "neu": "\t\tset temppos \"$x $y\"\r\n\t\tset ::dre_bs_akt [list $template $x $y] ;# DRE baustein_aend v1\r\n\t\tcall \"data/templates/tcl/$template\"\r\n"
+  },
+  {
+   "datei": "data/Scripts/misc/mp_tools.tcl",
+   "alt": "\t\tset wassplit 0\r\n    }\r\n}\r\n",
+   "neu": "\t\tset wassplit 0\r\n    }\r\n\tcatch {dre_bs_nachher} ;# DRE baustein_aend v1\r\n}\r\n\r\n;# DRE baustein_aend v1 (Diggles-RE, eigener Code, 12.12.2026): Objekte in Bausteinen aendern (Karteneditor, Baustein-Lupe Stufe 2).\r\n;# ::dre_bs_aend (Kartendatei des Hosts, beim Mitspieler per Statusmeldung dre_bsaend) = Liste {baustein x y aktion klasse ox oy ?wert?},\r\n;# ox/oy = Lage im Baustein wie in der Baustein-Tcl (\"[expr {ox + $xoffset}]\", auch zerlegte Bausteine: die Teil-Dateien rechnen ab der Baustein-Ecke). Waehrend apply_level\r\n;# faengt \"new\" die passenden Baustein-Objekte ab: mov = an anderer Stelle anlegen (wert = neue ox oy), del = nach dem Aufbau loeschen,\r\n;# info = danach Editor_Set_Info wert (z. B. {{age 1}}), neu = zusaetzlich anlegen (wert = {z drehung besitzer physik info}).\r\n;# Host und Mitspieler bauen die Karte jeder selbst (apply_level) und machen genau dasselbe - gleiche Objekte, gleiche Nummern.\r\nproc dre_bs_vorher {level} {\r\n\tglobal dre_bs_aend dre_bs_ziel\r\n\tcatch {unset dre_bs_ziel}\r\n\tset ::dre_bs_weg {}; set ::dre_bs_info {}; set ::dre_bs_neu {}; set ::dre_bs_n 0\r\n\tif {![info exists dre_bs_aend] || ![llength $dre_bs_aend]} { return }\r\n\tforeach e $dre_bs_aend {\r\n\t\tif {[llength $e] < 7} { continue }\r\n\t\tforeach {n bx by a k ox oy} $e break\r\n\t\tset w [lindex $e 7]\r\n\t\tset best \"\"; set bd 999999\r\n\t\tforeach t $level {\r\n\t\t\tif {[lindex $t 0] != \"$n.tcl\"} { continue }\r\n\t\t\tset d [expr {abs([lindex $t 1] - $bx) + abs([lindex $t 2] - $by)}]\r\n\t\t\tif {$d < $bd} { set bd $d; set best $t }\r\n\t\t}\r\n\t\tif {$best == \"\" || $bd > 32} { log \"DRE baustein_aend: $n @$bx,$by nicht in der Karte\"; continue }\r\n\t\tset ix [lindex $best 1]; set iy [lindex $best 2]\r\n\t\tif {$a == \"neu\"} { lappend ::dre_bs_neu [list $k [expr {$ix + $ox}] [expr {$iy + $oy}] $w]; continue }\r\n\t\tlappend dre_bs_ziel($n.tcl|$ix|$iy|$k) [list $ox $oy $a $w]\r\n\t}\r\n\tif {[array exists dre_bs_ziel] && ![llength [info commands ::dre_bs_new_orig]]} {\r\n\t\trename ::new ::dre_bs_new_orig\r\n\t\tproc ::new {args} { return [dre_bs_new $args] }\r\n\t}\r\n}\r\nproc dre_bs_new {argl} {\r\n\tglobal dre_bs_ziel dre_bs_akt\r\n\tset k [lindex $argl 0]; set pos [lindex $argl 2]\r\n\tif {[info exists dre_bs_akt] && [llength $pos] >= 2} {\r\n\t\tforeach {n ix iy} $dre_bs_akt break\r\n\t\tif {[info exists dre_bs_ziel($n|$ix|$iy|$k)]} {\r\n\t\t\tset lx [expr {[lindex $pos 0] - $ix}]; set ly [expr {[lindex $pos 1] - $iy}]; set i 0\r\n\t\t\tforeach z $dre_bs_ziel($n|$ix|$iy|$k) {\r\n\t\t\t\tforeach {ox oy a w} $z break\r\n\t\t\t\tif {abs($ox - $lx) < 0.02 && abs($oy - $ly) < 0.02} {\r\n\t\t\t\t\tset dre_bs_ziel($n|$ix|$iy|$k) [lreplace $dre_bs_ziel($n|$ix|$iy|$k) $i $i]\r\n\t\t\t\t\tif {$a == \"mov\"} { set argl [lreplace $argl 2 2 \"[expr {$ix + [lindex $w 0]}] [expr {$iy + [lindex $w 1]}] [lindex $pos 2]\"] }\r\n\t\t\t\t\tset h [eval ::dre_bs_new_orig $argl]\r\n\t\t\t\t\tincr ::dre_bs_n\r\n\t\t\t\t\tif {$a == \"del\"} { lappend ::dre_bs_weg $h } elseif {$a == \"info\"} { lappend ::dre_bs_info [list $h $w] }\r\n\t\t\t\t\treturn $h\r\n\t\t\t\t}\r\n\t\t\t\tincr i\r\n\t\t\t}\r\n\t\t}\r\n\t}\r\n\treturn [eval ::dre_bs_new_orig $argl]\r\n}\r\nproc dre_bs_nachher {} {\r\n\tif {[llength [info commands ::dre_bs_new_orig]]} { rename ::new {}; rename ::dre_bs_new_orig ::new }\r\n\tset nw 0; set nn 0\r\n\tif {[info exists ::dre_bs_weg]} { foreach h $::dre_bs_weg { if {![catch {del $h}]} { incr nw } } }\r\n\tif {[info exists ::dre_bs_info]} { foreach z $::dre_bs_info { catch {call_method [lindex $z 0] Editor_Set_Info [lindex $z 1]} } }\r\n\tif {[info exists ::dre_bs_neu]} {\r\n\t\tforeach z $::dre_bs_neu {\r\n\t\t\tif {[catch {\r\n\t\t\t\tforeach {k x y w} $z break\r\n\t\t\t\tforeach {zz r b p v} $w break\r\n\t\t\t\tsel /obj\r\n\t\t\t\tset h [new $k \"\" \"$x $y $zz\" $r]\r\n\t\t\t\tset_owner $h $b; set_physic $h $p; set_autolight $h false; set_boxed $h false\r\n\t\t\t\tif {$v != \"\"} { call_method $h Editor_Set_Info $v }\r\n\t\t\t} f]} { log \"DRE baustein_aend: neu $z - $f\" } else { incr nn }\r\n\t\t}\r\n\t}\r\n\tif {[info exists ::dre_bs_aend] && [llength $::dre_bs_aend]} {\r\n\t\tlog \"DRE baustein_aend: [llength $::dre_bs_aend] Aenderung(en) - $::dre_bs_n Objekt(e) getroffen, $nw geloescht, $nn neu\"\r\n\t}\r\n\tcatch {unset ::dre_bs_aend}; catch {unset ::dre_bs_ziel}; catch {unset ::dre_bs_akt}\r\n}\r\n"
+  },
+  {
+   "datei": "data/GameScripts/multiplayer.tcl",
+   "alt": "\t\tsend_status_msg \"level $MapW $MapH\"\r\n",
+   "neu": "\t\tcatch { if {[info exists ::dre_bs_aend]} { foreach dre_e $::dre_bs_aend { send_status_msg [list dre_bsaend $dre_e] } } } ;# DRE baustein_aend v1: Aenderungen an Bausteinen vor der Kartenliste an die Mitspieler\r\n\t\tsend_status_msg \"level $MapW $MapH\"\r\n"
+  },
+  {
+   "datei": "data/GameScripts/multiplayer.tcl",
+   "alt": "\tif { [lindex $sMsg 0] == \"dre_levelteil\" } {\r\n",
+   "neu": "\tif { [lindex $sMsg 0] == \"dre_bsaend\" } { lappend ::dre_bs_aend [lindex $sMsg 1]; return } ;# DRE baustein_aend v1 (Mitspieler)\r\n\tif { [lindex $sMsg 0] == \"dre_levelteil\" } {\r\n"
+  }
+ ]
+}

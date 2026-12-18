@@ -1,0 +1,42 @@
+{
+ "name": "gespraech_text_v2",
+ "version": "2",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "teilgetestet",
+ "beschreibung": "Zwergen-Gespräche (Originaltexte): englisch fehlte in einem Satz das schließende Anführungszeichen – bei jedem Gespräch zu dem Thema ein Tcl-Fehler, das Gespräch brach ab; zwei weitere englische Sätze wurden durch ein Anführungszeichen mitten im Satz zerstückelt; deutsch ein Satz ohne schließendes Anführungszeichen. v2: Frage-Antworten (commontalk de/en) mit der Stimmungsgrenze „0.7.5“ statt 0.75 – Tcl verglich sie als Text, die drei Antworten kamen bei falscher Stimmung. Nur Anzeigetexte (nicht in der Prüfsumme; fehlt die Sprachdatei, wird sie übersprungen).",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/text/talk/smalltalk_en.tcl",
+   "alt": "\"Nobody loves me, \\neverybody hates me, \\nI guess I'll go eat worms! First \\nI bite the head off...\r\n",
+   "neu": "\"Nobody loves me, \\neverybody hates me, \\nI guess I'll go eat worms! First \\nI bite the head off...\"\r\n"
+  },
+  {
+   "datei": "data/Scripts/text/talk/smalltalk_en.tcl",
+   "alt": "\"I think, it's 'mad hamster disease\" - \\nI forget, what I needed from you...\"\r\n",
+   "neu": "\"I think, it's 'mad hamster disease' - \\nI forget, what I needed from you...\"\r\n"
+  },
+  {
+   "datei": "data/Scripts/text/talk/sparetalk_en.tcl",
+   "alt": "\"Closed due to congestion!\" \\nThe strip club?! \\nI can't imagine!\"\r\n",
+   "neu": "\"'Closed due to congestion!' \\nThe strip club?! \\nI can't imagine!\"\r\n"
+  },
+  {
+   "datei": "data/Scripts/text/talk/sparetalk_de.tcl",
+   "alt": "\"Ständig tritt man sich \\nam Feuer auf die Füsse!\r\n",
+   "neu": "\"Ständig tritt man sich \\nam Feuer auf die Füsse!\"\r\n"
+  },
+  {
+   "datei": "data/Scripts/text/talk/commontalk_de.tcl",
+   "alt": "smalltalk add \"xxq\" {0.7.5 0.9\r\n",
+   "neu": "smalltalk add \"xxq\" {0.75 0.9\r\n",
+   "anzahl": 3
+  },
+  {
+   "datei": "data/Scripts/text/talk/commontalk_en.tcl",
+   "alt": "smalltalk add \"xxq\" {0.7.5 0.9\r\n",
+   "neu": "smalltalk add \"xxq\" {0.75 0.9\r\n",
+   "anzahl": 3
+  }
+ ]
+}

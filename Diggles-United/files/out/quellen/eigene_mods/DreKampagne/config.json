@@ -1,0 +1,978 @@
+{
+ "version": "1.18",
+ "author": "Diggles-RE",
+ "name": {
+  "de": "Kampagne schwerer (KI-Völker, Monster)",
+  "en": "Harder campaign"
+ },
+ "description": {
+  "de": "Nur Kampagne: KI-Völker (Voodoos, Knockers, Brains, Vampyre) beim Entstehen mit Werkzeug/Waffen/Erfahrung/Gehirngröße ausrüsten (auch ihre Kinder); Angriffswellen je Volk (Truppgröße, Abstand, Truppwahl, Nachsetzen – nur gegen Völker, die schon Feind sind; Bauen und Graben bleiben original); mehr Monster. Höchstalter je Volk einstellbar (1.12). Wirkt in neu begonnenen Kampagnen. Mehrspieler und Sandbox bleiben unberührt. 1.14: Die Werte können zur Laufzeit je Schwierigkeitsstufe kommen (Datei diggles_re_stufe.txt: standard/schwer/brutal, Tabelle dre_stufen.tcl aus schwierigkeit.json; ohne Datei gelten diese Einstellungen wie bisher). Im Koop gilt die Stufe des Hosts. 1.15: Das Höchstalter wechselt nicht zur Laufzeit (sonst stürben ältere KI-Zwerge sofort). 1.18 (07.12.): Vorgaben = Stufe „Schwer“; Brutal entschärft (Vampire/Brains Kampf-Zuschlag 0, Angriffe 60/40/30/20 min).",
+  "en": "Campaign only: equip AI tribes, more monsters."
+ },
+ "settings": [
+  {
+   "id": "WERKZEUG_VOODOO",
+   "type": "int",
+   "default": 1,
+   "min": 0,
+   "max": 3,
+   "name": {
+    "de": "Voodoos: Werkzeug (0 keins, 1 einfach, 2 gut, 3 profi)",
+    "en": "Voodoos: tools 0-3"
+   },
+   "description": {
+    "de": "1 = Holzkiepe + Reithamster, 2 = große Kiepe + Reithamster + Presslufthammer, 3 = große Kiepe + Hoverboard + Kristallstrahl",
+    "en": "tool package"
+   }
+  },
+  {
+   "id": "WAFFEN_VOODOO",
+   "type": "int",
+   "default": 1,
+   "min": 0,
+   "max": 3,
+   "name": {
+    "de": "Voodoos: Waffen (0 keine, 1 einfach, 2 gut, 3 profi)",
+    "en": "Voodoos: weapons 0-3"
+   },
+   "description": {
+    "de": "1 = Keule, Schild, Steinschleuder; 2 = Schwert, Metallschild, Bogen; 3 = Lichtschwert, Kristallschild, Büchse. Die nötige Mindest-Erfahrung wird gesetzt und gehalten, mit 2 Punkten Puffer: gut = Schwert 9, Abwehr 5, Fernkampf 6 %; profi = Zweihänder 14, Abwehr 8, Fernkampf 12 % (Spielminimum 7/3/4 bzw. 12/6/10)",
+    "en": "weapon package"
+   }
+  },
+  {
+   "id": "ERFAHRUNG_VOODOO",
+   "type": "int",
+   "default": 5,
+   "min": 0,
+   "max": 100,
+   "name": {
+    "de": "Voodoos: Erfahrung + % (alle Fertigkeiten)",
+    "en": "Voodoos: experience +%"
+   },
+   "description": {
+    "de": "Hebt alle 12 Fertigkeiten an. Die Gehirngröße wird automatisch auf die Summe angehoben, wenn „Start-Gehirngröße“ 0 ist – sonst kürzt das Spiel beim Lernen anteilig auf die Gehirngröße.",
+    "en": ""
+   }
+  },
+  {
+   "id": "KAMPF_VOODOO",
+   "type": "int",
+   "default": 5,
+   "min": 0,
+   "max": 100,
+   "name": {
+    "de": "Voodoos: Kampf-Fertigkeiten + %",
+    "en": "Voodoos: fighting skills +%"
+   },
+   "description": {
+    "de": "Zusätzlich zu „Erfahrung + %“ nur auf die 5 Kampf-Fertigkeiten (Faust, Schwert, Zweihänder, Fernkampf, Abwehr), höchstens 100 % je Fertigkeit. Die Mindestwerte der Waffenpakete bleiben gesichert (der höhere Wert gilt).",
+    "en": "added to the 5 weapon skills"
+   }
+  },
+  {
+   "id": "GEHIRN_VOODOO",
+   "type": "int",
+   "default": 900,
+   "min": 0,
+   "max": 99900,
+   "name": {
+    "de": "Voodoos: Start-Gehirngröße (0 = Spielstandard)",
+    "en": "Voodoos: start brain size (0 = default)"
+   },
+   "description": {
+    "de": "Gehirngröße jedes neuen Zwergs dieses Volks in % (100 = normaler Zwerg, gilt auch für Kinder). Ersetzt den Spielstandard bzw. die „Minimale Erfahrung“ von ChangeGameSettings. Über 200 (bzw. CGS-Maximum) hebt der Mod die Spielgrenze an – nur für dieses Volk; die anderen Völker und deine Zwerge behalten die bisherige Grenze. 0 = unverändert.",
+    "en": "Brain size in % for new dwarves of this tribe."
+   }
+  },
+  {
+   "id": "GEHIRN_MAX_VOODOO",
+   "type": "int",
+   "default": 990,
+   "min": 0,
+   "max": 99900,
+   "name": {
+    "de": "Voodoos: Höchst-Gehirngröße (0 = keine eigene)",
+    "en": "Voodoos: max brain size"
+   },
+   "description": {
+    "de": "Gehirngröße der Voodoos-Zwerge höchstens so groß (in %). Sie wächst über Generationen (Kind = größeres Elterngehirn + 20) und durch Bücher (+30). Über 200 nur mit ChangeGameSettings „Maximale Erfahrung“ (das Spiel kappt dort ohnehin).",
+    "en": "Max brain size for this tribe."
+   }
+  },
+  {
+   "id": "LAUNE_MIN_VOODOO",
+   "type": "int",
+   "default": 50,
+   "min": 0,
+   "max": 90,
+   "name": {
+    "de": "Voodoos: Mindest-Laune % (0 = aus)",
+    "en": "Voodoos: minimum mood %"
+   },
+   "description": {
+    "de": "Die Laune der Voodoos-Zwerge fällt nie unter diesen Wert. Unter etwa 25–30 % streiken Zwerge (eigene Laune minus ein Zehntel des Volks-Durchschnitts unter 0,2) – ab 30 streiken sie praktisch nie.",
+    "en": "Mood never drops below this value."
+   }
+  },
+  {
+   "id": "WACH_MIN_VOODOO",
+   "type": "int",
+   "default": 50,
+   "min": 0,
+   "max": 90,
+   "name": {
+    "de": "Voodoos: Mindest-Wachheit % (0 = aus)",
+    "en": "Voodoos: minimum alertness %"
+   },
+   "description": {
+    "de": "Die Wachheit (Gegenteil von Müdigkeit) der Voodoos-Zwerge fällt nie unter diesen Wert. Unter 40 % gehen Zwerge schlafen, arbeiten langsamer und verlieren Laune, unter 10 % Lebenspunkte – ab 40 schlafen sie nur noch freiwillig.",
+    "en": "Alertness never drops below this value."
+   }
+  },
+  {
+   "id": "NAHRUNG_MIN_VOODOO",
+   "type": "int",
+   "default": 50,
+   "min": 0,
+   "max": 90,
+   "name": {
+    "de": "Voodoos: Mindest-Nahrung % (0 = aus)",
+    "en": "Voodoos: minimum nutrition %"
+   },
+   "description": {
+    "de": "Die Nahrung (Sättigung) der Voodoos-Zwerge fällt nie unter diesen Wert. Unter 40 % verlieren Zwerge Laune und gehen bevorzugt essen, unter 20 % Lebenspunkte (Verhungern) – ab 40 hungern sie nie.",
+    "en": "Nutrition never drops below this value."
+   }
+  },
+  {
+   "id": "BEV_VOODOO",
+   "type": "int",
+   "default": 100,
+   "min": 10,
+   "max": 1000,
+   "name": {
+    "de": "Voodoos: Bevölkerungsziel %",
+    "en": "Voodoos: population target %"
+   },
+   "description": {
+    "de": "Wie viele Zwerge dieses Kampagnen-Volk anstrebt, in % des Spielziels (7–22 je nach Entwicklung, mit ChangeGameSettings × Maximale Population/22). 100 = Original. Kinder brauchen weiterhin Paare, Freizeit, Laune und Nahrung.",
+    "en": "population target in percent"
+   }
+  },
+  {
+   "id": "ALTER_VOODOO",
+   "type": "int",
+   "default": 999,
+   "min": 2,
+   "max": 999,
+   "name": {
+    "de": "Voodoos: Höchstalter (Spieljahre, 24 = Original, 999 = praktisch unendlich)",
+    "en": "Voodoos: maximum age (game years, 24 = original)"
+   },
+   "description": {
+    "de": "Ab diesem Alter sterben die Zwerge dieses Kampagnen-Volks an Altersschwäche (Original: 24 Jahre, ein Spieljahr ≈ 30 min Spielzeit; graue Haare 2 Jahre vorher). Größere Werte lassen sie entsprechend langsamer altern; 999 ≈ 500 Spielstunden, also praktisch nie. Gilt auch für ihre Kinder.",
+    "en": "Dwarves of this tribe die of old age at this age."
+   }
+  },
+  {
+   "id": "WERKZEUG_KNOCKER",
+   "type": "int",
+   "default": 2,
+   "min": 0,
+   "max": 3,
+   "name": {
+    "de": "Knockers: Werkzeug (0 keins, 1 einfach, 2 gut, 3 profi)",
+    "en": "Knockers: tools 0-3"
+   },
+   "description": {
+    "de": "1 = Holzkiepe + Reithamster, 2 = große Kiepe + Reithamster + Presslufthammer, 3 = große Kiepe + Hoverboard + Kristallstrahl",
+    "en": "tool package"
+   }
+  },
+  {
+   "id": "WAFFEN_KNOCKER",
+   "type": "int",
+   "default": 2,
+   "min": 0,
+   "max": 3,
+   "name": {
+    "de": "Knockers: Waffen (0 keine, 1 einfach, 2 gut, 3 profi)",
+    "en": "Knockers: weapons 0-3"
+   },
+   "description": {
+    "de": "1 = Keule, Schild, Steinschleuder; 2 = Schwert, Metallschild, Bogen; 3 = Lichtschwert, Kristallschild, Büchse. Die nötige Mindest-Erfahrung wird gesetzt und gehalten, mit 2 Punkten Puffer: gut = Schwert 9, Abwehr 5, Fernkampf 6 %; profi = Zweihänder 14, Abwehr 8, Fernkampf 12 % (Spielminimum 7/3/4 bzw. 12/6/10)",
+    "en": "weapon package"
+   }
+  },
+  {
+   "id": "ERFAHRUNG_KNOCKER",
+   "type": "int",
+   "default": 10,
+   "min": 0,
+   "max": 100,
+   "name": {
+    "de": "Knockers: Erfahrung + % (alle Fertigkeiten)",
+    "en": "Knockers: experience +%"
+   },
+   "description": {
+    "de": "Hebt alle 12 Fertigkeiten an. Die Gehirngröße wird automatisch auf die Summe angehoben, wenn „Start-Gehirngröße“ 0 ist – sonst kürzt das Spiel beim Lernen anteilig auf die Gehirngröße.",
+    "en": ""
+   }
+  },
+  {
+   "id": "KAMPF_KNOCKER",
+   "type": "int",
+   "default": 5,
+   "min": 0,
+   "max": 100,
+   "name": {
+    "de": "Knockers: Kampf-Fertigkeiten + %",
+    "en": "Knockers: fighting skills +%"
+   },
+   "description": {
+    "de": "Zusätzlich zu „Erfahrung + %“ nur auf die 5 Kampf-Fertigkeiten (Faust, Schwert, Zweihänder, Fernkampf, Abwehr), höchstens 100 % je Fertigkeit. Die Mindestwerte der Waffenpakete bleiben gesichert (der höhere Wert gilt).",
+    "en": "added to the 5 weapon skills"
+   }
+  },
+  {
+   "id": "GEHIRN_KNOCKER",
+   "type": "int",
+   "default": 900,
+   "min": 0,
+   "max": 99900,
+   "name": {
+    "de": "Knockers: Start-Gehirngröße (0 = Spielstandard)",
+    "en": "Knockers: start brain size (0 = default)"
+   },
+   "description": {
+    "de": "Gehirngröße jedes neuen Zwergs dieses Volks in % (100 = normaler Zwerg, gilt auch für Kinder). Ersetzt den Spielstandard bzw. die „Minimale Erfahrung“ von ChangeGameSettings. Über 200 (bzw. CGS-Maximum) hebt der Mod die Spielgrenze an – nur für dieses Volk; die anderen Völker und deine Zwerge behalten die bisherige Grenze. 0 = unverändert.",
+    "en": "Brain size in % for new dwarves of this tribe."
+   }
+  },
+  {
+   "id": "GEHIRN_MAX_KNOCKER",
+   "type": "int",
+   "default": 990,
+   "min": 0,
+   "max": 99900,
+   "name": {
+    "de": "Knockers: Höchst-Gehirngröße (0 = keine eigene)",
+    "en": "Knockers: max brain size"
+   },
+   "description": {
+    "de": "Gehirngröße der Knockers-Zwerge höchstens so groß (in %). Sie wächst über Generationen (Kind = größeres Elterngehirn + 20) und durch Bücher (+30). Über 200 nur mit ChangeGameSettings „Maximale Erfahrung“ (das Spiel kappt dort ohnehin).",
+    "en": "Max brain size for this tribe."
+   }
+  },
+  {
+   "id": "LAUNE_MIN_KNOCKER",
+   "type": "int",
+   "default": 50,
+   "min": 0,
+   "max": 90,
+   "name": {
+    "de": "Knockers: Mindest-Laune % (0 = aus)",
+    "en": "Knockers: minimum mood %"
+   },
+   "description": {
+    "de": "Die Laune der Knockers-Zwerge fällt nie unter diesen Wert. Unter etwa 25–30 % streiken Zwerge (eigene Laune minus ein Zehntel des Volks-Durchschnitts unter 0,2) – ab 30 streiken sie praktisch nie.",
+    "en": "Mood never drops below this value."
+   }
+  },
+  {
+   "id": "WACH_MIN_KNOCKER",
+   "type": "int",
+   "default": 50,
+   "min": 0,
+   "max": 90,
+   "name": {
+    "de": "Knockers: Mindest-Wachheit % (0 = aus)",
+    "en": "Knockers: minimum alertness %"
+   },
+   "description": {
+    "de": "Die Wachheit (Gegenteil von Müdigkeit) der Knockers-Zwerge fällt nie unter diesen Wert. Unter 40 % gehen Zwerge schlafen, arbeiten langsamer und verlieren Laune, unter 10 % Lebenspunkte – ab 40 schlafen sie nur noch freiwillig.",
+    "en": "Alertness never drops below this value."
+   }
+  },
+  {
+   "id": "NAHRUNG_MIN_KNOCKER",
+   "type": "int",
+   "default": 50,
+   "min": 0,
+   "max": 90,
+   "name": {
+    "de": "Knockers: Mindest-Nahrung % (0 = aus)",
+    "en": "Knockers: minimum nutrition %"
+   },
+   "description": {
+    "de": "Die Nahrung (Sättigung) der Knockers-Zwerge fällt nie unter diesen Wert. Unter 40 % verlieren Zwerge Laune und gehen bevorzugt essen, unter 20 % Lebenspunkte (Verhungern) – ab 40 hungern sie nie.",
+    "en": "Nutrition never drops below this value."
+   }
+  },
+  {
+   "id": "BEV_KNOCKER",
+   "type": "int",
+   "default": 100,
+   "min": 10,
+   "max": 1000,
+   "name": {
+    "de": "Knockers: Bevölkerungsziel %",
+    "en": "Knockers: population target %"
+   },
+   "description": {
+    "de": "Wie viele Zwerge dieses Kampagnen-Volk anstrebt, in % des Spielziels (7–22 je nach Entwicklung, mit ChangeGameSettings × Maximale Population/22). 100 = Original. Kinder brauchen weiterhin Paare, Freizeit, Laune und Nahrung.",
+    "en": "population target in percent"
+   }
+  },
+  {
+   "id": "ALTER_KNOCKER",
+   "type": "int",
+   "default": 999,
+   "min": 2,
+   "max": 999,
+   "name": {
+    "de": "Knockers: Höchstalter (Spieljahre, 24 = Original, 999 = praktisch unendlich)",
+    "en": "Knockers: maximum age (game years, 24 = original)"
+   },
+   "description": {
+    "de": "Ab diesem Alter sterben die Zwerge dieses Kampagnen-Volks an Altersschwäche (Original: 24 Jahre, ein Spieljahr ≈ 30 min Spielzeit; graue Haare 2 Jahre vorher). Größere Werte lassen sie entsprechend langsamer altern; 999 ≈ 500 Spielstunden, also praktisch nie. Gilt auch für ihre Kinder.",
+    "en": "Dwarves of this tribe die of old age at this age."
+   }
+  },
+  {
+   "id": "WERKZEUG_BRAIN",
+   "type": "int",
+   "default": 3,
+   "min": 0,
+   "max": 3,
+   "name": {
+    "de": "Brains: Werkzeug (0 keins, 1 einfach, 2 gut, 3 profi)",
+    "en": "Brains: tools 0-3"
+   },
+   "description": {
+    "de": "1 = Holzkiepe + Reithamster, 2 = große Kiepe + Reithamster + Presslufthammer, 3 = große Kiepe + Hoverboard + Kristallstrahl",
+    "en": "tool package"
+   }
+  },
+  {
+   "id": "WAFFEN_BRAIN",
+   "type": "int",
+   "default": 3,
+   "min": 0,
+   "max": 3,
+   "name": {
+    "de": "Brains: Waffen (0 keine, 1 einfach, 2 gut, 3 profi)",
+    "en": "Brains: weapons 0-3"
+   },
+   "description": {
+    "de": "1 = Keule, Schild, Steinschleuder; 2 = Schwert, Metallschild, Bogen; 3 = Lichtschwert, Kristallschild, Büchse. Die nötige Mindest-Erfahrung wird gesetzt und gehalten, mit 2 Punkten Puffer: gut = Schwert 9, Abwehr 5, Fernkampf 6 %; profi = Zweihänder 14, Abwehr 8, Fernkampf 12 % (Spielminimum 7/3/4 bzw. 12/6/10)",
+    "en": "weapon package"
+   }
+  },
+  {
+   "id": "ERFAHRUNG_BRAIN",
+   "type": "int",
+   "default": 20,
+   "min": 0,
+   "max": 100,
+   "name": {
+    "de": "Brains: Erfahrung + % (alle Fertigkeiten)",
+    "en": "Brains: experience +%"
+   },
+   "description": {
+    "de": "Hebt alle 12 Fertigkeiten an. Die Gehirngröße wird automatisch auf die Summe angehoben, wenn „Start-Gehirngröße“ 0 ist – sonst kürzt das Spiel beim Lernen anteilig auf die Gehirngröße.",
+    "en": ""
+   }
+  },
+  {
+   "id": "KAMPF_BRAIN",
+   "type": "int",
+   "default": 5,
+   "min": 0,
+   "max": 100,
+   "name": {
+    "de": "Brains: Kampf-Fertigkeiten + %",
+    "en": "Brains: fighting skills +%"
+   },
+   "description": {
+    "de": "Zusätzlich zu „Erfahrung + %“ nur auf die 5 Kampf-Fertigkeiten (Faust, Schwert, Zweihänder, Fernkampf, Abwehr), höchstens 100 % je Fertigkeit. Die Mindestwerte der Waffenpakete bleiben gesichert (der höhere Wert gilt).",
+    "en": "added to the 5 weapon skills"
+   }
+  },
+  {
+   "id": "GEHIRN_BRAIN",
+   "type": "int",
+   "default": 900,
+   "min": 0,
+   "max": 99900,
+   "name": {
+    "de": "Brains: Start-Gehirngröße (0 = Spielstandard)",
+    "en": "Brains: start brain size (0 = default)"
+   },
+   "description": {
+    "de": "Gehirngröße jedes neuen Zwergs dieses Volks in % (100 = normaler Zwerg, gilt auch für Kinder). Ersetzt den Spielstandard bzw. die „Minimale Erfahrung“ von ChangeGameSettings. Über 200 (bzw. CGS-Maximum) hebt der Mod die Spielgrenze an – nur für dieses Volk; die anderen Völker und deine Zwerge behalten die bisherige Grenze. 0 = unverändert.",
+    "en": "Brain size in % for new dwarves of this tribe."
+   }
+  },
+  {
+   "id": "GEHIRN_MAX_BRAIN",
+   "type": "int",
+   "default": 990,
+   "min": 0,
+   "max": 99900,
+   "name": {
+    "de": "Brains: Höchst-Gehirngröße (0 = keine eigene)",
+    "en": "Brains: max brain size"
+   },
+   "description": {
+    "de": "Gehirngröße der Brains-Zwerge höchstens so groß (in %). Sie wächst über Generationen (Kind = größeres Elterngehirn + 20) und durch Bücher (+30). Über 200 nur mit ChangeGameSettings „Maximale Erfahrung“ (das Spiel kappt dort ohnehin).",
+    "en": "Max brain size for this tribe."
+   }
+  },
+  {
+   "id": "LAUNE_MIN_BRAIN",
+   "type": "int",
+   "default": 50,
+   "min": 0,
+   "max": 90,
+   "name": {
+    "de": "Brains: Mindest-Laune % (0 = aus)",
+    "en": "Brains: minimum mood %"
+   },
+   "description": {
+    "de": "Die Laune der Brains-Zwerge fällt nie unter diesen Wert. Unter etwa 25–30 % streiken Zwerge (eigene Laune minus ein Zehntel des Volks-Durchschnitts unter 0,2) – ab 30 streiken sie praktisch nie.",
+    "en": "Mood never drops below this value."
+   }
+  },
+  {
+   "id": "WACH_MIN_BRAIN",
+   "type": "int",
+   "default": 50,
+   "min": 0,
+   "max": 90,
+   "name": {
+    "de": "Brains: Mindest-Wachheit % (0 = aus)",
+    "en": "Brains: minimum alertness %"
+   },
+   "description": {
+    "de": "Die Wachheit (Gegenteil von Müdigkeit) der Brains-Zwerge fällt nie unter diesen Wert. Unter 40 % gehen Zwerge schlafen, arbeiten langsamer und verlieren Laune, unter 10 % Lebenspunkte – ab 40 schlafen sie nur noch freiwillig.",
+    "en": "Alertness never drops below this value."
+   }
+  },
+  {
+   "id": "NAHRUNG_MIN_BRAIN",
+   "type": "int",
+   "default": 50,
+   "min": 0,
+   "max": 90,
+   "name": {
+    "de": "Brains: Mindest-Nahrung % (0 = aus)",
+    "en": "Brains: minimum nutrition %"
+   },
+   "description": {
+    "de": "Die Nahrung (Sättigung) der Brains-Zwerge fällt nie unter diesen Wert. Unter 40 % verlieren Zwerge Laune und gehen bevorzugt essen, unter 20 % Lebenspunkte (Verhungern) – ab 40 hungern sie nie.",
+    "en": "Nutrition never drops below this value."
+   }
+  },
+  {
+   "id": "BEV_BRAIN",
+   "type": "int",
+   "default": 100,
+   "min": 10,
+   "max": 1000,
+   "name": {
+    "de": "Brains: Bevölkerungsziel %",
+    "en": "Brains: population target %"
+   },
+   "description": {
+    "de": "Wie viele Zwerge dieses Kampagnen-Volk anstrebt, in % des Spielziels (7–22 je nach Entwicklung, mit ChangeGameSettings × Maximale Population/22). 100 = Original. Kinder brauchen weiterhin Paare, Freizeit, Laune und Nahrung.",
+    "en": "population target in percent"
+   }
+  },
+  {
+   "id": "ALTER_BRAIN",
+   "type": "int",
+   "default": 999,
+   "min": 2,
+   "max": 999,
+   "name": {
+    "de": "Brains: Höchstalter (Spieljahre, 24 = Original, 999 = praktisch unendlich)",
+    "en": "Brains: maximum age (game years, 24 = original)"
+   },
+   "description": {
+    "de": "Ab diesem Alter sterben die Zwerge dieses Kampagnen-Volks an Altersschwäche (Original: 24 Jahre, ein Spieljahr ≈ 30 min Spielzeit; graue Haare 2 Jahre vorher). Größere Werte lassen sie entsprechend langsamer altern; 999 ≈ 500 Spielstunden, also praktisch nie. Gilt auch für ihre Kinder.",
+    "en": "Dwarves of this tribe die of old age at this age."
+   }
+  },
+  {
+   "id": "WERKZEUG_VAMPYR",
+   "type": "int",
+   "default": 3,
+   "min": 0,
+   "max": 3,
+   "name": {
+    "de": "Vampyre: Werkzeug (0 keins, 1 einfach, 2 gut, 3 profi)",
+    "en": "Vampyre: tools 0-3"
+   },
+   "description": {
+    "de": "1 = Holzkiepe + Reithamster, 2 = große Kiepe + Reithamster + Presslufthammer, 3 = große Kiepe + Hoverboard + Kristallstrahl",
+    "en": "tool package"
+   }
+  },
+  {
+   "id": "WAFFEN_VAMPYR",
+   "type": "int",
+   "default": 3,
+   "min": 0,
+   "max": 3,
+   "name": {
+    "de": "Vampyre: Waffen (0 keine, 1 einfach, 2 gut, 3 profi)",
+    "en": "Vampyre: weapons 0-3"
+   },
+   "description": {
+    "de": "1 = Keule, Schild, Steinschleuder; 2 = Schwert, Metallschild, Bogen; 3 = Lichtschwert, Kristallschild, Büchse. Die nötige Mindest-Erfahrung wird gesetzt und gehalten, mit 2 Punkten Puffer: gut = Schwert 9, Abwehr 5, Fernkampf 6 %; profi = Zweihänder 14, Abwehr 8, Fernkampf 12 % (Spielminimum 7/3/4 bzw. 12/6/10)",
+    "en": "weapon package"
+   }
+  },
+  {
+   "id": "ERFAHRUNG_VAMPYR",
+   "type": "int",
+   "default": 15,
+   "min": 0,
+   "max": 100,
+   "name": {
+    "de": "Vampyre: Erfahrung + % (alle Fertigkeiten)",
+    "en": "Vampyre: experience +%"
+   },
+   "description": {
+    "de": "Hebt alle 12 Fertigkeiten an. Die Gehirngröße wird automatisch auf die Summe angehoben, wenn „Start-Gehirngröße“ 0 ist – sonst kürzt das Spiel beim Lernen anteilig auf die Gehirngröße.",
+    "en": ""
+   }
+  },
+  {
+   "id": "KAMPF_VAMPYR",
+   "type": "int",
+   "default": 5,
+   "min": 0,
+   "max": 100,
+   "name": {
+    "de": "Vampyre: Kampf-Fertigkeiten + %",
+    "en": "Vampyre: fighting skills +%"
+   },
+   "description": {
+    "de": "Zusätzlich zu „Erfahrung + %“ nur auf die 5 Kampf-Fertigkeiten (Faust, Schwert, Zweihänder, Fernkampf, Abwehr), höchstens 100 % je Fertigkeit. Die Mindestwerte der Waffenpakete bleiben gesichert (der höhere Wert gilt).",
+    "en": "added to the 5 weapon skills"
+   }
+  },
+  {
+   "id": "GEHIRN_VAMPYR",
+   "type": "int",
+   "default": 900,
+   "min": 0,
+   "max": 99900,
+   "name": {
+    "de": "Vampyre: Start-Gehirngröße (0 = Spielstandard)",
+    "en": "Vampyre: start brain size (0 = default)"
+   },
+   "description": {
+    "de": "Gehirngröße jedes neuen Zwergs dieses Volks in % (100 = normaler Zwerg, gilt auch für Kinder). Ersetzt den Spielstandard bzw. die „Minimale Erfahrung“ von ChangeGameSettings. Über 200 (bzw. CGS-Maximum) hebt der Mod die Spielgrenze an – nur für dieses Volk; die anderen Völker und deine Zwerge behalten die bisherige Grenze. 0 = unverändert.",
+    "en": "Brain size in % for new dwarves of this tribe."
+   }
+  },
+  {
+   "id": "GEHIRN_MAX_VAMPYR",
+   "type": "int",
+   "default": 990,
+   "min": 0,
+   "max": 99900,
+   "name": {
+    "de": "Vampyre: Höchst-Gehirngröße (0 = keine eigene)",
+    "en": "Vampyre: max brain size"
+   },
+   "description": {
+    "de": "Gehirngröße der Vampyre-Zwerge höchstens so groß (in %). Sie wächst über Generationen (Kind = größeres Elterngehirn + 20) und durch Bücher (+30). Über 200 nur mit ChangeGameSettings „Maximale Erfahrung“ (das Spiel kappt dort ohnehin).",
+    "en": "Max brain size for this tribe."
+   }
+  },
+  {
+   "id": "LAUNE_MIN_VAMPYR",
+   "type": "int",
+   "default": 50,
+   "min": 0,
+   "max": 90,
+   "name": {
+    "de": "Vampyre: Mindest-Laune % (0 = aus)",
+    "en": "Vampyre: minimum mood %"
+   },
+   "description": {
+    "de": "Die Laune der Vampyre-Zwerge fällt nie unter diesen Wert. Unter etwa 25–30 % streiken Zwerge (eigene Laune minus ein Zehntel des Volks-Durchschnitts unter 0,2) – ab 30 streiken sie praktisch nie.",
+    "en": "Mood never drops below this value."
+   }
+  },
+  {
+   "id": "WACH_MIN_VAMPYR",
+   "type": "int",
+   "default": 50,
+   "min": 0,
+   "max": 90,
+   "name": {
+    "de": "Vampyre: Mindest-Wachheit % (0 = aus)",
+    "en": "Vampyre: minimum alertness %"
+   },
+   "description": {
+    "de": "Die Wachheit (Gegenteil von Müdigkeit) der Vampyre-Zwerge fällt nie unter diesen Wert. Unter 40 % gehen Zwerge schlafen, arbeiten langsamer und verlieren Laune, unter 10 % Lebenspunkte – ab 40 schlafen sie nur noch freiwillig.",
+    "en": "Alertness never drops below this value."
+   }
+  },
+  {
+   "id": "NAHRUNG_MIN_VAMPYR",
+   "type": "int",
+   "default": 50,
+   "min": 0,
+   "max": 90,
+   "name": {
+    "de": "Vampyre: Mindest-Nahrung % (0 = aus)",
+    "en": "Vampyre: minimum nutrition %"
+   },
+   "description": {
+    "de": "Die Nahrung (Sättigung) der Vampyre-Zwerge fällt nie unter diesen Wert. Unter 40 % verlieren Zwerge Laune und gehen bevorzugt essen, unter 20 % Lebenspunkte (Verhungern) – ab 40 hungern sie nie.",
+    "en": "Nutrition never drops below this value."
+   }
+  },
+  {
+   "id": "BEV_VAMPYR",
+   "type": "int",
+   "default": 100,
+   "min": 10,
+   "max": 1000,
+   "name": {
+    "de": "Vampyre: Bevölkerungsziel %",
+    "en": "Vampyre: population target %"
+   },
+   "description": {
+    "de": "Wie viele Zwerge dieses Kampagnen-Volk anstrebt, in % des Spielziels (7–22 je nach Entwicklung, mit ChangeGameSettings × Maximale Population/22). 100 = Original. Kinder brauchen weiterhin Paare, Freizeit, Laune und Nahrung.",
+    "en": "population target in percent"
+   }
+  },
+  {
+   "id": "ALTER_VAMPYR",
+   "type": "int",
+   "default": 999,
+   "min": 2,
+   "max": 999,
+   "name": {
+    "de": "Vampyre: Höchstalter (Spieljahre, 24 = Original, 999 = praktisch unendlich)",
+    "en": "Vampyre: maximum age (game years, 24 = original)"
+   },
+   "description": {
+    "de": "Ab diesem Alter sterben die Zwerge dieses Kampagnen-Volks an Altersschwäche (Original: 24 Jahre, ein Spieljahr ≈ 30 min Spielzeit; graue Haare 2 Jahre vorher). Größere Werte lassen sie entsprechend langsamer altern; 999 ≈ 500 Spielstunden, also praktisch nie. Gilt auch für ihre Kinder.",
+    "en": "Dwarves of this tribe die of old age at this age."
+   }
+  },
+  {
+   "id": "TRUPP_VOODOO",
+   "type": "int",
+   "default": 3,
+   "min": 0,
+   "max": 20,
+   "name": {
+    "de": "Voodoos: Truppgröße (0 = original)",
+    "en": "Voodoos: raid party size (0 = original)"
+   },
+   "description": {
+    "de": "Wie viele Zwerge zu einem Überfall aufbrechen. Überfälle gehen nur gegen Völker, mit denen dieses Volk schon im Krieg ist (die Story entscheidet das); es wird nie Krieg erklärt.",
+    "en": ""
+   }
+  },
+  {
+   "id": "ANGRIFF_VOODOO",
+   "type": "int",
+   "default": 60,
+   "min": 0,
+   "max": 120,
+   "name": {
+    "de": "Voodoos: Angriff alle N Minuten (0 = original)",
+    "en": "Voodoos: raid every N minutes (0 = original)"
+   },
+   "description": {
+    "de": "Abstand zwischen zwei Überfällen in Spielminuten (5–120). Nur gegen Völker im Krieg mit diesem Volk (z. B. Vampyre in der Lavawelt, Knockers nach dem Kohlediebstahl).",
+    "en": ""
+   }
+  },
+  {
+   "id": "TRUPPWAHL_VOODOO",
+   "type": "bool",
+   "default": true,
+   "name": {
+    "de": "Voodoos: Truppwahl erfahren",
+    "en": "Voodoos: pick experienced fighters"
+   },
+   "description": {
+    "de": "Für den Trupp die Zwerge mit der meisten Kampferfahrung nehmen (wie „Truppauswahl erfahren“ im Mehrspieler).",
+    "en": ""
+   }
+  },
+  {
+   "id": "NACHSETZEN_VOODOO",
+   "type": "bool",
+   "default": true,
+   "name": {
+    "de": "Voodoos: Nachsetzen",
+    "en": "Voodoos: pursue"
+   },
+   "description": {
+    "de": "Nach dem Sieg weitere feindliche Zwerge in der Nähe angreifen und einmal die Basis des Gegners, dann kontrolliert heimkehren (Kampftrupp v3).",
+    "en": ""
+   }
+  },
+  {
+   "id": "ERSATZ_VOODOO",
+   "type": "bool",
+   "default": true,
+   "name": {
+    "de": "Voodoos: Gefallene ersetzen",
+    "en": "Voodoos: replace fallen attackers"
+   },
+   "description": {
+    "de": "Schummelei wie im Mehrspieler: Fällt ein Angreifer, steht 60 s später zu Hause ein neuer Zwerg mit gleicher Ausrüstung und Erfahrung.",
+    "en": ""
+   }
+  },
+  {
+   "id": "TRUPP_KNOCKER",
+   "type": "int",
+   "default": 5,
+   "min": 0,
+   "max": 20,
+   "name": {
+    "de": "Knockers: Truppgröße (0 = original)",
+    "en": "Knockers: raid party size (0 = original)"
+   },
+   "description": {
+    "de": "Wie viele Zwerge zu einem Überfall aufbrechen. Überfälle gehen nur gegen Völker, mit denen dieses Volk schon im Krieg ist (die Story entscheidet das); es wird nie Krieg erklärt.",
+    "en": ""
+   }
+  },
+  {
+   "id": "ANGRIFF_KNOCKER",
+   "type": "int",
+   "default": 50,
+   "min": 0,
+   "max": 120,
+   "name": {
+    "de": "Knockers: Angriff alle N Minuten (0 = original)",
+    "en": "Knockers: raid every N minutes (0 = original)"
+   },
+   "description": {
+    "de": "Abstand zwischen zwei Überfällen in Spielminuten (5–120). Nur gegen Völker im Krieg mit diesem Volk (z. B. Vampyre in der Lavawelt, Knockers nach dem Kohlediebstahl).",
+    "en": ""
+   }
+  },
+  {
+   "id": "TRUPPWAHL_KNOCKER",
+   "type": "bool",
+   "default": true,
+   "name": {
+    "de": "Knockers: Truppwahl erfahren",
+    "en": "Knockers: pick experienced fighters"
+   },
+   "description": {
+    "de": "Für den Trupp die Zwerge mit der meisten Kampferfahrung nehmen (wie „Truppauswahl erfahren“ im Mehrspieler).",
+    "en": ""
+   }
+  },
+  {
+   "id": "NACHSETZEN_KNOCKER",
+   "type": "bool",
+   "default": true,
+   "name": {
+    "de": "Knockers: Nachsetzen",
+    "en": "Knockers: pursue"
+   },
+   "description": {
+    "de": "Nach dem Sieg weitere feindliche Zwerge in der Nähe angreifen und einmal die Basis des Gegners, dann kontrolliert heimkehren (Kampftrupp v3).",
+    "en": ""
+   }
+  },
+  {
+   "id": "ERSATZ_KNOCKER",
+   "type": "bool",
+   "default": true,
+   "name": {
+    "de": "Knockers: Gefallene ersetzen",
+    "en": "Knockers: replace fallen attackers"
+   },
+   "description": {
+    "de": "Schummelei wie im Mehrspieler: Fällt ein Angreifer, steht 60 s später zu Hause ein neuer Zwerg mit gleicher Ausrüstung und Erfahrung.",
+    "en": ""
+   }
+  },
+  {
+   "id": "TRUPP_BRAIN",
+   "type": "int",
+   "default": 5,
+   "min": 0,
+   "max": 20,
+   "name": {
+    "de": "Brains: Truppgröße (0 = original)",
+    "en": "Brains: raid party size (0 = original)"
+   },
+   "description": {
+    "de": "Wie viele Zwerge zu einem Überfall aufbrechen. Überfälle gehen nur gegen Völker, mit denen dieses Volk schon im Krieg ist (die Story entscheidet das); es wird nie Krieg erklärt.",
+    "en": ""
+   }
+  },
+  {
+   "id": "ANGRIFF_BRAIN",
+   "type": "int",
+   "default": 40,
+   "min": 0,
+   "max": 120,
+   "name": {
+    "de": "Brains: Angriff alle N Minuten (0 = original)",
+    "en": "Brains: raid every N minutes (0 = original)"
+   },
+   "description": {
+    "de": "Abstand zwischen zwei Überfällen in Spielminuten (5–120). Nur gegen Völker im Krieg mit diesem Volk (z. B. Vampyre in der Lavawelt, Knockers nach dem Kohlediebstahl).",
+    "en": ""
+   }
+  },
+  {
+   "id": "TRUPPWAHL_BRAIN",
+   "type": "bool",
+   "default": true,
+   "name": {
+    "de": "Brains: Truppwahl erfahren",
+    "en": "Brains: pick experienced fighters"
+   },
+   "description": {
+    "de": "Für den Trupp die Zwerge mit der meisten Kampferfahrung nehmen (wie „Truppauswahl erfahren“ im Mehrspieler).",
+    "en": ""
+   }
+  },
+  {
+   "id": "NACHSETZEN_BRAIN",
+   "type": "bool",
+   "default": true,
+   "name": {
+    "de": "Brains: Nachsetzen",
+    "en": "Brains: pursue"
+   },
+   "description": {
+    "de": "Nach dem Sieg weitere feindliche Zwerge in der Nähe angreifen und einmal die Basis des Gegners, dann kontrolliert heimkehren (Kampftrupp v3).",
+    "en": ""
+   }
+  },
+  {
+   "id": "ERSATZ_BRAIN",
+   "type": "bool",
+   "default": true,
+   "name": {
+    "de": "Brains: Gefallene ersetzen",
+    "en": "Brains: replace fallen attackers"
+   },
+   "description": {
+    "de": "Schummelei wie im Mehrspieler: Fällt ein Angreifer, steht 60 s später zu Hause ein neuer Zwerg mit gleicher Ausrüstung und Erfahrung.",
+    "en": ""
+   }
+  },
+  {
+   "id": "TRUPP_VAMPYR",
+   "type": "int",
+   "default": 7,
+   "min": 0,
+   "max": 20,
+   "name": {
+    "de": "Vampyre: Truppgröße (0 = original)",
+    "en": "Vampyre: raid party size (0 = original)"
+   },
+   "description": {
+    "de": "Wie viele Zwerge zu einem Überfall aufbrechen. Überfälle gehen nur gegen Völker, mit denen dieses Volk schon im Krieg ist (die Story entscheidet das); es wird nie Krieg erklärt.",
+    "en": ""
+   }
+  },
+  {
+   "id": "ANGRIFF_VAMPYR",
+   "type": "int",
+   "default": 40,
+   "min": 0,
+   "max": 120,
+   "name": {
+    "de": "Vampyre: Angriff alle N Minuten (0 = original)",
+    "en": "Vampyre: raid every N minutes (0 = original)"
+   },
+   "description": {
+    "de": "Abstand zwischen zwei Überfällen in Spielminuten (5–120). Nur gegen Völker im Krieg mit diesem Volk (z. B. Vampyre in der Lavawelt, Knockers nach dem Kohlediebstahl).",
+    "en": ""
+   }
+  },
+  {
+   "id": "TRUPPWAHL_VAMPYR",
+   "type": "bool",
+   "default": true,
+   "name": {
+    "de": "Vampyre: Truppwahl erfahren",
+    "en": "Vampyre: pick experienced fighters"
+   },
+   "description": {
+    "de": "Für den Trupp die Zwerge mit der meisten Kampferfahrung nehmen (wie „Truppauswahl erfahren“ im Mehrspieler).",
+    "en": ""
+   }
+  },
+  {
+   "id": "NACHSETZEN_VAMPYR",
+   "type": "bool",
+   "default": true,
+   "name": {
+    "de": "Vampyre: Nachsetzen",
+    "en": "Vampyre: pursue"
+   },
+   "description": {
+    "de": "Nach dem Sieg weitere feindliche Zwerge in der Nähe angreifen und einmal die Basis des Gegners, dann kontrolliert heimkehren (Kampftrupp v3).",
+    "en": ""
+   }
+  },
+  {
+   "id": "ERSATZ_VAMPYR",
+   "type": "bool",
+   "default": true,
+   "name": {
+    "de": "Vampyre: Gefallene ersetzen",
+    "en": "Vampyre: replace fallen attackers"
+   },
+   "description": {
+    "de": "Schummelei wie im Mehrspieler: Fällt ein Angreifer, steht 60 s später zu Hause ein neuer Zwerg mit gleicher Ausrüstung und Erfahrung.",
+    "en": ""
+   }
+  },
+  {
+   "id": "MONSTER_MENGE",
+   "type": "int",
+   "default": 60,
+   "min": 50,
+   "max": 100,
+   "name": {
+    "de": "Monster-Anzahl in der Kampagne (50 = Original, 100 = alle)",
+    "en": "Monster amount in campaign (50 = original, 100 = all)"
+   },
+   "description": {
+    "de": "Jedes Monster eines Kampagnen-Bausteins bleibt nur, wenn die versteckte Schwierigkeit (PlayerAggressivity, Start 0,5) seine Mindestschwelle erreicht. Der Regler hebt nur diese Prüfung an; gilt für Bausteine, die nach dem Einschalten geladen werden.",
+    "en": ""
+   }
+  },
+  {
+   "id": "KI_ANGRIFF_FIX",
+   "type": "bool",
+   "default": true,
+   "name": {
+    "de": "KI: Angriffs-Fehler beheben (alle Völker)",
+    "en": "AI: fix attack bugs (all clans)"
+   },
+   "description": {
+    "de": "Original-Fehler der KI: Sie fand für Angriffe nie ihre eigenen Schützen und schickte auch angeschlagene Verteidiger. An = behoben (KI greift gezielter an, etwas schwerer). Aus = wie im Original. Schwierigkeit: Standard aus, Schwer/Brutal an.",
+    "en": ""
+   }
+  }
+ ]
+}

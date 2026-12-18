@@ -1,0 +1,31 @@
+{
+ "name": "BugFix 25: Krankenhaus-Animationen",
+ "version": "1.6.1",
+ "kategorie": "BugFix",
+ "herkunft": "BugFix 1.6.1 (DigglesMods, GPL-3), auf den Diggles-RE-Stand angepasst",
+ "lizenz": "GPL-3.0",
+ "beschreibung": "Die Liege springt nicht mehr hoch, solange behandelt wird (sie blinkt in Position), der Patient steht beim Warten auf den Arzt nicht auf, Arzt und Patient stoßen nicht zusammen (Platz 19 → 17). Aus BugFix 1.6.1 übernommen (Prüfung N-a, decomp/N_A_MODS_0112.md).",
+ "mp": "ungetestet",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/misc/genericprod.tcl",
+   "alt": "\t\tif {[get_objtype this]==\"production\"} {\r\n\t\t\tset_buildupanim\r\n\t\t}\r\n",
+   "neu": "\t\tif {([get_objtype this]==\"production\") && (([get_objclass this] != \"Krankenhaus\") || ([call_method this get_current_todo] == 0))} {   ;# BugFix #30 (GPL-3): Liege nicht hochfahren, solange behandelt wird\r\n\t\t\tset_buildupanim\r\n\t\t}\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_work_prod.tcl",
+   "alt": "\t\t\ttasklist_add this \"prod_machineanim krankenhaus.tisch_oben once\"\r\n",
+   "neu": "\t\t\ttasklist_add this \"prod_machineanim krankenhaus.tisch_hoch once\"\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_procs.tcl",
+   "alt": "\tif {$arzt == 0 } {\r\n\t\tset patient 0\r\n\t} else {\r\n\t\tset patient [call_method $sparetime_current_place_ref get_patient]\r\n\t}\r\n",
+   "neu": "\tset patient [call_method $sparetime_current_place_ref get_patient]   ;# BugFix #30 (GPL-3): Patient wartet auch ohne Arzt liegend\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_procs.tcl",
+   "alt": "\t\t\t\ttasklist_add this \"walk_dummy $sparetime_current_place_ref 19\"\r\n",
+   "neu": "\t\t\t\ttasklist_add this \"walk_dummy $sparetime_current_place_ref 17\"\r\n"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "name": "haar_verweis",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "egal (lokal)",
+ "voraussetzung": "verweis_schutz (dre_vs_fremd, dre_verweise_pruefen in z_procs.tcl) - im Pack danach einreihen",
+ "beschreibung": "Beim Tod eines Zwergs loescht das Original seine Voodoo-Haare bzw. die Brille ueber die gespeicherte Nummer, ohne zu pruefen, was diese Nummer inzwischen ist (z_events.tcl evt_zwerg_die_proc). Jetzt nur, wenn das Objekt noch Haare/Brille ist und an keinem anderen Objekt haengt; sonst Meldung 'DRE haar_verweis' und nichts geloescht. Die regelmaessige Verweis-Pruefung (verweis_schutz v2, nach dem Laden und alle 5 min) leert zusaetzlich solche veralteten Haar-/Brillen-Verweise.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "\t\tif {$myhairs} {catch {del $myhairs}}\r\n",
+   "neu": "\t\t;# DRE haar_verweis v1 (Diggles-RE, eigener Code, 16.12.): nur loeschen, wenn die Nummer noch Haare dieses Zwergs ist. Ein veralteter\r\n\t\t;# Verweis (Nummer inzwischen neu vergeben) loeschte sonst ein fremdes Objekt (Kampf-Lauf 16.12.: frische Zipfelmuetze eines anderen Toten).\r\n\t\tif {$myhairs} { if {[obj_valid $myhairs] && [string match Dummy_Voodoo_haare_* [get_objclass $myhairs]] && !([llength [info commands dre_vs_fremd]] && [dre_vs_fremd $myhairs])} {catch {del $myhairs}} else { catch { dre_log \"DRE haar_verweis: [get_objname this] Haare $myhairs nicht (mehr) seine - nicht geloescht\" }; set myhairs 0 } }\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "\t\tif {$myglasses} {catch {del $myglasses}}\r\n",
+   "neu": "\t\t;# DRE haar_verweis v1 (Diggles-RE, eigener Code, 16.12.): nur loeschen, wenn die Nummer noch Brille dieses Zwergs ist. Ein veralteter\r\n\t\t;# Verweis (Nummer inzwischen neu vergeben) loeschte sonst ein fremdes Objekt (Kampf-Lauf 16.12.: frische Zipfelmuetze eines anderen Toten).\r\n\t\tif {$myglasses} { if {[obj_valid $myglasses] && [string match Dummy_Brain_Brille [get_objclass $myglasses]] && !([llength [info commands dre_vs_fremd]] && [dre_vs_fremd $myglasses])} {catch {del $myglasses}} else { catch { dre_log \"DRE haar_verweis: [get_objname this] Brille $myglasses nicht (mehr) seine - nicht geloescht\" }; set myglasses 0 } }\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "\tif {[info exists current_lock_obj] && [string is integer -strict $current_lock_obj] && $current_lock_obj > 0 && ![obj_valid $current_lock_obj]} { lappend raus \"sperre=$current_lock_obj\"; set current_lock_obj 0 }\r\n",
+   "neu": "\tglobal myhairs myglasses ;# DRE haar_verweis v1 (16.12.): Haare/Brille, deren Nummer nicht mehr passt -> Verweis leeren (Objekt bleibt)\r\n\tforeach {dre_v dre_m} {myhairs Dummy_Voodoo_haare_* myglasses Dummy_Brain_Brille} {\r\n\t\tif {[info exists $dre_v] && [string is integer -strict [set $dre_v]] && [set $dre_v] > 0 && (![obj_valid [set $dre_v]] || ![string match $dre_m [get_objclass [set $dre_v]]] || [dre_vs_fremd [set $dre_v]])} { lappend raus \"$dre_v=[set $dre_v]\"; set $dre_v 0 }\r\n\t}\r\n\tif {[info exists current_lock_obj] && [string is integer -strict $current_lock_obj] && $current_lock_obj > 0 && ![obj_valid $current_lock_obj]} { lappend raus \"sperre=$current_lock_obj\"; set current_lock_obj 0 }\r\n"
+  }
+ ]
+}

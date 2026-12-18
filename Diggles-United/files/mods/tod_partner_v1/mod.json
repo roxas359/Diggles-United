@@ -1,0 +1,16 @@
+{
+ "name": "tod_partner",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet (rechnet beim steuernden PC des sterbenden Zwergs)",
+ "beschreibung": "Original-Fehler beim Tod eines Zwergs (classes/zwerg/z_procs.tcl, proc destroy): Der Zwerg meldet sich ungeprüft bei seinem Partner ab (call_method $reprod_partner reprod_removepartner). Zeigt der Verweis auf ein gelöschtes Objekt (Partner schon tot, Nummer neu vergeben), bricht destroy mit Tcl-Fehler ab – nachdem die Mütze schon abgelegt wurde. Der Tod beginnt jede Runde neu: Der Zwerg stirbt nicht, und jedes Mal fällt eine neue Zipfelmütze. Jetzt wird nur ein gültiger Zwerg benachrichtigt, Fehler werden abgefangen, der Verweis gelöscht. Keine neuen Ereignisse oder Attribute.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "\tif {$reprod_partner != 0} {\r\n\t\tcall_method $reprod_partner reprod_removepartner\r\n\t}\r\n",
+   "neu": "\t;# DRE tod_partner v1 (Diggles-RE, eigener Code, 08.12.): Abmelden beim Partner absichern. Zeigte reprod_partner auf ein geloeschtes\r\n\t;# Objekt, brach destroy hier mit Tcl-Fehler ab, der Tod begann jede Runde neu und liess jedes Mal eine Zipfelmuetze fallen (Koop-Langlauf\r\n\t;# 08.12.: ~550 Muetzen in 11 min). Jetzt nur bei gueltigem Zwerg, Fehler werden abgefangen.\r\n\tif {$reprod_partner != 0} {\r\n\t\tif {[catch { if {[obj_valid $reprod_partner] && [get_objclass $reprod_partner] == \"Zwerg\"} { call_method $reprod_partner reprod_removepartner } } dre_tp]} {\r\n\t\t\tcatch { log \"DRE tod_partner: [get_objname this] - Partner $reprod_partner nicht abgemeldet ($dre_tp)\" }\r\n\t\t}\r\n\t\tset reprod_partner 0\r\n\t}\r\n",
+   "anzahl": 1
+  }
+ ]
+}

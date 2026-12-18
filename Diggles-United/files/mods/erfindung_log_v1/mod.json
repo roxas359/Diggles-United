@@ -1,0 +1,15 @@
+{
+ "name": "erfindung_log",
+ "version": "1",
+ "kategorie": "Diagnose",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "Koop-Diagnose",
+ "beschreibung": "Nur Diagnose: Jede Erfindung schreibt eine Zeile „DRE erfindung_log“ ins Hüllen-Log (was, welcher Zwerg, Besitzer, wer steuert, dieser PC, ob die Meldung erscheint). Verhalten unverändert.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_work_common.tcl",
+   "alt": "\tif {[net localid] == [get_owner this]} {\r\n\t\tset id [newsticker new [get_owner this] -text \"[lmsg $type] [lmsg erfunden]\"",
+   "neu": "\tcatch { set dre_st ?; catch { set dre_st [dre_steuerung [get_ref this]] }; dre_log \"DRE erfindung_log: $type erfunden von [get_objname this] ([get_ref this], Besitzer [get_owner this], gesteuert $dre_st), dieser PC [net localid], Meldung [expr {[net localid] == [get_owner this] ? {ja} : {nein}}]\" }   ;# DRE erfindung_log v1 (K72, nur Log)\r\n\tif {[net localid] == [get_owner this]} {\r\n\t\tset id [newsticker new [get_owner this] -text \"[lmsg $type] [lmsg erfunden]\""
+  }
+ ]
+}

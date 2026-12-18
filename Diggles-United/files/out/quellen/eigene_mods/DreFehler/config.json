@@ -1,0 +1,79 @@
+{
+ "version": "1.1",
+ "author": "Diggles-RE",
+ "name": {
+  "de": "Original-Fehler beheben (Freizeit/Vermehrung)",
+  "en": "Fix original bugs (spare time/reproduction)"
+ },
+ "description": {
+  "de": "Behebt Original-Fehler, die das Community-BugFix nicht abdeckt – jeder Fix einzeln schaltbar. Im Mehrspieler auf allen PCs gleich nötig.",
+  "en": "Fixes original bugs not covered by BugFix, each switchable."
+ },
+ "settings": [
+  {
+   "id": "VERWANDTSCHAFT",
+   "type": "bool",
+   "default": false,
+   "name": {
+    "de": "Verwandtschaftsprüfung (⚠ Standard aus)",
+    "en": "Kinship check"
+   },
+   "description": {
+    "de": "ACHTUNG, ändert das Spielgefühl: Im Original prüft das Spiel statt der Mutter zweimal den Vater. Verwandtschaft verbietet nie etwas, sie bremst nur die Partnerwahl (Fremde ×16, Halbgeschwister ×4, Vollgeschwister ×2, Eltern/Kind ×1). Mit dem Fix werden Mutter–Sohn (×16 → ×1) und Halbgeschwister mütterlicherseits (×16 → ×4) langsamer, Halbgeschwister väterlicherseits schneller (×2 → ×4). In kleinen Völkern mit wenigen Frauen kann späterer Nachwuchs dadurch seltener werden.",
+    "en": "Kinship check uses the mother (original checks the father twice). Can slow reproduction in small tribes."
+   }
+  },
+  {
+   "id": "ZUHOEREN",
+   "type": "bool",
+   "default": true,
+   "name": {
+    "de": "Laune beim Zuhören richtig rechnen",
+    "en": "Listening mood"
+   },
+   "description": {
+    "de": "Original: lange Gespräche (ab 10 Runden) bringen durch einen Rechenfehler weniger Laune als kurze (12 Runden = 0,0012 statt 0,012).",
+    "en": "Long conversations gave less mood than short ones."
+   }
+  },
+  {
+   "id": "GESPRAECHSANTWORT",
+   "type": "bool",
+   "default": true,
+   "name": {
+    "de": "Gesprächsantwort zurücksetzen",
+    "en": "Talk answer reset"
+   },
+   "description": {
+    "de": "Original-Tippfehler: die Antwort-Markierung eines Zwergs wurde an einer Stelle nicht zurückgesetzt (kleine Wirkung).",
+    "en": "Typo fix."
+   }
+  },
+  {
+   "id": "KRANKENHAUS",
+   "type": "bool",
+   "default": true,
+   "name": {
+    "de": "Verschwundener Freizeit-Ort ohne Skriptfehler",
+    "en": "Vanished place"
+   },
+   "description": {
+    "de": "Original-Tippfehler: verschwand ein Ort (z. B. Krankenhaus), während ein Zwerg drin war, brach ein Skriptfehler seine Freizeit-Routine ab.",
+    "en": "Typo fix."
+   }
+  },
+  {
+   "id": "BABYLISTE",
+   "type": "bool",
+   "default": true,
+   "name": {
+    "de": "Babyliste bereinigen",
+    "en": "Baby list"
+   },
+   "description": {
+    "de": "Original-Tippfehler: die Liste der eigenen Babys wurde nie bereinigt. Wirkt sich im Spiel nicht aus (nur für eine Log-Zeile benutzt), reine Aufräumarbeit.",
+    "en": "Cosmetic."
+   }
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "name": "DreSchonzone",
+ "version": "4",
+ "beschreibung": "Nur freies Spiel (Gefecht, Mehrspieler, Gefecht allein), nie in der Kampagne: Beim Kartenstart entfernt der Host wilde Monster (Lavabrut, Kristallbrut, Spinne, Troll, Wuker, Fresspflanze, Riesenhamster) im Umkreis jeder Startbasis – für alle Spieler und KIs gleich. Grund: Auf manchen Karten liegt eine Monsterhöhle direkt neben einer Startbasis (2v2 512: 6 Lavabruten 46–55 Felder von der Mitte); die KI grub hinein und wurde ausgelöscht. Bosse, Drachenbabys und Tiere bleiben. Monster, die später von außen hereinlaufen, bleiben (die Zone soll das Spiel nicht zu leicht machen).",
+ "herkunft": "Diggles-RE (eigener Mod, Einstellungen wählbar)",
+ "lizenz": "",
+ "einstellungen": {
+  "GROESSE": 60
+ },
+ "einstellungen_def": [
+  {
+   "id": "GROESSE",
+   "typ": "select",
+   "standard": 60,
+   "min": null,
+   "max": null,
+   "name": "Größe der Schonzone",
+   "text": "Umkreis um die Mitte der Startbasis in Feldern. Eine Startbasis ist etwa 25 Felder breit. Mittel reicht für die Lava-Höhlen neben den Basen der Starterkarten.",
+   "optionen": [
+    {
+     "wert": 0,
+     "name": "Aus"
+    },
+    {
+     "wert": 40,
+     "name": "Klein (40 Felder)"
+    },
+    {
+     "wert": 60,
+     "name": "Mittel (60 Felder, Standard)"
+    },
+    {
+     "wert": 80,
+     "name": "Groß (80 Felder)"
+    }
+   ]
+  }
+ ],
+ "kategorie": "Mehrspieler",
+ "mp": "ungetestet",
+ "aenderungen": [
+  {
+   "datei": "data/GameScripts/multiplayer.tcl",
+   "alt": "proc NetStatusMessageCallback {sMsg iSender} {",
+   "neu": ";# DreSchonzone (Diggles-RE, eigener Code, Nutzer 17.12.): wilde Monster im Umkreis um jede Startbasis beim Kartenstart entfernen.\r\n;# Nutzer-Runde 17.12. (2v2 512): Lavabrut-Hoehle lava_hol_012_cut_a 46-55 Felder neben der Basis, KI P2 grub hinein und starb.\r\n;# Mitte = Mittel der GnomeStartPoints je Spieler (Lobby: PlayerType_k != 0; ohne Lobby-Werte, z. B. Gefecht allein: alle Besitzer der Startpunkte).\r\nproc dre_schonzone {r} {\r\n\tset ::dre_schonzone_weg {}\r\n\tif {$r <= 0} { return }\r\n\tif {[info exists ::dre_koop] || [info exists ::dre_kampagne]} { return }\r\n\t;# v4 (Plan 1818 Punkt 8, Review Fund 4): ::dre_koop gibt es im Haupt-Interpreter nicht - Koop-Kampagne und Lade-Lobby fragt die Huelle (ab nacht86f/108)\r\n\tset dre_k 0; catch { set dre_k [expr {[dre_koop_an] || [dre_ladelobby]}] }; if {$dre_k} { log \"DRE Schonzone: Koop/Lade-Lobby - aus\"; return }\r\n\tset ids {}\r\n\tfor {set k 0} {$k < 8} {incr k} { global PlayerType_$k; if {[info exists PlayerType_$k] && [set PlayerType_$k] != 0} { lappend ids $k } }\r\n\tif {![llength $ids]} {\r\n\t\tset gp [obj_query 0 -class GnomeStartPoint -owner any -limit 200]; if {$gp == 0} { set gp {} }\r\n\t\tforeach o $gp { set w [get_owner $o]; if {$w >= 0 && $w < 8 && [lsearch $ids $w] < 0} { lappend ids $w } }\r\n\t}\r\n\tset mitten {}\r\n\tforeach P $ids {\r\n\t\tset gp [obj_query 0 -class GnomeStartPoint -owner $P -limit 100]; if {$gp == 0 || $gp == \"\"} { continue }\r\n\t\tset sx 0.0; set sy 0.0\r\n\t\tforeach o $gp { set p [get_pos $o]; set sx [expr {$sx + [lindex $p 0]}]; set sy [expr {$sy + [lindex $p 1]}] }\r\n\t\tlappend mitten [list $P [expr {$sx / [llength $gp]}] [expr {$sy / [llength $gp]}]]\r\n\t}\r\n\tset ml [obj_query 0 -class {Lavabrut Kristallbrut Spinne Troll Wuker Schwefelwuker Fresspflanze Alienpflanze Riesenhamster} -owner any -limit 3000]\r\n\tif {$ml == 0} { set ml {} }\r\n\tset weg 0; set r2 [expr {double($r) * $r}]; set info {}\r\n\tforeach o $ml {\r\n\t\tif {[lsearch $ids [get_owner $o]] >= 0} { continue }\r\n\t\tset p [get_pos $o]\r\n\t\tforeach m $mitten {\r\n\t\t\tset dx [expr {[lindex $p 0] - [lindex $m 1]}]; set dy [expr {[lindex $p 1] - [lindex $m 2]}]\r\n\t\t\tif {$dx * $dx + $dy * $dy <= $r2} {\r\n\t\t\t\tset k [get_objclass $o]\r\n\t\t\t\tlappend info \"$k@[expr {int([lindex $p 0])}],[expr {int([lindex $p 1])}]\"\r\n\t\t\t\tlappend ::dre_schonzone_weg [list $k [format %.3f [lindex $p 0]] [format %.3f [lindex $p 1]]]\r\n\t\t\t\tcatch { del $o }; incr weg; break\r\n\t\t\t}\r\n\t\t}\r\n\t}\r\n\tset ::dre_schonzone_log \"Umkreis $r, Mitten $mitten, $weg Monster entfernt: $info\"\r\n\tlog \"DRE Schonzone: $::dre_schonzone_log\"\r\n}\r\n;# Mitspieler: dieselben Monster loeschen wie der Host (gleiche Bausteine -> gleiche Lage); Liste kommt nach \"level\", also nach apply_level.\r\nproc dre_schonzone_gast {l} {\r\n\tset z 0\r\n\tforeach e $l {\r\n\t\tforeach {k x y} $e break\r\n\t\tset ol [obj_query 0 -class $k -owner any -limit 3000]; if {$ol == 0} { set ol {} }\r\n\t\tforeach o $ol { set p [get_pos $o]; if {abs([lindex $p 0] - $x) < 0.05 && abs([lindex $p 1] - $y) < 0.05} { catch { del $o }; incr z; break } }\r\n\t}\r\n\tset ::dre_schonzone_log \"Mitspieler: $z von [llength $l] Monstern wie beim Host entfernt\"\r\n\tlog \"DRE Schonzone: $::dre_schonzone_log\"\r\n}\r\nproc NetStatusMessageCallback {sMsg iSender} {",
+   "anzahl": 1,
+   "herkunft": "Data/GameScripts/change_multiplayer.tcl:6"
+  },
+  {
+   "datei": "data/GameScripts/multiplayer.tcl",
+   "alt": "\tif { [lindex $sMsg 0] == \"level\" } {",
+   "neu": "\tif { [lindex $sMsg 0] == \"dre_schonzone\" } { catch { dre_schonzone_gast [lindex $sMsg 1] } ::dre_schonzone_fehler; return } ;# DreSchonzone v2 (Mitspieler)\r\n\tif { [lindex $sMsg 0] == \"level\" } {",
+   "anzahl": 1,
+   "herkunft": "Data/GameScripts/change_multiplayer.tcl:62"
+  },
+  {
+   "datei": "data/GameScripts/multiplayer.tcl",
+   "alt": "\tnet objloadingdone\r\n    send_status_msg \"loading done\" 1\r\n    load_info \"waiting for players...\"",
+   "neu": "    catch { dre_schonzone 60 } ::dre_schonzone_fehler ;# DreSchonzone v2 (Host, vor net objloadingdone; nach mp_karten)\r\n    catch { if {[llength $::dre_schonzone_weg]} { send_status_msg [list dre_schonzone $::dre_schonzone_weg] } } ;# DreSchonzone v2: Mitspieler loescht dieselben\r\n\tnet objloadingdone\r\n    send_status_msg \"loading done\" 1\r\n    load_info \"waiting for players...\"",
+   "anzahl": 1,
+   "herkunft": "Data/GameScripts/change_multiplayer.tcl:69"
+  },
+  {
+   "datei": "data/GameScripts/multiplayer.tcl",
+   "alt": "\tshow_loading 0\r\n\tgametime factor 1.0\r\n\tgametime start\r\n\tcall_method $go Init \"SM\"",
+   "neu": "\tcatch { dre_schonzone 60 } ::dre_schonzone_fehler ;# DreSchonzone v2 (Gefecht allein)\r\n\tshow_loading 0\r\n\tgametime factor 1.0\r\n\tgametime start\r\n\tcall_method $go Init \"SM\"",
+   "anzahl": 1,
+   "herkunft": "Data/GameScripts/change_multiplayer.tcl:79"
+  }
+ ],
+ "dateien": [],
+ "uebersprungen": [],
+ "quelle_rel": "../../quellen/eigene_mods/DreSchonzone"
+}

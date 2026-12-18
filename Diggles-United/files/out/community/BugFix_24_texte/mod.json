@@ -1,0 +1,26 @@
+{
+ "name": "BugFix 24: Übersetzungen",
+ "version": "1.5",
+ "beschreibung": "Zwei Textkorrekturen in messages.txt (die übrigen hat Steam schon). Nur Anzeige; messages.txt ist je Sprachpaket verschieden -> nicht im gemeinsamen Pack.",
+ "herkunft": "Community-Mod BugFix von cech12 (DigglesMods, GPL-3), umgewandelt mit dre_import.py",
+ "lizenz": "GPL-3.0",
+ "kategorie": "BugFix-Texte",
+ "gruppe": "BugFix",
+ "mp": "ungetestet",
+ "aenderungen": [
+  {
+   "datei": "data/messages.txt",
+   "alt": "de \"Schwertkampftraining\"",
+   "neu": "de \"Einhandkampftraining\"",
+   "anzahl": 1,
+   "herkunft": "Data/change_messages.txt:1"
+  },
+  {
+   "datei": "data/messages.txt",
+   "alt": "nl \"Houten pop\"\r\n\r\n## \"Trainingspuppe\"",
+   "neu": "nl \"Houten pop\"\r\n\r\n## \"player_lost_1\"\r\nde \"Spieler 1 ist ausgeschieden\"\r\nfr \"1 de joueur détruit\"\r\nen \"Player 1 lost\"\r\nit \"1 del giocatore perso\"\r\nes \"1 del jugador perdido\"\r\nnl \"Player 1 lost\"\r\n\r\n## \"player_won_1\"\r\nde \"Spieler 1 hat gewonnen\"\r\nfr \"1 de joueur gagné\"\r\nen \"Player 1 won\"\r\nit \"1 del giocatore vinto\"\r\nes \"1 del jugador ganado\"\r\nnl \"Player 1 won\"\r\n\r\n\r\n## \"player_lost_2\"\r\nde \"Spieler 2 ist ausgeschieden\"\r\nfr \"2 de joueur détruit\"\r\nen \"Player 2 lost\"\r\nit \"2 del giocatore perso\"\r\nes \"2 del jugador perdido\"\r\nnl \"Player 2 lost\"\r\n\r\n## \"player_won_2\"\r\nde \"Spieler 2 hat gewonnen\"\r\nfr \"2 de joueur gagné\"\r\nen \"Player 2 won\"\r\nit \"2 del giocatore vinto\"\r\nes \"2 del jugador ganado\"\r\nnl \"Player 2 won\"\r\n\r\n\r\n## \"player_lost_3\"\r\nde \"Spieler 3 ist ausgeschieden\"\r\nfr \"3 de joueur détruit\"\r\nen \"Player 3 lost\"\r\nit \"3 del giocatore perso\"\r\nes \"3 del jugador perdido\"\r\nnl \"Player 3 lost\"\r\n\r\n## \"player_won_3\"\r\nde \"Spieler 3 hat gewonnen\"\r\nfr \"3 de joueur gagné\"\r\nen \"Player 3 won\"\r\nit \"3 del giocatore vinto\"\r\nes \"3 del jugador ganado\"\r\nnl \"Player 3 won\"\r\n\r\n\r\n## \"player_lost_4\"\r\nde \"Spieler 4 ist ausgeschieden\"\r\nfr \"4 de joueur détruit\"\r\nen \"Player 4 lost\"\r\nit \"4 del giocatore perso\"\r\nes \"4 del jugador perdido\"\r\nnl \"Player 4 lost\"\r\n\r\n## \"player_won_4\"\r\nde \"Spieler 4 hat gewonnen\"\r\nfr \"4 de joueur gagné\"\r\nen \"Player 4 won\"\r\nit \"4 del giocatore vinto\"\r\nes \"4 del jugador ganado\"\r\nnl \"Player 4 won\"\r\n\r\n\r\n## \"player_lost_5\"\r\nde \"Spieler 5 ist ausgeschieden\"\r\nfr \"5 de joueur détruit\"\r\nen \"Player 5 lost\"\r\nit \"5 del giocatore perso\"\r\nes \"5 del jugador perdido\"\r\nnl \"Player 5 lost\"\r\n\r\n## \"player_won_5\"\r\nde \"Spieler 5 hat gewonnen\"\r\nfr \"5 de joueur gagné\"\r\nen \"Player 5 won\"\r\nit \"5 del giocatore vinto\"\r\nes \"5 del jugador ganado\"\r\nnl \"Player 5 won\"\r\n\r\n\r\n## \"player_lost_6\"\r\nde \"Spieler 6 ist ausgeschieden\"\r\nfr \"6 de joueur détruit\"\r\nen \"Player 6 lost\"\r\nit \"6 del giocatore perso\"\r\nes \"6 del jugador perdido\"\r\nnl \"Player 6 lost\"\r\n\r\n## \"player_won_6\"\r\nde \"Spieler 6 hat gewonnen\"\r\nfr \"6 de joueur gagné\"\r\nen \"Player 6 won\"\r\nit \"6 del giocatore vinto\"\r\nes \"6 del jugador ganado\"\r\nnl \"Player 6 won\"\r\n\r\n\r\n## \"player_lost_7\"\r\nde \"Spieler 7 ist ausgeschieden\"\r\nfr \"7 de joueur détruit\"\r\nen \"Player 7 lost\"\r\nit \"7 del giocatore perso\"\r\nes \"7 del jugador perdido\"\r\nnl \"Player 7 lost\"\r\n\r\n## \"player_won_7\"\r\nde \"Spieler 7 hat gewonnen\"\r\nfr \"7 de joueur gagné\"\r\nen \"Player 7 won\"\r\nit \"7 del giocatore vinto\"\r\nes \"7 del jugador ganado\"\r\nnl \"Player 7 won\"\r\n\r\n\r\n## \"player_lost_8\"\r\nde \"Spieler 8 ist ausgeschieden\"\r\nfr \"8 de joueur détruit\"\r\nen \"Player 8 lost\"\r\nit \"8 del giocatore perso\"\r\nes \"8 del jugador perdido\"\r\nnl \"Player 8 lost\"\r\n\r\n## \"player_won_8\"\r\nde \"Spieler 8 hat gewonnen\"\r\nfr \"8 de joueur gagné\"\r\nen \"Player 8 won\"\r\nit \"8 del giocatore vinto\"\r\nes \"8 del jugador ganado\"\r\nnl \"Player 8 won\"\r\n\r\n## \"Trainingspuppe\"",
+   "anzahl": 1,
+   "herkunft": "Data/change_messages.txt:483"
+  }
+ ]
+}

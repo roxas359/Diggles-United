@@ -1,0 +1,66 @@
+{
+ "version": "1",
+ "author": "Diggles-RE",
+ "dre_kategorie": "Extras",
+ "name": {
+  "de": "Weiter herauszoomen",
+  "en": "Zoom out further"
+ },
+ "description": {
+  "de": "Extra 6: Die Kamera kann weiter herauszoomen (Original höchstens 2,5). Braucht die Diggles-RE-Hülle ab nacht78c. Mehr Sichtbereich kostet etwas Bildrate; bei sehr großen Basen und 6,0 können einzelne Objekte flackern. Wirkt nur auf die Kamera, nicht aufs Spiel (MP-tauglich).",
+  "en": "Camera can zoom out further (original max 2.5). Needs the Diggles-RE wrapper."
+ },
+ "settings": [
+  {
+   "id": "ZOOMWEITE",
+   "type": "select",
+   "default": 40,
+   "name": {
+    "de": "Größter Zoom-Abstand",
+    "en": "Maximum zoom distance"
+   },
+   "description": {
+    "de": "Original 2,5. Sichtbare Fläche: 3,0 ≈ 1,4×, 4,0 ≈ 2,4×, 6,0 ≈ 5,2×.",
+    "en": ""
+   },
+   "possibleValues": [
+    {
+     "value": 25,
+     "name": {
+      "de": "Original (2,5)"
+     }
+    },
+    {
+     "value": 30,
+     "name": {
+      "de": "3,0"
+     }
+    },
+    {
+     "value": 35,
+     "name": {
+      "de": "3,5"
+     }
+    },
+    {
+     "value": 40,
+     "name": {
+      "de": "4,0 (empfohlen)"
+     }
+    },
+    {
+     "value": 50,
+     "name": {
+      "de": "5,0"
+     }
+    },
+    {
+     "value": 60,
+     "name": {
+      "de": "6,0 (Maximum)"
+     }
+    }
+   ]
+  }
+ ]
+}

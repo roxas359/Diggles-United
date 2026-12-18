@@ -1,0 +1,161 @@
+{
+ "version": "0.3c",
+ "author": "Diggles-RE",
+ "dre_kategorie": "Extras",
+ "name": {
+  "de": "Kristallleiter länger",
+  "en": "Longer crystal ladder"
+ },
+ "description": {
+  "de": "Kristallleitern können länger werden als das längste Original-Modell (37 Felder), bis 8× (300 Felder). Oben setzen sich ein bis sieben Aufsätze an, geklettert wird in einem Stück. Die Bau-Vorschau zeigt die echte Länge. Braucht die Diggles-RE-Hülle (ab nacht95 für mehr als 2× und die Vorschau, ab nacht98e für mehr als 4×); ohne Hülle bleibt alles wie im Original. Leitern aus Kartenvorlagen (Kampagne) bleiben unverändert. Im Mehrspieler müssen beide denselben Wert haben (gleiches Pack).",
+  "en": "Crystal ladders can be longer than the longest original model (37 fields). Needs the Diggles-RE wrapper."
+ },
+ "settings": [
+  {
+   "id": "LEITER_STUFE",
+   "type": "select",
+   "default": 4,
+   "name": {
+    "de": "Größte Länge der Kristallleiter",
+    "en": "Maximum crystal ladder length"
+   },
+   "description": {
+    "de": "Wird nur erreicht, wenn der Schacht so hoch ist; sonst rastet die Leiter auf die nächstkürzere Länge ein. Ab 2,5× braucht es Hülle nacht95. Ab 4,5× braucht es Hülle nacht98e."
+   },
+   "possibleValues": [
+    {
+     "value": 0,
+     "name": {
+      "de": "Original (37 Felder)"
+     }
+    },
+    {
+     "value": 1,
+     "name": {
+      "de": "42 Felder"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "47 Felder"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "51 Felder"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "55 Felder"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "59 Felder"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "63 Felder"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "67 Felder"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "71 Felder"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "2× – 75 Felder"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "2,5× – 96 Felder"
+     }
+    },
+    {
+     "value": 11,
+     "name": {
+      "de": "3× – 112 Felder"
+     }
+    },
+    {
+     "value": 12,
+     "name": {
+      "de": "3,5× – 130 Felder"
+     }
+    },
+    {
+     "value": 13,
+     "name": {
+      "de": "4× – 150 Felder"
+     }
+    },
+    {
+     "value": 14,
+     "name": {
+      "de": "4,5× – 168 Felder"
+     }
+    },
+    {
+     "value": 15,
+     "name": {
+      "de": "5× – 187 Felder"
+     }
+    },
+    {
+     "value": 16,
+     "name": {
+      "de": "5,5× – 205 Felder"
+     }
+    },
+    {
+     "value": 17,
+     "name": {
+      "de": "6× – 225 Felder"
+     }
+    },
+    {
+     "value": 18,
+     "name": {
+      "de": "6,5× – 243 Felder"
+     }
+    },
+    {
+     "value": 19,
+     "name": {
+      "de": "7× – 263 Felder"
+     }
+    },
+    {
+     "value": 20,
+     "name": {
+      "de": "7,5× – 280 Felder"
+     }
+    },
+    {
+     "value": 21,
+     "name": {
+      "de": "8× – 300 Felder (Maximum)"
+     }
+    }
+   ]
+  }
+ ]
+}

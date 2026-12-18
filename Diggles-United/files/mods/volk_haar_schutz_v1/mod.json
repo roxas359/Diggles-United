@@ -1,0 +1,20 @@
+{
+ "name": "volk_haar_schutz",
+ "version": "1",
+ "beschreibung": "Koop-Volkswechsel: Beim Umziehen eines Zwergs in ein anderes Volk werden nur noch seine eigenen Haare bzw. seine eigene Brille gelöscht. Vorher konnte eine veraltete Nummer ein fremdes Objekt treffen.",
+ "mp": "beide PCs gleich",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "kategorie": "Fehlerbehebung",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\t\tif {[info exists myhairs] && $myhairs != 0 && [obj_valid $myhairs]} { catch {link_obj $myhairs}; catch {del $myhairs} }\n",
+   "neu": "\t\tif {[info exists myhairs] && $myhairs != 0 && [obj_valid $myhairs] && [string match Dummy_Voodoo_haare_* [get_objclass $myhairs]] && !([llength [info commands dre_vs_fremd]] && [dre_vs_fremd $myhairs])} { catch {link_obj $myhairs}; catch {del $myhairs} }   ;# DRE volk_haar_schutz v1 (16.12.): nur echte eigene Haare loeschen (alte Nummer kann ein fremdes Objekt sein, vgl. Filippa/haar_verweis)\n"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\t\tif {[info exists myglasses] && $myglasses != 0 && [obj_valid $myglasses]} { catch {link_obj $myglasses}; catch {del $myglasses} }\n",
+   "neu": "\t\tif {[info exists myglasses] && $myglasses != 0 && [obj_valid $myglasses] && [string match Dummy_Brain_Brille [get_objclass $myglasses]] && !([llength [info commands dre_vs_fremd]] && [dre_vs_fremd $myglasses])} { catch {link_obj $myglasses}; catch {del $myglasses} }   ;# DRE volk_haar_schutz v1\n"
+  }
+ ]
+}

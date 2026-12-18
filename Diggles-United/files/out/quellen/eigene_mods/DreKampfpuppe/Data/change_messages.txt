@@ -1,0 +1,29 @@
+// Diggles-RE eigener Mod DreKampfpuppe 1 (14.12.2026, eigener Code)
+$start
+$before
+## "Grenzstein"
+$put
+## "Kampfpuppe"
+en "Training dummy"
+cz "Training dummy"
+de "Kampfpuppe"
+fr "Training dummy"
+it "Training dummy"
+nl "Training dummy"
+es "Training dummy"
+pl "Manekin treningowy"
+ru "Training dummy"
+
+## "_Puppentraining"
+en "dummy training"
+cz "dummy training"
+de "Puppen-Training"
+fr "dummy training"
+it "dummy training"
+nl "dummy training"
+es "dummy training"
+pl "trening na manekinie"
+ru "dummy training"
+
+
+$end

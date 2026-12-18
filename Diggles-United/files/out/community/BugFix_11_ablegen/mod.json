@@ -1,0 +1,61 @@
+{
+ "name": "BugFix 11: Ablegen bei vollem Boden",
+ "version": "1.5",
+ "beschreibung": "Zwerge finden auch bei vollem Boden einen Ablageplatz (größerer Suchkreis).",
+ "herkunft": "Community-Mod BugFix von cech12 (DigglesMods, GPL-3), umgewandelt mit dre_import.py",
+ "lizenz": "GPL-3.0",
+ "kategorie": "BugFix",
+ "gruppe": "BugFix",
+ "mp": "ungetestet",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_dignwalk.tcl",
+   "alt": "proc walk_near_item {item radius {tolerance 0.1} {speedtype auto}} {",
+   "neu": "proc walk_near_item {item radius {tolerance 0.1} {speedtype auto} {maxplus 2}} {",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_dignwalk.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_dignwalk.tcl",
+   "alt": "\tset walkpos [vector_fix [get_place -center $itempos -nearpos $thispos -mindist $radius -circle [expr $radius +2] -except this]]\r\n\t//log \"$walkpos\"\r\n\tif {[lindex $walkpos 0]<0} {\r\n        // fehlgeschlagen - 2. Versuch ohne Materials\r\n\t\tlog \"walk_near_item: get_place 1 failed\"\r\n   \t\tset walkpos [vector_fix [get_place -center $itempos -nearpos $thispos -mindist $radius -circle [expr $radius +2] -except this -materials false]]",
+   "neu": "\tset walkpos [vector_fix [get_place -center $itempos -nearpos $thispos -mindist $radius -circle [expr $radius+$maxplus] -except this]]\r\n\t//log \"$walkpos\"\r\n\tif {[lindex $walkpos 0]<0} {\r\n        // fehlgeschlagen - 2. Versuch ohne Materials\r\n\t\tlog \"walk_near_item: get_place 1 failed\"\r\n   \t\tset walkpos [vector_fix [get_place -center $itempos -nearpos $thispos -mindist $radius -circle [expr $radius+$maxplus] -except this -materials false]]",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_dignwalk.tcl:7"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "\t} else {\r\n\t\t// putdown an bestimmter Position\r\n\r\n\t\ttasklist_add this \"set_objworkicons this arrow_down [get_objclass $item]; walk_near_item \\{$pos\\} 0.7\"\r\n\t\ttasklist_add this \"rotate_towards \\{$pos\\}\"\r\n\t\ttasklist_add this \"play_anim benda\"\r\n\t\ttasklist_add this \"beam_from_inv_to_pos \\{$item\\} \\{$pos\\}\"",
+   "neu": "\t} else {\r\n\t\t// putdown an bestimmter Position\r\n\r\n\t\ttasklist_add this \"set_objworkicons this arrow_down [get_objclass $item]; walk_near_item \\{$pos\\} 0.7 0.1 auto 1.25\"\r\n\t\ttasklist_add this \"rotate_towards \\{$pos\\}\"\r\n\t\ttasklist_add this \"play_anim benda\"\r\n\t\ttasklist_add this \"beam_from_inv_to_pos \\{$item\\} \\{$pos\\}\"",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_procs.tcl:20"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "\t\ttasklist_addfront this \"beam_from_inv_to_pos \\{$item\\} \\{$pos\\}\"\r\n\t\ttasklist_addfront this \"play_anim benda\"\r\n\t\ttasklist_addfront this \"rotate_towards \\{$pos\\}\"\r\n\t\ttasklist_addfront this \"set_objworkicons this arrow_down [get_objclass $item]; walk_near_item \\{$pos\\} 0.7\"",
+   "neu": "\t\ttasklist_addfront this \"beam_from_inv_to_pos \\{$item\\} \\{$pos\\}\"\r\n\t\ttasklist_addfront this \"play_anim benda\"\r\n\t\ttasklist_addfront this \"rotate_towards \\{$pos\\}\"\r\n\t\ttasklist_addfront this \"set_objworkicons this arrow_down [get_objclass $item]; walk_near_item \\{$pos\\} 0.7 0.1 auto 1.25\"",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_procs.tcl:38"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_work_prod.tcl",
+   "alt": "\ttasklist_addfront this \"beam_from_inv_to_pos $item \\{$itempos\\};play_anim bendb\"\r\n\ttasklist_addfront this \"play_anim benda\"\r\n\ttasklist_addfront this \"rotate_towards \\{$itempos\\}\"\r\n\ttasklist_addfront this \"walk_near_item \\{$itempos\\} 0.7\"\r\n\r\n\treturn true\r\n}",
+   "neu": "\ttasklist_addfront this \"beam_from_inv_to_pos $item \\{$itempos\\};play_anim bendb\"\r\n\ttasklist_addfront this \"play_anim benda\"\r\n\ttasklist_addfront this \"rotate_towards \\{$itempos\\}\"\r\n\ttasklist_addfront this \"walk_near_item \\{$itempos\\} 0.7 0.1 auto 1.25\"\r\n\r\n\treturn true\r\n}",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_work_prod.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_work_prod.tcl",
+   "alt": "\ttasklist_addfront this \"beam_from_inv_to_pos $item \\{$itempos\\};play_anim bendb\"\r\n\ttasklist_addfront this \"play_anim benda\"\r\n\ttasklist_addfront this \"rotate_towards \\{$itempos\\}\"\r\n\ttasklist_addfront this \"walk_near_item \\{$itempos\\} 0.7\"\r\n\treturn true\r\n}\r\n",
+   "neu": "\ttasklist_addfront this \"beam_from_inv_to_pos $item \\{$itempos\\};play_anim bendb\"\r\n\ttasklist_addfront this \"play_anim benda\"\r\n\ttasklist_addfront this \"rotate_towards \\{$itempos\\}\"\r\n\ttasklist_addfront this \"walk_near_item \\{$itempos\\} 0.7 0.1 auto 1.25\"\r\n\treturn true\r\n}\r\n",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_work_prod.tcl:19"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_work_prod.tcl",
+   "alt": "\t\t\treturn false\r\n\t\t}\r\n\t}\r\n\ttasklist_add this \"walk_near_item \\{$itempos\\} 0.7\"\r\n\ttasklist_add this \"rotate_towards \\{$itempos\\}\"\r\n\ttasklist_add this \"play_anim benda\" ;# prod_gnome_state this putdown $item\r\n\ttasklist_add this \"beam_from_inv_to_pos $item \\{$itempos\\};set_roty $item [random 6.3];play_anim bendb\"",
+   "neu": "\t\t\treturn false\r\n\t\t}\r\n\t}\r\n\ttasklist_add this \"walk_near_item \\{$itempos\\} 0.7 0.1 auto 1.25\"\r\n\ttasklist_add this \"rotate_towards \\{$itempos\\}\"\r\n\ttasklist_add this \"play_anim benda\" ;# prod_gnome_state this putdown $item\r\n\ttasklist_add this \"beam_from_inv_to_pos $item \\{$itempos\\};set_roty $item [random 6.3];play_anim bendb\"",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_work_prod.tcl:37"
+  }
+ ]
+}

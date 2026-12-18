@@ -1,0 +1,40 @@
+{
+ "name": "ki_leerwert_v3",
+ "version": "3",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "Mehrspieler: Fragt ein Skript einen Zwerg ab, den der andere PC steuert, kommt ein leerer Wert zurück – Tcl-Fehler „can't use empty string as operand“. Betroffen: Wirtschafts-KI (economy_ai; leere Werte zählen als 0) und Partnersuche (Freizeit-Fortpflanzung und Paarbildung beim Start; ein Zwerg mit unbekanntem Partner-Stand wird übersprungen statt die ganze Suche abzubrechen). v3: Die Vorliebe-Liste der Partnersuche kann die Nummer eines verstorbenen Zwergs enthalten, die das Spiel inzwischen an ein anderes Objekt vergeben hat – dann „unknown method reprod_getpreferredpartner“ (Original-Fehler). Jetzt nur noch Zwerge fragen.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/ai/std_ai.tcl",
+   "alt": "\t\t\tset sfc [call_method $gnome get_sparetime_futurecnt]\r\n",
+   "neu": "\t\t\tset sfc [call_method $gnome get_sparetime_futurecnt]\r\n\t\t\tif {![string is double -strict $sfc]} { set sfc 0 } ;# DRE ki_leerwert v1: call_method an einem Zwerg des anderen PCs liefert leer\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/ai/std_ai.tcl",
+   "alt": "\t\t\tset partner [call_method $gnome get_reprodpartner]\r\n",
+   "neu": "\t\t\tset partner [call_method $gnome get_reprodpartner]\r\n\t\t\tif {![string is integer -strict $partner]} { set partner 0 } ;# DRE ki_leerwert v1\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_methods.tcl",
+   "alt": "\t\t\t\tif {![call_method $og get_reprodpartner]} {\r\n",
+   "neu": "\t\t\t\tset dre_rp [call_method $og get_reprodpartner]; if {![string is integer -strict $dre_rp]} { set dre_rp 1 }  ;# DRE ki_leerwert v2: call_method an einem Zwerg des anderen PCs liefert leer -> wie \"hat Partner\" (ueberspringen)\r\n\t\t\t\tif {!$dre_rp} {\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_reprod.tcl",
+   "alt": "\t\t\t\tif {![call_method $gnome get_reprodpartner]} {\r\n",
+   "neu": "\t\t\t\tset dre_rp [call_method $gnome get_reprodpartner]; if {![string is integer -strict $dre_rp]} { set dre_rp 1 }  ;# DRE ki_leerwert v2: call_method an einem Zwerg des anderen PCs liefert leer -> wie \"hat Partner\" (ueberspringen)\r\n\t\t\t\tif {!$dre_rp} {\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_reprod.tcl",
+   "alt": "\t\tif {$preferred!=\"\"&&[call_method $preferred reprod_getpreferredpartner]==[get_ref this]} {\r\n",
+   "neu": "\t\tif {$preferred!=\"\" && ([catch {get_objclass $preferred} dre_kl] || $dre_kl != \"Zwerg\")} { set preferred \"\" } ;# DRE ki_leerwert v3: alte Nummer eines verstorbenen Zwergs, inzwischen anderes Objekt\r\n\t\tif {$preferred!=\"\"&&[call_method $preferred reprod_getpreferredpartner]==[get_ref this]} {\r\n",
+   "anzahl": 1
+  }
+ ]
+}

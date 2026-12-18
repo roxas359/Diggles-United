@@ -1,0 +1,28 @@
+{
+ "name": "volle_sicht_zuschauen_v1",
+ "version": "1",
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "Wer in einer Mehrspieler-Partie (Gefecht, Counter Wiggles, Capture the Flag) ausscheidet, sieht danach die ganze Karte und kann zuschauen – auch wenn der Host die volle Sicht für die Partie ausgeschaltet hat. Die Mitspieler bekommen eine Meldung im Ticker. Braucht die Hülle ab nacht122.",
+ "braucht": [
+  "mp_huelle"
+ ],
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "\t\t\tif {[net localid] == $iPlayer} {\r\n\t\t\t\tloadtextwin Lose_DM\r\n",
+   "neu": "\t\t\tif {[net localid] == $iPlayer} {\r\n\t\t\t\tcatch {dre_volle_sicht ausgeschieden} ;# DRE volle_sicht_zuschauen v1: Ausgeschiedene sehen die ganze Karte\r\n\t\t\t\tloadtextwin Lose_DM\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "\t\t\tif {[net localid] == $iPlayer} {\r\n\t\t\t\tloadtextwin Lose_CW\r\n",
+   "neu": "\t\t\tif {[net localid] == $iPlayer} {\r\n\t\t\t\tcatch {dre_volle_sicht ausgeschieden} ;# DRE volle_sicht_zuschauen v1: Ausgeschiedene sehen die ganze Karte\r\n\t\t\t\tloadtextwin Lose_CW\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "\t\t\tif {[net localid] == $iPlayer} {\r\n\t\t\t\tloadtextwin Lose_CF\r\n",
+   "neu": "\t\t\tif {[net localid] == $iPlayer} {\r\n\t\t\t\tcatch {dre_volle_sicht ausgeschieden} ;# DRE volle_sicht_zuschauen v1: Ausgeschiedene sehen die ganze Karte\r\n\t\t\t\tloadtextwin Lose_CF\r\n"
+  }
+ ]
+}

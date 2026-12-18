@@ -1,0 +1,18 @@
+{
+ "name": "troll_waffen",
+ "version": "1",
+ "kategorie": "Funktion",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "alle (Trolle rechnet der Host)",
+ "beschreibung": "Trolle lassen ihre Waffen fallen: Stirbt ein Troll, bleiben seine Waffe und sein Schild (Streitkolben, Krummsäbel, Lanze, Hellebarde, Zauberstab, Trollschilde …) als Gegenstände liegen und können aufgehoben werden. Im Original wurden sie gelöscht. Mod aus = wie im Original.",
+ "dateien": [],
+ "kopien": [],
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/characters/t_methods.tcl",
+   "alt": "\tglobal current_weapon current_shield\r\n\tif { $current_weapon } { catch { del  $current_weapon } }\r\n\tif { $current_shield } { catch { del  $current_shield } }",
+   "neu": "\tglobal current_weapon current_shield\r\n\t;# DRE troll_waffen v1 (Diggles-RE, eigener Code, Nutzerwunsch 29.11. T2-21): Waffe und Schild des Trolls fallen lassen statt loeschen\r\n\t;# (Original: del). Sie haengen per link_obj am Troll (t_procs.tcl weapon_takeout) -> loesen, frei (Besitzer -1), aufhebbar, neben den Troll.\r\n\tforeach dre_w [list $current_weapon $current_shield] {\r\n\t\tif {$dre_w == 0 || [catch {obj_valid $dre_w} dre_ok] || !$dre_ok} continue\r\n\t\tcatch { link_obj $dre_w }\r\n\t\tcatch { set_owner $dre_w -1 }\r\n\t\tset_hoverable $dre_w 1\r\n\t\tset_selectable $dre_w 1\r\n\t\tcatch { set_storable $dre_w 1 }\r\n\t\tset_physic $dre_w 1\r\n\t\tset_visibility $dre_w 1\r\n\t\tset_pos $dre_w [vector_add [get_pos this] [list [random -0.6 0.6] -1 0]]\r\n\t\tcatch { dre_log \"DRE troll_waffen: [get_objname this] laesst [get_objclass $dre_w] $dre_w fallen\" }\r\n\t}\r\n\tset current_weapon 0; set current_shield 0",
+   "anzahl": 1
+  }
+ ]
+}

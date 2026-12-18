@@ -1,0 +1,35 @@
+{
+ "name": "parteien_review6",
+ "version": "1",
+ "kategorie": "mp",
+ "herkunft": "Diggles-RE, eigener Code (Solo 26.11., Review 6)",
+ "mp": true,
+ "voraussetzung": "mp_parteien, alter_fix",
+ "beschreibung": "Review 6 (26.11.): Kampagnen-Schluessel ausserhalb der Liste zwischenspeichern (vorher je Zwerg jede Sekunde GameObserver-Abfrage); alter_fix erst bei feststehender Lebensdauer (Gast nach dem Laden); harte Hoechstzahl auch bei Zwillingen; geklaute Babys: Mutter muss ein Zwerg sein.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "fund_kristall} $schluessel] < 0} { return $standard }",
+   "neu": "fund_kristall} $schluessel] < 0} { set dre_pzw($schluessel) $standard; return $standard }"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "\tif {$is_old > 0} {\r\n\t\tset dre_ao $is_old; set dre_an $is_old",
+   "neu": "\tglobal dre_pzw   ;# DRE parteien_review6 (Review 26.11.): alter_fix erst, wenn die Lebensdauer feststeht (Gast nach dem Laden: Platzhalter 1000 % bis zur k-Zeile -> sonst Haare/is_old flackern)\r\n\tif {$is_old > 0 && [array exists dre_pzw] && [info exists dre_pzw(lebensdauer)]} {\r\n\t\tset dre_ao $is_old; set dre_an $is_old"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_reprod.tcl",
+   "alt": "if {$dre_frei <= 0} { set kidneed 0 } elseif {$dre_frei == 1 && $kidneed > 1.0} { set kidneed 1.0 }",
+   "neu": "set dre_frei2 [expr {$dre_frei - [gamestats numpregnant $dre_ow]}]; if {$dre_frei2 <= 0} { set kidneed 0 } elseif {$dre_frei2 == 1 && $kidneed > 1.0} { set kidneed 1.0 }   ;# DRE parteien_review6: schlimmster Fall - jede laufende Schwangerschaft sind Zwillinge (numpregnant zaehlt nur 1) -> harte Grenze haelt"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/baby.tcl",
+   "alt": "if {$dre_mu != 0 && $dre_mu != \"\" && [obj_valid $dre_mu]} { set dre_gb [get_owner $dre_mu] }",
+   "neu": "if {$dre_mu != 0 && $dre_mu != \"\" && [obj_valid $dre_mu] && [get_objclass $dre_mu] == \"Zwerg\"} { set dre_gb [get_owner $dre_mu] }   ;# DRE parteien_review6: tote Mutter, Nummer neu vergeben"
+  }
+ ],
+ "braucht": [
+  "mp_parteien",
+  "alter_fix"
+ ]
+}

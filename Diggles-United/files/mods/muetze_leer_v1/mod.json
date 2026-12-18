@@ -1,0 +1,16 @@
+{
+ "name": "muetze_leer_v1",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "Beim Mitspieler (Gast) reihte ein Zwerg manchmal „Mütze aufsetzen“ ohne Mützennamen ein; beim Ausführen kam alle ~20 s ein Tcl-Fehler „no value given for parameter muetze_name“. Jetzt wird ohne Namen nichts eingereiht (Logzeile mit Zwerg und Steuerung zur Ursachensuche).",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_work_common.tcl",
+   "alt": "proc muetze_auf {muetze {animopt \"nothing\"}} {\r\n\tglobal current_muetze_ref current_muetze_name is_wearing_divingbell\r\n",
+   "neu": "proc muetze_auf {muetze {animopt \"nothing\"}} {\r\n\tglobal current_muetze_ref current_muetze_name is_wearing_divingbell\r\n\tif {$muetze == \"\"} { catch { log \"DRE muetze_leer: [get_objname this] [get_ref this] - leerer Muetzenname (Steuerung [dre_steuerung this]), nichts eingereiht\" }; return true } ;# DRE muetze_leer v1 (Plan 1514, W2963)\r\n",
+   "anzahl": 1
+  }
+ ]
+}

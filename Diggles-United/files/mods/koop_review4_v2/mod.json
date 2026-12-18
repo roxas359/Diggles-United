@@ -1,0 +1,91 @@
+{
+ "name": "koop_review4",
+ "version": "2",
+ "kategorie": "mp",
+ "herkunft": "Diggles-RE, eigener Code (Solo 26.11., Review 4)",
+ "mp": true,
+ "voraussetzung": "mp_koop, mp_material, Huelle ab nacht84e (dre_nummer_info)",
+ "beschreibung": "Review 4 (26.11.): Material-Abgabe erst 30 s nach dem Laden und nicht mit alter Liste (sonst doppeltes Material beim Host); Merker je Objektnummer (Werte, Muetzenwerte, Muetzenfarbe, Ess-Bitten) bei neuer Nummern-Generation geloescht; nach dem Laden Kartenversatz/Inventar-/Auftrags-Merker zurueckgesetzt (kein falscher Weltwechsel, Meldungen nach aelterem Stand); ungueltiger Haken haelt die Einhaenge-Warteliste nicht mehr auf; Aussehen-Abgleich mit eigenem Zeitmerker; Lorelei: nach Speichern/Laden waehrend der Entfuehrung bekommt der Gast seine Zwerge zurueck. | v2: Gast-Lager-Abgleich fuegt nichts wieder ein, was gerade ein Host-Objekt traegt (doppelt im Spielstand); Partner nicht setzen, wenn der Ziel-Zwerg nachweislich einen anderen Partner hat. myref_heilen: Zuordnung ueber die alte Farm-Nummer nur, wenn diese Nummer keine gueltige Farm mehr ist.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/misc/dre_mp_material.tcl",
+   "alt": "proc dre_mp_mat_takt {} {\n",
+   "neu": "# koop_review4 v1 (Solo 26.11., Review 4): Merker, die nur an der Objektnummer haengen, verlieren bei einer wiederverwendeten Nummer ihre Gueltigkeit.\n# Die Huelle (nacht84e) zaehlt je Nummer eine Generation (dre_nummer_info); aendert sie sich, die alten Eintraege dieser Nummer loeschen.\nproc dre_nr_gen_pruefen {arr o} {\n\tset g 0; catch { set g [lindex [dre_nummer_info $o] 0] }\n\tupvar #0 dre_nrgen_[string trimleft $arr :] gen\n\tif {[info exists gen($o)] && $gen($o) == $g} { return 0 }\n\tset gen($o) $g\n\tupvar #0 [string trimleft $arr :] a\n\tif {[array exists a]} { foreach k [array names a \"$o,*\"] { unset a($k) }; if {[info exists a($o)]} { unset a($o) } }\n\treturn 1\n}\nproc dre_mp_mat_takt {} {\n"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_mp_material.tcl",
+   "alt": "\tif {[info exists ::dre_mpm_zeit] && [gettime] - $::dre_mpm_zeit < 10 && [gettime] >= $::dre_mpm_zeit} { return }\n\tset ::dre_mpm_zeit [gettime]\n",
+   "neu": "\tif {[info exists ::dre_mpm_zeit] && [gettime] < $::dre_mpm_zeit} { set ::dre_mpm_alt {} }   ;# koop_review4: Spielzeit zurueck (Laden) -> alte Liste ungueltig\n\tif {[info exists ::dre_mpm_zeit] && [gettime] - $::dre_mpm_zeit < 10 && [gettime] >= $::dre_mpm_zeit} { return }\n\tset ::dre_mpm_zeit [gettime]\n\tif {[info exists ::dre_koop_geladen] && [gettime] - $::dre_koop_geladen < 30 && [gettime] >= $::dre_koop_geladen} { set ::dre_mpm_alt {}; return }   ;# koop_review4 (wie v16zp/W1410): erst 30 s nach dem Laden abgeben - sonst geht das del beim anderen PC in der Lade-Pause verloren (Doppel)\n"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_mp_material.tcl",
+   "alt": "\t\tif {[catch {obj_eval $c {info exists m_gender}} da] || !$da} { continue }",
+   "neu": "\t\tcatch { dre_nr_gen_pruefen ::dre_mpz_alt $c }   ;# koop_review4: neue Muetze mit alter Nummer\n\t\tif {[catch {obj_eval $c {info exists m_gender}} da] || !$da} { continue }"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "proc dre_koop_werte_senden {} {\n",
+   "neu": "# koop_review4 v1 (Solo 26.11., Review 4): Merker, die nur an der Objektnummer haengen, verlieren bei einer wiederverwendeten Nummer ihre Gueltigkeit.\n# Die Huelle (nacht84e) zaehlt je Nummer eine Generation (dre_nummer_info); aendert sie sich, die alten Eintraege dieser Nummer loeschen.\nproc dre_nr_gen_pruefen {arr o} {\n\tset g 0; catch { set g [lindex [dre_nummer_info $o] 0] }\n\tupvar #0 dre_nrgen_[string trimleft $arr :] gen\n\tif {[info exists gen($o)] && $gen($o) == $g} { return 0 }\n\tset gen($o) $g\n\tupvar #0 [string trimleft $arr :] a\n\tif {[array exists a]} { foreach k [array names a \"$o,*\"] { unset a($k) }; if {[info exists a($o)]} { unset a($o) } }\n\treturn 1\n}\nproc dre_koop_werte_senden {} {\n"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\t\tforeach {o vl} $e break\n\t\t;# v16r",
+   "neu": "\t\tforeach {o vl} $e break\n\t\tcatch { dre_nr_gen_pruefen ::dre_ws_alt $o }   ;# koop_review4: neues Objekt mit alter Nummer -> Werte neu senden\n\t\t;# v16r"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\t\t\t\tif {[info exists ::dre_kmf($m)] && $::dre_kmf($m) == \"[get_objclass $m] $col\"} { continue }",
+   "neu": "\t\t\t\tcatch { dre_nr_gen_pruefen ::dre_kmf $m }   ;# koop_review4\n\t\t\t\tif {[info exists ::dre_kmf($m)] && $::dre_kmf($m) == \"[get_objclass $m] $col\"} { continue }"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\t\t\t\tif {![info exists ::dre_ess_bitte($e)]} { set ::dre_ess_bitte($e) 0 }",
+   "neu": "\t\t\t\tcatch { dre_nr_gen_pruefen ::dre_ess_bitte $e }   ;# koop_review4\n\t\t\t\tif {![info exists ::dre_ess_bitte($e)]} { set ::dre_ess_bitte($e) 0 }"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "proc dre_koop_nach_laden {} {\n\tcatch { unset ::dre_darsteller }",
+   "neu": "proc dre_koop_nach_laden {} {\n\tcatch { unset ::dre_koop_ofs }; set ::dre_mpm_alt {}; set ::dre_inv_alt {}; catch { unset ::dre_invg_alt }; catch { unset ::dre_prod_alt }   ;# koop_review4: Merker von vor dem Laden (Kartenversatz -> falscher Weltwechsel; Zeitstempel einer aelteren Spielzeit)\n\tcatch { unset ::dre_darsteller }"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\t\tset lp [vector_add [get_pos $haken] [get_linkpos $haken 0]]\n",
+   "neu": "\t\tif {[catch {vector_add [get_pos $haken] [get_linkpos $haken 0]} lp]} { log \"DRE KOOP: Einhaengen $ding an $haken - Haken ungueltig, verworfen\"; continue }   ;# koop_review4: sonst blieb die ganze Warteliste haengen\n"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\tif {[info exists ::dre_kam_zeit] && [clock seconds] - $::dre_kam_zeit < 10 && [clock seconds] >= $::dre_kam_zeit} { return 0 }\n\tset ::dre_kam_zeit [clock seconds]\n",
+   "neu": "\tif {[info exists ::dre_aus_zeit] && [clock seconds] - $::dre_aus_zeit < 10 && [clock seconds] >= $::dre_aus_zeit} { return 0 }   ;# koop_review4: eigener Merker (::dre_kam_zeit setzt die Sequenz-Kamera 5x/s)\n\tset ::dre_aus_zeit [clock seconds]\n"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\tif {[catch {dre_steuerung $g} st] || int($st) != [net localid]} { return }\n\tset_activegameplay $g 1\n\tset_owner $g [net localid]",
+   "neu": "\tif {[catch {dre_steuerung $g} st]} { return }\n\tif {int($st) != [net localid]} { if {[get_owner $g] == -1} { catch { dre_steuerung $g [net localid] } } else { return } }   ;# koop_review4: nach Speichern/Laden waehrend der Entfuehrung steuerte der Host das Opfer\n\tset_activegameplay $g 1\n\tset_owner $g [net localid]"
+  },
+  {
+   "datei": "data/Scripts/classes/story/Lorelei.tcl",
+   "alt": "set dre_fremd 0; catch { if {[dre_sitzung] && int([dre_steuerung $gnome]) != [net localid]} { set dre_fremd 1 } }   ;# DRE lorelei_gast v1: Gast befreit selbst (Besitzer 5)\r\n",
+   "neu": "set dre_fremd 0; catch { if {[dre_sitzung] && int([dre_steuerung $gnome]) != [net localid]} { set dre_fremd 1 } }   ;# DRE lorelei_gast v1: Gast befreit selbst (Besitzer 5)\r\n\t\t\tcatch { if {!$dre_fremd && [dre_sitzung] && [net localid] == 0 && [obj_eval $gnome {set ::own}] == 5} { dre_steuerung $gnome 5; set dre_fremd 1 } }   ;# DRE koop_review4: nach Speichern/Laden waehrend der Entfuehrung steuert der Host das Gast-Opfer (Besitzer -1) - Herkunft aus own\r\n"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\t\tcatch { dre_koop_aus_altem $g $i }\n\t\tif {![catch {inv_add $g $i}]}",
+   "neu": "\t\tset dre_tr -1; catch { set dre_tr [expr {int([dre_objfeld $i 632])}] }\n\t\tif {$dre_tr > 0 && $dre_tr != $g && ![catch {dre_steuerung $dre_tr} dre_tst] && int($dre_tst) == 0} { continue }   ;# koop_review4 v2: traegt gerade ein Host-Objekt (Host-Zwerg nahm es aus dem Gast-Lager) - nicht wieder ins Lager (sonst doppelt)\n\t\tcatch { dre_koop_aus_altem $g $i }\n\t\tif {![catch {inv_add $g $i}]}"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\t\tif {[string is integer -strict $p] && $p != 0 && ![catch {obj_valid $p} ok] && $ok && [get_objclass $p] == \"Zwerg\"} {",
+   "neu": "\t\tset dre_gg 0; catch { set dre_gg [obj_eval $p {expr {[info exists ::reprod_partner] ? $::reprod_partner : 0}}] }; set dre_pp 0; catch { set dre_pp [partner_info getpartner $p] }   ;# koop_review4 v2: nicht, wenn p nachweislich einen ANDEREN Partner hat (wiederverwendete Nummer eines verstorbenen Partners)\n\t\tif {[string is integer -strict $p] && $p != 0 && ![catch {obj_valid $p} ok] && $ok && [get_objclass $p] == \"Zwerg\" && !(([string is integer -strict $dre_gg] && $dre_gg > 0 && $dre_gg != $z) || ([string is integer -strict $dre_pp] && $dre_pp > 0 && $dre_pp != $z))} {"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\t\tif {[info exists alt($mf)]} { set nf $alt($mf) } elseif {",
+   "neu": "\t\t;# koop_review4 v2: Zuordnung ueber die alte Nummer nur, wenn diese keine gueltige Farm mehr ist\n\t\tif {[info exists alt($mf)] && ([catch {obj_valid $mf} dre_ok2] || !$dre_ok2 || [get_objclass $mf] != \"Farm\")} { set nf $alt($mf) } elseif {"
+  }
+ ],
+ "braucht": [
+  "mp_koop",
+  "mp_material",
+  "mp_huelle"
+ ]
+}

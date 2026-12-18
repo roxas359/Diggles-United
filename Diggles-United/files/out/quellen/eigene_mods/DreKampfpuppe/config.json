@@ -1,0 +1,103 @@
+{
+ "version": "1.4",
+ "author": "Diggles-RE",
+ "dre_kategorie": "Extras",
+ "name": {
+  "de": "Kampfpuppe",
+  "en": "Training dummy"
+ },
+ "description": {
+  "de": "Neues Gebäude „Kampfpuppe“: wird in der Schmiede für 4 Pilzstämme, 1 Pilzhut und 2 Steine hergestellt (sofort baubar, ohne Erfindung) und wie jedes Gebäude aufgestellt, zugewiesen (Alt+Klick) und über den Einpack-Schalter wieder eingepackt. Ein Zwerg trainiert daran seine Kampffertigkeit (je nach bester Waffe: Kungfu, Einhand, Zweihand oder Fernkampf) und seine Verteidigung – genauso schnell wie im Dojo (einstellbar). Die Puppe schlägt zurück und kostet etwas Gesundheit; unter 30 % Gesundheit verschnauft der Zwerg, ab 60 % trainiert er weiter. Andere Zwerge werden nicht in den Kampf verwickelt. Wahlweise liegt zum Start eine Kampfpuppe als Kiste neben der Start-Feuerstelle (Mehrspieler/Gefecht) und selten eine in Schatztonnen und Schatzkisten. Neue Spielstand-Werte (5) stehen ganz am Ende – vor einer Kampagne einschalten und dabei bleiben.",
+  "en": "New building 'training dummy', built in the forge."
+ },
+ "settings": [
+  {
+   "id": "BAUBAR",
+   "type": "bool",
+   "default": true,
+   "name": {
+    "de": "In der Schmiede baubar",
+    "en": "Can be built in the forge",
+    "pl": "Można zbudować w kuźni"
+   },
+   "description": {
+    "de": "An: Die Schmiede stellt die Kampfpuppe her (4 Pilzstämme, 1 Pilzhut, 2 Steine). Aus: Kein Eintrag in der Schmiede – Kampfpuppen gibt es dann nur als Start-Kiste bzw. aus Schatztonnen/-kisten (wenn eingeschaltet). Schon aufgestellte Puppen bleiben.",
+    "en": "On: the forge builds the training dummy (4 mushroom stems, 1 mushroom cap, 2 stones). Off: no forge entry – training dummies then only come as a start box or from treasure barrels/chests (if enabled). Dummies already placed stay.",
+    "pl": "Wł.: kuźnia wytwarza manekin treningowy (4 trzony grzybów, 1 kapelusz grzyba, 2 kamienie). Wył.: brak pozycji w kuźni – manekiny są wtedy tylko jako skrzynia startowa lub w beczkach/skrzyniach skarbów (jeśli włączone). Już postawione manekiny zostają."
+   }
+  },
+  {
+   "id": "TEMPO",
+   "type": "int",
+   "default": 100,
+   "min": 5,
+   "max": 1000,
+   "name": {
+    "de": "Trainings-Tempo in % (100 = so schnell wie das Dojo)",
+    "en": "Training speed in % (100 = as fast as the dojo)",
+    "pl": "Tempo treningu w % (100 = tak szybko jak dojo)"
+   },
+   "description": {
+    "de": "100 = die Kampffertigkeit wächst pro Spielminute so schnell wie beim Training im Dojo (gemessen mit Laufwegen und Pausen); Verteidigung wächst nebenbei mit einem Fünftel davon. 50 = halb so schnell, 200 = doppelt. Der Faktor „KI-Training“ der Partei gilt wie im Dojo. 5–1000.",
+    "en": "100 = fighting skill grows per game minute as fast as when training in the dojo (measured including walking and breaks); defence grows alongside at one fifth of that. 50 = half as fast, 200 = twice. The party's \"AI training\" factor applies as in the dojo. 5–1000.",
+    "pl": "100 = umiejętność walki rośnie na minutę gry tak szybko jak podczas treningu w dojo (zmierzone z dojściem i przerwami); obrona rośnie przy okazji o jedną piątą tego. 50 = o połowę wolniej, 200 = dwa razy szybciej. Współczynnik „Trening SI” drużyny działa jak w dojo. 5–1000."
+   }
+  },
+  {
+   "id": "SCHADEN",
+   "type": "int",
+   "default": 100,
+   "min": 0,
+   "max": 300,
+   "name": {
+    "de": "Rückschlag der Puppe in %",
+    "en": "Dummy strike-back in %"
+   },
+   "description": {
+    "de": "Wie viel Gesundheit eine Trainingsrunde kostet (100 = etwa 1,2 %, mit hoher Verteidigung weniger). 0 = die Puppe schlägt nicht zurück.",
+    "en": ""
+   }
+  },
+  {
+   "id": "START",
+   "type": "bool",
+   "default": false,
+   "name": {
+    "de": "Kampfpuppe als Kiste neben der Start-Feuerstelle",
+    "en": "Training dummy box next to the start fireplace"
+   },
+   "description": {
+    "de": "Mehrspieler und Gefecht: Jede Partei bekommt zum Start eine eingepackte Kampfpuppe neben ihre Feuerstellen-Kiste.",
+    "en": ""
+   }
+  },
+  {
+   "id": "FASS",
+   "type": "bool",
+   "default": false,
+   "name": {
+    "de": "Selten in Schatztonnen und Schatzkisten",
+    "en": "Rarely in treasure barrels and chests"
+   },
+   "description": {
+    "de": "Beim Öffnen einer Schatztonne oder Schatzkiste liegt mit der eingestellten Wahrscheinlichkeit zusätzlich eine eingepackte Kampfpuppe darin.",
+    "en": ""
+   }
+  },
+  {
+   "id": "FASS_CHANCE",
+   "type": "int",
+   "default": 3,
+   "min": 1,
+   "max": 25,
+   "name": {
+    "de": "Wahrscheinlichkeit in Tonnen/Kisten in %",
+    "en": "Chance in barrels/chests in %"
+   },
+   "description": {
+    "de": "Gilt nur, wenn „Selten in Schatztonnen und Schatzkisten“ an ist.",
+    "en": ""
+   }
+  }
+ ]
+}
