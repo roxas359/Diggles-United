@@ -1,0 +1,15 @@
+{
+ "name": "farm_pilzliste",
+ "version": "1",
+ "beschreibung": "Pilzfarm: Werden mehrere Farm-Pilze gleichzeitig gefällt oder geerntet, räumt die Farm ihre Pilzliste jetzt richtig auf. Vorher (Fehler im Originalspiel) gab es den Tcl-Fehler „index to high“ oder es wurde der falsche Pilzplatz freigegeben.",
+ "mp": "beide PCs gleich",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "kategorie": "Fehlerbehebung",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/work/farm.tcl",
+   "alt": "\t\tproc check_mypilzes {} {\r\n\t\t\tglobal mypilzes usedpilzslots\r\n\t\t\tset idx 0\r\n\t\t\tforeach p $mypilzes {\r\n\t\t\t\tif {![obj_valid $p]||[get_objclass $p]!=\"Pilz\"} {\r\n\t\t\t\t\tlrem mypilzes $idx\r\n\t\t\t\t\tlrem usedpilzslots $idx\r\n\t\t\t\t}\r\n\t\t\t\tincr idx\r\n\t\t\t}\r\n\t\t}\r\n",
+   "neu": "\t\tproc check_mypilzes {} {\r\n\t\t\t;# DRE farm_pilzliste v1 (17.12.): Original loeschte beim Durchlaufen (lrem mit weiterzaehlendem Index) -> bei 2+ ungueltigen Pilzen\r\n\t\t\t;# falscher Eintrag geloescht bzw. Tcl-Fehler \"index to high\" (Nutzer-Runde 17.12. 18:30). Jetzt Listen paarweise neu aufbauen.\r\n\t\t\tglobal mypilzes usedpilzslots\r\n\t\t\tset dre_mp {}; set dre_us {}; set idx 0\r\n\t\t\tforeach p $mypilzes {\r\n\t\t\t\tif {[obj_valid $p]&&[get_objclass $p]==\"Pilz\"} { lappend dre_mp $p; if {$idx < [llength $usedpilzslots]} { lappend dre_us [lindex $usedpilzslots $idx] } }\r\n\t\t\t\tincr idx\r\n\t\t\t}\r\n\t\t\tif {$idx < [llength $usedpilzslots]} { set dre_us [concat $dre_us [lrange $usedpilzslots $idx end]] }\r\n\t\t\tset mypilzes $dre_mp; set usedpilzslots $dre_us\r\n\t\t}\r\n"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "name": "produktion_abstand_v1",
+ "version": "1",
+ "kategorie": "Bedienung",
+ "herkunft": "Diggles-RE (eigener Code; ändert eine Zeile der Community-Mod ProductionStatistics, GPL-3.0)",
+ "mp": "nur Anzeige (lokal); Linux getestet 13.12. 06:41 (Foto post/anhang/2026-12-13_l_produktion_abstand_neu.png)",
+ "beschreibung": "Produktions-Ansicht: Unter jedem Gebäudenamen ragten die Symbole (Schloss, Kiste, Energie) in die Unterstreichung des Namens. Die Namenszeile bekommt wieder den normalen Abstand (ls0 statt ls-5).",
+ "braucht": [],
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/text/doc/prodmanager/proc_standard.tcl",
+   "alt": "\tlayout print \"/(ls-5,ta20)[prodname centerandselect $gid]/p\"\n",
+   "neu": "\tlayout print \"/(ls0,ta20)[prodname centerandselect $gid]/p\"   ;# DRE produktion_abstand v1: ls-5 -> ls0 (Symbolzeile ragte in die Unterstreichung, W2748/W2815)\n"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "name": "koop_stufe",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "Koop",
+ "beschreibung": "Koop-Kampagne: Die Schwierigkeitsstufe des Hosts (Laufzeit-Stufe aus DreKampagne 1.14, Datei diggles_re_stufe.txt) geht an den Gast, damit beide PCs mit denselben Werten rechnen. Ohne Stufen-Datei aendert sich nichts.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\tcatch { dre_koop_prod_halten }   ;# v16zh (K23): Auftraege/Tuer-Einstellung der Gast-Gebaeude in der Host-Kopie halten\n",
+   "neu": "\tcatch { dre_koop_prod_halten }   ;# v16zh (K23): Auftraege/Tuer-Einstellung der Gast-Gebaeude in der Host-Kopie halten\n\tcatch { dre_koop_stufe_senden }   ;# DRE koop_stufe v1 (F4): Schwierigkeit an den Gast\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "proc dre_koop_host_takt {} {\n",
+   "neu": "# DRE koop_stufe v1 (F4 Schritt 2, 27.11., eigener Code): Schwierigkeitsstufe des Hosts (diggles_re_stufe.txt: standard/schwer/brutal, sonst\n# \"-\" = Mod-Einstellungen) an den Gast - bei Aenderung sofort, sonst alle 30 s. Der Gast legt sie in diggles_re_stufe_host.txt ab; dre_stufe\n# (dre_stufen.tcl, DreKampagne 1.14) liest beim Gast in einer Sitzung diese Datei, seine eigene bleibt fuer eigene Spiele unberuehrt.\nproc dre_koop_stufe_lesen {} {\n\tset w \"\"; catch { set f [open diggles_re_stufe.txt r]; set w [string trim [read $f]]; close $f }\n\tif {[lsearch -exact {standard schwer brutal} $w] < 0} { set w \"-\" }\n\treturn $w\n}\nproc dre_koop_stufe_senden {} {\n\tif {[net localid] != 0} { return }\n\tset w [dre_koop_stufe_lesen]; set jetzt [clock seconds]\n\tif {[info exists ::dre_ks_alt] && $::dre_ks_alt == $w && [info exists ::dre_ks_t] && $jetzt - $::dre_ks_t < 30 && $jetzt >= $::dre_ks_t} { return }\n\tif {![info exists ::dre_ks_alt] || $::dre_ks_alt != $w} { catch { dre_log \"DRE koop_stufe: Schwierigkeit des Hosts = $w (an den Gast)\" } }\n\tset ::dre_ks_alt $w; set ::dre_ks_t $jetzt\n\tdre_koop_senden \"dre_koop_stufe $w\"\n}\nproc dre_koop_stufe {w} {\n\tif {[net localid] == 0 || [lsearch -exact {standard schwer brutal -} $w] < 0} { return }\n\tset alt \"?\"; catch { set f [open diggles_re_stufe_host.txt r]; set alt [string trim [read $f]]; close $f }\n\tif {$alt == \"\" } { set alt \"-\" }\n\tif {$alt == $w} { return }\n\tcatch { set f [open diggles_re_stufe_host.txt w]; if {$w != \"-\"} { puts $f $w }; close $f }\n\tcatch { dre_log \"DRE koop_stufe: Schwierigkeit vom Host = $w (vorher $alt)\" }\n}\nproc dre_koop_host_takt {} {\n",
+   "anzahl": 1
+  }
+ ],
+ "dateien": [],
+ "kopien": []
+}

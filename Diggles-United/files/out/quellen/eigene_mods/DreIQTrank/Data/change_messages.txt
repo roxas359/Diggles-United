@@ -1,0 +1,16 @@
+$start
+$before
+## "Unverwundbarkeitstrank"
+$put
+## "IQ_Trank"
+en "IQ potion"
+cz "IQ lektvar"
+de "IQ-Trank"
+fr "Potion de QI"
+it "Pozione del QI"
+nl "IQ-drankje"
+es "Elixir de CI"
+pl "Napoj IQ"
+ru "IQ potion"
+
+$end

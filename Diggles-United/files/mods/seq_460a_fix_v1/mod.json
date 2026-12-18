@@ -1,0 +1,15 @@
+{
+ "name": "seq_460a_fix",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "egal (lokal)",
+ "beschreibung": "Sequenz 460a (Riesenelfe, Walhalla): Eine im Original als Test markierte Zeile beamt am Ende den Darsteller 0, der kurz davor mit allen Sequenz-Objekten geloescht wurde - Tcl-Fehler im Protokoll (auch im Einzelspiel). Die Zeile ist jetzt auskommentiert; sonst unveraendert.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/sequences/Oberwelt/riesenelfe_460a.tcl",
+   "alt": "+do_action beam TriggerPos 0\r\n",
+   "neu": "#+do_action beam TriggerPos 0   ;# DRE seq_460a_fix v1 (16.12.): Test-Zeile des Originals - Actor 0 (sq_object summon Zeile 5) ist durch '+sq_object delete all' schon geloescht -> Tcl-Fehler 'invalid object' in do_action\r\n"
+  }
+ ]
+}

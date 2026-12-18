@@ -1,0 +1,15 @@
+{
+ "name": "mp_playerlost",
+ "beschreibung": "Kein falsches 'Spieler N hat verloren' beim MP-Start",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "if {[lindex $PlayerAlive $i] != [lindex $LastPlayerAlive $i]} {",
+   "neu": "if {[lindex $LastPlayerAlive $i] && ![lindex $PlayerAlive $i]} {",
+   "anzahl": 1
+  }
+ ],
+ "mp": "getestet",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "kategorie": "Mehrspieler"
+}

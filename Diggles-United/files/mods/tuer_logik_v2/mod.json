@@ -1,0 +1,15 @@
+{
+ "name": "tuer_logik",
+ "version": "2",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "ungetestet",
+ "beschreibung": "K69: Eine Tür-Kiste aus einem Spielstand ließ sich im normalen 2-Zellen-Gang nicht aufbauen – die Bau-Vorschau war überall rot und zeigte die Tür von der Seite. Ursache (Original-Fehler): Die Engine-Tür-Logik (create_doorlogic) entsteht nur im Einrichtungs-Zeitgeber einer neuen Tür (calls/tueren.tcl evt_timer0) und wird nach dem Laden für eingepackte Türen nicht wieder angelegt. Ohne sie ist der Vorschau-Kasten der Tür gedreht und zu tief (Prüfung 0x5e76a0). Jetzt legt jeder Zwerg die fehlende Logik für Tür-Kisten in seinem Inventar an (alle 3 s, nur mit Hüllen-Befehl dre_logik). v2: Meldungen zusätzlich per dre_log ins Hüllen-Log (Hülle ab nacht84b), weil Tcl-log dort nicht ankommt.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "\t\tevt_zwerg_attribupdate_proc\r\n",
+   "neu": "\t\t;# DRE tuer_logik v1 (K69, Solo 25.11.): Tuer-Logik (Engine, create_doorlogic) entsteht nur im Einrichtungs-Zeitgeber einer neuen Tuer\r\n\t\t;# (calls/tueren.tcl evt_timer0) und kommt nach dem Laden fuer eingepackte Tuer-Kisten nicht zurueck. Ohne sie zeigt die Bau-Vorschau die Tuer\r\n\t\t;# seitlich (Kasten zu tief) -> im 2-Zellen-Gang immer rot (Wanja, Kiste 5405; Test: mit create_doorlogic gruen). Tuer-Kisten im eigenen\r\n\t\t;# Inventar ohne Logik bekommen sie hier (alle 3 s; braucht den Huellen-Befehl dre_logik).\r\n\t\tglobal dre_tl_t\r\n\t\tif {![info exists dre_tl_t] || [gettime] - $dre_tl_t > 3 || [gettime] < $dre_tl_t} {\r\n\t\t\tset dre_tl_t [gettime]\r\n\t\t\tif {[llength [info commands dre_logik]]} {\r\n\t\t\t\tcatch { foreach dre_i [inv_list this] { if {[lsearch -exact {Holztuer Steintuer Metalltuer Kristalltuer} [get_objclass $dre_i]] >= 0 && [dre_logik $dre_i 12] == 0} { obj_eval $dre_i {create_doorlogic this}; log \"DRE tuer_logik: Tuer-Logik fuer $dre_i angelegt\"; catch { dre_log \"DRE tuer_logik: Tuer-Logik fuer $dre_i angelegt\" } } } }\r\n\t\t\t}\r\n\t\t}\r\n\t\tevt_zwerg_attribupdate_proc\r\n"
+  }
+ ]
+}

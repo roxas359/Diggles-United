@@ -1,0 +1,30 @@
+{
+ "name": "karten_objektgrenze_v4",
+ "version": "4",
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "Notbremse gegen die Objekt-Grenze der Engine (8192): Bringen die Bausteine einer generierten oder Gefecht-Karte mehr als 6000 Objekte mit, werden gleichmäßig verteilt Zufallsbausteine weggelassen – nie die direkt an einer Startbasis. Bei normalen Einstellungen greift sie kaum (groß ≈ 4200–4700, mit 8 Parteien bis ≈ 5600; riesig ist für generierte Karten gesperrt).",
+ "braucht": [
+  "mp_karten",
+  "gefecht_karten_v1",
+  "spiegel_fuellung_v1"
+ ],
+ "aenderungen": [
+  {
+   "datei": "data/GameScripts/multiplayer.tcl",
+   "alt": "/// Loading\r\nproc dre_gitter {v}",
+   "neu": "/// Loading\r\nproc dre_tpl_objekte {n} {\r\n\t;# DRE karten_objektgrenze v4: feste Objekte eines Bausteins (\"[new ...\"-Zeilen in data/Templates/<n> bzw. data/Templates/tcl/<n>, der groessere Wert)\r\n\tglobal dre_tplo\r\n\tif {[info exists dre_tplo($n)]} { return $dre_tplo($n) }\r\n\tset z 0\r\n\tforeach p [list \"data/Templates/$n\" \"data/Templates/tcl/$n\"] { catch { set fh [open $p r]; set t [read $fh]; close $fh; set k [regexp -all {\\[new } $t]; if {$k > $z} { set z $k } } }\r\n\tset dre_tplo($n) $z\r\n\treturn $z\r\n}\r\nproc dre_objg_startnah {starts t} {\n\t;# v4 (Testrunde 14.12.: gross + 8 Parteien 5258-5608 Objekte, Ausduennen liess 2-3 Startbasis-Ausgaenge offen): Bausteine\n\t;# direkt an einer Startbasis (Startbaustein 44x24, Nachbar bis 28 Felder davor) bleiben immer.\n\tset x [lindex $t 1]; set y [lindex $t 2]\n\tforeach {sx sy} $starts {\n\t\tif {$x >= $sx - 28 && $x <= $sx + 48 && $y >= $sy - 28 && $y <= $sy + 28} { return 1 }\n\t}\n\treturn 0\n}\nproc dre_objgrenze {level tl wo} {\r\n\t;# DRE karten_objektgrenze v4 (Diggles-RE, eigener Code, 13.12.): Die Engine verwaltet hoechstens 8192 Objekte (Objekttabelle om+0x488, 0x2000\r\n\t;# Eintraege). Riesig + Fuellung hoch + 8 Parteien: ~7800 Objekte schon nach dem Aufbau, dann Absturz 0x42a739 in AiPartySlot::UpdatePops\r\n\t;# (leerer Tabelleneintrag, Nutzer 13.12. 23:43). Jetzt: Objekte der Bausteine zaehlen; ueber der Grenze Zufallsbausteine weglassen (dort\r\n\t;# bleibt Erde), gleichmaessig verteilt, ohne Zufallszahlen (kein irandom: gleicher Zufallsstand auf allen PCs). Feste Bausteine und\r\n\t;# Startplaetze bleiben immer. Grenze 6000 (Platz fuer Spieler, KI, Gegenstaende); diggles_re_objektgrenze.txt aendert sie (ab 500).\r\n\tset grenze 6000\r\n\tcatch { set fh [open diggles_re_objektgrenze.txt r]; set g [string trim [read $fh]]; close $fh; if {[string is integer -strict $g] && $g >= 500} { set grenze $g } }\r\n\tset fest {}; foreach item $tl { if {[lindex $item 0] != \"mat\"} { lappend fest \"[lindex $item 2].tcl\" } }\r\n\tset summe 0; set zuf {}; set i 0; set dre_st {}\n\tforeach s $level { if {[string match \"*_start_*\" [lindex $s 0]]} { lappend dre_st [lindex $s 1] [lindex $s 2] } }\n\tforeach t $level {\r\n\t\tset n [lindex $t 0]; set o [dre_tpl_objekte $n]; incr summe $o\r\n\t\tif {$o > 0 && [lsearch -exact $fest $n] < 0 && ![string match \"*_start_*\" $n] && ![dre_objg_startnah $dre_st $t]} { lappend zuf [list [expr {($i * 7919 + 13) % 1009}] $i $o] }\r\n\t\tincr i\r\n\t}\r\n\tif {$summe <= $grenze} { log \"DRE objektgrenze v4 ($wo): $summe Objekte in [llength $level] Bausteinen - unter der Grenze $grenze\"; return $level }\r\n\tset vorher $summe; set weg {}\r\n\tforeach z [lsort -integer -index 0 $zuf] { if {$summe <= $grenze} { break }; lappend weg [lindex $z 1]; incr summe -[lindex $z 2] }\r\n\tset neu {}; set i 0\r\n\tforeach t $level { if {[lsearch -exact $weg $i] < 0} { lappend neu $t }; incr i }\r\n\tlog \"DRE objektgrenze v4 ($wo): $vorher Objekte ueber der Grenze $grenze - [llength $weg] Zufallsbausteine weggelassen, jetzt $summe Objekte in [llength $neu] Bausteinen\"\r\n\treturn $neu\r\n}\r\nproc dre_gitter {v}"
+  },
+  {
+   "datei": "data/GameScripts/multiplayer.tcl",
+   "alt": "\t\tset ::dre_rahmenweg $dre_weg\r\n",
+   "neu": "\t\tset ::dre_rahmenweg $dre_weg\r\n\t\tset level [dre_objgrenze $level $temp_list Mehrspieler] ;# DRE karten_objektgrenze v4\r\n"
+  },
+  {
+   "datei": "data/GameScripts/multiplayer.tcl",
+   "alt": "\tif {[llength $level] == 0} {\r\n\t\tlog \"DRE gefecht_karten: feste Bausteine ohne Generator",
+   "neu": "\tif {[llength $level] > 0} { set level [dre_objgrenze $level $temp_list Gefecht] } ;# DRE karten_objektgrenze v4\r\n\tif {[llength $level] == 0} {\r\n\t\tlog \"DRE gefecht_karten: feste Bausteine ohne Generator"
+  }
+ ]
+}

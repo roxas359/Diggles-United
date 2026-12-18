@@ -1,0 +1,37 @@
+{
+ "name": "fernschuss_abwehr",
+ "version": "2",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "alle (Koop: Treffer vom anderen PC kommen als evt_fight_get_hurt an)",
+ "beschreibung": "Spinnen und Brut greifen einen Fernschuetzen an (laufen hin und kaempfen), statt sich ohne Gegenwehr abschiessen zu lassen - wie Troll und Wuker. Spinnen nur aus Warten/Streifen/Leerlauf/Erkunden/Aufgabe (nicht beim Totstellen, Haengen, Gefangensein, in Fallen), Brut nur aus dem Leerlauf und nicht gefangen. Ausloeser: Abwehr-Meldung des Angreifers und jeder Treffer. | v2 (Review 11 Nr. 2, 27.11.): gefangene Spinne greift nicht an (wie die Brut ::prisoned)",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/characters/spinne.tcl",
+   "alt": "\t\tif {[vector_dist3d [get_pos this] [get_pos $attack_item]]>1.5} {return}",
+   "neu": "\t\tif {[vector_dist3d [get_pos this] [get_pos $attack_item]]>1.5} {catch {dre_fernabwehr $attack_item}; return}   ;# DRE fernschuss_abwehr v1 (K85)"
+  },
+  {
+   "datei": "data/Scripts/classes/characters/spinne.tcl",
+   "alt": "\t\tproc check_contact {} {",
+   "neu": "\t\tproc dre_fernabwehr {angreifer} {   ;# DRE fernschuss_abwehr v1 (K85, Nutzer 26.11.): Fernschuetzen (Bogen 9, Buechse 15 Felder) angreifen statt still zu sterben\r\n\t\t\tglobal attack_item attack_behaviour approach\r\n\t\t\tif {![obj_valid $angreifer] || [get_objclass $angreifer] != \"Zwerg\" || [lsearch {waiting straying idle exploring task} [state_get this]] < 0 || ([info exists ::prisoned] && $::prisoned)} {return 0}\r\n\t\t\tif {[get_attrib this atr_Hitpoints] < 0.01 || [get_attrib $angreifer atr_Hitpoints] < 0.01} {return 0}\r\n\t\t\tif {[vector_dist3d [get_pos this] [get_pos $angreifer]] <= 1.5} {return 0}\r\n\t\t\tset attack_item $angreifer\r\n\t\t\tif {[get_attack_pos this $attack_item] == 0} {return 0}\r\n\t\t\ttasklist_clear this\r\n\t\t\tset attack_behaviour \"offensive\"\r\n\t\t\tset approach 1\r\n\t\t\tfight_startfight\r\n\t\t\treturn 1\r\n\t\t}\r\n\t\tproc check_contact {} {"
+  },
+  {
+   "datei": "data/Scripts/classes/characters/brut.tcl",
+   "alt": "\t\tif {[vector_dist3d [get_pos this] [get_pos $attack_item]]>1.5} {return}",
+   "neu": "\t\tif {[vector_dist3d [get_pos this] [get_pos $attack_item]]>1.5} {catch {dre_fernabwehr $attack_item}; return}   ;# DRE fernschuss_abwehr v1 (K85)"
+  },
+  {
+   "datei": "data/Scripts/classes/characters/brut.tcl",
+   "alt": "\t\tproc find_enemy_near {} {",
+   "neu": "\t\tproc dre_fernabwehr {angreifer} {   ;# DRE fernschuss_abwehr v1 (K85, Nutzer 26.11.): Fernschuetzen (Bogen 9, Buechse 15 Felder) angreifen statt still zu sterben\r\n\t\t\tglobal attack_item attack_behaviour approach\r\n\t\t\tif {![obj_valid $angreifer] || [get_objclass $angreifer] != \"Zwerg\" || ([info exists ::prisoned] && $::prisoned) || [lsearch {idle} [state_get this]] < 0} {return 0}\r\n\t\t\tif {[get_attrib this atr_Hitpoints] < 0.01 || [get_attrib $angreifer atr_Hitpoints] < 0.01} {return 0}\r\n\t\t\tif {[vector_dist3d [get_pos this] [get_pos $angreifer]] <= 1.5} {return 0}\r\n\t\t\tset attack_item $angreifer\r\n\t\t\tif {[get_attack_pos this $attack_item] == 0} {return 0}\r\n\t\t\ttasklist_clear this\r\n\t\t\tset attack_behaviour \"offensive\"\r\n\t\t\tset approach 1\r\n\t\t\tfight_startfight\r\n\t\t\treturn 1\r\n\t\t}\r\n\t\tproc find_enemy_near {} {"
+  },
+  {
+   "datei": "data/Scripts/misc/genericfight.tcl",
+   "alt": "\t\tset_particlesource this 2 5\r\n\t}",
+   "neu": "\t\tset_particlesource this 2 5\r\n\t\tif {[info procs dre_fernabwehr] != \"\"} { catch {dre_fernabwehr $attacker} }   ;# DRE fernschuss_abwehr v1 (K85): Treffer aus der Ferne, auch vom anderen PC (RPC 3)\r\n\t}"
+  }
+ ],
+ "dateien": [],
+ "kopien": []
+}

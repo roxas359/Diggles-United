@@ -1,0 +1,41 @@
+{
+ "name": "aufgeben_v3",
+ "version": "3",
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "„Aufgeben“ im Esc-Menü einer freien Partie (Death Match, Counter Wiggles, Capture the Flag; allein und im Mehrspieler, nicht Kampagne/Koop). Erster Klick fragt „Wirklich aufgeben?“, der zweite bestätigt: Die eigenen Zwerge und Babys verschwinden (zählen nicht als Tode), Gebäude bleiben, alle sehen „… hat aufgegeben“. Danach scheidet man aus wie beim Tod aller Zwerge (volle Sicht zum Zuschauen); sobald nur noch ein Team übrig ist, kommt das Endfenster mit Statistik. Allein gegen KI = Niederlage. Braucht Hülle ab nacht126. | v2: auch Capture the Flag endet, wenn nur noch ein Team übrig ist (aufgegeben oder ausgelöscht; vorher entschied dort nur die Flagge – das Spiel legte in CTF die Liste der lebenden Spieler gar nicht an). v3: Nur eine Laufschrift-Zeile „X hat aufgegeben“ bei den Mitspielern (die doppelte „ist ausgeschieden“-Zeile entfällt), beim Aufgebenden selbst nur der Zuschauer-Hinweis.",
+ "braucht": [
+  "mp_huelle"
+ ],
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "\tmethod GetWinStatus {} {\r\n",
+   "neu": "\tmethod DreAufgeben {p} {\r\n\t\t;# DRE aufgeben v3 (12.12.: eine Laufschrift-Zeile, nicht beim Aufgebenden selbst): Partei p gibt auf (Esc-Menue, Huelle nacht126) - nur der Host merkt sie (Statistik ohne Tode) und meldet es allen\r\n\t\tif {[net localid] != 0} { return }\r\n\t\tif {![string is integer -strict $p] || $p < 0 || $p > 7} { return }\r\n\t\tif {[info exists ::dre_aufgegeben] && [lsearch -exact $::dre_aufgegeben $p] >= 0} { return }\r\n\t\tlappend ::dre_aufgegeben $p\r\n\t\tcatch { set f [open diggles_re_aufgegeben.txt w]; puts $f $::dre_aufgegeben; close $f }\r\n\t\tset nm \"Spieler [expr {$p + 1}]\"\r\n\t\tcatch { set f [open diggles_re_partie_namen.txt r]; while {[gets $f z] >= 0} { if {[llength $z] >= 3 && [lindex $z 0] == $p} { set nm [lindex $z 2]; if {[lindex $z 1] == 2} { append nm \" [expr {$p + 1}]\" } } }; close $f }\r\n\t\tregsub -all {[^A-Za-z0-9_. -]} $nm {} nm\r\n\t\tlog \"DRE aufgeben: Partei $p ($nm) hat aufgegeben\"\r\n\t\tcatch { call_method this ExecuteAll \"if {\\[get_owner this\\] == \\[net localid\\]} { set ::dre_aufg_$p 1; if {$p != \\[net localid\\]} { if {!\\[catch {locale} dre_l\\] && \\$dre_l == \\\"de\\\"} { newsticker new \\[net localid\\] -text \\\"$nm hat aufgegeben\\\" } else { newsticker new \\[net localid\\] -text \\\"$nm surrendered\\\" } } }\" }\r\n\t}\r\n\r\n\tmethod GetWinStatus {} {\r\n"
+  },
+  {
+   "datei": "data/messages.txt",
+   "alt": "## \"Resume Game\"\r\n",
+   "neu": "## \"Disconnect\"\r\nen \"Disconnect\"\r\nde \"Verbindung trennen\"\r\n\r\n## \"Surrender\"\r\nen \"Surrender\"\r\nde \"Aufgeben\"\r\n\r\n## \"Really surrender?\"\r\nen \"Really surrender?\"\r\nde \"Wirklich aufgeben?\"\r\n\r\n## \"Resume Game\"\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "\t\t\tset WinStatus $FlagStatus\r\n",
+   "neu": "\t\t\tif {$FlagStatus >= 0 || $WinStatus < 0 || ![info exists ::dre_winspieler] || $::dre_winspieler != $WinStatus} { set WinStatus $FlagStatus } ;# DRE aufgeben v2 (Nutzer 11.12.: Ende, wenn nur noch ein Team lebt - auch in CTF; Original: nur die Flagge)\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "\t\t\tstate_triggerfresh this CaptureTheFlagState\r\n\t\t} else {",
+   "neu": "\t\t\tInitPlayerAliveTable ;# DRE aufgeben v2: Original legte die Lebend-Tabelle in CTF nur bei RestartCF an -> Ausscheiden/Aufgeben wurde nie erkannt\r\n\t\t\tstate_triggerfresh this CaptureTheFlagState\r\n\t\t} else {",
+   "anzahl": 1
+  }
+ ],
+ "dateien": [
+  {
+   "datei": "data/Scripts/misc/dre_aufgeben.tcl",
+   "quelle": "dre_aufgeben.tcl"
+  }
+ ]
+}

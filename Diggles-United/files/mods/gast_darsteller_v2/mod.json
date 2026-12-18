@@ -1,0 +1,56 @@
+{
+ "name": "gast_darsteller",
+ "version": "2",
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "Koop-Kampagne (Host steuert den Gast-Zwerg waehrend der Szene)",
+ "voraussetzung": "mp_koop (sequencer.tcl dre_seq_leih_*, dre_senden; dre_koop.tcl dre_koop_seq), Huelle (dre_steuerung), geister_schutz v3 (Takt-Zeile)",
+ "beschreibung": "Koop-Kampagne: Loest ein Zwerg des Mitspielers eine Zwischensequenz aus, spielt genau dieser Zwerg darin mit (statt eines Host-Zwergs als Ersatz). Waehrend der Szene steuert der Host ihn; danach bekommt der Mitspieler ihn zurueck. Abschalten: Datei diggles_re_ohne_gastdarsteller beim Host. | v2 (Review 26.11.): Rueckgabe auch, wenn das Szenen-Skript nicht laedt; 15 s Schonzeit beim Gast; verliehene Zwerge melden kein Inventar; Verleih-Eintraege nach dem Laden geloescht.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/story/sequencer.tcl",
+   "alt": "\t\tcatch { if {![llength $actuatorlist] && [llength $dre_fr] && [lsearch -exact [dre_seq_ohne_leih] $sequencescript] < 0} { set dre_h [dre_seq_leih_zwerg",
+   "neu": "\t\tcatch { if {![llength $actuatorlist] && [llength $dre_fr] && [lsearch -exact [dre_seq_ohne_leih] $sequencescript] < 0} { foreach dre_g $dre_fr { if {[dre_seq_gast_leihen $dre_g]} { set actuatorlist [list $dre_g]; break } } } } ;# DRE gast_darsteller v1 (K14): der ausloesende Gast-Zwerg spielt selbst mit\r\n\t\tcatch { if {![llength $actuatorlist] && [llength $dre_fr] && [lsearch -exact [dre_seq_ohne_leih] $sequencescript] < 0} { set dre_h [dre_seq_leih_zwerg"
+  },
+  {
+   "datei": "data/Scripts/classes/story/sequencer.tcl",
+   "alt": "\tproc dre_seq_leih_zurueck {} {\r\n\t\tglobal dre_leih\r\n",
+   "neu": "\t;# DRE gast_darsteller v1 (Solo 26.11., K14, Nutzerwunsch): Hat ein Gast-Zwerg die Szene ausgeloest, spielt er selbst mit statt eines Host-\r\n\t;# Leihdarstellers. Der Host uebernimmt fuer die Dauer der Szene die Steuerung genau dieses Zwergs (dre_steuerung, lokal); die Zeile\r\n\t;# \"dre_koop_darsteller z 1\" laesst den Gast seine Aktion beenden, den Zustand anhalten und die Steuerung ebenfalls auf 0 stellen. Am Ende der\r\n\t;# Szene (shut_sequencer) geht sie zurueck (\"dre_koop_darsteller z 0\"). Aus: Datei diggles_re_ohne_gastdarsteller (dann Leihdarsteller).\r\n\tproc dre_seq_gast_leihen {z} {\r\n\t\tglobal dre_gast_leih\r\n\t\tif {![dre_seq_koop] || [net localid] != 0} { return 0 }\r\n\t\tif {![catch {load_file diggles_re_ohne_gastdarsteller 0}]} { return 0 }\r\n\t\tif {![obj_valid $z] || [get_objclass $z] != \"Zwerg\" || [get_owner $z] != 5} { return 0 }\r\n\t\tif {![catch {is_contained $z} dre_ic] && $dre_ic} { return 0 }\r\n\t\tif {[catch {dre_steuerung $z 0}]} { return 0 }\r\n\t\tcatch { remove_parked_obj $z }\r\n\t\tcatch { action $z wait 0 }\r\n\t\tif {![info exists dre_gast_leih]} { set dre_gast_leih {} }\r\n\t\tlappend dre_gast_leih $z\r\n\t\tdre_senden \"dre_koop_darsteller $z 1\"\r\n\t\tlog \"DRE gast_darsteller: Gast-Zwerg $z ([get_objname $z]) spielt selbst mit ([get_objclass this])\"\r\n\t\treturn 1\r\n\t}\r\n\tproc dre_seq_gast_zurueck {} {\r\n\t\tglobal dre_gast_leih\r\n\t\tif {![info exists dre_gast_leih]} { return }\r\n\t\tforeach z $dre_gast_leih {\r\n\t\t\tif {![obj_valid $z]} { continue }\r\n\t\t\tcatch { state_disable $z }   ;# Host-Kopie: Zustand wieder anhalten (shut_sequencer hat ihn eingeschaltet, Huelle nacht33)\r\n\t\t\tcatch { dre_steuerung $z 5 }\r\n\t\t\tdre_senden \"dre_koop_darsteller $z 0\"\r\n\t\t\tlog \"DRE gast_darsteller: Gast-Zwerg $z zurueck an den Gast\"\r\n\t\t}\r\n\t\tset dre_gast_leih {}\r\n\t}\r\n\tproc dre_seq_leih_zurueck {} {\r\n\t\tglobal dre_leih\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/sequencer.tcl",
+   "alt": "\t\tcatch { dre_seq_leih_zurueck } ;# DRE mp_koop v10\r\n",
+   "neu": "\t\tcatch { dre_seq_leih_zurueck } ;# DRE mp_koop v10\r\n\t\tcatch { dre_seq_gast_zurueck } ;# DRE gast_darsteller v1 (K14)\r\n"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "proc dre_koop_seq {an args} {\n",
+   "neu": "# DRE gast_darsteller v1 (Solo 26.11., K14): Der Host laesst einen Zwerg dieses PCs in seiner Szene mitspielen und steuert ihn so lange selbst.\nproc dre_koop_darsteller {z an} {\n\tif {[net localid] == 0} { return }\n\tif {![string is integer -strict $z] || ![obj_valid $z] || [get_owner $z] != [net localid]} { return }\n\tif {$an} {\n\t\tcatch { action $z wait 0 }\n\t\tcatch { state_disable $z }\n\t\tcatch { dre_steuerung $z 0 }\n\t\tset ::dre_darsteller($z) [clock seconds]\n\t\tcatch { dre_log \"DRE gast_darsteller: [get_objname $z] ($z) spielt in einer Szene des Hosts mit - Steuerung beim Host\" }\n\t} else {\n\t\tdre_koop_darsteller_frei $z\n\t}\n}\nproc dre_koop_darsteller_frei {z} {\n\tcatch { unset ::dre_darsteller($z) }\n\tif {![obj_valid $z]} { return }\n\tcatch { dre_steuerung $z [net localid] }\n\tcatch { state_enable $z }\n\tcatch { dre_log \"DRE gast_darsteller: [get_objname $z] ($z) wieder bei diesem PC\" }\n}\nproc dre_koop_darsteller_pruefen {} {   ;# Sicherung: Szene vorbei (dre_koop_seq 0) oder > 15 min -> Steuerung zurueck\n\tif {![array exists ::dre_darsteller]} { return }\n\tforeach z [array names ::dre_darsteller] {\n\t\tif {(![info exists ::dre_seq_laeuft] && [clock seconds] - $::dre_darsteller($z) > 15) || [clock seconds] - $::dre_darsteller($z) > 900} { dre_koop_darsteller_frei $z }   ;# v2: 15 s Schonzeit (Zeile dre_koop_seq 1 kann spaeter ankommen)\n\t}\n}\n\nproc dre_koop_seq {an args} {\n"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\tcatch { dre_koop_nb_pruefen }   ;# DRE geister_schutz v3 (K80 Weg 1)\n",
+   "neu": "\tcatch { dre_koop_nb_pruefen }   ;# DRE geister_schutz v3 (K80 Weg 1)\n\tcatch { dre_koop_darsteller_pruefen }   ;# DRE gast_darsteller v1 (K14): Szene vorbei oder > 15 min -> verliehene Zwerge zurueck\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/sequencer.tcl",
+   "alt": "\t\t\tstate_trigger this eval_sequence\r\n\t\t\tstate_enable this\r\n\t\t\treturn 1\r\n\t\t}\r\n",
+   "neu": "\t\t\tstate_trigger this eval_sequence\r\n\t\t\tstate_enable this\r\n\t\t\treturn 1\r\n\t\t}\r\n\t\tcatch { dre_seq_gast_zurueck }   ;# DRE gast_darsteller v2 (Review 26.11.): Skript nicht geladen -> geliehenen Gast-Zwerg sofort zurueck\r\n"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\tforeach z $zl {\n\t\tset l {}; catch { set l [inv_list $z] }\n",
+   "neu": "\tforeach z $zl {\n\t\tif {[info exists ::dre_darsteller($z)]} { continue }   ;# DRE gast_darsteller v2 (Review 26.11.): verliehene Zwerge nicht melden - der Host wuerde Gegenstaende aus der Szene wieder abnehmen\n\t\tset l {}; catch { set l [inv_list $z] }\n"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "proc dre_koop_nach_laden {} {\n",
+   "neu": "proc dre_koop_nach_laden {} {\n\tcatch { unset ::dre_darsteller }   ;# DRE gast_darsteller v2 (Review 26.11.): Verleih-Eintraege von vor dem Laden gelten nicht mehr\n"
+  }
+ ],
+ "braucht": [
+  "mp_koop",
+  "mp_huelle",
+  "geister_schutz"
+ ]
+}

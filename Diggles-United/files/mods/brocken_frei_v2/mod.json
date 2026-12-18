@@ -1,0 +1,20 @@
+{
+ "name": "brocken_frei",
+ "version": "2",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "ungetestet",
+ "beschreibung": "Rohstoff-Brocken (Stein, Kohle, Eisen-, Gold-, Kristallerz) versperren keine Gänge mehr (Nutzer 24.11.: Kohlebrocken im Gang, Gast-Zwerge blieben stehen; \"das darf nicht passieren\"). Ohne Kollision planen die Zwerge im Wegstück Boden an ihnen vorbei bzw. hindurch; Abbauen, Fallen (Physik) und Aufheben bleiben wie im Original. v2: Brocken aus Spielständen behalten die gespeicherte Kollision (die Merkmale kommen nach obj_init zurück, Test K122: get_collision 1) – darum setzt jeder Zwerg alle 30 s die Brocken im Umkreis 40 auf dem PC, der ihn steuert, auf keine Kollision.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/items/calls/brocken.tcl",
+   "alt": "\tset_collision this 1\r\n",
+   "neu": "\t;# DRE brocken_frei v1 (Nutzer 24.11., K46): Brocken als Kollisions-Objekt sperrten enge Gaenge (Wegstueck Boden, MarkObjects 0x41cac0)\r\n\tset_collision this 0\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "\t\tevt_zwerg_attribupdate_proc\r\n",
+   "neu": "\t\t;# DRE brocken_frei v2 (Nutzer 24.11., K46): Brocken in der Naehe ohne Kollision - auch solche aus Spielstaenden (deren gespeicherte\r\n\t\t;# Merkmale kommen nach obj_init zurueck, Test K122: get_collision 1). Laeuft auf dem PC, der den Zwerg steuert (dort wird sein Weg geplant).\r\n\t\tglobal dre_bf_t\r\n\t\tif {![info exists dre_bf_t] || [gettime] - $dre_bf_t > 30 || [gettime] < $dre_bf_t} {\r\n\t\t\tset dre_bf_t [gettime]\r\n\t\t\tcatch { foreach dre_b [obj_query this -class {Steinbrocken Kohlebrocken Eisenerzbrocken Golderzbrocken Kristallerzbrocken} -range 40 -limit 50] { if {$dre_b != 0 && [get_collision $dre_b]} { set_collision $dre_b 0 } } }\r\n\t\t}\r\n\t\tevt_zwerg_attribupdate_proc\r\n"
+  }
+ ]
+}

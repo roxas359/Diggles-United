@@ -1,0 +1,148 @@
+{
+	"version": "1.4-dre1",
+	"author": "Chris1231 (idea: Heidenpast)",
+	"name": {
+		"en": "Power Potion",
+		"de": "Powertrank"
+	},
+	"description": {
+		"en": "Add PowerPotion as new item to the game. – cost and effect adjustable (Diggles-RE, GPL-3 like the original).",
+		"de": "Neues Item Powertrank wird dem Spiel hinzugefügt. – Kosten und Wirkung im Modmanager einstellbar (Diggles-RE, GPL-3 wie das Original)."
+	},
+	"links": {
+		"download": "https://github.com/DigglesMods/PowerPotion/releases",
+		"wiki": "https://github.com/DigglesMods/PowerPotion/wiki"
+	},
+	"messages": [
+		{
+			"content": {
+				"en": "This mod is changing the techtree and is not compatible with savegames with another techtree. After installing this mod, please start a new game.",
+				"de": "Diese Mod ändert den Technologiebaum und ist nicht kompatibel mit Spielständen mit einem anderen Technologiebaum. Bitte starten Sie ein neues Spiel nach der Installation dieser Mod."
+			}
+		}
+	],
+	"directories": [
+		{
+			"type": "data",
+			"path": "Data_HD",
+			"condition": {
+				"type": "mod",
+				"id": "DigglesHDmod"
+			}
+		}
+	],
+	"settings": [
+		{
+			"id": "PILZSTAMM",
+			"type": "int",
+			"default": 1,
+			"value": 1,
+			"min": 0,
+			"max": 5,
+			"name": {
+				"de": "Kosten: Pilzstämme je Trank (Original 1)",
+				"en": "Cost: mushroom trunks per potion (original 1)"
+			},
+			"description": {
+				"de": "Wie viele Pilzstämme die Brauerei für einen Powertrank braucht. Ergänzt von Diggles-RE.",
+				"en": "Mushroom trunks the brewery needs per potion. Added by Diggles-RE."
+			}
+		},
+		{
+			"id": "RAUPE",
+			"type": "int",
+			"default": 6,
+			"value": 6,
+			"min": 0,
+			"max": 12,
+			"name": {
+				"de": "Kosten: Raupen je Trank (Original 6)",
+				"en": "Cost: caterpillars per potion (original 6)"
+			},
+			"description": {
+				"de": "Wie viele Raupen die Brauerei für einen Powertrank braucht. Ergänzt von Diggles-RE.",
+				"en": "Caterpillars the brewery needs per potion. Added by Diggles-RE."
+			}
+		},
+		{
+			"id": "PILZHUT",
+			"type": "int",
+			"default": 0,
+			"value": 0,
+			"min": 0,
+			"max": 10,
+			"name": {
+				"de": "Kosten: Pilzhüte je Trank (Original 0)",
+				"en": "Cost: mushroom caps per potion (original 0)"
+			},
+			"description": {
+				"de": "Zusätzliche Pilzhüte je Trank (sind alle Kosten 0, kostet er 1 Raupe). Ergänzt von Diggles-RE.",
+				"en": "Extra mushroom caps per potion (all 0 = 1 caterpillar). Added by Diggles-RE."
+			}
+		},
+		{
+			"id": "LAUNE",
+			"type": "int",
+			"default": 50,
+			"value": 50,
+			"min": 0,
+			"max": 100,
+			"name": {
+				"de": "Wirkung: Laune + Punkte (Original 50)",
+				"en": "Effect: mood + points (original 50)"
+			},
+			"description": {
+				"de": "So viel steigt die Laune beim Trinken (100 = voller Balken). Ergänzt von Diggles-RE.",
+				"en": "Mood gained when drinking (100 = full bar). Added by Diggles-RE."
+			}
+		},
+		{
+			"id": "NAHRUNG",
+			"type": "int",
+			"default": 5,
+			"value": 5,
+			"min": 0,
+			"max": 100,
+			"name": {
+				"de": "Wirkung: Nahrung + Punkte (Original 5)",
+				"en": "Effect: nutrition + points (original 5)"
+			},
+			"description": {
+				"de": "So viel steigt die Nahrung beim Trinken. Ergänzt von Diggles-RE.",
+				"en": "Nutrition gained when drinking. Added by Diggles-RE."
+			}
+		},
+		{
+			"id": "WACHHEIT",
+			"type": "int",
+			"default": 50,
+			"value": 50,
+			"min": 0,
+			"max": 100,
+			"name": {
+				"de": "Wirkung: Wachheit + Punkte (Original 50)",
+				"en": "Effect: alertness + points (original 50)"
+			},
+			"description": {
+				"de": "So viel steigt die Wachheit beim Trinken. Ergänzt von Diggles-RE.",
+				"en": "Alertness gained when drinking. Added by Diggles-RE."
+			}
+		},
+		{
+			"id": "GESUNDHEIT",
+			"type": "int",
+			"default": 0,
+			"value": 0,
+			"min": 0,
+			"max": 100,
+			"name": {
+				"de": "Wirkung: Gesundheit + Punkte (Original 0)",
+				"en": "Effect: health + points (original 0)"
+			},
+			"description": {
+				"de": "Heilt beim Trinken um so viele Punkte. Ergänzt von Diggles-RE.",
+				"en": "Heals this many points when drinking. Added by Diggles-RE."
+			}
+		}
+	]
+}

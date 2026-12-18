@@ -1,0 +1,30 @@
+{
+ "name": "volk_fix",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "koop",
+ "beschreibung": "Koop-Kampagne: Das Volk jedes Spielers bleibt beim Laden erhalten. Ohne Wahl in der Lobby gilt das Volk der eigenen Zwerge (vorher: Rueckfall auf Wiggle, alle Zwerge wurden umgezogen).",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "proc dre_koop_volk_host {} {",
+   "neu": "# DRE volk_fix v1 (Solo 27.11., Nutzer-Meldung N1): Das gemerkte Volk (dre_koop_voelker im StoryMgr) steht in keinem Spielstand - der StoryMgr\n# wird nicht gespeichert (gepruefte Staende \"kampagne 1\", \"fasstest\", \"V83 001\", \"lavawelt start\"). Ohne Lobby-Wahl fiel der Host deshalb\n# auf Wiggle (0) zurueck und alle seine Zwerge wurden umgezogen (Voodoo -> Wiggle zwischen 22.11. 13:16 und 23:55). Jetzt: ohne Lobby-Wahl\n# und ohne Gemerktes gilt das Volk, das die Zwerge des Platzes selbst tragen (Variable clan wird mitgespeichert), Mehrheit; Babys zaehlen nicht.\nproc dre_koop_volk_aus_zwergen {p} {\n\tset zl [obj_query 0 -class Zwerg -owner $p -limit 100 -cloaked 1]; if {$zl == 0 || $zl == \"\"} { return -1 }\n\tcatch { unset ::dre_vz }\n\tforeach z $zl {\n\t\tif {[catch {obj_eval $z {if {[info exists ::is_counterwiggle] && $::is_counterwiggle} { list -1 } elseif {[info exists ::clan]} { set ::clan } else { list -1 }}} c] || ![string is integer -strict $c] || $c < 0 || $c > 4} { continue }\n\t\tif {[info exists ::dre_vz($c)]} { incr ::dre_vz($c) } else { set ::dre_vz($c) 1 }\n\t}\n\tset best -1; set bn 0\n\tif {[array exists ::dre_vz]} { foreach c [array names ::dre_vz] { if {$::dre_vz($c) > $bn} { set best $c; set bn $::dre_vz($c) } } }\n\tcatch { unset ::dre_vz }\n\treturn $best\n}\nproc dre_koop_volk_host {} {",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\tif {$v0 <= 0} { if {[llength $g] == 2} { set v0 [lindex $g 0] } elseif {$v0 < 0} { set v0 [get_ownerrace 0] } }",
+   "neu": "\tif {$v0 <= 0} { if {[llength $g] == 2} { set v0 [lindex $g 0] } else { set dre_zv [dre_koop_volk_aus_zwergen 0]; if {$dre_zv >= 0} { set v0 $dre_zv } elseif {$v0 < 0} { set v0 [get_ownerrace 0] } } }   ;# DRE volk_fix v1: Volk der eigenen Zwerge",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\tif {$v5 <= 0} { if {[llength $g] == 2} { set v5 [lindex $g 1] } elseif {[info exists ::dre_koop_volk_soll]} { set v5 [lindex $::dre_koop_volk_soll 1] } else { set v5 0 } }",
+   "neu": "\tif {$v5 <= 0} { if {[llength $g] == 2} { set v5 [lindex $g 1] } elseif {[info exists ::dre_koop_volk_soll]} { set v5 [lindex $::dre_koop_volk_soll 1] } else { set dre_zv [dre_koop_volk_aus_zwergen 5]; if {$dre_zv >= 0} { set v5 $dre_zv } else { set v5 0 } } }   ;# DRE volk_fix v1",
+   "anzahl": 1
+  }
+ ],
+ "dateien": [],
+ "kopien": []
+}

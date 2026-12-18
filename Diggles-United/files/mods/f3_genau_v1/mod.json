@@ -1,0 +1,48 @@
+{
+ "name": "f3_genau",
+ "version": "1",
+ "kategorie": "Komfort",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "Nutzer 06.12. (F3-Seite): Hinweiszeile „Nur Anzeige: Zwerge deines Mitspielers …“ und die Datenfrische „(vor N s)“ entfernt (de/en; unübersichtlich bei langen Inventarlisten). Alter auf der deutschen Seite genau: aus der Zwerg-Variablen birthtime (die Freizeit verschiebt sie: sauber altert langsamer), wie die englische Seite – vorher aus dem Attribut GnomeAge (Geburtszeit beim Erzeugen, z. B. 70 statt 67). Fremde Zwerge: birthtime per obj_eval, sonst wie bisher. Setzt f3_mitspieler v6 voraus.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/text/doc/de/info_gnomes.tcl",
+   "alt": "proc dre_f3_alter {d} { set a [expr {[clock seconds] - [lindex $d 1]}]; if {[dre_f3_de]} { return \"(vor $a s)\" }; return \"($a s ago)\" }",
+   "neu": "proc dre_f3_alter {d} { return \"\" }   ;# DRE f3_genau v1 (Nutzer 06.12.): Datenfrische \"(vor N s)\" nicht mehr anzeigen",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/info_gnomes.tcl",
+   "alt": "layout print \"/(fn0)Nur Anzeige: Zwerge deines Mitspielers. Freizeit, Arbeitsplatz und Inventar meldet sein PC (Alter in Klammern, - = noch keine Daten)/p\" } else { layout print \"/(fn0)View only: your team mate's dwarves. Leisure, workplace and inventory are reported by their PC (age in brackets, - = no data yet)/p\" }",
+   "neu": "layout print \"\" } else { layout print \"\" }   ;# DRE f3_genau v1: Hinweiszeile entfernt",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/info_gnomes.tcl",
+   "alt": "proc dre_f3_alter {d} { set a [expr {[clock seconds] - [lindex $d 1]}]; if {[dre_f3_de]} { return \"(vor $a s)\" }; return \"($a s ago)\" }",
+   "neu": "proc dre_f3_alter {d} { return \"\" }   ;# DRE f3_genau v1 (Nutzer 06.12.): Datenfrische \"(vor N s)\" nicht mehr anzeigen",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/info_gnomes.tcl",
+   "alt": "layout print \"/(fn0)Nur Anzeige: Zwerge deines Mitspielers. Freizeit, Arbeitsplatz und Inventar meldet sein PC (Alter in Klammern, - = noch keine Daten)/p\" } else { layout print \"/(fn0)View only: your team mate's dwarves. Leisure, workplace and inventory are reported by their PC (age in brackets, - = no data yet)/p\" }",
+   "neu": "layout print \"\" } else { layout print \"\" }   ;# DRE f3_genau v1: Hinweiszeile entfernt",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/info_gnomes.tcl",
+   "alt": "\tset age [expr  int(([gettime] - [get_attrib $gid GnomeAge]) / 1800.0) ]\r\n\t//layout print \"/(ta$x)[lmsg Age]:$age\";",
+   "neu": "\tset dre_bt [get_attrib $gid GnomeAge]; catch { set dre_bt [obj_eval $gid {set ::birthtime}] }   ;# DRE f3_genau v1: echte Geburtszeit (Freizeit verschiebt sie)\r\n\tset age [expr  int(([gettime] - $dre_bt) / 1800.0) ]\r\n\t//layout print \"/(ta$x)[lmsg Age]:$age\";",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/info_gnomes.tcl",
+   "alt": "= \"\" && [dre_f3_fremd $gid]} { set age [expr {int(([gettime] - [get_attrib $gid GnomeAge]) / 1800.0)}] } else {",
+   "neu": "= \"\" && [dre_f3_fremd $gid]} { set dre_bt [get_attrib $gid GnomeAge]; catch { set dre_bt [obj_eval $gid {set ::birthtime}] }; set age [expr {int(([gettime] - $dre_bt) / 1800.0)}] } else {   ;# DRE f3_genau v1",
+   "anzahl": 1
+  }
+ ],
+ "dateien": [],
+ "kopien": []
+}

@@ -1,0 +1,43 @@
+{
+ "name": "zwergliste_alter",
+ "version": "2",
+ "beschreibung": "Zwergenliste oben rechts nach Alter sortiert: älteste Zwerge oben, Babys (und Drachenbabys) unten. Im Original sortiert die Engine nur stückweise (ein Drachenbaby oder Baby in der Mitte teilt die Liste), deshalb wirkte die Reihenfolge zufällig. Ab v2 auch im Zwergenmenü (F3): Standard-Reihenfolge nach Alter (Klick auf „Name“ sortiert weiter alphabetisch). Nur Anzeige – abwählbar.",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "kategorie": "Komfort",
+ "braucht": [
+  "mp_huelle"
+ ],
+ "mp": "ungetestet",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/text/doc/de/info_gnomes.tcl",
+   "alt": "if {! [info exists infowin_gnomeOrderMode] } {\r\n\tset infowin_gnomeOrderMode \"name\"\r\n}\r\n",
+   "neu": "if {! [info exists infowin_gnomeOrderMode] } {\r\n\tset infowin_gnomeOrderMode \"name\"\r\n\tif {[file exists diggles_re_zwergliste_alter]} { set infowin_gnomeOrderMode \"dre_alter\" }   ;# DRE zwergliste_alter v2 (Nutzer 09.12.): F3 wie oben rechts nach Alter\r\n}\r\nproc dre_f3_geb {g} {   ;# DRE zwergliste_alter v2: Geburtszeit (aelteste zuerst); Babys/Drachenbabys ans Ende\r\n\tset t 0; catch { set t [get_attrib $g GnomeAge] }; catch { set t [obj_eval $g {set ::birthtime}] }\r\n\tif {[catch {get_objclass $g} k] || $k != \"Zwerg\"} { set t [expr {$t + 1.0e9}] }\r\n\treturn $t\r\n}\r\nproc dre_cmp_alter {a b} {\r\n\tif {$a == -1} {return -1}\r\n\tif {$b == -1} {return 1}\r\n\tset ta [dre_f3_geb $a]; set tb [dre_f3_geb $b]\r\n\tif {$ta < $tb} {return -1} elseif {$ta > $tb} {return 1}\r\n\treturn [string compare [get_objname $a] [get_objname $b]]\r\n}\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/info_gnomes.tcl",
+   "alt": " if {$infowin_gnomeOrderMode == \"name\" || $infowin_gnomeOrderMode == \"\" } {\r\n\tset gnomelist [lsort -command compare_by_name $gnomelist]\r\n",
+   "neu": " if {$infowin_gnomeOrderMode == \"dre_alter\"} {\r\n\tset gnomelist [lsort -command dre_cmp_alter $gnomelist]   ;# DRE zwergliste_alter v2\r\n} elseif {$infowin_gnomeOrderMode == \"name\" || $infowin_gnomeOrderMode == \"\" } {\r\n\tset gnomelist [lsort -command compare_by_name $gnomelist]\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/info_gnomes.tcl",
+   "alt": "if {! [info exists infowin_gnomeOrderMode] } {\r\n\tset infowin_gnomeOrderMode \"name\"\r\n}\r\n",
+   "neu": "if {! [info exists infowin_gnomeOrderMode] } {\r\n\tset infowin_gnomeOrderMode \"name\"\r\n\tif {[file exists diggles_re_zwergliste_alter]} { set infowin_gnomeOrderMode \"dre_alter\" }   ;# DRE zwergliste_alter v2 (Nutzer 09.12.): F3 wie oben rechts nach Alter\r\n}\r\nproc dre_f3_geb {g} {   ;# DRE zwergliste_alter v2: Geburtszeit (aelteste zuerst); Babys/Drachenbabys ans Ende\r\n\tset t 0; catch { set t [get_attrib $g GnomeAge] }; catch { set t [obj_eval $g {set ::birthtime}] }\r\n\tif {[catch {get_objclass $g} k] || $k != \"Zwerg\"} { set t [expr {$t + 1.0e9}] }\r\n\treturn $t\r\n}\r\nproc dre_cmp_alter {a b} {\r\n\tif {$a == -1} {return -1}\r\n\tif {$b == -1} {return 1}\r\n\tset ta [dre_f3_geb $a]; set tb [dre_f3_geb $b]\r\n\tif {$ta < $tb} {return -1} elseif {$ta > $tb} {return 1}\r\n\treturn [string compare [get_objname $a] [get_objname $b]]\r\n}\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/info_gnomes.tcl",
+   "alt": " if {$infowin_gnomeOrderMode == \"name\" || $infowin_gnomeOrderMode == \"\" } {\r\n\tset gnomelist [lsort -command compare_by_name $gnomelist]\r\n",
+   "neu": " if {$infowin_gnomeOrderMode == \"dre_alter\"} {\r\n\tset gnomelist [lsort -command dre_cmp_alter $gnomelist]   ;# DRE zwergliste_alter v2\r\n} elseif {$infowin_gnomeOrderMode == \"name\" || $infowin_gnomeOrderMode == \"\" } {\r\n\tset gnomelist [lsort -command compare_by_name $gnomelist]\r\n",
+   "anzahl": 1
+  }
+ ],
+ "dateien": [
+  {
+   "datei": "diggles_re_zwergliste_alter",
+   "quelle": "diggles_re_zwergliste_alter"
+  }
+ ]
+}

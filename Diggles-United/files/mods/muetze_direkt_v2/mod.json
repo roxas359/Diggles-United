@@ -1,0 +1,43 @@
+{
+ "name": "muetze_direkt_v2",
+ "version": "2",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "getestet (Koop 15.12. 09:20–09:48, W3015/W3016: beide PCs 0 Fehler)",
+ "beschreibung": "Mützenwechsel bei der Arbeit (prod_change_muetze): Der Zwerg holt den Mützennamen direkt mit get_nameofmuetze_proc statt über call_method this get_nameofmuetze. Die Methode macht nichts anderes als diesen Aufruf; der Umweg über call_method kann im Mehrspieler (fremd gesteuerter Zwerg) leer zurückkommen und war die vermutete Quelle der leeren Mützennamen (muetze_leer_v1 fängt sie nur ab). | v2: auch die übrigen Stellen holen den Namen direkt – Kampf-Mütze (z_procs.tcl fight: dort ging ein leerer Name direkt in create_muetze, gleicher Tcl-Fehler „muetze_name“), Freizeit (z_spare_main.tcl) und Leerlauf/Kampf-Prüfung (z_work_states.tcl, sonst ständig unnötige Mützenwechsel-Aufrufe bei fremden Zwergen). Ursache bewiesen 15.12.: call_method an einem vom anderen PC gesteuerten Zwerg liefert leer (W3011).",
+ "braucht": [
+  "muetze_leer_v1"
+ ],
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_work_common.tcl",
+   "alt": "\t//log \"CHANGE_MUETZE: Category = $category\"\r\n\tset muetze [call_method this get_nameofmuetze $category]\r\n",
+   "neu": "\t//log \"CHANGE_MUETZE: Category = $category\"\r\n\tset muetze [get_nameofmuetze_proc $category] ;# DRE muetze_direkt v2: direkt statt call_method this (kein Netzweg, gleiche Rueckgabe)\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "\t\tset muetze [call_method this get_nameofmuetze \"fight\"]\r\n",
+   "neu": "\t\tset muetze [get_nameofmuetze_proc \"fight\"] ;# DRE muetze_direkt v2: direkt statt call_method this (kein Netzweg, gleiche Rueckgabe)\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_main.tcl",
+   "alt": "\t\tif {$current_muetze_name != [call_method this get_nameofmuetze sparetime]} {\r\n",
+   "neu": "\t\tif {$current_muetze_name != [get_nameofmuetze_proc sparetime]} { ;# DRE muetze_direkt v2: direkt statt call_method this (kein Netzweg, gleiche Rueckgabe)\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_work_states.tcl",
+   "alt": "                if {[call_method this get_nameofmuetze fight] != $current_muetze_name} {\r\n",
+   "neu": "                if {[get_nameofmuetze_proc fight] != $current_muetze_name} { ;# DRE muetze_direkt v2: direkt statt call_method this (kein Netzweg, gleiche Rueckgabe)\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_work_states.tcl",
+   "alt": "\t\t\t\t\tif {[call_method this get_nameofmuetze arbeitslos] != $current_muetze_name} {\r\n",
+   "neu": "\t\t\t\t\tif {[get_nameofmuetze_proc arbeitslos] != $current_muetze_name} { ;# DRE muetze_direkt v2: direkt statt call_method this (kein Netzweg, gleiche Rueckgabe)\r\n",
+   "anzahl": 1
+  }
+ ]
+}

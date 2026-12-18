@@ -1,0 +1,16 @@
+{
+ "name": "seq_del_sicher_v1",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "Sequenzen (z. B. die Menüwelt nach einer Mehrspieler-Partie) löschen ihre Objekte mit „sq_object delete“. Gilt ein Objekt dabei noch als vom anderen PC gesteuert, brach „illegal del“ die Sequenz ab (Tcl-Fehler im Protokoll). Jetzt wird nur gültiges gelöscht, ein Fehlschlag nur vermerkt.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/story/sequencer.tcl",
+   "alt": "//if {[obj_valid $item]} {\r\n\t\t\t\t\t\t\t\t\t\tdel $item\r\n",
+   "neu": "//if {[obj_valid $item]} {\r\n\t\t\t\t\t\t\t\t\t\tif {[obj_valid $item] && [catch {del $item} dre_f]} { log \"DRE seq_del_sicher: $item nicht geloescht ($dre_f)\" } ;# DRE seq_del_sicher v1 (Plan 1414 C4)\r\n",
+   "anzahl": 1
+  }
+ ]
+}

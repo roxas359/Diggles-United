@@ -1,0 +1,34 @@
+{
+ "name": "gefecht_startplaetze",
+ "version": "1",
+ "beschreibung": "Gefecht allein (Einzelspieler > Freies Spiel) mit den Startkarten: Startplätze, Zwerge und Gebäude gehören jetzt dem richtigen Spieler (Mensch 0, KI 1–3) wie im Mehrspieler. Vorher gehörte alles einem Spieler und das Spiel endete nach wenigen Sekunden. Startplätze ohne Spieler (z. B. 3v3-Karte) bekommen keine Zwerge. Dazu: fehlende Feuerstelle ergänzt, und ExecuteAll überspringt Platzhalter (kein Fehler 'unknown method Execute' mehr).",
+ "mp": "kein Einfluss (nur Gefecht allein; ExecuteAll im Mehrspieler unverändert, alle 8 Beobachter gültig)",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "kategorie": "Mehrspieler",
+ "braucht": [
+  "pt_wall_v6",
+  "mp_parteien_v45"
+ ],
+ "aenderungen": [
+  {
+   "datei": "data/GameScripts/multiplayer.tcl",
+   "alt": "\tlappend level $matlist\r\n\r\n    if {[info exists ::dre_ptwall] && [llength [info commands dre_ptw_apply_level]]} { dre_ptw_apply_level $level $MapW $MapH } else { apply_level $level } ;# DRE pt_wall v1: Bausteine, Messung, Fels, Messung\r\n",
+   "neu": "\tlappend level $matlist\r\n\r\n    if {[info exists ::dre_ptwall] && [llength [info commands dre_ptw_apply_level]]} { dre_ptw_apply_level $level $MapW $MapH } else { apply_level $level } ;# DRE pt_wall v1: Bausteine, Messung, Fels, Messung\r\n\t;# DRE gefecht_startplaetze v1 (Diggles-RE, eigener Code, 18.12.): Gefecht allein (Einzelspieler > Freies Spiel) mit Startkarten.\r\n\t;# Die Startkarten nutzen fuer alle Plaetze denselben Startbaustein (Endung _N) und tragen den Spieler als 4. Wert. Im Mehrspieler\r\n\t;# stellt dre_startplaetze die Besitzer um - dieser Zweig hatte das nicht: alles gehoerte Spieler N, das Spiel endete nach ~9 s\r\n\t;# (\"Sieger 3\", Test 18.12. 03:11/03:16). Gleiche Zuordnung wie im Mehrspieler fuer die Plaetze 0-3 (Mensch 0, KI 1-3).\r\n\tproc dre_gefecht_startplaetze {level} {\r\n\t\tglobal temp_list\r\n\t\tset ids {0 1 2 3}\r\n\t\tset st {}\r\n\t\tforeach t $level {\r\n\t\t\tset n [lindex $t 0]\r\n\t\t\tif {![regexp {^multi_[a-z]+_start_.*_([0-7])\\.tcl$} $n -> T]} { continue }\r\n\t\t\tset x [lindex $t 1]; set y [lindex $t 2]; set P $T; set best 999999\r\n\t\t\tforeach e $temp_list {\r\n\t\t\t\tif {[lindex $e 0] == \"mat\" || \"[lindex $e 2].tcl\" != $n} { continue }\r\n\t\t\t\tset d [expr {abs([lindex $e 0] - $x) + abs([lindex $e 1] - $y)}]\r\n\t\t\t\tif {$d < $best} { set best $d; set P [expr {[llength $e] > 3 ? [lindex $e 3] : $T}] }\r\n\t\t\t}\r\n\t\t\tlappend st [list $n $x $y $T $P]\r\n\t\t}\r\n\t\tset belegt {}; set fertig {}; set rest {}\r\n\t\tforeach s $st {\r\n\t\t\tset P [lindex $s 4]\r\n\t\t\tif {[lsearch $ids $P] >= 0 && [lsearch $belegt $P] < 0} { lappend belegt $P; lappend fertig $s } else { lappend rest $s }\r\n\t\t}\r\n\t\tset frei {}; foreach k $ids { if {[lsearch $belegt $k] < 0} { lappend frei $k } }\r\n\t\tset leer 7\r\n\t\tforeach s $rest {\r\n\t\t\tif {[llength $frei]} { set s [lreplace $s 4 4 [lindex $frei 0]]; set frei [lrange $frei 1 end] } else { set s [lreplace $s 4 4 $leer] }\r\n\t\t\tlappend fertig $s\r\n\t\t}\r\n\t\tset info {}\r\n\t\tforeach s $fertig {\r\n\t\t\tforeach {n x y T P} $s break\r\n\t\t\tif {$T == $P} { lappend info \"$n $T\"; continue }\r\n\t\t\tset W 48; set H 32\r\n\t\t\tcatch { set fh [open \"data/Templates/tcl/$n\" r]; set kopf [read $fh 400]; close $fh\r\n\t\t\t\tregexp {split_template\\s+\\S+\\s+\\S+\\s+(\\d+)\\s+(\\d+)} $kopf -> W H }\r\n\t\t\tset ol [obj_query 0 -owner $T -limit 3000]; set z 0\r\n\t\t\tif {$ol == 0} { set ol {} }\r\n\t\t\tforeach o $ol {\r\n\t\t\t\tset p [get_pos $o]\r\n\t\t\t\tif {[lindex $p 0] >= $x - 1 && [lindex $p 0] <= $x + $W + 1 && [lindex $p 1] >= $y - 1 && [lindex $p 1] <= $y + $H + 1} { set_owner $o $P; incr z }\r\n\t\t\t}\r\n\t\t\tlappend info \"$n $T->$P ($z)\"\r\n\t\t}\r\n\t\t;# Startpunkte der Plaetze ohne Spieler (Besitzer 7, z. B. 3v3-Karte) entfernen - sonst bekommt Besitzer 7 Startzwerge\r\n\t\tset gp [obj_query 0 -class GnomeStartPoint -owner $leer -limit 300]; if {$gp == 0} { set gp {} }\r\n\t\tforeach o $gp { catch { del $o } }\r\n\t\t;# Startbaustein 012_a hat keine Feuerstelle (wie im Mehrspieler): eine an den ersten Startpunkt setzen\r\n\t\tforeach P $ids {\r\n\t\t\tset fs [obj_query 0 -class Feuerstelle -owner $P -limit 1]\r\n\t\t\tif {$fs != 0 && $fs != \"\"} { continue }\r\n\t\t\tset g [lindex [obj_query 0 -class GnomeStartPoint -owner $P -limit 1] 0]\r\n\t\t\tif {$g == 0 || $g == \"\"} { continue }\r\n\t\t\tset q [get_pos $g]; set xi [expr {int([lindex $q 0]) + 3}]; set yi [expr {int([lindex $q 1]) - 2}]\r\n\t\t\tfor {set k 0} {$k < 40} {incr k} {\r\n\t\t\t\tif {[get_hmap $xi $yi] < 15 && [get_hmap $xi [expr {$yi + 1}]] >= 15} { break }\r\n\t\t\t\tincr yi\r\n\t\t\t}\r\n\t\t\tset o [new Feuerstelle]; set_pos $o \"$xi.5 [expr {$yi + 0.5}] 9.5\"; set_owner $o $P; catch { set_physic $o true }\r\n\t\t\tlappend info \"Feuerstelle $P\"\r\n\t\t}\r\n\t\tlog \"DRE gefecht_startplaetze v1: [join $info {, }]; [llength $gp] Startpunkte ohne Spieler entfernt\"\r\n\t}\r\n\tcatch { dre_gefecht_startplaetze $level } ::dre_gefecht_startfehler\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "\t\tforeach id $ObserverList {\r\n\t\t\tcall_method $id Execute $Code\r\n\t\t}\r\n",
+   "neu": "\t\tset dre_ea {}\r\n\t\tforeach id $ObserverList {\r\n\t\t\tif {[catch {get_objclass $id} dre_k] || $dre_k != \"GameObserver\" || [lsearch $dre_ea $id] >= 0} { continue } ;# DRE gefecht_startplaetze v1: im Gefecht allein gibt es nur einen GameObserver, die Liste hat Platzhalter (Fehler 'unknown method Execute'); jeden Beobachter nur einmal\r\n\t\t\tlappend dre_ea $id\r\n\t\t\tcall_method $id Execute $Code\r\n\t\t}\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "\t\t\t\tset iO [get_owner $item]\r\n\t\t\t\tset iOC [lindex $ownercouns $iO]\r\n",
+   "neu": "\t\t\t\tset iO [get_owner $item]\r\n\t\t\t\tif {[info exists ::dre_gefecht] && ($iO < 0 || $iO > 3)} { continue } ;# DRE gefecht_startplaetze v1: Gefecht allein hat nur die Plaetze 0-3 - Startpunkte freier Plaetze (Besitzer 7, erst im naechsten Takt geloescht) bekommen keine Zwerge (Test 18.12. 03:29, 3v3 640)\r\n\t\t\t\tset iOC [lindex $ownercouns $iO]\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "\t\t\t\tforeach iO {0 1 2 3 4 5 6 7} {\r\n\t\t\t\t\tset soll [expr {$iNumGnomes + [dre_partei_wert $iO zwerge 0]}]\r\n",
+   "neu": "\t\t\t\tforeach iO {0 1 2 3 4 5 6 7} {\r\n\t\t\t\t\tif {[info exists ::dre_gefecht] && $iO > 3} { continue } ;# DRE gefecht_startplaetze v1 (wie oben)\r\n\t\t\t\t\tset soll [expr {$iNumGnomes + [dre_partei_wert $iO zwerge 0]}]\r\n"
+  }
+ ]
+}

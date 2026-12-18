@@ -1,0 +1,91 @@
+{
+ "version": "1.1",
+ "author": "Diggles-RE",
+ "dre_kategorie": "Extras",
+ "name": {
+  "de": "Grenzstein: größere Sichtweite",
+  "en": "Boundary stone: larger sight range"
+ },
+ "description": {
+  "de": "Ein Grenzstein deckt seine Umgebung dauernd auf (Original 24 × 24 Felder). Hier lässt sich die Sichtweite vergrößern, damit man einen Grenzstein im Mehrspiel außen an der Siedlung aufstellen kann und früher sieht, wenn sich ein feindlicher Spieler herangräbt. Gilt für neu aufgestellte und – 2 Sekunden nach dem Laden – auch für schon stehende Grenzsteine. Mit „Durch Fels sehen“ auch durch massiven Fels. Im Mehrspiel auf allen PCs gleich einstellen (Prüfsumme).",
+  "en": "Boundary stones reveal a larger area (original 24 x 24 cells). Applies to new stones and, after loading, to existing ones."
+ },
+ "settings": [
+  {
+   "id": "SICHTWEITE",
+   "type": "select",
+   "default": 24,
+   "name": {
+    "de": "Sichtweite des Grenzsteins",
+    "en": "Boundary stone sight range"
+   },
+   "description": {
+    "de": "Größe des dauernd aufgedeckten Bereichs um jeden eigenen Grenzstein (Felder in jede Richtung zusammen). Große Werte decken sehr viel auf – im Mehrspiel kann man damit weit in fremde Gebiete sehen.",
+    "en": ""
+   },
+   "possibleValues": [
+    {
+     "value": 24,
+     "name": {
+      "de": "Original (24)"
+     }
+    },
+    {
+     "value": 36,
+     "name": {
+      "de": "36"
+     }
+    },
+    {
+     "value": 48,
+     "name": {
+      "de": "48"
+     }
+    },
+    {
+     "value": 64,
+     "name": {
+      "de": "64"
+     }
+    },
+    {
+     "value": 96,
+     "name": {
+      "de": "96"
+     }
+    },
+    {
+     "value": 128,
+     "name": {
+      "de": "128"
+     }
+    },
+    {
+     "value": 192,
+     "name": {
+      "de": "192"
+     }
+    },
+    {
+     "value": 256,
+     "name": {
+      "de": "256 (Maximum, 4 × 64)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "DURCH_FELS",
+   "type": "bool",
+   "default": false,
+   "name": {
+    "de": "Durch Fels sehen",
+    "en": "See through rock"
+   },
+   "description": {
+    "de": "Aus (Original): Der Grenzstein deckt nur auf, was von ihm aus sichtbar ist (Höhlen und Gänge, nicht durch Fels). An: Er deckt ein Quadrat mit der eingestellten Seitenlänge vollständig auf, auch den Fels – so sieht man, wenn sich jemand heranbuddelt.",
+    "en": ""
+   }
+  }
+ ]
+}

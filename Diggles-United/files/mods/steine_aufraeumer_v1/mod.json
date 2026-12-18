@@ -1,0 +1,25 @@
+{
+ "name": "steine_aufraeumer_v1",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "VORSCHLAG (Frage 10, Nutzer entscheidet): In freien Mehrspieler-Partien räumt der Host lose herumliegende Steine auf, sobald mehr als 300 auf der Karte liegen – die am weitesten von Lagern, Steinmetzen und Feuerstellen entfernten verschwinden, bis 250 übrig sind. Jeder Stein kostet ~166 KB Speicher; in langen 6er-Partien sammeln sich durch das Graben der KIs ~1000 Steine an (Windows ohne LAA kann knapp werden). Nicht im Koop und nicht allein. Abschalten: Datei diggles_re_ohne_steineaufraeumer.",
+ "braucht": [
+  "mp_huelle",
+  "partie_statistik"
+ ],
+ "dateien": [
+  {
+   "datei": "data/Scripts/misc/dre_steine.tcl",
+   "quelle": "dre_steine.tcl"
+  }
+ ],
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/misc/dre_stat.tcl",
+   "alt": "\tset ::dre_stat_mp $mp\n",
+   "neu": "\tset ::dre_stat_mp $mp\n\tcatch { if {![llength [info commands dre_steine_takt]]} { source data/Scripts/misc/dre_steine.tcl }; dre_steine_takt $mp }   ;# DRE steine_aufraeumer v1 (Vorschlag 1312)\n"
+  }
+ ]
+}

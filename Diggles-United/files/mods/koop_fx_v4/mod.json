@@ -1,0 +1,51 @@
+{
+ "name": "koop_fx",
+ "version": "4",
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "braucht": [
+  "mp_koop"
+ ],
+ "beschreibung": "Koop-Kampagne (Plan 0612 A2): In Zwischensequenzen, die nur beim Host laufen, sah der zuschauende Gast keine Funken, Partikel und Blitze (z. B. Amboss lav_200, Blitze der Riesenelfe 460a). Der Host schickt diese Effekte jetzt mit (höchstens 150 je Sequenz, nur in einer Koop-Sitzung), der Gast spielt sie nur beim Zuschauen nach und nimmt dabei nur Zahlen an. Fee in lav_253: Der Gast schreibt eine Messzeile ins Protokoll und zeigt die Elfe vor dem Hinflug zuerst an (abschaltbar mit der Datei diggles_re_ohne_elf_rueckfall). Die Laufschrift scroller.bin (lav_450) schickt schon koop_sicht v2. | v2 (07.12. 02:15, Test W2300: Fee beim Gast an falscher Stelle, weil movescreen die Kamera des Gasts nutzt): Host schickt während Sequenzen die Weltlage seiner Elfe (elf set_pos), sobald sie sich bewegt; Schalter diggles_re_ohne_elf_lage. | v3 (07.12. 02:35, W2303: Fee kurz sichtbar, sank dann aus dem Bild – das eigene movescreen-Ziel des Gasts zog sie weg): Gast führt movescreen nicht mehr aus, nur „standard“ + die Host-Lage (set_pos). | v4 (07.12. 02:45, W2308): Elfen-Lage um 0/0 (Elfe nicht platziert, z. B. 460a) wird nicht mehr gesendet.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/story/sequencer.tcl",
+   "alt": "\tproc do_particle {cmd {ptype \"none\"} {pen \"none\"} {dir \"none\"} {num \"none\"} {ptime 5}} {\r\n",
+   "neu": "\t;# DRE koop_fx v1 (Diggles-RE, eigener Code, 07.12., Plan 0612 A2 / ANALYSE_A.md F2b): Partikel und Blitze einer Host-Sequenz sind\r\n\t;# lokale Anzeige und kamen beim Gast-Zuschauer nie an (Amboss lav_200: 105x do_particle, Riesenelfe 460a: +lightning/+create_particlesource).\r\n\t;# Jeder Aufruf geht zusaetzlich als \"dre_koop_fx <befehl> <zahlen>\" an den Gast (Vektoren als x_y_z, Kommazahlen mit 3 Stellen).\r\n\t;# Nur Koop-Host (wie dre_elf); hoechstens 150 Zeilen je Sequenz (Zaehler neu bei neuer Sequenz oder nach 30 s ohne Effekt).\r\n\tproc dre_fx {cmd args} {\r\n\t\tcatch {\r\n\t\t\tif {[net localid] == 0 && [dre_seq_koop] && [lsearch -exact {create_particlesource lightning} $cmd] >= 0} {\r\n\t\t\t\tglobal sequencescript dre_fx_seq dre_fx_n dre_fx_t\r\n\t\t\t\tset s \"\"; catch { set s $sequencescript }\r\n\t\t\t\tset jetzt [gettime]\r\n\t\t\t\tif {![info exists dre_fx_seq] || $dre_fx_seq != $s || $jetzt - $dre_fx_t > 30 || $jetzt < $dre_fx_t} { set dre_fx_seq $s; set dre_fx_n 0 }\r\n\t\t\t\tset dre_fx_t $jetzt\r\n\t\t\t\tif {$dre_fx_n < 150} {\r\n\t\t\t\t\tset z \"dre_koop_fx $cmd\"; set ok 1\r\n\t\t\t\t\tforeach w $args {\r\n\t\t\t\t\t\tset t {}\r\n\t\t\t\t\t\tforeach x $w { if {[string is integer -strict $x]} { lappend t $x } elseif {[string is double -strict $x]} { lappend t [format %.3f $x] } else { set ok 0; break } }\r\n\t\t\t\t\t\tif {!$ok || ![llength $t]} { set ok 0; break }\r\n\t\t\t\t\t\tappend z \" \" [join $t _]\r\n\t\t\t\t\t}\r\n\t\t\t\t\tif {$ok} {\r\n\t\t\t\t\t\tincr dre_fx_n\r\n\t\t\t\t\t\tdre_senden $z\r\n\t\t\t\t\t\tif {$dre_fx_n == 1} { catch { dre_log \"DRE koop_fx: Sequenz $s - erster Effekt an den Gast: [string range $z 0 90]\" } }\r\n\t\t\t\t\t\tif {$dre_fx_n == 150} { catch { dre_log \"DRE koop_fx: Sequenz $s - 150 Effekte gesendet, Obergrenze erreicht (Rest nur beim Host)\" } }\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t}\r\n\t\treturn [uplevel 1 [linsert $args 0 $cmd]]\r\n\t}\r\n\tproc do_particle {cmd {ptype \"none\"} {pen \"none\"} {dir \"none\"} {num \"none\"} {ptime 5}} {\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/story/sequencer.tcl",
+   "alt": "\t\t\t\t\t\tcreate_particlesource $ptype [parse_pos $pen] $dir $num $ptime\r\n",
+   "neu": "\t\t\t\t\t\tdre_fx create_particlesource $ptype [parse_pos $pen] $dir $num $ptime   ;# DRE koop_fx v1 (F2b): auch beim Gast-Zuschauer\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/story/sequencer.tcl",
+   "alt": "\t\t\t\t\teval $command\r\n\t\t\t\t} else {\r\n\t\t\t\t\t//log \"Sequencer skipped",
+   "neu": "\t\t\t\t\tif {[regexp {^(create_particlesource|lightning)[ \\t]} $command]} { set command \"dre_fx $command\" } ;# DRE koop_fx v1 (F2b): direkte Partikel-/Blitz-Zeilen (+lightning, +create_particlesource) auch beim Gast-Zuschauer\r\n\t\t\t\t\teval $command\r\n\t\t\t\t} else {\r\n\t\t\t\t\t//log \"Sequencer skipped",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\tif {$cmd == \"hide\"} { set ::dre_elf_sichtbar 0 } elseif {[lsearch -exact {set_pos move movescreen crash path standard idle action} $cmd] >= 0} { set ::dre_elf_sichtbar 1 }\n\tset ::dre_elf_letzte [list $cmd $a [catch {eval [list elf $cmd] $a} r] $r]\n}\n",
+   "neu": "\t;# DRE koop_fx v1 (F2c, Fee lav_253 beim Gast unsichtbar): Messen + Rueckfall. War die Elfe beim Gast versteckt (dre_koop_zuschauen_ende\n\t;# blendet sie mit \"elf hide\" aus), zeigt \"movescreen\" allein sie vermutlich nicht (setzt nur Flugziel/-art, 0x649640). Darum vorher\n\t;# \"elf standard\" (zeigte sie im Test 18.11.). Abschaltbar mit der Datei diggles_re_ohne_elf_rueckfall im Spielordner.\n\tset dre_vorher [expr {[info exists ::dre_elf_sichtbar] && $::dre_elf_sichtbar}]\n\tset dre_rf {}\n\tif {$cmd == \"movescreen\" && !$dre_vorher && ![file exists diggles_re_ohne_elf_rueckfall]} { set dre_rf [list standard [catch {elf standard} dre_r1] $dre_r1] }\n\tif {$cmd == \"hide\"} { set ::dre_elf_sichtbar 0 } elseif {[lsearch -exact {set_pos move movescreen crash path standard idle action} $cmd] >= 0} { set ::dre_elf_sichtbar 1 }\n\tif {$cmd == \"movescreen\" && ![file exists diggles_re_ohne_elf_lage]} { set ::dre_elf_letzte [list $cmd $a 0 \"ersetzt durch Host-Lage\"]; catch { dre_log \"DRE koop_fx: Gast-Elfe movescreen ausgelassen (Host schickt Weltlage) | Rueckfall {$dre_rf}\" }; return }   ;# DRE koop_fx v3 (W2303): eigenes movescreen-Flugziel zog die Fee beim Gast nach unten weg\n\tset ::dre_elf_letzte [list $cmd $a [catch {eval [list elf $cmd] $a} r] $r]\n\tif {[lsearch -exact {movescreen unfollowview standard hide} $cmd] >= 0 || [lindex $::dre_elf_letzte 2]} { set dre_p \"?\"; catch { set dre_p [elf get_pos] }; catch { dre_log \"DRE koop_fx: Gast-Elfe $::dre_elf_letzte | vorher sichtbar $dre_vorher | Rueckfall {$dre_rf} | Lage $dre_p\" } }   ;# DRE koop_fx v1: Messzeile\n}\n# DRE koop_fx v1 (Diggles-RE, eigener Code, 07.12., Plan 0612 A2 / ANALYSE_A.md F2b): Partikel und Blitze einer Host-Sequenz (lokale Anzeige,\n# sequencer.tcl dre_fx) beim Zuschauen nachspielen. Nur create_particlesource/lightning in fester Form, nur Zahlen bzw. Zahl-Vektoren x_y_z.\nproc dre_koop_fx {cmd args} {\n\tif {[net localid] == 0 || ![info exists ::dre_zuschauer]} { return }\n\tswitch -- $cmd {\n\t\tcreate_particlesource { set form {1 3 3 1 1} }\n\t\tlightning { set form {3 3 3 1 1 1 1} }\n\t\tdefault { return }\n\t}\n\tif {[llength $args] != [llength $form]} { return }\n\tset a {}\n\tforeach w $args f $form {\n\t\tset v [split $w _]\n\t\tif {[llength $v] != $f} { return }\n\t\tforeach x $v { if {![regexp {^-?[0-9]+(\\.[0-9]+)?$} $x]} { return } }\n\t\tif {$f == 1} { lappend a $w } else { lappend a $v }\n\t}\n\tset jetzt [gettime]\n\tif {![info exists ::dre_kfx_t] || $jetzt - $::dre_kfx_t > 30 || $jetzt < $::dre_kfx_t} { set ::dre_kfx_n 0 }\n\tset ::dre_kfx_t $jetzt\n\tif {$::dre_kfx_n >= 300} { return }\n\tincr ::dre_kfx_n\n\tset f [catch {eval [list $cmd] $a} r]\n\tset ::dre_kfx_letzte [list $cmd $a $f $r]\n\tif {$f || $::dre_kfx_n == 1 || $::dre_kfx_n == 50 || $::dre_kfx_n == 150} { catch { dre_log \"DRE koop_fx: Gast spielt $cmd nach (Nr. $::dre_kfx_n, Fehler $f [string range $r 0 60])\" } }\n}\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\tset v {}; catch { set v [get_view] }\n\tif {[llength $v] < 5} { return }\n\tset z \"dre_koop_kamera_folgen\"",
+   "neu": "\tcatch { dre_koop_elf_lage_senden }   ;# DRE koop_fx v2 (Fee lav_253): Weltlage der Host-Elfe mitschicken\n\tset v {}; catch { set v [get_view] }\n\tif {[llength $v] < 5} { return }\n\tset z \"dre_koop_kamera_folgen\"",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "# v16: Host-Kamera waehrend einer Sequenz (Huelle ruft dre_koop_kamera_senden ~5x/s auf, solange \"dre_koop_seq 1\" gilt)\n",
+   "neu": "# DRE koop_fx v2 (Diggles-RE, eigener Code, 07.12., Test W2300): \"elf movescreen\" rechnet Bildschirm- in Weltlage mit der Kamera des\n# jeweiligen PCs um - beim Gast stand die Kamera noch woanders, die Fee flog dort hin (Lage 102/1183 statt bei Fylla 184/1490). Darum schickt\n# der Host waehrend einer Sequenz die Weltlage seiner Elfe (nur wenn sie sich seit Sequenzbeginn bewegt hat, hoechstens 5x/s) als \"elf set_pos\".\nproc dre_koop_elf_lage_senden {} {\n\tif {[net localid] != 0 || [file exists diggles_re_ohne_elf_lage]} { return }\n\tset p {}; catch { set p [elf get_pos] }\n\tif {[llength $p] != 3 || ![string is double -strict [lindex $p 0]] || ![string is double -strict [lindex $p 1]] || ([lindex $p 0] < 2 && [lindex $p 0] > -2 && [lindex $p 1] < 2 && [lindex $p 1] > -2)} { return }   ;# v4 (W2308): Elfe ohne Lage (~0/0, z. B. Riesenelfe-Sequenz 460a) nicht senden\n\tset e [format \"%.2f_%.2f_%.2f\" [lindex $p 0] [lindex $p 1] [lindex $p 2]]\n\tset jetzt [clock seconds]\n\tif {![info exists ::dre_elf_lt] || $jetzt - $::dre_elf_lt > 5} { set ::dre_elf_start $e; set ::dre_elf_alt $e }   ;# neue Sequenz: Ausgangslage merken, nicht senden\n\tset ::dre_elf_lt $jetzt\n\tif {$e == $::dre_elf_alt} { return }\n\tset ::dre_elf_alt $e\n\tdre_koop_senden \"dre_koop_elf set_pos $e\"\n}\n# v16: Host-Kamera waehrend einer Sequenz (Huelle ruft dre_koop_kamera_senden ~5x/s auf, solange \"dre_koop_seq 1\" gilt)\n",
+   "anzahl": 1
+  }
+ ],
+ "dateien": [],
+ "kopien": []
+}

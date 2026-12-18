@@ -1,0 +1,15 @@
+{
+ "name": "heim_ort",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet (rechnet beim jeweiligen Zwerg)",
+ "beschreibung": "Original-Fehler in der Freizeit 'zu Hause' (classes/zwerg/z_spare_fun.tcl, sparetime_home_loop): Ist der Ort schon weg (sparetime_current_place 0, z. B. Wohnung abgebaut), rechnet die Prozedur zuerst die Wohnqualität mit dem Namen '0' aus. Die Variable stt_homeciv_0 gibt es nicht, also Tcl-Fehler, und das vorgesehene Aufräumen (sparetime_check_in 0) darunter wird nie erreicht. Der Zwerg wiederholt das, bis ihn etwas anderes aus dem Zustand holt (beobachtet: 31 Fehler in 1 s). Jetzt wird die Qualität nur mit gültigem Ort berechnet, sonst greift gleich das Aufräumen des Originals. Keine neuen Ereignisse oder Attribute.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_fun.tcl",
+   "alt": "\tif {$spt_home_counter==0} {\r\n\t\tsparetime_update_quality home $sparetime_current_place\r\n\t}\r\n",
+   "neu": "\t;# DRE heim_ort v1: ohne Ort (0) keine Qualitaet berechnen - sonst Tcl-Fehler (stt_homeciv_0) vor dem Aufraeumen darunter\r\n\tif {$spt_home_counter==0 && $sparetime_current_place != 0 && [info exists ::stt_homeciv_$sparetime_current_place]} {\r\n\t\tsparetime_update_quality home $sparetime_current_place\r\n\t}\r\n"
+  }
+ ]
+}

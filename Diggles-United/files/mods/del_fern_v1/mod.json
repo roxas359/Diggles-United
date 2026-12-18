@@ -1,0 +1,47 @@
+{
+ "name": "del_fern_v1",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "Mehrspieler/Koop: Will ein PC ein Objekt loeschen, das der andere PC steuert (Hamster frisst einen fremden Grillpilz, ein Gast-Zwerg verbraucht einen vom Host gesteuerten Pilzhut als Zutat), scheiterte das mit „illegal del“ – der Hamster versuchte es alle 30 s erneut, die Zutat wurde doppelt verwendet. Jetzt wird das Objekt ausgeblendet und der steuernde PC per Netzzeile gebeten, es zu loeschen.",
+ "braucht": [
+  "mp_material"
+ ],
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_work_prod.tcl",
+   "alt": "\t\tdel $obj\r\n",
+   "neu": "\t\tdre_del_fern $obj ;# DRE del_fern v1\r\n",
+   "anzahl": 3
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_work_prod.tcl",
+   "alt": "\ttasklist_add this \"del $obj\"",
+   "neu": "\ttasklist_add this \"dre_del_fern $obj\" ;# DRE del_fern v1 (vorher del: illegal del beim Gast, Zutat doppelt verwendet)",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_work_prod.tcl",
+   "alt": "proc prod_consume {itemtype} {",
+   "neu": "proc dre_del_fern {obj} {\r\n\t;# DRE del_fern v1 (Diggles-RE, eigener Code, Plan 1414 A1): Zutat loeschen. Steuert im Mehrspieler der andere PC das Objekt, scheitert del\r\n\t;# (\"illegal del\") - dann ausblenden und den steuernden PC per Netzzeile bitten, es zu loeschen (dre_mp_del_bitte in dre_mp_material.tcl).\r\n\tif {![catch {del $obj}]} { return 1 }\r\n\tcatch { set_visibility $obj 0; set_hoverable $obj 0 }\r\n\tcatch { if {[dre_sitzung]} { set dre_f [open diggles_re_netz_aus.txt a]; puts $dre_f \"dre_mp_del_bitte $obj [get_objclass $obj]\"; close $dre_f } }\r\n\treturn 0\r\n}\r\n\r\nproc prod_consume {itemtype} {",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/characters/hamster.tcl",
+   "alt": "if { $dist < 0.8 } {\r\n\t\t\t\tdel $item\r\n",
+   "neu": "if { $dist < 0.8 } {\r\n\t\t\t\tif {[catch {del $item}]} { catch { set_visibility $item 0; set_hoverable $item 0 }; catch { if {[dre_sitzung]} { set dre_f [open diggles_re_netz_aus.txt a]; puts $dre_f \"dre_mp_del_bitte $item [get_objclass $item]\"; close $dre_f } } } ;# DRE del_fern v1: fremd gesteuertes Futter -> Loeschbitte an den steuernden PC\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/misc/dre_mp_material.tcl",
+   "alt": "set ::dre_mp_material 1\n",
+   "neu": "# DRE del_fern v1 (Diggles-RE, eigener Code, Solo 14.12., Plan 1414 A1): Der andere PC wollte ein Objekt loeschen, das DIESER PC steuert (Hamster frisst\n# Futter, Zwerg verbraucht eine Zutat) - dort scheitert del (\"illegal del\"). Nur der Steuernde loescht; die Loeschung geht dann wie gewohnt an alle.\n# Nur Gegenstaende (Objektart material/tool), Klasse muss passen; ungueltige Zeilen werden still verworfen.\nproc dre_mp_del_bitte {nr kl} {\n\tif {![string is integer -strict $nr] || ![obj_valid $nr]} { return }\n\tif {[get_objclass $nr] != $kl} { return }\n\tif {[catch {get_objtype $nr} dre_t] || [lsearch {material tool} $dre_t] < 0} { return }\n\tif {[catch {dre_steuerung $nr} st] || int($st) != [net localid]} { return }\n\tif {[catch {del $nr} f]} { catch { dre_log \"DRE del_fern: $kl $nr nicht geloescht: $f\" }; return }\n\tcatch { dre_log \"DRE del_fern: $kl $nr auf Bitte des Mitspielers geloescht\" }\n}\nset ::dre_mp_material 1\n",
+   "anzahl": 1
+  }
+ ],
+ "nach": [
+  "steine_fremd",
+  "koop_symbole"
+ ]
+}

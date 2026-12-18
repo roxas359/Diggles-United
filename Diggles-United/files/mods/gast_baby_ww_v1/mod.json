@@ -1,0 +1,18 @@
+{
+ "name": "gast_baby_ww",
+ "version": "1",
+ "kategorie": "BugFix",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "Koop (Host verschiebt beim Weltwechsel)",
+ "beschreibung": "Koop: Das Drachenbaby des Mitspielers kommt beim Weltwechsel mit. Der Host verschiebt beim Übergang in die nächste Welt Ringe, Drachenbaby und Ei, fand das Baby des Gasts aber nicht (es ist beim Host „dunkel“) – es blieb in der alten Welt zurück und ging verloren. Mod aus = wie bisher.",
+ "dateien": [],
+ "kopien": [],
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/story/story.tcl",
+   "alt": "set rl [lnand 0 [obj_query this -class { Ring_Des_Lebens Ring_Des_Wassers Ring_Des_Feuers Ring_Der_Luft Ring_Der_Erde Ring_Der_Magie Drachenbaby Drachen_Ei } ]]",
+   "neu": "set rl [lnand 0 [obj_query this -class { Ring_Des_Lebens Ring_Des_Wassers Ring_Des_Feuers Ring_Der_Luft Ring_Der_Erde Ring_Der_Magie Drachenbaby Drachen_Ei } -cloaked 1]] ;# DRE gast_baby_ww v1 (K107): mit -cloaked 1 auch das Drachenbaby des Gasts (beim Host dunkel), sonst blieb es in der alten Welt zurueck",
+   "anzahl": 1
+  }
+ ]
+}

@@ -1,0 +1,11178 @@
+{
+ "version": "1",
+ "author": "Diggles-RE",
+ "dre_kategorie": "Extras",
+ "dre_tabelle": "waffenkammer",
+ "dre_max_neu": 25,
+ "dre_zeilen": [
+  {
+   "klasse": "Steinschleuder",
+   "name": "Steinschleuder",
+   "gruppe": "Fernkampf",
+   "original_herstellbar": true,
+   "K": "STEINSCHLEUDER",
+   "kampf": true,
+   "schild": false
+  },
+  {
+   "klasse": "PfeilUndBogen",
+   "name": "Pfeil und Bogen",
+   "gruppe": "Fernkampf",
+   "original_herstellbar": true,
+   "K": "PFEILUNDBOGEN",
+   "kampf": true,
+   "schild": false
+  },
+  {
+   "klasse": "Buechse",
+   "name": "Büchse",
+   "gruppe": "Fernkampf",
+   "original_herstellbar": true,
+   "K": "BUECHSE",
+   "kampf": true,
+   "schild": false
+  },
+  {
+   "klasse": "Keule",
+   "name": "Keule",
+   "gruppe": "Einhand",
+   "original_herstellbar": true,
+   "K": "KEULE",
+   "kampf": true,
+   "schild": false
+  },
+  {
+   "klasse": "Dolch_2",
+   "name": "Dolch 2",
+   "gruppe": "Einhand",
+   "original_herstellbar": false,
+   "K": "DOLCH_2",
+   "kampf": true,
+   "schild": false
+  },
+  {
+   "klasse": "Axt_1",
+   "name": "Axt 1",
+   "gruppe": "Einhand",
+   "original_herstellbar": false,
+   "K": "AXT_1",
+   "kampf": true,
+   "schild": false
+  },
+  {
+   "klasse": "Schwert_1",
+   "name": "Schwert 1",
+   "gruppe": "Einhand",
+   "original_herstellbar": false,
+   "K": "SCHWERT_1",
+   "kampf": true,
+   "schild": false
+  },
+  {
+   "klasse": "Axt_unq_1",
+   "name": "Axt (Unikat 1)",
+   "gruppe": "Einhand",
+   "original_herstellbar": false,
+   "K": "AXT_UNQ_1",
+   "kampf": true,
+   "schild": false
+  },
+  {
+   "klasse": "Dolch_1",
+   "name": "Dolch 1",
+   "gruppe": "Einhand",
+   "original_herstellbar": false,
+   "K": "DOLCH_1",
+   "kampf": true,
+   "schild": false
+  },
+  {
+   "klasse": "Schwert",
+   "name": "Schwert",
+   "gruppe": "Einhand",
+   "original_herstellbar": true,
+   "K": "SCHWERT",
+   "kampf": true,
+   "schild": false
+  },
+  {
+   "klasse": "Axt_3",
+   "name": "Axt 3",
+   "gruppe": "Einhand",
+   "original_herstellbar": false,
+   "K": "AXT_3",
+   "kampf": true,
+   "schild": false
+  },
+  {
+   "klasse": "Streitkolben",
+   "name": "Streitkolben",
+   "gruppe": "Einhand",
+   "original_herstellbar": false,
+   "K": "STREITKOLBEN",
+   "kampf": true,
+   "schild": false
+  },
+  {
+   "klasse": "Krumsaebel",
+   "name": "Krummsäbel",
+   "gruppe": "Einhand",
+   "original_herstellbar": false,
+   "K": "KRUMSAEBEL",
+   "kampf": true,
+   "schild": false
+  },
+  {
+   "klasse": "Schwert_4",
+   "name": "Schwert 4",
+   "gruppe": "Einhand",
+   "original_herstellbar": false,
+   "K": "SCHWERT_4",
+   "kampf": true,
+   "schild": false
+  },
+  {
+   "klasse": "Axt_unq_3",
+   "name": "Axt (Unikat 3)",
+   "gruppe": "Einhand",
+   "original_herstellbar": false,
+   "K": "AXT_UNQ_3",
+   "kampf": true,
+   "schild": false
+  },
+  {
+   "klasse": "Lanze_1",
+   "name": "Lanze 1",
+   "gruppe": "Zweihand",
+   "original_herstellbar": false,
+   "K": "LANZE_1",
+   "kampf": true,
+   "schild": false
+  },
+  {
+   "klasse": "Streitaxt",
+   "name": "Streitaxt",
+   "gruppe": "Zweihand",
+   "original_herstellbar": true,
+   "K": "STREITAXT",
+   "kampf": true,
+   "schild": false
+  },
+  {
+   "klasse": "Schwert_2",
+   "name": "Schwert 2",
+   "gruppe": "Zweihand",
+   "original_herstellbar": false,
+   "K": "SCHWERT_2",
+   "kampf": true,
+   "schild": false
+  },
+  {
+   "klasse": "Axt_2",
+   "name": "Axt 2",
+   "gruppe": "Zweihand",
+   "original_herstellbar": false,
+   "K": "AXT_2",
+   "kampf": true,
+   "schild": false
+  },
+  {
+   "klasse": "Lanze_2",
+   "name": "Lanze 2",
+   "gruppe": "Zweihand",
+   "original_herstellbar": false,
+   "K": "LANZE_2",
+   "kampf": true,
+   "schild": false
+  },
+  {
+   "klasse": "Axt_unq_2",
+   "name": "Axt (Unikat 2)",
+   "gruppe": "Zweihand",
+   "original_herstellbar": false,
+   "K": "AXT_UNQ_2",
+   "kampf": true,
+   "schild": false
+  },
+  {
+   "klasse": "Schwert_3",
+   "name": "Schwert 3",
+   "gruppe": "Zweihand",
+   "original_herstellbar": false,
+   "K": "SCHWERT_3",
+   "kampf": true,
+   "schild": false
+  },
+  {
+   "klasse": "Lichtschwert",
+   "name": "Lichtschwert",
+   "gruppe": "Zweihand",
+   "original_herstellbar": true,
+   "K": "LICHTSCHWERT",
+   "kampf": true,
+   "schild": false
+  },
+  {
+   "klasse": "Axt_4",
+   "name": "Axt 4",
+   "gruppe": "Zweihand",
+   "original_herstellbar": false,
+   "K": "AXT_4",
+   "kampf": true,
+   "schild": false
+  },
+  {
+   "klasse": "Hellebarde",
+   "name": "Hellebarde",
+   "gruppe": "Zweihand",
+   "original_herstellbar": false,
+   "K": "HELLEBARDE",
+   "kampf": true,
+   "schild": false
+  },
+  {
+   "klasse": "Axt_unq_4",
+   "name": "Axt (Unikat 4)",
+   "gruppe": "Zweihand",
+   "original_herstellbar": false,
+   "K": "AXT_UNQ_4",
+   "kampf": true,
+   "schild": false
+  },
+  {
+   "klasse": "Zauberstab",
+   "name": "Zauberstab",
+   "gruppe": "Zweihand",
+   "original_herstellbar": false,
+   "K": "ZAUBERSTAB",
+   "kampf": true,
+   "schild": false
+  },
+  {
+   "klasse": "Schild",
+   "name": "Schild",
+   "gruppe": "Schilde",
+   "original_herstellbar": true,
+   "K": "SCHILD",
+   "kampf": true,
+   "schild": true
+  },
+  {
+   "klasse": "Trollschild_1",
+   "name": "Trollschild 1",
+   "gruppe": "Schilde",
+   "original_herstellbar": false,
+   "K": "TROLLSCHILD_1",
+   "kampf": true,
+   "schild": true
+  },
+  {
+   "klasse": "Schild_1",
+   "name": "Schild 1",
+   "gruppe": "Schilde",
+   "original_herstellbar": false,
+   "K": "SCHILD_1",
+   "kampf": true,
+   "schild": true
+  },
+  {
+   "klasse": "Schild_2",
+   "name": "Schild 2",
+   "gruppe": "Schilde",
+   "original_herstellbar": false,
+   "K": "SCHILD_2",
+   "kampf": true,
+   "schild": true
+  },
+  {
+   "klasse": "Metallschild",
+   "name": "Metallschild",
+   "gruppe": "Schilde",
+   "original_herstellbar": true,
+   "K": "METALLSCHILD",
+   "kampf": true,
+   "schild": true
+  },
+  {
+   "klasse": "Schild_3",
+   "name": "Schild 3",
+   "gruppe": "Schilde",
+   "original_herstellbar": false,
+   "K": "SCHILD_3",
+   "kampf": true,
+   "schild": true
+  },
+  {
+   "klasse": "Trollschild_2",
+   "name": "Trollschild 2",
+   "gruppe": "Schilde",
+   "original_herstellbar": false,
+   "K": "TROLLSCHILD_2",
+   "kampf": true,
+   "schild": true
+  },
+  {
+   "klasse": "Kristallschild",
+   "name": "Kristallschild",
+   "gruppe": "Schilde",
+   "original_herstellbar": true,
+   "K": "KRISTALLSCHILD",
+   "kampf": true,
+   "schild": true
+  },
+  {
+   "klasse": "Schild_unq_1",
+   "name": "Schild (Unikat 1)",
+   "gruppe": "Schilde",
+   "original_herstellbar": false,
+   "K": "SCHILD_UNQ_1",
+   "kampf": true,
+   "schild": true
+  },
+  {
+   "klasse": "Schild_unq_2",
+   "name": "Schild (Unikat 2)",
+   "gruppe": "Schilde",
+   "original_herstellbar": false,
+   "K": "SCHILD_UNQ_2",
+   "kampf": true,
+   "schild": true
+  },
+  {
+   "klasse": "Trollschild_3",
+   "name": "Trollschild 3",
+   "gruppe": "Schilde",
+   "original_herstellbar": false,
+   "K": "TROLLSCHILD_3",
+   "kampf": true,
+   "schild": true
+  },
+  {
+   "klasse": "Drachenschuppe",
+   "name": "Drachenschuppe",
+   "gruppe": "Schilde",
+   "original_herstellbar": false,
+   "K": "DRACHENSCHUPPE",
+   "kampf": true,
+   "schild": true
+  },
+  {
+   "klasse": "Amulett_1",
+   "name": "Amulett 1",
+   "gruppe": "Amulette",
+   "original_herstellbar": false,
+   "K": "AMULETT_1",
+   "kampf": false,
+   "schild": false
+  },
+  {
+   "klasse": "Amulett_2",
+   "name": "Amulett 2",
+   "gruppe": "Amulette",
+   "original_herstellbar": false,
+   "K": "AMULETT_2",
+   "kampf": false,
+   "schild": false
+  },
+  {
+   "klasse": "Amulett_3",
+   "name": "Amulett 3",
+   "gruppe": "Amulette",
+   "original_herstellbar": false,
+   "K": "AMULETT_3",
+   "kampf": false,
+   "schild": false
+  },
+  {
+   "klasse": "Hamsterkarren",
+   "name": "Hamsterkarren",
+   "gruppe": "Ausrüstung",
+   "original_herstellbar": false,
+   "K": "HAMSTERKARREN",
+   "kampf": false,
+   "schild": false
+  },
+  {
+   "klasse": "MP5",
+   "name": "MP5",
+   "gruppe": "Spaß-Waffen",
+   "original_herstellbar": false,
+   "K": "MP5",
+   "kampf": true,
+   "schild": false
+  },
+  {
+   "klasse": "Duals",
+   "name": "Duals",
+   "gruppe": "Spaß-Waffen",
+   "original_herstellbar": false,
+   "K": "DUALS",
+   "kampf": true,
+   "schild": false
+  },
+  {
+   "klasse": "M4",
+   "name": "M4",
+   "gruppe": "Spaß-Waffen",
+   "original_herstellbar": false,
+   "K": "M4",
+   "kampf": true,
+   "schild": false
+  },
+  {
+   "klasse": "Deagle",
+   "name": "Deagle",
+   "gruppe": "Spaß-Waffen",
+   "original_herstellbar": false,
+   "K": "DEAGLE",
+   "kampf": true,
+   "schild": false
+  },
+  {
+   "klasse": "AK47",
+   "name": "AK47",
+   "gruppe": "Spaß-Waffen",
+   "original_herstellbar": false,
+   "K": "AK47",
+   "kampf": true,
+   "schild": false
+  },
+  {
+   "klasse": "M3_super_90",
+   "name": "M3 Super 90",
+   "gruppe": "Spaß-Waffen",
+   "original_herstellbar": false,
+   "K": "M3_SUPER_90",
+   "kampf": true,
+   "schild": false
+  },
+  {
+   "klasse": "Para",
+   "name": "Para",
+   "gruppe": "Spaß-Waffen",
+   "original_herstellbar": false,
+   "K": "PARA",
+   "kampf": true,
+   "schild": false
+  },
+  {
+   "klasse": "Awp",
+   "name": "AWP",
+   "gruppe": "Spaß-Waffen",
+   "original_herstellbar": false,
+   "K": "AWP",
+   "kampf": true,
+   "schild": false
+  }
+ ],
+ "name": {
+  "de": "Waffenkammer: Waffen und Ausrüstung herstellen",
+  "en": "Armoury"
+ },
+ "description": {
+  "de": "Alle Waffen, Schilde, Amulette und Sonder-Ausrüstung in einer Tabelle: je Gegenstand einstellbar, ob und in welchem Gebäude er hergestellt werden kann, aus welchem Material, ab welcher Kampffertigkeit ihn ein Zwerg benutzt und wie stark er ist. Neben jedem Feld steht der Originalwert, der Knopf „Originalwerte“ stellt alles zurück. Standard: nur die im Original herstellbaren Waffen sind an. Höchstens 25 zusätzliche Gegenstände gleichzeitig (Platz für Spielstand-Attribute). Im Mehrspiel auf allen PCs gleich einstellen (Prüfsumme). Wichtig: Welche Gegenstände herstellbar sind, vor einer Kampagne einstellen und bis zur nächsten neuen Kampagne nicht ändern (der Spielstand merkt sich die Zusatz-Gegenstände nach Nummer). Mindestfertigkeit, Wert und Material darf man auch zwischendurch ändern. Vorgabe seit 04.12.: Mindestfertigkeit je Gebäudestufe (Variante a). Tipp für die Kampagne: Unikate, Drachenschuppe und Amulette lieber nicht herstellbar machen.",
+  "en": ""
+ },
+ "settings": [
+  {
+   "id": "AN_STEINSCHLEUDER",
+   "type": "bool",
+   "default": true,
+   "original": true,
+   "name": {
+    "de": "Steinschleuder: herstellbar"
+   },
+   "description": {
+    "de": "Im Original herstellbar (Steinmetz)."
+   }
+  },
+  {
+   "id": "GEB_STEINSCHLEUDER",
+   "type": "select",
+   "default": 2,
+   "original": 2,
+   "name": {
+    "de": "Steinschleuder: Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_STEINSCHLEUDER",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "Steinschleuder: Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_STEINSCHLEUDER",
+   "type": "number",
+   "default": 30,
+   "original": 30,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "Steinschleuder: Angriff ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_STEINSCHLEUDER",
+   "type": "number",
+   "default": 1,
+   "original": 1,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Steinschleuder: Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_STEINSCHLEUDER",
+   "type": "number",
+   "default": 1,
+   "original": 1,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Steinschleuder: Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_STEINSCHLEUDER",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Steinschleuder: Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_STEINSCHLEUDER",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Steinschleuder: Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_STEINSCHLEUDER",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Steinschleuder: Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_STEINSCHLEUDER",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Steinschleuder: Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_STEINSCHLEUDER",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Steinschleuder: Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_PFEILUNDBOGEN",
+   "type": "bool",
+   "default": true,
+   "original": true,
+   "name": {
+    "de": "Pfeil und Bogen: herstellbar"
+   },
+   "description": {
+    "de": "Im Original herstellbar (Waffenschmiede)."
+   }
+  },
+  {
+   "id": "GEB_PFEILUNDBOGEN",
+   "type": "select",
+   "default": 4,
+   "original": 4,
+   "name": {
+    "de": "Pfeil und Bogen: Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_PFEILUNDBOGEN",
+   "type": "number",
+   "default": 4,
+   "original": 4,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "Pfeil und Bogen: Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_PFEILUNDBOGEN",
+   "type": "number",
+   "default": 75,
+   "original": 75,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "Pfeil und Bogen: Angriff ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_PFEILUNDBOGEN",
+   "type": "number",
+   "default": 2,
+   "original": 2,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Pfeil und Bogen: Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_PFEILUNDBOGEN",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Pfeil und Bogen: Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_PFEILUNDBOGEN",
+   "type": "number",
+   "default": 1,
+   "original": 1,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Pfeil und Bogen: Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_PFEILUNDBOGEN",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Pfeil und Bogen: Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_PFEILUNDBOGEN",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Pfeil und Bogen: Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_PFEILUNDBOGEN",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Pfeil und Bogen: Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_PFEILUNDBOGEN",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Pfeil und Bogen: Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_BUECHSE",
+   "type": "bool",
+   "default": true,
+   "original": true,
+   "name": {
+    "de": "Büchse: herstellbar"
+   },
+   "description": {
+    "de": "Im Original herstellbar (Waffenfabrik)."
+   }
+  },
+  {
+   "id": "GEB_BUECHSE",
+   "type": "select",
+   "default": 5,
+   "original": 5,
+   "name": {
+    "de": "Büchse: Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_BUECHSE",
+   "type": "number",
+   "default": 10,
+   "original": 10,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "Büchse: Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_BUECHSE",
+   "type": "number",
+   "default": 120,
+   "original": 120,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "Büchse: Angriff ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_BUECHSE",
+   "type": "number",
+   "default": 1,
+   "original": 1,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Büchse: Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_BUECHSE",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Büchse: Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_BUECHSE",
+   "type": "number",
+   "default": 3,
+   "original": 3,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Büchse: Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_BUECHSE",
+   "type": "number",
+   "default": 2,
+   "original": 2,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Büchse: Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_BUECHSE",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Büchse: Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_BUECHSE",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Büchse: Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_BUECHSE",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Büchse: Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_KEULE",
+   "type": "bool",
+   "default": true,
+   "original": true,
+   "name": {
+    "de": "Keule: herstellbar"
+   },
+   "description": {
+    "de": "Im Original herstellbar (Steinmetz)."
+   }
+  },
+  {
+   "id": "GEB_KEULE",
+   "type": "select",
+   "default": 2,
+   "original": 2,
+   "name": {
+    "de": "Keule: Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_KEULE",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "Keule: Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_KEULE",
+   "type": "number",
+   "default": 65,
+   "original": 65,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "Keule: Angriff ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_KEULE",
+   "type": "number",
+   "default": 2,
+   "original": 2,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Keule: Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_KEULE",
+   "type": "number",
+   "default": 1,
+   "original": 1,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Keule: Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_KEULE",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Keule: Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_KEULE",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Keule: Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_KEULE",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Keule: Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_KEULE",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Keule: Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_KEULE",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Keule: Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_DOLCH_2",
+   "type": "bool",
+   "default": false,
+   "original": false,
+   "name": {
+    "de": "Dolch 2: herstellbar"
+   },
+   "description": {
+    "de": "Im Original nicht herstellbar."
+   }
+  },
+  {
+   "id": "GEB_DOLCH_2",
+   "type": "select",
+   "default": 3,
+   "original": null,
+   "name": {
+    "de": "Dolch 2: Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_DOLCH_2",
+   "type": "number",
+   "default": 2,
+   "original": 1,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "Dolch 2: Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_DOLCH_2",
+   "type": "number",
+   "default": 70,
+   "original": 70,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "Dolch 2: Angriff ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_DOLCH_2",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Dolch 2: Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_DOLCH_2",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Dolch 2: Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_DOLCH_2",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Dolch 2: Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_DOLCH_2",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Dolch 2: Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_DOLCH_2",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Dolch 2: Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_DOLCH_2",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Dolch 2: Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_DOLCH_2",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Dolch 2: Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_AXT_1",
+   "type": "bool",
+   "default": false,
+   "original": false,
+   "name": {
+    "de": "Axt 1: herstellbar"
+   },
+   "description": {
+    "de": "Im Original nicht herstellbar."
+   }
+  },
+  {
+   "id": "GEB_AXT_1",
+   "type": "select",
+   "default": 3,
+   "original": null,
+   "name": {
+    "de": "Axt 1: Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_AXT_1",
+   "type": "number",
+   "default": 3,
+   "original": 2,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "Axt 1: Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_AXT_1",
+   "type": "number",
+   "default": 75,
+   "original": 75,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "Axt 1: Angriff ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_AXT_1",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt 1: Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_AXT_1",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt 1: Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_AXT_1",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt 1: Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_AXT_1",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt 1: Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_AXT_1",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt 1: Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_AXT_1",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt 1: Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_AXT_1",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt 1: Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_SCHWERT_1",
+   "type": "bool",
+   "default": false,
+   "original": false,
+   "name": {
+    "de": "Schwert 1: herstellbar"
+   },
+   "description": {
+    "de": "Im Original nicht herstellbar."
+   }
+  },
+  {
+   "id": "GEB_SCHWERT_1",
+   "type": "select",
+   "default": 3,
+   "original": null,
+   "name": {
+    "de": "Schwert 1: Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_SCHWERT_1",
+   "type": "number",
+   "default": 4,
+   "original": 3,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "Schwert 1: Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_SCHWERT_1",
+   "type": "number",
+   "default": 80,
+   "original": 80,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "Schwert 1: Angriff ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_SCHWERT_1",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schwert 1: Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_SCHWERT_1",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schwert 1: Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_SCHWERT_1",
+   "type": "number",
+   "default": 2,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schwert 1: Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_SCHWERT_1",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schwert 1: Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_SCHWERT_1",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schwert 1: Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_SCHWERT_1",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schwert 1: Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_SCHWERT_1",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schwert 1: Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_AXT_UNQ_1",
+   "type": "bool",
+   "default": false,
+   "original": false,
+   "name": {
+    "de": "Axt (Unikat 1): herstellbar"
+   },
+   "description": {
+    "de": "Im Original nicht herstellbar."
+   }
+  },
+  {
+   "id": "GEB_AXT_UNQ_1",
+   "type": "select",
+   "default": 4,
+   "original": null,
+   "name": {
+    "de": "Axt (Unikat 1): Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_AXT_UNQ_1",
+   "type": "number",
+   "default": 8,
+   "original": 5,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "Axt (Unikat 1): Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_AXT_UNQ_1",
+   "type": "number",
+   "default": 82,
+   "original": 82,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "Axt (Unikat 1): Angriff ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_AXT_UNQ_1",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt (Unikat 1): Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_AXT_UNQ_1",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt (Unikat 1): Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_AXT_UNQ_1",
+   "type": "number",
+   "default": 2,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt (Unikat 1): Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_AXT_UNQ_1",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt (Unikat 1): Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_AXT_UNQ_1",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt (Unikat 1): Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_AXT_UNQ_1",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt (Unikat 1): Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_AXT_UNQ_1",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt (Unikat 1): Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_DOLCH_1",
+   "type": "bool",
+   "default": false,
+   "original": false,
+   "name": {
+    "de": "Dolch 1: herstellbar"
+   },
+   "description": {
+    "de": "Im Original nicht herstellbar."
+   }
+  },
+  {
+   "id": "GEB_DOLCH_1",
+   "type": "select",
+   "default": 4,
+   "original": null,
+   "name": {
+    "de": "Dolch 1: Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_DOLCH_1",
+   "type": "number",
+   "default": 7,
+   "original": 0,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "Dolch 1: Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_DOLCH_1",
+   "type": "number",
+   "default": 100,
+   "original": 100,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "Dolch 1: Angriff ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_DOLCH_1",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Dolch 1: Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_DOLCH_1",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Dolch 1: Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_DOLCH_1",
+   "type": "number",
+   "default": 2,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Dolch 1: Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_DOLCH_1",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Dolch 1: Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_DOLCH_1",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Dolch 1: Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_DOLCH_1",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Dolch 1: Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_DOLCH_1",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Dolch 1: Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_SCHWERT",
+   "type": "bool",
+   "default": true,
+   "original": true,
+   "name": {
+    "de": "Schwert: herstellbar"
+   },
+   "description": {
+    "de": "Im Original herstellbar (Waffenschmiede)."
+   }
+  },
+  {
+   "id": "GEB_SCHWERT",
+   "type": "select",
+   "default": 4,
+   "original": 4,
+   "name": {
+    "de": "Schwert: Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_SCHWERT",
+   "type": "number",
+   "default": 7,
+   "original": 7,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "Schwert: Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_SCHWERT",
+   "type": "number",
+   "default": 100,
+   "original": 100,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "Schwert: Angriff ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_SCHWERT",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schwert: Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_SCHWERT",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schwert: Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_SCHWERT",
+   "type": "number",
+   "default": 3,
+   "original": 3,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schwert: Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_SCHWERT",
+   "type": "number",
+   "default": 2,
+   "original": 2,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schwert: Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_SCHWERT",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schwert: Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_SCHWERT",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schwert: Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_SCHWERT",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schwert: Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_AXT_3",
+   "type": "bool",
+   "default": false,
+   "original": false,
+   "name": {
+    "de": "Axt 3: herstellbar"
+   },
+   "description": {
+    "de": "Im Original nicht herstellbar."
+   }
+  },
+  {
+   "id": "GEB_AXT_3",
+   "type": "select",
+   "default": 4,
+   "original": null,
+   "name": {
+    "de": "Axt 3: Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_AXT_3",
+   "type": "number",
+   "default": 10,
+   "original": 8,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "Axt 3: Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_AXT_3",
+   "type": "number",
+   "default": 150,
+   "original": 150,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "Axt 3: Angriff ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_AXT_3",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt 3: Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_AXT_3",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt 3: Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_AXT_3",
+   "type": "number",
+   "default": 3,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt 3: Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_AXT_3",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt 3: Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_AXT_3",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt 3: Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_AXT_3",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt 3: Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_AXT_3",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt 3: Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_STREITKOLBEN",
+   "type": "bool",
+   "default": false,
+   "original": false,
+   "name": {
+    "de": "Streitkolben: herstellbar"
+   },
+   "description": {
+    "de": "Im Original nicht herstellbar."
+   }
+  },
+  {
+   "id": "GEB_STREITKOLBEN",
+   "type": "select",
+   "default": 4,
+   "original": null,
+   "name": {
+    "de": "Streitkolben: Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_STREITKOLBEN",
+   "type": "number",
+   "default": 10,
+   "original": 0,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "Streitkolben: Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_STREITKOLBEN",
+   "type": "number",
+   "default": 150,
+   "original": 150,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "Streitkolben: Angriff ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_STREITKOLBEN",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Streitkolben: Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_STREITKOLBEN",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Streitkolben: Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_STREITKOLBEN",
+   "type": "number",
+   "default": 3,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Streitkolben: Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_STREITKOLBEN",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Streitkolben: Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_STREITKOLBEN",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Streitkolben: Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_STREITKOLBEN",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Streitkolben: Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_STREITKOLBEN",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Streitkolben: Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_KRUMSAEBEL",
+   "type": "bool",
+   "default": false,
+   "original": false,
+   "name": {
+    "de": "Krummsäbel: herstellbar"
+   },
+   "description": {
+    "de": "Im Original nicht herstellbar."
+   }
+  },
+  {
+   "id": "GEB_KRUMSAEBEL",
+   "type": "select",
+   "default": 5,
+   "original": null,
+   "name": {
+    "de": "Krummsäbel: Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_KRUMSAEBEL",
+   "type": "number",
+   "default": 14,
+   "original": 0,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "Krummsäbel: Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_KRUMSAEBEL",
+   "type": "number",
+   "default": 200,
+   "original": 200,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "Krummsäbel: Angriff ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_KRUMSAEBEL",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Krummsäbel: Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_KRUMSAEBEL",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Krummsäbel: Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_KRUMSAEBEL",
+   "type": "number",
+   "default": 3,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Krummsäbel: Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_KRUMSAEBEL",
+   "type": "number",
+   "default": 2,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Krummsäbel: Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_KRUMSAEBEL",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Krummsäbel: Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_KRUMSAEBEL",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Krummsäbel: Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_KRUMSAEBEL",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Krummsäbel: Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_SCHWERT_4",
+   "type": "bool",
+   "default": false,
+   "original": false,
+   "name": {
+    "de": "Schwert 4: herstellbar"
+   },
+   "description": {
+    "de": "Im Original nicht herstellbar."
+   }
+  },
+  {
+   "id": "GEB_SCHWERT_4",
+   "type": "select",
+   "default": 5,
+   "original": null,
+   "name": {
+    "de": "Schwert 4: Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_SCHWERT_4",
+   "type": "number",
+   "default": 14,
+   "original": 12,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "Schwert 4: Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_SCHWERT_4",
+   "type": "number",
+   "default": 200,
+   "original": 200,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "Schwert 4: Angriff ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_SCHWERT_4",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schwert 4: Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_SCHWERT_4",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schwert 4: Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_SCHWERT_4",
+   "type": "number",
+   "default": 3,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schwert 4: Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_SCHWERT_4",
+   "type": "number",
+   "default": 2,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schwert 4: Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_SCHWERT_4",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schwert 4: Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_SCHWERT_4",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schwert 4: Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_SCHWERT_4",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schwert 4: Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_AXT_UNQ_3",
+   "type": "bool",
+   "default": false,
+   "original": false,
+   "name": {
+    "de": "Axt (Unikat 3): herstellbar"
+   },
+   "description": {
+    "de": "Im Original nicht herstellbar."
+   }
+  },
+  {
+   "id": "GEB_AXT_UNQ_3",
+   "type": "select",
+   "default": 6,
+   "original": null,
+   "name": {
+    "de": "Axt (Unikat 3): Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_AXT_UNQ_3",
+   "type": "number",
+   "default": 20,
+   "original": 18,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "Axt (Unikat 3): Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_AXT_UNQ_3",
+   "type": "number",
+   "default": 250,
+   "original": 250,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "Axt (Unikat 3): Angriff ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_AXT_UNQ_3",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt (Unikat 3): Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_AXT_UNQ_3",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt (Unikat 3): Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_AXT_UNQ_3",
+   "type": "number",
+   "default": 2,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt (Unikat 3): Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_AXT_UNQ_3",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt (Unikat 3): Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_AXT_UNQ_3",
+   "type": "number",
+   "default": 2,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt (Unikat 3): Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_AXT_UNQ_3",
+   "type": "number",
+   "default": 2,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt (Unikat 3): Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_AXT_UNQ_3",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt (Unikat 3): Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_LANZE_1",
+   "type": "bool",
+   "default": false,
+   "original": false,
+   "name": {
+    "de": "Lanze 1: herstellbar"
+   },
+   "description": {
+    "de": "Im Original nicht herstellbar."
+   }
+  },
+  {
+   "id": "GEB_LANZE_1",
+   "type": "select",
+   "default": 2,
+   "original": null,
+   "name": {
+    "de": "Lanze 1: Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_LANZE_1",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "Lanze 1: Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_LANZE_1",
+   "type": "number",
+   "default": 75,
+   "original": 75,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "Lanze 1: Angriff ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_LANZE_1",
+   "type": "number",
+   "default": 2,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Lanze 1: Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_LANZE_1",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Lanze 1: Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_LANZE_1",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Lanze 1: Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_LANZE_1",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Lanze 1: Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_LANZE_1",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Lanze 1: Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_LANZE_1",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Lanze 1: Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_LANZE_1",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Lanze 1: Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_STREITAXT",
+   "type": "bool",
+   "default": true,
+   "original": true,
+   "name": {
+    "de": "Streitaxt: herstellbar"
+   },
+   "description": {
+    "de": "Im Original herstellbar (Schmiede)."
+   }
+  },
+  {
+   "id": "GEB_STREITAXT",
+   "type": "select",
+   "default": 3,
+   "original": 3,
+   "name": {
+    "de": "Streitaxt: Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_STREITAXT",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "Streitaxt: Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_STREITAXT",
+   "type": "number",
+   "default": 120,
+   "original": 120,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "Streitaxt: Angriff ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_STREITAXT",
+   "type": "number",
+   "default": 1,
+   "original": 1,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Streitaxt: Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_STREITAXT",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Streitaxt: Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_STREITAXT",
+   "type": "number",
+   "default": 2,
+   "original": 2,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Streitaxt: Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_STREITAXT",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Streitaxt: Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_STREITAXT",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Streitaxt: Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_STREITAXT",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Streitaxt: Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_STREITAXT",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Streitaxt: Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_SCHWERT_2",
+   "type": "bool",
+   "default": false,
+   "original": false,
+   "name": {
+    "de": "Schwert 2: herstellbar"
+   },
+   "description": {
+    "de": "Im Original nicht herstellbar."
+   }
+  },
+  {
+   "id": "GEB_SCHWERT_2",
+   "type": "select",
+   "default": 3,
+   "original": null,
+   "name": {
+    "de": "Schwert 2: Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_SCHWERT_2",
+   "type": "number",
+   "default": 4,
+   "original": 2,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "Schwert 2: Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_SCHWERT_2",
+   "type": "number",
+   "default": 140,
+   "original": 140,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "Schwert 2: Angriff ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_SCHWERT_2",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schwert 2: Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_SCHWERT_2",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schwert 2: Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_SCHWERT_2",
+   "type": "number",
+   "default": 3,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schwert 2: Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_SCHWERT_2",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schwert 2: Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_SCHWERT_2",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schwert 2: Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_SCHWERT_2",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schwert 2: Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_SCHWERT_2",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schwert 2: Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_AXT_2",
+   "type": "bool",
+   "default": false,
+   "original": false,
+   "name": {
+    "de": "Axt 2: herstellbar"
+   },
+   "description": {
+    "de": "Im Original nicht herstellbar."
+   }
+  },
+  {
+   "id": "GEB_AXT_2",
+   "type": "select",
+   "default": 3,
+   "original": null,
+   "name": {
+    "de": "Axt 2: Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_AXT_2",
+   "type": "number",
+   "default": 5,
+   "original": 3,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "Axt 2: Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_AXT_2",
+   "type": "number",
+   "default": 150,
+   "original": 150,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "Axt 2: Angriff ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_AXT_2",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt 2: Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_AXT_2",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt 2: Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_AXT_2",
+   "type": "number",
+   "default": 3,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt 2: Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_AXT_2",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt 2: Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_AXT_2",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt 2: Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_AXT_2",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt 2: Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_AXT_2",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt 2: Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_LANZE_2",
+   "type": "bool",
+   "default": false,
+   "original": false,
+   "name": {
+    "de": "Lanze 2: herstellbar"
+   },
+   "description": {
+    "de": "Im Original nicht herstellbar."
+   }
+  },
+  {
+   "id": "GEB_LANZE_2",
+   "type": "select",
+   "default": 4,
+   "original": null,
+   "name": {
+    "de": "Lanze 2: Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_LANZE_2",
+   "type": "number",
+   "default": 8,
+   "original": 0,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "Lanze 2: Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_LANZE_2",
+   "type": "number",
+   "default": 170,
+   "original": 170,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "Lanze 2: Angriff ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_LANZE_2",
+   "type": "number",
+   "default": 2,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Lanze 2: Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_LANZE_2",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Lanze 2: Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_LANZE_2",
+   "type": "number",
+   "default": 2,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Lanze 2: Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_LANZE_2",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Lanze 2: Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_LANZE_2",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Lanze 2: Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_LANZE_2",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Lanze 2: Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_LANZE_2",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Lanze 2: Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_AXT_UNQ_2",
+   "type": "bool",
+   "default": false,
+   "original": false,
+   "name": {
+    "de": "Axt (Unikat 2): herstellbar"
+   },
+   "description": {
+    "de": "Im Original nicht herstellbar."
+   }
+  },
+  {
+   "id": "GEB_AXT_UNQ_2",
+   "type": "select",
+   "default": 4,
+   "original": null,
+   "name": {
+    "de": "Axt (Unikat 2): Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_AXT_UNQ_2",
+   "type": "number",
+   "default": 9,
+   "original": 7,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "Axt (Unikat 2): Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_AXT_UNQ_2",
+   "type": "number",
+   "default": 170,
+   "original": 170,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "Axt (Unikat 2): Angriff ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_AXT_UNQ_2",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt (Unikat 2): Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_AXT_UNQ_2",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt (Unikat 2): Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_AXT_UNQ_2",
+   "type": "number",
+   "default": 3,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt (Unikat 2): Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_AXT_UNQ_2",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt (Unikat 2): Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_AXT_UNQ_2",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt (Unikat 2): Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_AXT_UNQ_2",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt (Unikat 2): Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_AXT_UNQ_2",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt (Unikat 2): Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_SCHWERT_3",
+   "type": "bool",
+   "default": false,
+   "original": false,
+   "name": {
+    "de": "Schwert 3: herstellbar"
+   },
+   "description": {
+    "de": "Im Original nicht herstellbar."
+   }
+  },
+  {
+   "id": "GEB_SCHWERT_3",
+   "type": "select",
+   "default": 4,
+   "original": null,
+   "name": {
+    "de": "Schwert 3: Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_SCHWERT_3",
+   "type": "number",
+   "default": 10,
+   "original": 8,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "Schwert 3: Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_SCHWERT_3",
+   "type": "number",
+   "default": 190,
+   "original": 190,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "Schwert 3: Angriff ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_SCHWERT_3",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schwert 3: Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_SCHWERT_3",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schwert 3: Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_SCHWERT_3",
+   "type": "number",
+   "default": 4,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schwert 3: Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_SCHWERT_3",
+   "type": "number",
+   "default": 2,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schwert 3: Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_SCHWERT_3",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schwert 3: Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_SCHWERT_3",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schwert 3: Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_SCHWERT_3",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schwert 3: Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_LICHTSCHWERT",
+   "type": "bool",
+   "default": true,
+   "original": true,
+   "name": {
+    "de": "Lichtschwert: herstellbar"
+   },
+   "description": {
+    "de": "Im Original herstellbar (Waffenfabrik)."
+   }
+  },
+  {
+   "id": "GEB_LICHTSCHWERT",
+   "type": "select",
+   "default": 5,
+   "original": 5,
+   "name": {
+    "de": "Lichtschwert: Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_LICHTSCHWERT",
+   "type": "number",
+   "default": 12,
+   "original": 12,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "Lichtschwert: Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_LICHTSCHWERT",
+   "type": "number",
+   "default": 220,
+   "original": 220,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "Lichtschwert: Angriff ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_LICHTSCHWERT",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Lichtschwert: Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_LICHTSCHWERT",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Lichtschwert: Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_LICHTSCHWERT",
+   "type": "number",
+   "default": 1,
+   "original": 1,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Lichtschwert: Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_LICHTSCHWERT",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Lichtschwert: Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_LICHTSCHWERT",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Lichtschwert: Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_LICHTSCHWERT",
+   "type": "number",
+   "default": 4,
+   "original": 4,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Lichtschwert: Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_LICHTSCHWERT",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Lichtschwert: Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_AXT_4",
+   "type": "bool",
+   "default": false,
+   "original": false,
+   "name": {
+    "de": "Axt 4: herstellbar"
+   },
+   "description": {
+    "de": "Im Original nicht herstellbar."
+   }
+  },
+  {
+   "id": "GEB_AXT_4",
+   "type": "select",
+   "default": 5,
+   "original": null,
+   "name": {
+    "de": "Axt 4: Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_AXT_4",
+   "type": "number",
+   "default": 16,
+   "original": 15,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "Axt 4: Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_AXT_4",
+   "type": "number",
+   "default": 250,
+   "original": 250,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "Axt 4: Angriff ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_AXT_4",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt 4: Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_AXT_4",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt 4: Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_AXT_4",
+   "type": "number",
+   "default": 2,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt 4: Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_AXT_4",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt 4: Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_AXT_4",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt 4: Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_AXT_4",
+   "type": "number",
+   "default": 2,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt 4: Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_AXT_4",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt 4: Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_HELLEBARDE",
+   "type": "bool",
+   "default": false,
+   "original": false,
+   "name": {
+    "de": "Hellebarde: herstellbar"
+   },
+   "description": {
+    "de": "Im Original nicht herstellbar."
+   }
+  },
+  {
+   "id": "GEB_HELLEBARDE",
+   "type": "select",
+   "default": 5,
+   "original": null,
+   "name": {
+    "de": "Hellebarde: Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_HELLEBARDE",
+   "type": "number",
+   "default": 17,
+   "original": 0,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "Hellebarde: Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_HELLEBARDE",
+   "type": "number",
+   "default": 270,
+   "original": 270,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "Hellebarde: Angriff ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_HELLEBARDE",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Hellebarde: Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_HELLEBARDE",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Hellebarde: Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_HELLEBARDE",
+   "type": "number",
+   "default": 3,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Hellebarde: Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_HELLEBARDE",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Hellebarde: Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_HELLEBARDE",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Hellebarde: Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_HELLEBARDE",
+   "type": "number",
+   "default": 2,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Hellebarde: Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_HELLEBARDE",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Hellebarde: Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_AXT_UNQ_4",
+   "type": "bool",
+   "default": false,
+   "original": false,
+   "name": {
+    "de": "Axt (Unikat 4): herstellbar"
+   },
+   "description": {
+    "de": "Im Original nicht herstellbar."
+   }
+  },
+  {
+   "id": "GEB_AXT_UNQ_4",
+   "type": "select",
+   "default": 6,
+   "original": null,
+   "name": {
+    "de": "Axt (Unikat 4): Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_AXT_UNQ_4",
+   "type": "number",
+   "default": 22,
+   "original": 20,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "Axt (Unikat 4): Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_AXT_UNQ_4",
+   "type": "number",
+   "default": 270,
+   "original": 270,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "Axt (Unikat 4): Angriff ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_AXT_UNQ_4",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt (Unikat 4): Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_AXT_UNQ_4",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt (Unikat 4): Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_AXT_UNQ_4",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt (Unikat 4): Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_AXT_UNQ_4",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt (Unikat 4): Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_AXT_UNQ_4",
+   "type": "number",
+   "default": 2,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt (Unikat 4): Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_AXT_UNQ_4",
+   "type": "number",
+   "default": 3,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt (Unikat 4): Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_AXT_UNQ_4",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Axt (Unikat 4): Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_ZAUBERSTAB",
+   "type": "bool",
+   "default": false,
+   "original": false,
+   "name": {
+    "de": "Zauberstab: herstellbar"
+   },
+   "description": {
+    "de": "Im Original nicht herstellbar."
+   }
+  },
+  {
+   "id": "GEB_ZAUBERSTAB",
+   "type": "select",
+   "default": 10,
+   "original": null,
+   "name": {
+    "de": "Zauberstab: Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_ZAUBERSTAB",
+   "type": "number",
+   "default": 25,
+   "original": 0,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "Zauberstab: Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_ZAUBERSTAB",
+   "type": "number",
+   "default": 290,
+   "original": 290,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "Zauberstab: Angriff ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_ZAUBERSTAB",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Zauberstab: Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_ZAUBERSTAB",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Zauberstab: Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_ZAUBERSTAB",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Zauberstab: Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_ZAUBERSTAB",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Zauberstab: Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_ZAUBERSTAB",
+   "type": "number",
+   "default": 2,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Zauberstab: Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_ZAUBERSTAB",
+   "type": "number",
+   "default": 4,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Zauberstab: Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_ZAUBERSTAB",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Zauberstab: Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_SCHILD",
+   "type": "bool",
+   "default": true,
+   "original": true,
+   "name": {
+    "de": "Schild: herstellbar"
+   },
+   "description": {
+    "de": "Im Original herstellbar (Schmiede)."
+   }
+  },
+  {
+   "id": "GEB_SCHILD",
+   "type": "select",
+   "default": 3,
+   "original": 3,
+   "name": {
+    "de": "Schild: Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_SCHILD",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "Schild: Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_SCHILD",
+   "type": "number",
+   "default": 30,
+   "original": 30,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "Schild: Abwehr ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_SCHILD",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schild: Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_SCHILD",
+   "type": "number",
+   "default": 1,
+   "original": 1,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schild: Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_SCHILD",
+   "type": "number",
+   "default": 1,
+   "original": 1,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schild: Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_SCHILD",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schild: Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_SCHILD",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schild: Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_SCHILD",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schild: Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_SCHILD",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schild: Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_TROLLSCHILD_1",
+   "type": "bool",
+   "default": false,
+   "original": false,
+   "name": {
+    "de": "Trollschild 1: herstellbar"
+   },
+   "description": {
+    "de": "Im Original nicht herstellbar."
+   }
+  },
+  {
+   "id": "GEB_TROLLSCHILD_1",
+   "type": "select",
+   "default": 3,
+   "original": null,
+   "name": {
+    "de": "Trollschild 1: Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_TROLLSCHILD_1",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "Trollschild 1: Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_TROLLSCHILD_1",
+   "type": "number",
+   "default": 30,
+   "original": 30,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "Trollschild 1: Abwehr ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_TROLLSCHILD_1",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Trollschild 1: Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_TROLLSCHILD_1",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Trollschild 1: Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_TROLLSCHILD_1",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Trollschild 1: Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_TROLLSCHILD_1",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Trollschild 1: Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_TROLLSCHILD_1",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Trollschild 1: Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_TROLLSCHILD_1",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Trollschild 1: Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_TROLLSCHILD_1",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Trollschild 1: Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_SCHILD_1",
+   "type": "bool",
+   "default": false,
+   "original": false,
+   "name": {
+    "de": "Schild 1: herstellbar"
+   },
+   "description": {
+    "de": "Im Original nicht herstellbar."
+   }
+  },
+  {
+   "id": "GEB_SCHILD_1",
+   "type": "select",
+   "default": 3,
+   "original": null,
+   "name": {
+    "de": "Schild 1: Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_SCHILD_1",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "Schild 1: Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_SCHILD_1",
+   "type": "number",
+   "default": 35,
+   "original": 35,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "Schild 1: Abwehr ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_SCHILD_1",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schild 1: Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_SCHILD_1",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schild 1: Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_SCHILD_1",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schild 1: Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_SCHILD_1",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schild 1: Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_SCHILD_1",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schild 1: Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_SCHILD_1",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schild 1: Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_SCHILD_1",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schild 1: Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_SCHILD_2",
+   "type": "bool",
+   "default": false,
+   "original": false,
+   "name": {
+    "de": "Schild 2: herstellbar"
+   },
+   "description": {
+    "de": "Im Original nicht herstellbar."
+   }
+  },
+  {
+   "id": "GEB_SCHILD_2",
+   "type": "select",
+   "default": 3,
+   "original": null,
+   "name": {
+    "de": "Schild 2: Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_SCHILD_2",
+   "type": "number",
+   "default": 2,
+   "original": 1,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "Schild 2: Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_SCHILD_2",
+   "type": "number",
+   "default": 40,
+   "original": 40,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "Schild 2: Abwehr ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_SCHILD_2",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schild 2: Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_SCHILD_2",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schild 2: Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_SCHILD_2",
+   "type": "number",
+   "default": 2,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schild 2: Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_SCHILD_2",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schild 2: Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_SCHILD_2",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schild 2: Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_SCHILD_2",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schild 2: Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_SCHILD_2",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schild 2: Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_METALLSCHILD",
+   "type": "bool",
+   "default": true,
+   "original": true,
+   "name": {
+    "de": "Metallschild: herstellbar"
+   },
+   "description": {
+    "de": "Im Original herstellbar (Waffenschmiede)."
+   }
+  },
+  {
+   "id": "GEB_METALLSCHILD",
+   "type": "select",
+   "default": 4,
+   "original": 4,
+   "name": {
+    "de": "Metallschild: Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_METALLSCHILD",
+   "type": "number",
+   "default": 3,
+   "original": 3,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "Metallschild: Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_METALLSCHILD",
+   "type": "number",
+   "default": 45,
+   "original": 45,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "Metallschild: Abwehr ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_METALLSCHILD",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Metallschild: Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_METALLSCHILD",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Metallschild: Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_METALLSCHILD",
+   "type": "number",
+   "default": 3,
+   "original": 3,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Metallschild: Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_METALLSCHILD",
+   "type": "number",
+   "default": 1,
+   "original": 1,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Metallschild: Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_METALLSCHILD",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Metallschild: Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_METALLSCHILD",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Metallschild: Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_METALLSCHILD",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Metallschild: Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_SCHILD_3",
+   "type": "bool",
+   "default": false,
+   "original": false,
+   "name": {
+    "de": "Schild 3: herstellbar"
+   },
+   "description": {
+    "de": "Im Original nicht herstellbar."
+   }
+  },
+  {
+   "id": "GEB_SCHILD_3",
+   "type": "select",
+   "default": 4,
+   "original": null,
+   "name": {
+    "de": "Schild 3: Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_SCHILD_3",
+   "type": "number",
+   "default": 5,
+   "original": 4,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "Schild 3: Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_SCHILD_3",
+   "type": "number",
+   "default": 50,
+   "original": 50,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "Schild 3: Abwehr ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_SCHILD_3",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schild 3: Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_SCHILD_3",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schild 3: Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_SCHILD_3",
+   "type": "number",
+   "default": 3,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schild 3: Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_SCHILD_3",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schild 3: Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_SCHILD_3",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schild 3: Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_SCHILD_3",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schild 3: Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_SCHILD_3",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schild 3: Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_TROLLSCHILD_2",
+   "type": "bool",
+   "default": false,
+   "original": false,
+   "name": {
+    "de": "Trollschild 2: herstellbar"
+   },
+   "description": {
+    "de": "Im Original nicht herstellbar."
+   }
+  },
+  {
+   "id": "GEB_TROLLSCHILD_2",
+   "type": "select",
+   "default": 4,
+   "original": null,
+   "name": {
+    "de": "Trollschild 2: Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_TROLLSCHILD_2",
+   "type": "number",
+   "default": 6,
+   "original": 0,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "Trollschild 2: Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_TROLLSCHILD_2",
+   "type": "number",
+   "default": 55,
+   "original": 55,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "Trollschild 2: Abwehr ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_TROLLSCHILD_2",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Trollschild 2: Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_TROLLSCHILD_2",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Trollschild 2: Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_TROLLSCHILD_2",
+   "type": "number",
+   "default": 4,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Trollschild 2: Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_TROLLSCHILD_2",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Trollschild 2: Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_TROLLSCHILD_2",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Trollschild 2: Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_TROLLSCHILD_2",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Trollschild 2: Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_TROLLSCHILD_2",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Trollschild 2: Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_KRISTALLSCHILD",
+   "type": "bool",
+   "default": true,
+   "original": true,
+   "name": {
+    "de": "Kristallschild: herstellbar"
+   },
+   "description": {
+    "de": "Im Original herstellbar (Waffenfabrik)."
+   }
+  },
+  {
+   "id": "GEB_KRISTALLSCHILD",
+   "type": "select",
+   "default": 5,
+   "original": 5,
+   "name": {
+    "de": "Kristallschild: Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_KRISTALLSCHILD",
+   "type": "number",
+   "default": 6,
+   "original": 6,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "Kristallschild: Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_KRISTALLSCHILD",
+   "type": "number",
+   "default": 55,
+   "original": 55,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "Kristallschild: Abwehr ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_KRISTALLSCHILD",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Kristallschild: Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_KRISTALLSCHILD",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Kristallschild: Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_KRISTALLSCHILD",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Kristallschild: Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_KRISTALLSCHILD",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Kristallschild: Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_KRISTALLSCHILD",
+   "type": "number",
+   "default": 2,
+   "original": 2,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Kristallschild: Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_KRISTALLSCHILD",
+   "type": "number",
+   "default": 3,
+   "original": 3,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Kristallschild: Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_KRISTALLSCHILD",
+   "type": "number",
+   "default": 0,
+   "original": 0,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Kristallschild: Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_SCHILD_UNQ_1",
+   "type": "bool",
+   "default": false,
+   "original": false,
+   "name": {
+    "de": "Schild (Unikat 1): herstellbar"
+   },
+   "description": {
+    "de": "Im Original nicht herstellbar."
+   }
+  },
+  {
+   "id": "GEB_SCHILD_UNQ_1",
+   "type": "select",
+   "default": 5,
+   "original": null,
+   "name": {
+    "de": "Schild (Unikat 1): Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_SCHILD_UNQ_1",
+   "type": "number",
+   "default": 8,
+   "original": 7,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "Schild (Unikat 1): Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_SCHILD_UNQ_1",
+   "type": "number",
+   "default": 57,
+   "original": 57,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "Schild (Unikat 1): Abwehr ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_SCHILD_UNQ_1",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schild (Unikat 1): Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_SCHILD_UNQ_1",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schild (Unikat 1): Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_SCHILD_UNQ_1",
+   "type": "number",
+   "default": 2,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schild (Unikat 1): Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_SCHILD_UNQ_1",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schild (Unikat 1): Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_SCHILD_UNQ_1",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schild (Unikat 1): Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_SCHILD_UNQ_1",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schild (Unikat 1): Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_SCHILD_UNQ_1",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schild (Unikat 1): Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_SCHILD_UNQ_2",
+   "type": "bool",
+   "default": false,
+   "original": false,
+   "name": {
+    "de": "Schild (Unikat 2): herstellbar"
+   },
+   "description": {
+    "de": "Im Original nicht herstellbar."
+   }
+  },
+  {
+   "id": "GEB_SCHILD_UNQ_2",
+   "type": "select",
+   "default": 5,
+   "original": null,
+   "name": {
+    "de": "Schild (Unikat 2): Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_SCHILD_UNQ_2",
+   "type": "number",
+   "default": 9,
+   "original": 8,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "Schild (Unikat 2): Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_SCHILD_UNQ_2",
+   "type": "number",
+   "default": 60,
+   "original": 60,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "Schild (Unikat 2): Abwehr ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_SCHILD_UNQ_2",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schild (Unikat 2): Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_SCHILD_UNQ_2",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schild (Unikat 2): Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_SCHILD_UNQ_2",
+   "type": "number",
+   "default": 2,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schild (Unikat 2): Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_SCHILD_UNQ_2",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schild (Unikat 2): Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_SCHILD_UNQ_2",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schild (Unikat 2): Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_SCHILD_UNQ_2",
+   "type": "number",
+   "default": 2,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schild (Unikat 2): Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_SCHILD_UNQ_2",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Schild (Unikat 2): Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_TROLLSCHILD_3",
+   "type": "bool",
+   "default": false,
+   "original": false,
+   "name": {
+    "de": "Trollschild 3: herstellbar"
+   },
+   "description": {
+    "de": "Im Original nicht herstellbar."
+   }
+  },
+  {
+   "id": "GEB_TROLLSCHILD_3",
+   "type": "select",
+   "default": 5,
+   "original": null,
+   "name": {
+    "de": "Trollschild 3: Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_TROLLSCHILD_3",
+   "type": "number",
+   "default": 12,
+   "original": 0,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "Trollschild 3: Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_TROLLSCHILD_3",
+   "type": "number",
+   "default": 65,
+   "original": 65,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "Trollschild 3: Abwehr ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_TROLLSCHILD_3",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Trollschild 3: Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_TROLLSCHILD_3",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Trollschild 3: Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_TROLLSCHILD_3",
+   "type": "number",
+   "default": 3,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Trollschild 3: Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_TROLLSCHILD_3",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Trollschild 3: Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_TROLLSCHILD_3",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Trollschild 3: Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_TROLLSCHILD_3",
+   "type": "number",
+   "default": 2,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Trollschild 3: Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_TROLLSCHILD_3",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Trollschild 3: Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_DRACHENSCHUPPE",
+   "type": "bool",
+   "default": false,
+   "original": false,
+   "name": {
+    "de": "Drachenschuppe: herstellbar"
+   },
+   "description": {
+    "de": "Im Original nicht herstellbar."
+   }
+  },
+  {
+   "id": "GEB_DRACHENSCHUPPE",
+   "type": "select",
+   "default": 10,
+   "original": null,
+   "name": {
+    "de": "Drachenschuppe: Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_DRACHENSCHUPPE",
+   "type": "number",
+   "default": 10,
+   "original": 10,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "Drachenschuppe: Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_DRACHENSCHUPPE",
+   "type": "number",
+   "default": 65,
+   "original": 65,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "Drachenschuppe: Abwehr ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_DRACHENSCHUPPE",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Drachenschuppe: Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_DRACHENSCHUPPE",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Drachenschuppe: Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_DRACHENSCHUPPE",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Drachenschuppe: Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_DRACHENSCHUPPE",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Drachenschuppe: Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_DRACHENSCHUPPE",
+   "type": "number",
+   "default": 2,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Drachenschuppe: Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_DRACHENSCHUPPE",
+   "type": "number",
+   "default": 3,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Drachenschuppe: Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_DRACHENSCHUPPE",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Drachenschuppe: Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_AMULETT_1",
+   "type": "bool",
+   "default": false,
+   "original": false,
+   "name": {
+    "de": "Amulett 1: herstellbar"
+   },
+   "description": {
+    "de": "Im Original nicht herstellbar."
+   }
+  },
+  {
+   "id": "GEB_AMULETT_1",
+   "type": "select",
+   "default": 10,
+   "original": null,
+   "name": {
+    "de": "Amulett 1: Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_AMULETT_1",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Amulett 1: Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_AMULETT_1",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Amulett 1: Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_AMULETT_1",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Amulett 1: Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_AMULETT_1",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Amulett 1: Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_AMULETT_1",
+   "type": "number",
+   "default": 2,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Amulett 1: Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_AMULETT_1",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Amulett 1: Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_AMULETT_1",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Amulett 1: Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_AMULETT_2",
+   "type": "bool",
+   "default": false,
+   "original": false,
+   "name": {
+    "de": "Amulett 2: herstellbar"
+   },
+   "description": {
+    "de": "Im Original nicht herstellbar."
+   }
+  },
+  {
+   "id": "GEB_AMULETT_2",
+   "type": "select",
+   "default": 10,
+   "original": null,
+   "name": {
+    "de": "Amulett 2: Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_AMULETT_2",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Amulett 2: Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_AMULETT_2",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Amulett 2: Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_AMULETT_2",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Amulett 2: Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_AMULETT_2",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Amulett 2: Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_AMULETT_2",
+   "type": "number",
+   "default": 2,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Amulett 2: Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_AMULETT_2",
+   "type": "number",
+   "default": 2,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Amulett 2: Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_AMULETT_2",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Amulett 2: Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_AMULETT_3",
+   "type": "bool",
+   "default": false,
+   "original": false,
+   "name": {
+    "de": "Amulett 3: herstellbar"
+   },
+   "description": {
+    "de": "Im Original nicht herstellbar."
+   }
+  },
+  {
+   "id": "GEB_AMULETT_3",
+   "type": "select",
+   "default": 10,
+   "original": null,
+   "name": {
+    "de": "Amulett 3: Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_AMULETT_3",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Amulett 3: Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_AMULETT_3",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Amulett 3: Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_AMULETT_3",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Amulett 3: Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_AMULETT_3",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Amulett 3: Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_AMULETT_3",
+   "type": "number",
+   "default": 3,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Amulett 3: Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_AMULETT_3",
+   "type": "number",
+   "default": 2,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Amulett 3: Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_AMULETT_3",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Amulett 3: Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_HAMSTERKARREN",
+   "type": "bool",
+   "default": false,
+   "original": false,
+   "name": {
+    "de": "Hamsterkarren: herstellbar"
+   },
+   "description": {
+    "de": "Im Original nicht herstellbar."
+   }
+  },
+  {
+   "id": "GEB_HAMSTERKARREN",
+   "type": "select",
+   "default": 7,
+   "original": null,
+   "name": {
+    "de": "Hamsterkarren: Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_HAMSTERKARREN",
+   "type": "number",
+   "default": 3,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Hamsterkarren: Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_HAMSTERKARREN",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Hamsterkarren: Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_HAMSTERKARREN",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Hamsterkarren: Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_HAMSTERKARREN",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Hamsterkarren: Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_HAMSTERKARREN",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Hamsterkarren: Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_HAMSTERKARREN",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Hamsterkarren: Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_HAMSTERKARREN",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Hamsterkarren: Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_MP5",
+   "type": "bool",
+   "default": false,
+   "original": false,
+   "name": {
+    "de": "MP5: herstellbar"
+   },
+   "description": {
+    "de": "Im Original nicht herstellbar."
+   }
+  },
+  {
+   "id": "GEB_MP5",
+   "type": "select",
+   "default": 5,
+   "original": null,
+   "name": {
+    "de": "MP5: Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_MP5",
+   "type": "number",
+   "default": 12,
+   "original": 0,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "MP5: Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_MP5",
+   "type": "number",
+   "default": 30,
+   "original": 100,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "MP5: Angriff ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_MP5",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "MP5: Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_MP5",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "MP5: Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_MP5",
+   "type": "number",
+   "default": 3,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "MP5: Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_MP5",
+   "type": "number",
+   "default": 2,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "MP5: Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_MP5",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "MP5: Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_MP5",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "MP5: Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_MP5",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "MP5: Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_DUALS",
+   "type": "bool",
+   "default": false,
+   "original": false,
+   "name": {
+    "de": "Duals: herstellbar"
+   },
+   "description": {
+    "de": "Im Original nicht herstellbar."
+   }
+  },
+  {
+   "id": "GEB_DUALS",
+   "type": "select",
+   "default": 5,
+   "original": null,
+   "name": {
+    "de": "Duals: Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_DUALS",
+   "type": "number",
+   "default": 14,
+   "original": 0,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "Duals: Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_DUALS",
+   "type": "number",
+   "default": 30,
+   "original": 100,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "Duals: Angriff ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_DUALS",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Duals: Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_DUALS",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Duals: Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_DUALS",
+   "type": "number",
+   "default": 4,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Duals: Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_DUALS",
+   "type": "number",
+   "default": 2,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Duals: Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_DUALS",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Duals: Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_DUALS",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Duals: Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_DUALS",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Duals: Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_M4",
+   "type": "bool",
+   "default": false,
+   "original": false,
+   "name": {
+    "de": "M4: herstellbar"
+   },
+   "description": {
+    "de": "Im Original nicht herstellbar."
+   }
+  },
+  {
+   "id": "GEB_M4",
+   "type": "select",
+   "default": 5,
+   "original": null,
+   "name": {
+    "de": "M4: Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_M4",
+   "type": "number",
+   "default": 15,
+   "original": 0,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "M4: Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_M4",
+   "type": "number",
+   "default": 60,
+   "original": 200,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "M4: Angriff ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_M4",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "M4: Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_M4",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "M4: Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_M4",
+   "type": "number",
+   "default": 4,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "M4: Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_M4",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "M4: Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_M4",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "M4: Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_M4",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "M4: Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_M4",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "M4: Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_DEAGLE",
+   "type": "bool",
+   "default": false,
+   "original": false,
+   "name": {
+    "de": "Deagle: herstellbar"
+   },
+   "description": {
+    "de": "Im Original nicht herstellbar."
+   }
+  },
+  {
+   "id": "GEB_DEAGLE",
+   "type": "select",
+   "default": 5,
+   "original": null,
+   "name": {
+    "de": "Deagle: Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_DEAGLE",
+   "type": "number",
+   "default": 16,
+   "original": 0,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "Deagle: Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_DEAGLE",
+   "type": "number",
+   "default": 100,
+   "original": 500,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "Deagle: Angriff ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_DEAGLE",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Deagle: Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_DEAGLE",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Deagle: Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_DEAGLE",
+   "type": "number",
+   "default": 2,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Deagle: Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_DEAGLE",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Deagle: Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_DEAGLE",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Deagle: Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_DEAGLE",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Deagle: Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_DEAGLE",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Deagle: Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_AK47",
+   "type": "bool",
+   "default": false,
+   "original": false,
+   "name": {
+    "de": "AK47: herstellbar"
+   },
+   "description": {
+    "de": "Im Original nicht herstellbar."
+   }
+  },
+  {
+   "id": "GEB_AK47",
+   "type": "select",
+   "default": 5,
+   "original": null,
+   "name": {
+    "de": "AK47: Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_AK47",
+   "type": "number",
+   "default": 18,
+   "original": 0,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "AK47: Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_AK47",
+   "type": "number",
+   "default": 35,
+   "original": 300,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "AK47: Angriff ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_AK47",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "AK47: Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_AK47",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "AK47: Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_AK47",
+   "type": "number",
+   "default": 4,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "AK47: Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_AK47",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "AK47: Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_AK47",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "AK47: Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_AK47",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "AK47: Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_AK47",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "AK47: Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_M3_SUPER_90",
+   "type": "bool",
+   "default": false,
+   "original": false,
+   "name": {
+    "de": "M3 Super 90: herstellbar"
+   },
+   "description": {
+    "de": "Im Original nicht herstellbar."
+   }
+  },
+  {
+   "id": "GEB_M3_SUPER_90",
+   "type": "select",
+   "default": 5,
+   "original": null,
+   "name": {
+    "de": "M3 Super 90: Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_M3_SUPER_90",
+   "type": "number",
+   "default": 20,
+   "original": 0,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "M3 Super 90: Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_M3_SUPER_90",
+   "type": "number",
+   "default": 250,
+   "original": 10000,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "M3 Super 90: Angriff ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_M3_SUPER_90",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "M3 Super 90: Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_M3_SUPER_90",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "M3 Super 90: Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_M3_SUPER_90",
+   "type": "number",
+   "default": 3,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "M3 Super 90: Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_M3_SUPER_90",
+   "type": "number",
+   "default": 2,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "M3 Super 90: Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_M3_SUPER_90",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "M3 Super 90: Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_M3_SUPER_90",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "M3 Super 90: Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_M3_SUPER_90",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "M3 Super 90: Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_PARA",
+   "type": "bool",
+   "default": false,
+   "original": false,
+   "name": {
+    "de": "Para: herstellbar"
+   },
+   "description": {
+    "de": "Im Original nicht herstellbar."
+   }
+  },
+  {
+   "id": "GEB_PARA",
+   "type": "select",
+   "default": 5,
+   "original": null,
+   "name": {
+    "de": "Para: Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_PARA",
+   "type": "number",
+   "default": 22,
+   "original": 0,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "Para: Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_PARA",
+   "type": "number",
+   "default": 25,
+   "original": 550,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "Para: Angriff ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_PARA",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Para: Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_PARA",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Para: Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_PARA",
+   "type": "number",
+   "default": 4,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Para: Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_PARA",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Para: Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_PARA",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Para: Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_PARA",
+   "type": "number",
+   "default": 1,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Para: Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_PARA",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "Para: Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AN_AWP",
+   "type": "bool",
+   "default": false,
+   "original": false,
+   "name": {
+    "de": "AWP: herstellbar"
+   },
+   "description": {
+    "de": "Im Original nicht herstellbar."
+   }
+  },
+  {
+   "id": "GEB_AWP",
+   "type": "select",
+   "default": 5,
+   "original": null,
+   "name": {
+    "de": "AWP: Gebäude"
+   },
+   "possibleValues": [
+    {
+     "value": 1,
+     "name": {
+      "de": "Hauklotz"
+     }
+    },
+    {
+     "value": 2,
+     "name": {
+      "de": "Steinmetz"
+     }
+    },
+    {
+     "value": 3,
+     "name": {
+      "de": "Schmiede"
+     }
+    },
+    {
+     "value": 4,
+     "name": {
+      "de": "Waffenschmiede"
+     }
+    },
+    {
+     "value": 5,
+     "name": {
+      "de": "Waffenfabrik"
+     }
+    },
+    {
+     "value": 6,
+     "name": {
+      "de": "Kristallschmiede"
+     }
+    },
+    {
+     "value": 7,
+     "name": {
+      "de": "Sägewerk"
+     }
+    },
+    {
+     "value": 8,
+     "name": {
+      "de": "Schreinerei"
+     }
+    },
+    {
+     "value": 9,
+     "name": {
+      "de": "Labor"
+     }
+    },
+    {
+     "value": 10,
+     "name": {
+      "de": "Tempel"
+     }
+    }
+   ],
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MIN_AWP",
+   "type": "number",
+   "default": 30,
+   "original": 0,
+   "min": 0,
+   "max": 60,
+   "name": {
+    "de": "AWP: Mindestfertigkeit"
+   },
+   "description": {
+    "de": "Prozent der Kampffertigkeit, ab der ein Zwerg die Waffe benutzt."
+   }
+  },
+  {
+   "id": "WERT_AWP",
+   "type": "number",
+   "default": 300,
+   "original": 10000,
+   "min": 0,
+   "max": 10000,
+   "name": {
+    "de": "AWP: Angriff ×100"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MP_AWP",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "AWP: Pilzstamm"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MS_AWP",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "AWP: Stein"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ME_AWP",
+   "type": "number",
+   "default": 2,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "AWP: Eisen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MK_AWP",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "AWP: Kohle"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MG_AWP",
+   "type": "number",
+   "default": 2,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "AWP: Gold"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MX_AWP",
+   "type": "number",
+   "default": 2,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "AWP: Kristall"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "MH_AWP",
+   "type": "number",
+   "default": 0,
+   "original": null,
+   "min": 0,
+   "max": 6,
+   "name": {
+    "de": "AWP: Hamster"
+   },
+   "description": {
+    "de": ""
+   }
+  }
+ ]
+}

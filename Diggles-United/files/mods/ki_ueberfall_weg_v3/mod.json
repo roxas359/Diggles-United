@@ -1,0 +1,39 @@
+{
+ "name": "ki_ueberfall_weg_v3",
+ "version": "3",
+ "beschreibung": "KI-Überfälle nur bei freiem Weg: Die KI schickt ihren Kampftrupp erst los, wenn ein begehbarer Weg zum Gegner offen ist – Erde und Fels sperren (vorher lief der Trupp los, kam nicht an und kehrte nach Zeitablauf um; mit Friedenswand grub die KI sich einen eigenen Gang). Ist kein Weg frei, prüft sie jede Minute neu. Wird ein Weg frei – du gräbst einen Gang zu ihr oder sie legt beim Ausbau zufällig einen frei –, greift sie sofort an und danach wieder im eingestellten Abstand. Eine erreichbare geschlossene Tür vor dem Ziel zählt als Weg (die KI greift die Tür an). Die KI gräbt keinen eigenen Gang zum Gegner (die Einstellung „Gang zum Gegner“ ist seit v3 entfernt, Nutzer 12.12.). Nur freies Spiel und Mehrspieler, nicht die Kampagne. Löst ki_friedenswand ab. | v2: Solange die Friedenswand steht, plant die KI keine Überfälle – auch mit „Gang zum Gegner: an“ (in v1 fehlte das Wissen um die Friedenszeit, der Trupp lief im Langlauf 11.12. schon 4 min vor Ende los).",
+ "mp": "ungetestet",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "kategorie": "KI",
+ "braucht": [
+  "ueberfall_abstand_v1",
+  "ki_tuer_weg_v3",
+  "ki_ziel_v3"
+ ],
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "catch {dre_ptw_takt} } ;# DRE pt_wall v1: Friedenswand (nur Host bzw. allein)\r\n",
+   "neu": "catch {dre_ptw_takt} } ;# DRE pt_wall v1: Friedenswand (nur Host bzw. allein)\r\n\t\tif {[info exists dre_ptw_ende]} { if {![llength [info commands dre_ki_ptw_melden]]} { catch {call scripts/misc/dre_ki_ptw.tcl} }; catch {dre_ki_ptw_melden} } ;# DRE ki_friedenswand v1: KI kennt die Friedenszeit\r\n",
+   "anzahl": 4
+  },
+  {
+   "datei": "data/Scripts/ai/std_ai.tcl",
+   "alt": "\t\tif {[gettime] >= [expr {$dre_ab + $iTimeBetweenRaids}] && !([llength [info commands dre_t3_heim_sperre]] && [dre_t3_heim_sperre])} {",
+   "neu": "\t\tif {[gettime] >= [expr {$dre_ab + $iTimeBetweenRaids}] && !([llength [info commands dre_t3_heim_sperre]] && [dre_t3_heim_sperre]) && !([llength [info commands dre_kw_sperre]] && [dre_kw_sperre])} {",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/ai/std_ai.tcl",
+   "alt": "proc find_raiding_target {} {",
+   "neu": "# DRE ki_ueberfall_weg v1 (Nutzer 11.12.): Ueberfall erst, wenn ein begehbarer Weg zum Gegner frei ist (Erde und Fels sperren, Engine \"path\").\r\n# Kein Weg -> kein Abmarsch, Pruefung jede Minute Spielzeit; wird ein Weg frei (Gang des Spielers, eigener Ausbau), startet der Ueberfall\r\n# sofort, weil die Wartezeit schon abgelaufen ist; danach wieder im eingestellten Abstand. Eine erreichbare geschlossene Feindtuer vor dem\r\n# Ziel zaehlt als Weg (ki_tuer_weg greift sie an). Nur freies Spiel/Mehrspieler (::dre_mp), nicht in der Kampagne; mit \"Gang zum Gegner: an\"\r\n# wie bisher (dann gibt es den Abmarsch ohne Weg und den Gang nach Zeitablauf). Loest ki_friedenswand v3 ab (kein eigener Gang mehr).\r\nproc dre_kw_sperre {} {\r\n\tglobal iRaidingTarget MyGnomesList\r\n\tif {![info exists ::dre_mp]} { return 0 }\r\n\t;# v2: waehrend der Friedenszeit nie (Endzeit/Zustand kommen vom Host-GameObserver per ai exec, dre_ki_ptw.tcl)\r\n\tif {[info exists ::dre_ptw_ende_ki] && [info exists ::dre_ptw_offen_ki] && !$::dre_ptw_offen_ki && [gettime] < $::dre_ptw_ende_ki} {\r\n\t\tset t [gettime]; if {![info exists ::dre_kw_ptw_log] || $t < $::dre_kw_ptw_log || $t - $::dre_kw_ptw_log > 300} { set ::dre_kw_ptw_log $t; ai_log \"DRE ki_ueberfall_weg: Friedenszeit noch [expr {int(($::dre_ptw_ende_ki - $t) / 60) + 1}] min - kein Ueberfall\" }\r\n\t\treturn 1\r\n\t}\r\n\tset t [gettime]\r\n\tif {[info exists ::dre_kw_zu] && [info exists ::dre_kw_t] && $t >= $::dre_kw_t && $t - $::dre_kw_t < 60} { return 1 }\r\n\tset ::dre_kw_t $t\r\n\tif {[catch {find_raiding_target} ok] || !$ok} { catch {unset ::dre_kw_zu}; return 0 }\r\n\tset zp [get_pos $iRaidingTarget]; set ziel [list [lindex $zp 0] [lindex $zp 1] 5]\r\n\tset n 0; set frei 0; set wer 0\r\n\tforeach z $MyGnomesList {\r\n\t\tif {![obj_valid $z]} { continue }\r\n\t\tset c 0; catch { set c [get_objclass $z] }; if {$c != \"Zwerg\"} { continue }\r\n\t\tincr n; if {$n > 3} { break }\r\n\t\tif {[catch {path $z here $ziel} r]} { set frei 1; break }\r\n\t\tif {$r >= 0} { set frei 1; set wer $z; break }\r\n\t\tif {$n == 1 && [llength [info commands dre_t3_tuer_weg]]} { set k [get_enemyownerlist]; if {[llength $k]} { set tu 0; catch { set tu [dre_t3_tuer_weg $z $iRaidingTarget $k] }; if {$tu} { set frei 1; set wer \"Tuer $tu\"; break } } }\r\n\t}\r\n\tif {$n == 0} { set frei 1 }\r\n\tset nm \"?\"; catch { set nm [get_objname $iRaidingTarget] }\r\n\tif {$frei} {\r\n\t\tif {[info exists ::dre_kw_zu]} { ai_log \"DRE ki_ueberfall_weg: Weg zu $nm ist frei ($wer) - Ueberfall startet jetzt (vorher [expr {int(($t - $::dre_kw_zu) / 60)}] min gewartet)\"; unset ::dre_kw_zu }\r\n\t\treturn 0\r\n\t}\r\n\tif {![info exists ::dre_kw_zu]} { set ::dre_kw_zu $t; set ::dre_kw_log $t; ai_log \"DRE ki_ueberfall_weg: kein freier Weg zu $nm - Ueberfall wartet, bis ein Gang offen ist (Pruefung jede Minute)\" } elseif {$t - $::dre_kw_log >= 600 || $t < $::dre_kw_log} { set ::dre_kw_log $t; ai_log \"DRE ki_ueberfall_weg: weiter kein Weg zu $nm ([expr {int(($t - $::dre_kw_zu) / 60)}] min)\" }\r\n\treturn 1\r\n}\r\nproc find_raiding_target {} {",
+   "anzahl": 1
+  }
+ ],
+ "dateien": [
+  {
+   "datei": "data/Scripts/misc/dre_ki_ptw.tcl",
+   "quelle": "dre_ki_ptw.tcl"
+  }
+ ]
+}

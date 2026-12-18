@@ -1,0 +1,92 @@
+{
+ "name": "Barrow",
+ "version": "1.3",
+ "beschreibung": "Fügt dem Spiel das Transport-Item Schubkarre hinzu.",
+ "herkunft": "Community-Mod Barrow von Chris1231 (DigglesMods, GPL-3), umgewandelt mit dre_import.py",
+ "lizenz": "GPL-3.0",
+ "einstellungen": {},
+ "einstellungen_def": [],
+ "kategorie": "Community",
+ "mp": "ungetestet",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/items/transport.tcl",
+   "alt": "Schubkarren food transport",
+   "neu": "Schubkarren wood transport",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/items/change_transport.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/misc/techtreetunes.tcl",
+   "alt": "set tttitems_Saegewerk\t\t\t\t{",
+   "neu": "set tttitems_Saegewerk\t\t\t\t{Schubkarren ",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/misc/change_techtreetunes.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/misc/techtreetunes.tcl",
+   "alt": "\"Grosse_Holzkiepe\" {",
+   "neu": "\"Schubkarren\" {\r\n\t\tset tttmaterial_Schubkarren\t\t{Pilzstamm Pilzstamm Pilzstamm Pilzstamm Eisen}\r\n\t\tset tttinvent_Schubkarren\t\t\t{{exp_Holz 0.19} {exp_Transport 0.25}}\r\n\t\tset tttgain_Schubkarren\t\t\t\t{{exp_Holz 0.04}}\r\n\t\tset tttinfluence_Schubkarren\t\t{{exp_Holz 0.3}}\r\n\t}\r\n\t\"Grosse_Holzkiepe\" {",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/misc/change_techtreetunes.tcl:8"
+  }
+ ],
+ "dateien": [
+  {
+   "datei": "data/Texture/ClassIcons/Schubkarren.tga",
+   "quelle": "dateien/data/Texture/ClassIcons/Schubkarren.tga",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/GUI/icons/Schubkarren.tga",
+   "quelle": "dateien/data/GUI/icons/Schubkarren.tga",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/fr/tt_Schubkarren.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/fr/tt_Schubkarren.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Schubkarren.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/de/tt_Schubkarren.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/cz/tt_Schubkarren.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/cz/tt_Schubkarren.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/es/tt_Schubkarren.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/es/tt_Schubkarren.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/nl/tt_Schubkarren.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/nl/tt_Schubkarren.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/pl/tt_Schubkarren.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/pl/tt_Schubkarren.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/ru/tt_Schubkarren.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/ru/tt_Schubkarren.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Schubkarren.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/en/tt_Schubkarren.tcl",
+   "neu_angelegt": true
+  },
+  {
+   "datei": "data/Scripts/text/doc/it/tt_Schubkarren.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/it/tt_Schubkarren.tcl",
+   "neu_angelegt": true
+  }
+ ],
+ "uebersprungen": []
+}

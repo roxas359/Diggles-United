@@ -1,0 +1,30 @@
+{
+ "name": "team_regel",
+ "version": "1",
+ "beschreibung": "Teams aus der Lobby gelten im Mehrspieler und im Freien Spiel (Einzelspieler): gleiches Team = verbündet, verschiedene Teams = Feinde. Ohne Team („-“) sind zwei KIs zueinander neutral; ist ein Mensch beteiligt, sind sie Feinde. Die KI-Haltung „defensiv“ (neutral zum Menschen) wirkt nur ohne Team. Die Partie endet, wenn kein Mensch mehr lebt.",
+ "mp": "wirkt auf allen PCs gleich (multiplayer.tcl laeuft ueberall); Spielende-Pruefung beim Host (CheckPlayersLiving)",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "kategorie": "Mehrspieler",
+ "braucht": [
+  "mp_teams",
+  "gefecht_mod_v1",
+  "mp_dm_ende"
+ ],
+ "aenderungen": [
+  {
+   "datei": "data/GameScripts/multiplayer.tcl",
+   "alt": "\t\t\tif {[set PlayerTeam_$i] >= 0 && [set PlayerTeam_$i] == [set PlayerTeam_$j]} { set_diplomacy $i $j ally } else { set_diplomacy $i $j enemy }\r\n",
+   "neu": "\t\t\t;# DRE team_regel v1 (Nutzer 18.12.): Lobby-Teams gelten in Mehrspieler und Gefecht allein. Beide mit Team (>= 0): gleich = verbuendet,\r\n\t\t\t;# sonst Feind. Mindestens einer ohne Team (\"-\"): zwei KIs neutral, sobald ein Mensch beteiligt ist Feind. Mensch: Gefecht allein Platz 0,\r\n\t\t\t;# Mehrspieler PlayerType 1 (Gefecht allein meldet fuer alle Plaetze Typ 1). Counter Wiggles/CTF: alle haben ein Team -> wie vorher.\r\n\t\t\tset dre_ti [set PlayerTeam_$i]; set dre_tj [set PlayerTeam_$j]\r\n\t\t\tif {$bSkirmish} { set dre_mi [expr {$i == 0}]; set dre_mj [expr {$j == 0}] } else { set dre_mi [expr {[set PlayerType_$i] == 1}]; set dre_mj [expr {[set PlayerType_$j] == 1}] }\r\n\t\t\tif {$dre_ti >= 0 && $dre_tj >= 0} { if {$dre_ti == $dre_tj} { set_diplomacy $i $j ally } else { set_diplomacy $i $j enemy }\r\n\t\t\t} elseif {!$dre_mi && !$dre_mj} { set_diplomacy $i $j neutral } else { set_diplomacy $i $j enemy }\r\n"
+  },
+  {
+   "datei": "data/GameScripts/multiplayer.tcl",
+   "alt": "\t\t\tset_diplomacy $i 0 $dre_d; set_diplomacy 0 $i $dre_d\r\n",
+   "neu": "\t\t\tif {[set PlayerTeam_$i] < 0} { set_diplomacy $i 0 $dre_d; set_diplomacy 0 $i $dre_d } ;# DRE team_regel v1: Haltung \"defensiv\" (neutral zum Menschen) nur ohne Team; mit Team gilt die Team-Regel\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "    \t\tif {[llength $dre_teams]<=1} {\r\n",
+   "neu": "    \t\t;# DRE team_regel v1 (Nutzer 18.12.): Partie endet auch, wenn kein Mensch mehr lebt (sonst liefen untereinander neutrale KIs endlos weiter).\r\n    \t\t;# Mensch: Gefecht allein Platz 0, Mehrspieler PlayerTypes 1 (InitPlayerData, Host).\r\n    \t\tset dre_mensch_tot 0\r\n    \t\tcatch { global PlayerTypes; set dre_mz 0; set dre_ml 0\r\n    \t\t\tfor {set i 0} {$i < 8} {incr i} { if {[info exists ::dre_gefecht] ? $i == 0 : [lindex $PlayerTypes $i] == 1} { incr dre_mz; if {[lindex $PlayerAlive $i]} { incr dre_ml } } }\r\n    \t\t\tif {$dre_mz > 0 && $dre_ml == 0 && $PlayerAliveCount > 0} { set dre_mensch_tot 1; log \"DRE team_regel: kein Mensch lebt mehr - Partie endet\" } }\r\n    \t\tif {[llength $dre_teams]<=1 || $dre_mensch_tot} {\r\n"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "version": "1.3",
+ "author": "Diggles-RE",
+ "name": {
+  "de": "Lager: Bücher nach Fertigkeit stapeln",
+  "en": "Storage: stack books by skill"
+ },
+ "description": {
+  "de": "Das Lager legt Bücher nur auf einen Stapel mit Büchern derselben Fertigkeit (Schwertkampf, Zweihand, Holz, Steine …). Bücher, die eine Fertigkeit senken würden, bekommen einen eigenen Stapel. Ist kein passendes Fach frei, kommt das Buch wie bisher auf einen anderen Bücherstapel. Im Koop kennt nur der Host die Fertigkeit eines Kartenbuchs; in einem Gast-Lager landen solche Bücher deshalb vorerst auf einem gemeinsamen Stapel „unbekannt“.",
+  "en": "Books are stacked only with books of the same skill."
+ },
+ "settings": [
+  {
+   "id": "BUECHER_NACH_FERTIGKEIT",
+   "type": "bool",
+   "default": true,
+   "name": {
+    "de": "Bücher nach Fertigkeit stapeln",
+    "en": "Stack books by skill"
+   },
+   "description": {
+    "de": "An: je Fertigkeit ein eigener Bücherstapel im Lager. Aus: wie im Original alle Bücher auf einem Stapel.",
+    "en": "On: one stack per skill."
+   }
+  }
+ ]
+}

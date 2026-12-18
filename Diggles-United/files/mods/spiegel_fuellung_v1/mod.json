@@ -1,0 +1,41 @@
+{
+ "name": "spiegel_fuellung_v1",
+ "version": "1",
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "Eigene Karten mit Füllung über 0: Bausteine, die nicht auf dem 4er-Gitter liegen (vor allem gespiegelte), bleiben jetzt erhalten. Der Kartengenerator plant sie auf der nächsten Gitterstelle ein (ein, zwei Felder versetzt) und baut die Zufallsfüllung drumherum, danach rücken sie genau an ihre Stelle. An ihren Ausgängen kann ein Feld Erde zu graben bleiben.",
+ "braucht": [
+  "mp_karten",
+  "gefecht_karten_v1"
+ ],
+ "aenderungen": [
+  {
+   "datei": "data/GameScripts/multiplayer.tcl",
+   "alt": "/// Loading\r\nif { $bSkirmish } {",
+   "neu": "/// Loading\r\nproc dre_gitter {v} { return [expr {(($v + 2) / 4) * 4}] } ;# DRE spiegel_fuellung v1: LevelGen::AddPreset (0x58a510) nimmt feste Bausteine nur auf dem 4er-Gitter\r\nproc dre_gitter_zurueck {level tl ver} {\r\n\tset n 0; set nach 0\r\n\tforeach item $tl {\r\n\t\tif {[lindex $item 0] == \"mat\"} { continue }\r\n\t\tset x [expr {[lindex $item 0] - $ver}]; set y [expr {[lindex $item 1] - $ver}]\r\n\t\tset rx [dre_gitter $x]; set ry [dre_gitter $y]\r\n\t\tif {$rx == $x && $ry == $y} { continue }\r\n\t\tset name \"[lindex $item 2].tcl\"; set i 0; set gef 0\r\n\t\tforeach t $level {\r\n\t\t\tif {[lindex $t 0] == $name && [lindex $t 1] == $rx + 16 && [lindex $t 2] == $ry + 16} {\r\n\t\t\t\tset level [lreplace $level $i $i [lreplace $t 1 2 [expr {$x + 16}] [expr {$y + 16}]]]; set gef 1; incr n; break\r\n\t\t\t}\r\n\t\t\tincr i\r\n\t\t}\r\n\t\tif {!$gef} { lappend level [list $name [expr {$x + 16}] [expr {$y + 16}]]; incr nach }\r\n\t}\r\n\tif {$n || $nach} { log \"DRE spiegel_fuellung v1: $n Baustein(e) neben dem 4er-Gitter fuer den Generator eingerastet und zurueckgesetzt, $nach nachgetragen\" }\r\n\treturn $level\r\n}\r\nif { $bSkirmish } {"
+  },
+  {
+   "datei": "data/GameScripts/multiplayer.tcl",
+   "alt": "[expr {[lindex $item 0] - $dre_ver}] [expr {[lindex $item 1] - $dre_ver}]",
+   "neu": "[dre_gitter [expr {[lindex $item 0] - $dre_ver}]] [dre_gitter [expr {[lindex $item 1] - $dre_ver}]]",
+   "anzahl": 2
+  },
+  {
+   "datei": "data/GameScripts/multiplayer.tcl",
+   "alt": "[expr {[lindex $item 0] - $dre_gv}] [expr {[lindex $item 1] - $dre_gv}]",
+   "neu": "[dre_gitter [expr {[lindex $item 0] - $dre_gv}]] [dre_gitter [expr {[lindex $item 1] - $dre_gv}]]",
+   "anzahl": 2
+  },
+  {
+   "datei": "data/GameScripts/multiplayer.tcl",
+   "alt": "\t;# DRE mp_karten: Zufallsbausteine, die ueber den Felsrahmen ragen",
+   "neu": "\tif {[llength $level] > 0} { set level [dre_gitter_zurueck $level $temp_list $dre_ver] } ;# DRE spiegel_fuellung v1: Bausteine neben dem Gitter genau an ihre Stelle\r\n\t;# DRE mp_karten: Zufallsbausteine, die ueber den Felsrahmen ragen"
+  },
+  {
+   "datei": "data/GameScripts/multiplayer.tcl",
+   "alt": "\tif {[llength $level] == 0} {\r\n\t\tlog \"DRE gefecht_karten: feste Bausteine ohne Generator",
+   "neu": "\tif {[llength $level] > 0} { set dre_gv 0; if {[string match \"*multi_dm_dre_*\" $GameSave]} { set dre_gv 16 }; set level [dre_gitter_zurueck $level $temp_list $dre_gv] } ;# DRE spiegel_fuellung v1\r\n\tif {[llength $level] == 0} {\r\n\t\tlog \"DRE gefecht_karten: feste Bausteine ohne Generator"
+  }
+ ]
+}

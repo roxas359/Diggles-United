@@ -1,0 +1,20 @@
+{
+ "name": "pilzhut_frist",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "beschreibung": "Pilzhüte (und abgelegte Mützen) verrotten nicht mehr sofort nach dem Ablegen: Solange sie getragen werden oder im Lager liegen, prüft das Spiel alle 30 s (statt 10 min) und merkt es sich; nach dem Ablegen (F9) bzw. Herausnehmen beginnt die Frist neu (Pilzhut 15 min, Mütze 60 min wie beim Entstehen). Im Inventar und im Lager verrottet weiterhin nichts. Keine neuen Ereignisse.",
+ "mp": "Test 29.11.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/items/pilz.tcl",
+   "alt": "\t\tif {[is_contained this]} {\r\n\t\t\t// Neuer Versuch: alle 10 Minuten\t(10*60 = 600 Sekunden)\r\n\t\t\ttimer_event this evt_timer_destruction -repeat 1 -interval 1 -userid 0 -attime [expr [gettime]+600]\r\n\t\t\treturn\r\n\t\t}\r\n",
+   "neu": "\t\tglobal dre_drin\r\n\t\tif {[is_contained this]} {\r\n\t\t\t;# DRE pilzhut_frist v1 (Diggles-RE, eigener Code, Solo 29.11., Nutzer: \"nach dem Ablegen nicht sofort verrotten\"): getragen oder im Lager\r\n\t\t\t;# alle 30 s statt 10 min pruefen und merken - nach dem Ablegen (F9) bzw. Herausnehmen beginnen die 15 min neu\r\n\t\t\tset dre_drin 1\r\n\t\t\ttimer_event this evt_timer_destruction -repeat 1 -interval 1 -userid 0 -attime [expr {[gettime]+30}]\r\n\t\t\treturn\r\n\t\t}\r\n\t\tif {[info exists dre_drin] && $dre_drin} {\r\n\t\t\tset dre_drin 0   ;# DRE pilzhut_frist v1: gerade abgelegt -> Frist neu (15 min wie beim Entstehen)\r\n\t\t\ttimer_event this evt_timer_destruction -repeat 1 -interval 1 -userid 0 -attime [expr {[gettime]+900}]\r\n\t\t\treturn\r\n\t\t}\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/items/muetzen.tcl",
+   "alt": "\thandle_event evt_timer_destruction {\r\n\t\tif {[is_contained this]} {\r\n",
+   "neu": "\thandle_event evt_timer_destruction {\r\n\t\tglobal dre_drin\r\n\t\t;# DRE pilzhut_frist v1 (Solo 29.11.): wie beim Pilzhut - nach dem Ablegen beginnt die Frist (60 min) neu, getragen alle 30 s pruefen\r\n\t\tif {![is_contained this] && [info exists dre_drin] && $dre_drin} { set dre_drin 0; timer_event this evt_timer_destruction -repeat 1 -interval 1 -userid 0 -attime [expr {[gettime]+3600}]; return }\r\n\t\tif {[is_contained this]} { set dre_drin 1; timer_event this evt_timer_destruction -repeat 1 -interval 1 -userid 0 -attime [expr {[gettime]+30}]; return }\r\n\t\tif {[is_contained this]} {\r\n"
+  }
+ ]
+}

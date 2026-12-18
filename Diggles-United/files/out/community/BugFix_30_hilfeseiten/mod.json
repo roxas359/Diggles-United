@@ -1,0 +1,28 @@
+{
+ "name": "BugFix 30: Hilfeseiten Gold, Eisen, Kristall, Barbetrieb",
+ "version": "1.6.1",
+ "kategorie": "BugFix",
+ "herkunft": "BugFix 1.6.1 (DigglesMods, GPL-3)",
+ "lizenz": "GPL-3.0",
+ "beschreibung": "Fehlende deutsche Hilfeseiten (Techtree/Erfindungsmeldung) für Gold, Eisen, Kristall und den Barbetrieb (#9). Nur Anzeige.",
+ "mp": "getestet",
+ "aenderungen": [],
+ "dateien": [
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Eisen.tcl",
+   "quelle": "dateien/tt_Eisen.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Gold.tcl",
+   "quelle": "dateien/tt_Gold.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Kristall.tcl",
+   "quelle": "dateien/tt_Kristall.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Barbetrieb.tcl",
+   "quelle": "dateien/tt_Barbetrieb.tcl"
+  }
+ ]
+}

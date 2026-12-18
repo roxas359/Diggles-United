@@ -1,0 +1,1585 @@
+{
+ "woerter": {
+  "en": {
+   "aus": "off",
+   "an": "on",
+   "nah": "near",
+   "mittel": "medium",
+   "fern": "far",
+   "neuester": "newest",
+   "Brutal": "Brutal",
+   "Standard": "Standard",
+   "×4 (Original)": "×4 (original)",
+   "aggressiv": "aggressive",
+   "ausgewogen": "balanced",
+   "auto": "auto",
+   "defensiv": "defensive",
+   "einfach": "simple",
+   "erfahren": "experienced",
+   "gering": "low",
+   "gut": "good",
+   "keine": "none",
+   "leicht": "light",
+   "neu": "new",
+   "nie": "never",
+   "normal": "normal",
+   "original": "original",
+   "Original": "Original",
+   "profi": "pro",
+   "schnell": "fast",
+   "sehr_schnell": "very fast",
+   "stark": "strong",
+   "ziel": "target",
+   "zivilisation": "civilisation",
+   "welt": "world",
+   "Original (7–22)": "Original (7–22)",
+   "nach Welt (Original-Kampagne)": "by world (original campaign)",
+   "nach Zivilisationsstufe": "by civilisation level",
+   "immer an": "always on",
+   "(ohne Spielstand):": "(without savegame):",
+   "Bedienung": "Controls",
+   "Fehlerbehebung": "Bug fixes",
+   "Funktion": "Feature",
+   "Koop": "Co-op",
+   "Sonstige": "Other",
+   "Spielinhalt": "Game content",
+   "Spielregel": "Game rule",
+   "Technik": "Technical",
+   "Diagnose": "Diagnostics",
+   "Diggles-RE Komfort": "Diggles-RE comfort",
+   "Extras": "Extras",
+   "Community": "Community",
+   "BugFix-Texte": "BugFix texts",
+   "Bugfix": "Bug fix",
+   "wenig": "few",
+   "keins": "none",
+   "sehr schnell": "very fast",
+   "✔ gleicher Stand": "✔ same state",
+   "Test": "Test",
+   "Sofort": "Instant",
+   "Abstimmung": "Vote"
+  },
+  "pl": {
+   "aus": "wył.",
+   "an": "wł.",
+   "nah": "blisko",
+   "mittel": "średnio",
+   "fern": "daleko",
+   "neuester": "najnowszy",
+   "Brutal": "Brutalny",
+   "Standard": "Standard",
+   "×4 (Original)": "×4 (oryginał)",
+   "aggressiv": "agresywna",
+   "ausgewogen": "zrównoważony",
+   "auto": "auto",
+   "defensiv": "defensywna",
+   "einfach": "proste",
+   "erfahren": "doświadczeni",
+   "gering": "niski",
+   "gut": "dobre",
+   "keine": "brak",
+   "leicht": "lekka",
+   "neu": "nowe",
+   "nie": "nigdy",
+   "normal": "normalna",
+   "original": "oryginał",
+   "Original": "Oryginał",
+   "profi": "profesjonalne",
+   "schnell": "szybko",
+   "sehr_schnell": "bardzo szybko",
+   "stark": "silna",
+   "ziel": "cel",
+   "zivilisation": "cywilizacja",
+   "welt": "świat",
+   "Original (7–22)": "Oryginał (7–22)",
+   "nach Welt (Original-Kampagne)": "wg świata (oryginalna kampania)",
+   "nach Zivilisationsstufe": "wg poziomu cywilizacji",
+   "immer an": "zawsze wł.",
+   "Gold": "Złoto",
+   "Hamster": "Chomiki",
+   "(ohne Spielstand):": "(bez zapisu gry):",
+   "Bedienung": "Obsługa",
+   "Fehlerbehebung": "Poprawki błędów",
+   "Funktion": "Funkcja",
+   "Koop": "Kooperacja",
+   "Sonstige": "Inne",
+   "Spielinhalt": "Zawartość gry",
+   "Spielregel": "Zasada gry",
+   "Technik": "Technika",
+   "Diagnose": "Diagnostyka",
+   "Diggles-RE Komfort": "Wygoda Diggles-RE",
+   "Community": "Społeczność",
+   "BugFix-Texte": "Teksty BugFix",
+   "Bugfix": "Poprawka",
+   "wenig": "mało",
+   "keins": "brak",
+   "sehr schnell": "bardzo szybko",
+   "✔ gleicher Stand": "✔ ten sam stan",
+   "Test": "Test",
+   "Sofort": "Natychmiast",
+   "Abstimmung": "Głosowanie"
+  }
+ },
+ "muster": {
+  "en": [
+   [
+    "Waffenkammer: (\\d+) zusätzliche Gegenstände – höchstens (\\d+) möglich \\(512 Spielstand-Werte je Objekt, 459 belegt, 5 für die Kampfpuppe frei\\)\\.",
+    "Armoury: $1 additional items – at most $2 possible (512 save values per object, 459 used, 5 kept free for the training dummy)."
+   ],
+   [
+    "(\\d+) von (\\d+) Feldern noch offen \\(bei (.*)\\)",
+    "$1 of $2 cells still open (at $3)"
+   ],
+   [
+    " – Gerät „(.+)“",
+    " – device “$1”"
+   ],
+   [
+    "^Prüfe (\\d+) Adresse\\(n\\) …$",
+    "Checking $1 address(es) …"
+   ],
+   [
+    "^Einstellungen \\((\\d+)\\) – (\\d+) geändert$",
+    "Settings ($1) – $2 changed"
+   ],
+   [
+    "^Einstellungen \\((\\d+)\\)$",
+    "Settings ($1)"
+   ],
+   [
+    "^(\\d+) von (\\d+) an · (\\d+) immer an$",
+    "$1 of $2 on · $3 always on"
+   ],
+   [
+    "^(\\d+) von (\\d+) an$",
+    "$1 of $2 on"
+   ],
+   [
+    "^(\\d+) immer an$",
+    "$1 always on"
+   ],
+   [
+    "^(\\d+) Mods · (\\d+) gewählt$",
+    "$1 mods · $2 selected"
+   ],
+   [
+    "^(\\d+) Mods$",
+    "$1 mods"
+   ],
+   [
+    "^Voraussetzung (.+) für (.+) ist nicht vorhanden\\.$",
+    "Requirement $1 for $2 is not available."
+   ],
+   [
+    "^Mit angehakt \\(Voraussetzung von (.+)\\): (.*)$",
+    "Also ticked (requirement of $1): $2"
+   ],
+   [
+    "Basis-Pack „(.+)“ nicht lesbar: (.*)$",
+    "Base pack “$1” not readable: $2"
+   ],
+   [
+    "(\\S+): Haupt-Mod „(.+)“ fehlt im Basis-Pack – Anhängsel ist fest an",
+    "$1: main mod “$2” is missing from the base pack – add-on is always on"
+   ],
+   [
+    "(\\S+): Haupt-Mod (\\S+) ist kein Schalter – Anhängsel ist fest an",
+    "$1: main mod $2 is not a switch – add-on is always on"
+   ],
+   [
+    "Ordner (.+) nicht zu öffnen: (.*)$",
+    "Cannot open folder $1: $2"
+   ],
+   [
+    "nicht erreichbar \\((.*)\\) – Adresse/Netz prüfen",
+    "not reachable ($1) – check address/network"
+   ],
+   [
+    "Start nicht möglich: (.*)$",
+    "Cannot start: $1"
+   ],
+   [
+    "(\\S+) ist nicht im angewendeten Pack",
+    "$1 is not in the applied pack"
+   ],
+   [
+    "Bitte kurz warten – der letzte Bericht ging vor (\\d+) s raus \\(höchstens einer je 5 Minuten\\)\\.",
+    "Please wait a moment – the last report was sent $1 s ago (at most one every 5 minutes)."
+   ],
+   [
+    "Der Bericht ist zu groß zum Senden \\((\\d+) MB\\) – bitte die ZIP-Datei selbst schicken\\.",
+    "The report is too large to send ($1 MB) – please send the ZIP file yourself."
+   ],
+   [
+    "Discord hat den Bericht abgelehnt \\(Teil (\\d+) von (\\d+)\\) \\(HTTP (\\d+)\\) – bitte die ZIP-Datei selbst schicken\\.",
+    "Discord rejected the report (part $1/$2) (HTTP $3) – please send the ZIP file yourself."
+   ],
+   [
+    "Discord hat den Bericht abgelehnt \\(HTTP (\\d+)\\) – bitte die ZIP-Datei selbst schicken\\.",
+    "Discord rejected the report (HTTP $1) – please send the ZIP file yourself."
+   ],
+   [
+    "Keine Verbindung zu Discord \\(Teil (\\d+) von (\\d+)\\) \\((.*)\\) – bitte später nochmal oder die ZIP-Datei selbst schicken\\.",
+    "No connection to Discord (part $1/$2) ($3) – please try again later or send the ZIP file yourself."
+   ],
+   [
+    "Keine Verbindung zu Discord \\((.*)\\) – bitte später nochmal oder die ZIP-Datei selbst schicken\\.",
+    "No connection to Discord ($1) – please try again later or send the ZIP file yourself."
+   ],
+   [
+    "Unerwarteter Pfad im Paket: (.+) – nichts geändert\\.",
+    "Unexpected path in package: $1 – nothing changed."
+   ],
+   [
+    "Waffenkammer: (\\d+) zusätzliche Gegenstände – höchstens (\\d+) möglich \\(512 Spielstand-Werte je Objekt, 459 belegt\\)\\.",
+    "Armoury: $1 additional items – at most $2 possible (512 save values per object, 459 used)."
+   ],
+   [
+    "^Höchstwert (\\d+)$",
+    "Maximum $1"
+   ],
+   [
+    "^gewählt: ältere Fassung (.+)$",
+    "selected: older version $1"
+   ],
+   [
+    "^Aktuelle Einstellungen als „(.+)“ gespeichert\\.(.*)$",
+    "Current settings saved as “$1”.$2"
+   ],
+   [
+    "^Parteien gespeichert \\((.+)\\)$",
+    "Parties saved ($1)"
+   ],
+   [
+    "^Pack „(.+)“ gespeichert: (\\d+) Mods$",
+    "Pack “$1” saved: $2 mods"
+   ],
+   [
+    "^Pack „(.+)“ gespeichert: (\\d+) Mods \\(Version (.+)\\)$",
+    "Pack “$1” saved: $2 mods (version $3)"
+   ],
+   [
+    "^Pack „(.+)“ geladen: (\\d+) Mods in der Auswahl$",
+    "Pack “$1” loaded: $2 mods in the selection"
+   ],
+   [
+    "^einfach\\.json – Basis-Pack (\\S+)$",
+    "einfach.json – base pack $1"
+   ],
+   [
+    "^Entwickler-Auswahl \\((\\d+) Mods\\) – siehe links\\.$",
+    "Developer selection ($1 mods) – see left."
+   ],
+   [
+    "^\\((\\d+) Mods, anderer Pack, andere Fassungen oder Reihenfolge\\)\\. Die Haken unten zeigen nur an\\.$",
+    "($1 mods, different pack, other versions or order). The ticks below are for display only."
+   ],
+   [
+    "^(\\d+(?:,\\d)?)× – (\\d+) Felder \\(Maximum\\)$",
+    "$1× – $2 fields (maximum)"
+   ],
+   [
+    "^(\\d+(?:,\\d)?)× – (\\d+) Felder$",
+    "$1× – $2 fields"
+   ],
+   [
+    "^(\\d+) Felder$",
+    "$1 fields"
+   ],
+   [
+    "^(\\d+) von (\\d+) an · (\\d+) immer an$",
+    "$1 of $2 on · $3 always on"
+   ],
+   [
+    "^(\\d+) von (\\d+) an$",
+    "$1 of $2 on"
+   ],
+   [
+    "^(\\d+) immer an$",
+    "$1 always on"
+   ],
+   [
+    "^Was ist alles drin\\? (\\d+) Mods immer an \\((\\d+) davon MP-Pflicht\\)$",
+    "What is inside? $1 mods always on ($2 of them required for MP)"
+   ],
+   [
+    "^Was ist alles drin\\? (\\d+) Mods immer an$",
+    "What is inside? $1 mods always on"
+   ],
+   [
+    "^Auswahl: genau das Basis-Pack \\(alle Schalter an\\) – (\\d+) Mods\\.$",
+    "Selection: exactly the base pack (all switches on) – $1 mods."
+   ],
+   [
+    "^Auswahl: (.+) \\((\\d+) Mods, Reihenfolge fest\\)\\. „Prüfen“ zeigt die Prüfsumme, „Anwenden“ baut ein\\.$",
+    "Selection: $1 ($2 mods, fixed order). “Check” shows the checksum, “Apply” installs it."
+   ],
+   [
+    "^(.+) \\((\\d+) Mods, davon (\\d+) zum Ein-/Ausschalten\\) · Zuordnung$",
+    "$1 ($2 mods, $3 of them switchable) · mapping"
+   ],
+   [
+    "^(.+) · Prüfsumme$",
+    "$1 · checksum"
+   ],
+   [
+    "^Spiel: (.+)$",
+    "Game: $1"
+   ],
+   [
+    "^Heimnetz (.+) · Internet \\(Tailscale\\) (\\S+) – Gerät „(.+)“$",
+    "Home network $1 · Internet (Tailscale) $2 – device “$3”"
+   ],
+   [
+    "^Heimnetz (.+) · Internet \\(Tailscale\\) (\\S+)$",
+    "Home network $1 · Internet (Tailscale) $2"
+   ],
+   [
+    "^Heimnetz (.+) · Tailscale installiert, aber nicht verbunden$",
+    "Home network $1 · Tailscale installed but not connected"
+   ],
+   [
+    "^Heimnetz (.+) · Tailscale nicht installiert \\(nur für Internet nötig\\)$",
+    "Home network $1 · Tailscale not installed (only needed for internet play)"
+   ],
+   [
+    "^Internet \\(Tailscale\\) (\\S+) – Gerät „(.+)“$",
+    "Internet (Tailscale) $1 – device “$2”"
+   ],
+   [
+    "^Standardwert (-?[\\d.,]+) einstellen$",
+    "Set default value $1"
+   ],
+   [
+    "^Originalwert (-?[\\d.,]+) einstellen$",
+    "Set original value $1"
+   ],
+   [
+    "^Standard (-?[\\d.,]+)$",
+    "Default $1"
+   ],
+   [
+    "^Einstellungen \\((\\d+)\\) – (\\d+) geändert$",
+    "Settings ($1) – $2 changed"
+   ],
+   [
+    "^Einstellungen \\((\\d+)\\)$",
+    "Settings ($1)"
+   ],
+   [
+    "^Die Laune der (Brains|Knockers|Vampyre|Voodoos|Wiggles|[A-Za-z]+)-Zwerge fällt nie unter diesen Wert\\. Unter etwa 25–30 % streiken Zwerge \\(eigene Laune minus ein Zehntel des Volks-Durchschnitts unter 0,2\\) – ab 30 streiken sie praktisch nie\\.$",
+    "The mood of the $1 dwarves never drops below this value. Below about 25–30 % dwarves go on strike (own mood minus a tenth of the tribe average below 0.2) – from 30 on they practically never strike."
+   ],
+   [
+    "^Die Nahrung \\(Sättigung\\) der (Brains|Knockers|Vampyre|Voodoos|Wiggles|[A-Za-z]+)-Zwerge fällt nie unter diesen Wert\\. Unter 40 % verlieren Zwerge Laune und gehen bevorzugt essen, unter 20 % Lebenspunkte \\(Verhungern\\) – ab 40 hungern sie nie\\.$",
+    "The food level (saturation) of the $1 dwarves never drops below this value. Below 40 % dwarves lose mood and prefer to go eating, below 20 % they lose hit points (starving) – from 40 on they never go hungry."
+   ],
+   [
+    "^Die Wachheit \\(Gegenteil von Müdigkeit\\) der (Brains|Knockers|Vampyre|Voodoos|Wiggles|[A-Za-z]+)-Zwerge fällt nie unter diesen Wert\\. Unter 40 % gehen Zwerge schlafen, arbeiten langsamer und verlieren Laune, unter 10 % Lebenspunkte – ab 40 schlafen sie nur noch freiwillig\\.$",
+    "The alertness (opposite of tiredness) of the $1 dwarves never drops below this value. Below 40 % dwarves go to sleep, work slower and lose mood, below 10 % they lose hit points – from 40 on they only sleep voluntarily."
+   ],
+   [
+    "^Gehirngröße der (Brains|Knockers|Vampyre|Voodoos|Wiggles|[A-Za-z]+)-Zwerge höchstens so groß \\(in %\\)\\. Sie wächst über Generationen \\(Kind = größeres Elterngehirn \\+ 20\\) und durch Bücher \\(\\+30\\)\\. Über 200 nur mit ChangeGameSettings „Maximale Erfahrung“ \\(das Spiel kappt dort ohnehin\\)\\.$",
+    "Maximum brain size of the $1 dwarves (in %). It grows over generations (child = larger parent brain + 20) and through books (+30). Above 200 only with ChangeGameSettings “Maximum experience” (the game caps there anyway)."
+   ],
+   [
+    "^(\\d+) Zwerge$",
+    "$1 dwarves"
+   ],
+   [
+    "^alle (\\d+) min$",
+    "every $1 min"
+   ],
+   [
+    "^(\\d+)% · (\\d+) T\\.$",
+    "$1% · $2 d"
+   ],
+   [
+    "^(\\d+) je Std\\.$",
+    "$1 per hour"
+   ],
+   [
+    "^höchstens (\\d+)$",
+    "at most $1"
+   ],
+   [
+    "^(\\d+) % Kristallerz$",
+    "$1 % crystal ore"
+   ],
+   [
+    "^Platz (\\d+)$",
+    "Slot $1"
+   ],
+   [
+    "^KI-Platz (\\d+)$",
+    "AI slot $1"
+   ],
+   [
+    "^(\\d+) custom$",
+    "$1 custom"
+   ],
+   [
+    "^\\(Spielstand (.+)\\)(:?)$",
+    "(savegame $1)$2"
+   ],
+   [
+    "^Du hast die neueste Version \\((.+)\\)\\.$",
+    "You have the newest version ($1)."
+   ],
+   [
+    "^Neue Version (.+)$",
+    "New version $1"
+   ],
+   [
+    "^\\(du hast (.+)\\)$",
+    "(you have $1)"
+   ],
+   [
+    "^Aktualisiert auf (.+)$",
+    "Updated to $1"
+   ],
+   [
+    "^\\((\\d+) Dateien; alte Fassung in (.+)\\)\\. Der Modmanager startet neu …$",
+    "($1 files; old version in $2). The mod manager restarts …"
+   ],
+   [
+    "^\\((\\d+) Dateien; alte Fassung in (.+)\\)\\.$",
+    "($1 files; old version in $2)."
+   ],
+   [
+    "^Danach bitte „Empfohlen“ bzw\\. dein Pack wieder$",
+    "Afterwards please"
+   ],
+   [
+    "^anwenden$",
+    "apply"
+   ],
+   [
+    "^\\(Spiel vorher schließen\\)\\.$",
+    "“Recommended” or your pack again (close the game first)."
+   ],
+   [
+    "^(\\d+) von (\\d+) gewählt$",
+    "$1 of $2 selected"
+   ],
+   [
+    "^(\\d+) min$",
+    "$1 min"
+   ],
+   [
+    "^(\\d+) online · (\\d+) offline$",
+    "$1 online · $2 offline"
+   ],
+   [
+    "^Offline — (\\d+)$",
+    "Offline — $1"
+   ],
+   [
+    "^Online — (\\d+)$",
+    "Online — $1"
+   ],
+   [
+    "^Mehrspieler · Spielzeit (\\d+) min$",
+    "Multiplayer · play time $1 min"
+   ],
+   [
+    "^Einzelspieler · Spielzeit (\\d+) min$",
+    "Single player · play time $1 min"
+   ],
+   [
+    "^Keine offenen Spiele \\((\\d+) Hosts antworten\\)$",
+    "No open games ($1 hosts answering)"
+   ],
+   [
+    "^Heimnetz (\\S+)$",
+    "Home network $1"
+   ],
+   [
+    "^\\(von dir: „(.+)“\\)$",
+    "(from you: “$1”)"
+   ],
+   [
+    "^\\(ältere Fassung (\\d+)\\)$",
+    "(older version $1)"
+   ],
+   [
+    "^(\\d+) ältere Fassung\\(en\\) in der Auswahl \\(aus einem alten Pack\\)\\.$",
+    "$1 older version(s) in the selection (from an old pack)."
+   ],
+   [
+    "^Original (-?[\\d.,]+)$",
+    "Original $1"
+   ],
+   [
+    "^Original \\((\\d+)\\)$",
+    "Original ($1)"
+   ],
+   [
+    "^(\\d+) Änderungen, (\\d+) Dateien · Diggles-RE \\(eigener Mod, Einstellungen wählbar\\)$",
+    "$1 changes, $2 files · Diggles-RE (own mod, adjustable settings)"
+   ],
+   [
+    "^(\\d+) Änderungen · Diggles-RE \\(eigener Mod, Einstellungen wählbar\\)$",
+    "$1 changes · Diggles-RE (own mod, adjustable settings)"
+   ],
+   [
+    "^(\\d+) Änderungen · Community-Mod (.+) von (.+) \\(DigglesMods, GPL-3\\), umgewandelt mit dre_import\\.py · GPL-3\\.0$",
+    "$1 changes · community mod $2 by $3 (DigglesMods, GPL-3), converted with dre_import.py · GPL-3.0"
+   ],
+   [
+    "^(\\d+) Änderungen, (\\d+) Dateien · (.+)$",
+    "$1 changes, $2 files · $3"
+   ],
+   [
+    "^(\\d+) Änderungen · (.+)$",
+    "$1 changes · $2"
+   ],
+   [
+    "^(.+) \\(du\\)$",
+    "$1 (you)"
+   ],
+   [
+    "Werte\\ fest\\ \\(M5,\\ Nutzer\\ 08\\.12\\.\\)\\ –\\ nicht\\ einstellbar:\\ Alter\\ (\\S+),\\ Bevölkerung\\ (\\S+),\\ Gehirn\\ (\\S+)\\.\\ Das\\ Gehirn\\ stellst\\ du\\ je\\ Platz\\ unter\\ Parteien\\ ein;\\ die\\ Grundwerte\\ bleiben,\\ weil\\ die\\ Zivilisationsstufe\\ \\(Laune,\\ Kinderwunsch\\)\\ davon\\ abhängt\\.",
+    "Fixed values (M5, user 08.12.) – not adjustable: age $1, population $2, brain $3. You set the brain per slot under Parties; the base values stay because the civilisation level (mood, wish for children) depends on them."
+   ],
+   [
+    "Jeder\\ zusätzlich\\ eingeschaltete\\ Gegenstand\\ bekommt\\ zwei\\ Spielstand\\-Werte\\ \\(Bauplan\\ und\\ Erfindungsfortschritt\\),\\ nummeriert\\ in\\ der\\ Reihenfolge\\ der\\ eingeschalteten\\ Gegenstände\\.\\ Schaltest\\ du\\ mitten\\ in\\ einer\\ Kampagne\\ etwas\\ ein\\ oder\\ aus,\\ verrutschen\\ diese\\ Nummern:\\ Erfindungsfortschritte\\ werden\\ vertauscht\\ oder\\ gehen\\ verloren\\.\\ Original\\-Gegenstände\\ betrifft\\ das\\ nicht\\.\\ Höchstens\\ (\\d+)\\ zusätzliche\\ Gegenstände\\ \\(512\\ Werte\\ je\\ Objekt,\\ das\\ Spiel\\ belegt\\ schon\\ 459,\\ 5\\ bleiben\\ für\\ die\\ Kampfpuppe\\ frei\\)\\.",
+    "Every additionally enabled item gets two save values (blueprint and invention progress), numbered in the order of the enabled items. If you switch something on or off in the middle of a campaign, these numbers shift: invention progress gets swapped or lost. Original items are not affected. At most $1 additional items (512 values per object, the game already uses 459, 5 stay free for the training dummy)."
+   ],
+   [
+    "^MP: getestet.*$",
+    "MP: tested"
+   ],
+   [
+    "^MP: ungetestet.*$",
+    "MP: not tested yet"
+   ],
+   [
+    "^MP: alle.*$",
+    "MP: all players"
+   ],
+   [
+    "^MP: gemischt.*$",
+    "MP: mixed"
+   ],
+   [
+    "^MP: nur Test.*$",
+    "MP: for tests only"
+   ],
+   [
+    "^MP: nur Anzeige.*$",
+    "MP: display only (local)"
+   ],
+   [
+    "^MP: Koop.*$",
+    "MP: co-op"
+   ],
+   [
+    "^MP: egal.*$",
+    "MP: no effect"
+   ],
+   [
+    "^MP: .+$",
+    "MP: see note (German)"
+   ],
+   [
+    "^Noch nicht im Mehrspieler getestet\\..*$",
+    "Not tested in multiplayer yet."
+   ],
+   [
+    "^\\(ältere Fassung (.+)\\)$",
+    "(older version $1)"
+   ],
+   [
+    "^alle (\\d+) an/aus$",
+    "all $1 on/off"
+   ],
+   [
+    "^alle (\\d+) · Bedienung$",
+    "all $1 · Controls"
+   ],
+   [
+    "^alle Bedienung$",
+    "all Controls"
+   ],
+   [
+    "^alle (\\d+) · Bugfixes$",
+    "all $1 · Bug fixes"
+   ],
+   [
+    "^alle Bugfixes$",
+    "all Bug fixes"
+   ],
+   [
+    "^alle (\\d+) · BugFix\\-Texte$",
+    "all $1 · BugFix texts"
+   ],
+   [
+    "^alle BugFix\\-Texte$",
+    "all BugFix texts"
+   ],
+   [
+    "^alle (\\d+) · Bugfix$",
+    "all $1 · Bug fix"
+   ],
+   [
+    "^alle Bugfix$",
+    "all Bug fix"
+   ],
+   [
+    "^alle (\\d+) · Community$",
+    "all $1 · Community"
+   ],
+   [
+    "^alle Community$",
+    "all Community"
+   ],
+   [
+    "^alle (\\d+) · Diagnose$",
+    "all $1 · Diagnostics"
+   ],
+   [
+    "^alle Diagnose$",
+    "all Diagnostics"
+   ],
+   [
+    "^alle (\\d+) · Diggles\\-RE\\ Komfort$",
+    "all $1 · Diggles-RE comfort"
+   ],
+   [
+    "^alle Diggles\\-RE\\ Komfort$",
+    "all Diggles-RE comfort"
+   ],
+   [
+    "^alle (\\d+) · Extras$",
+    "all $1 · Extras"
+   ],
+   [
+    "^alle Extras$",
+    "all Extras"
+   ],
+   [
+    "^alle (\\d+) · Fehlerbehebung$",
+    "all $1 · Bug fixes"
+   ],
+   [
+    "^alle Fehlerbehebung$",
+    "all Bug fixes"
+   ],
+   [
+    "^alle (\\d+) · Funktion$",
+    "all $1 · Feature"
+   ],
+   [
+    "^alle Funktion$",
+    "all Feature"
+   ],
+   [
+    "^alle (\\d+) · KI$",
+    "all $1 · AI"
+   ],
+   [
+    "^alle KI$",
+    "all AI"
+   ],
+   [
+    "^alle (\\d+) · Karten$",
+    "all $1 · Maps"
+   ],
+   [
+    "^alle Karten$",
+    "all Maps"
+   ],
+   [
+    "^alle (\\d+) · Komfort$",
+    "all $1 · Comfort"
+   ],
+   [
+    "^alle Komfort$",
+    "all Comfort"
+   ],
+   [
+    "^alle (\\d+) · Koop$",
+    "all $1 · Co-op"
+   ],
+   [
+    "^alle Koop$",
+    "all Co-op"
+   ],
+   [
+    "^alle (\\d+) · Mehrspieler$",
+    "all $1 · Multiplayer"
+   ],
+   [
+    "^alle Mehrspieler$",
+    "all Multiplayer"
+   ],
+   [
+    "^alle (\\d+) · Sonstige$",
+    "all $1 · Other"
+   ],
+   [
+    "^alle Sonstige$",
+    "all Other"
+   ],
+   [
+    "^alle (\\d+) · Spielinhalt$",
+    "all $1 · Game content"
+   ],
+   [
+    "^alle Spielinhalt$",
+    "all Game content"
+   ],
+   [
+    "^alle (\\d+) · Spielregel$",
+    "all $1 · Game rule"
+   ],
+   [
+    "^alle Spielregel$",
+    "all Game rule"
+   ],
+   [
+    "^alle (\\d+) · Spielwerte$",
+    "all $1 · Game values"
+   ],
+   [
+    "^alle Spielwerte$",
+    "all Game values"
+   ],
+   [
+    "^alle (\\d+) · Technik$",
+    "all $1 · Technical"
+   ],
+   [
+    "^alle Technik$",
+    "all Technical"
+   ],
+   [
+    "^alle (\\d+) · Test$",
+    "all $1 · Test"
+   ],
+   [
+    "^alle Test$",
+    "all Test"
+   ],
+   [
+    "^alle (\\d+) · mp$",
+    "all $1 · mp"
+   ],
+   [
+    "^alle mp$",
+    "all mp"
+   ],
+   [
+    "^alle (\\d+) · Koop\\-Kampagne\\ zu\\ zweit$",
+    "all $1 · Co-op campaign for two"
+   ],
+   [
+    "^alle Koop\\-Kampagne\\ zu\\ zweit$",
+    "all Co-op campaign for two"
+   ],
+   [
+    "^alle (\\d+) · Mehrspieler\\ allgemein$",
+    "all $1 · Multiplayer in general"
+   ],
+   [
+    "^alle Mehrspieler\\ allgemein$",
+    "all Multiplayer in general"
+   ],
+   [
+    "^alle (\\d+) · Fehlerbehebung:\\ Lager,\\ Material,\\ Arbeit$",
+    "all $1 · Bug fixes: storage, material, work"
+   ],
+   [
+    "^alle Fehlerbehebung:\\ Lager,\\ Material,\\ Arbeit$",
+    "all Bug fixes: storage, material, work"
+   ],
+   [
+    "^alle (\\d+) · Fehlerbehebung:\\ Bauen,\\ Türen,\\ Aufzüge$",
+    "all $1 · Bug fixes: building, doors, lifts"
+   ],
+   [
+    "^alle Fehlerbehebung:\\ Bauen,\\ Türen,\\ Aufzüge$",
+    "all Bug fixes: building, doors, lifts"
+   ],
+   [
+    "^alle (\\d+) · Fehlerbehebung:\\ Zwerge,\\ Essen,\\ Freizeit$",
+    "all $1 · Bug fixes: dwarves, food, leisure"
+   ],
+   [
+    "^alle Fehlerbehebung:\\ Zwerge,\\ Essen,\\ Freizeit$",
+    "all Bug fixes: dwarves, food, leisure"
+   ],
+   [
+    "^alle (\\d+) · Fehlerbehebung:\\ Farmen\\ und\\ Pflanzen$",
+    "all $1 · Bug fixes: farms and plants"
+   ],
+   [
+    "^alle Fehlerbehebung:\\ Farmen\\ und\\ Pflanzen$",
+    "all Bug fixes: farms and plants"
+   ],
+   [
+    "^alle (\\d+) · Fehlerbehebung:\\ Kampagne,\\ Geschichte,\\ Kampf$",
+    "all $1 · Bug fixes: campaign, story, combat"
+   ],
+   [
+    "^alle Fehlerbehebung:\\ Kampagne,\\ Geschichte,\\ Kampf$",
+    "all Bug fixes: campaign, story, combat"
+   ],
+   [
+    "^alle (\\d+) · Absturz\\-\\ und\\ Nummernschutz$",
+    "all $1 · Crash and ID protection"
+   ],
+   [
+    "^alle Absturz\\-\\ und\\ Nummernschutz$",
+    "all Crash and ID protection"
+   ],
+   [
+    "^spielt als Mitspieler ·$",
+    "plays as guest ·"
+   ],
+   [
+    "^Spielstände \\(([\\d.,]+) MB\\) · Archiv: (\\d+) Ordner, zuletzt (.+)$",
+    "Savegames ($1 MB) · archive: $2 folders, latest $3"
+   ],
+   [
+    "^(\\d+) Änderungen, (\\d+) Dateien, (\\d+) passen nicht auf Steam \\(übersprungen\\) · Community-Mod (.+?) von (.+?) \\(DigglesMods, GPL-3\\), umgewandelt mit dre_import\\.py(.*)$",
+    "$1 changes, $2 files, $3 do not fit the Steam version (skipped) · community mod $4 by $5 (DigglesMods, GPL-3), converted with dre_import.py$6"
+   ],
+   [
+    "^(\\d+) Änderungen, (\\d+) passen nicht auf Steam \\(übersprungen\\) · Community-Mod (.+?) von (.+?) \\(DigglesMods, GPL-3\\), umgewandelt mit dre_import\\.py(.*)$",
+    "$1 changes, $2 do not fit the Steam version (skipped) · community mod $3 by $4 (DigglesMods, GPL-3), converted with dre_import.py$5"
+   ]
+  ],
+  "pl": [
+   [
+    "Waffenkammer: (\\d+) zusätzliche Gegenstände – höchstens (\\d+) möglich \\(512 Spielstand-Werte je Objekt, 459 belegt, 5 für die Kampfpuppe frei\\)\\.",
+    "Zbrojownia: $1 dodatkowych przedmiotów – możliwe najwyżej $2 (512 wartości zapisu na obiekt, 459 zajętych, 5 wolnych dla manekina treningowego)."
+   ],
+   [
+    "(\\d+) von (\\d+) Feldern noch offen \\(bei (.*)\\)",
+    "$1 z $2 pól wciąż otwartych (przy $3)"
+   ],
+   [
+    " – Gerät „(.+)“",
+    " – urządzenie „$1”"
+   ],
+   [
+    "^Prüfe (\\d+) Adresse\\(n\\) …$",
+    "Sprawdzanie adresów: $1 …"
+   ],
+   [
+    "^Einstellungen \\((\\d+)\\) – (\\d+) geändert$",
+    "Ustawienia ($1) – zmieniono: $2"
+   ],
+   [
+    "^Einstellungen \\((\\d+)\\)$",
+    "Ustawienia ($1)"
+   ],
+   [
+    "^(\\d+) von (\\d+) an · (\\d+) immer an$",
+    "$1 z $2 wł. · $3 zawsze wł."
+   ],
+   [
+    "^(\\d+) von (\\d+) an$",
+    "$1 z $2 wł."
+   ],
+   [
+    "^(\\d+) immer an$",
+    "$1 zawsze wł."
+   ],
+   [
+    "^(\\d+) Mods · (\\d+) gewählt$",
+    "Mody: $1 · wybrano: $2"
+   ],
+   [
+    "^(\\d+) Mods$",
+    "Mody: $1"
+   ],
+   [
+    "^Voraussetzung (.+) für (.+) ist nicht vorhanden\\.$",
+    "Wymaganie $1 dla $2 jest niedostępne."
+   ],
+   [
+    "^Mit angehakt \\(Voraussetzung von (.+)\\): (.*)$",
+    "Zaznaczono także (wymaganie $1): $2"
+   ],
+   [
+    "Basis-Pack „(.+)“ nicht lesbar: (.*)$",
+    "Nie można odczytać pakietu bazowego „$1”: $2"
+   ],
+   [
+    "(\\S+): Haupt-Mod „(.+)“ fehlt im Basis-Pack – Anhängsel ist fest an",
+    "$1: brak modu głównego „$2” w pakiecie bazowym – dodatek jest zawsze włączony"
+   ],
+   [
+    "(\\S+): Haupt-Mod (\\S+) ist kein Schalter – Anhängsel ist fest an",
+    "$1: mod główny $2 nie jest przełącznikiem – dodatek jest zawsze włączony"
+   ],
+   [
+    "Ordner (.+) nicht zu öffnen: (.*)$",
+    "Nie można otworzyć folderu $1: $2"
+   ],
+   [
+    "nicht erreichbar \\((.*)\\) – Adresse/Netz prüfen",
+    "nieosiągalny ($1) – sprawdź adres/sieć"
+   ],
+   [
+    "Start nicht möglich: (.*)$",
+    "Nie można uruchomić: $1"
+   ],
+   [
+    "(\\S+) ist nicht im angewendeten Pack",
+    "$1 nie ma w zastosowanym pakiecie"
+   ],
+   [
+    "Bitte kurz warten – der letzte Bericht ging vor (\\d+) s raus \\(höchstens einer je 5 Minuten\\)\\.",
+    "Proszę chwilę poczekać – ostatni raport wysłano $1 s temu (najwyżej jeden na 5 minut)."
+   ],
+   [
+    "Der Bericht ist zu groß zum Senden \\((\\d+) MB\\) – bitte die ZIP-Datei selbst schicken\\.",
+    "Raport jest za duży do wysłania ($1 MB) – wyślij plik ZIP samodzielnie."
+   ],
+   [
+    "Discord hat den Bericht abgelehnt \\(Teil (\\d+) von (\\d+)\\) \\(HTTP (\\d+)\\) – bitte die ZIP-Datei selbst schicken\\.",
+    "Discord odrzucił raport (część $1/$2) (HTTP $3) – wyślij plik ZIP samodzielnie."
+   ],
+   [
+    "Discord hat den Bericht abgelehnt \\(HTTP (\\d+)\\) – bitte die ZIP-Datei selbst schicken\\.",
+    "Discord odrzucił raport (HTTP $1) – wyślij plik ZIP samodzielnie."
+   ],
+   [
+    "Keine Verbindung zu Discord \\(Teil (\\d+) von (\\d+)\\) \\((.*)\\) – bitte später nochmal oder die ZIP-Datei selbst schicken\\.",
+    "Brak połączenia z Discordem (część $1/$2) ($3) – spróbuj później lub wyślij plik ZIP samodzielnie."
+   ],
+   [
+    "Keine Verbindung zu Discord \\((.*)\\) – bitte später nochmal oder die ZIP-Datei selbst schicken\\.",
+    "Brak połączenia z Discordem ($1) – spróbuj później lub wyślij plik ZIP samodzielnie."
+   ],
+   [
+    "Unerwarteter Pfad im Paket: (.+) – nichts geändert\\.",
+    "Nieoczekiwana ścieżka w pakiecie: $1 – nic nie zmieniono."
+   ],
+   [
+    "Waffenkammer: (\\d+) zusätzliche Gegenstände – höchstens (\\d+) möglich \\(512 Spielstand-Werte je Objekt, 459 belegt\\)\\.",
+    "Zbrojownia: $1 dodatkowych przedmiotów – możliwe najwyżej $2 (512 wartości zapisu na obiekt, 459 zajętych)."
+   ],
+   [
+    "^Höchstwert (\\d+)$",
+    "Wartość maksymalna $1"
+   ],
+   [
+    "^gewählt: ältere Fassung (.+)$",
+    "wybrano: starsza wersja $1"
+   ],
+   [
+    "^Aktuelle Einstellungen als „(.+)“ gespeichert\\.(.*)$",
+    "Bieżące ustawienia zapisane jako „$1”.$2"
+   ],
+   [
+    "^Parteien gespeichert \\((.+)\\)$",
+    "Frakcje zapisane ($1)"
+   ],
+   [
+    "^Pack „(.+)“ gespeichert: (\\d+) Mods$",
+    "Pakiet „$1” zapisany: $2 modów"
+   ],
+   [
+    "^Pack „(.+)“ gespeichert: (\\d+) Mods \\(Version (.+)\\)$",
+    "Pakiet „$1” zapisany: $2 modów (wersja $3)"
+   ],
+   [
+    "^Pack „(.+)“ geladen: (\\d+) Mods in der Auswahl$",
+    "Pakiet „$1” wczytany: $2 modów w wyborze"
+   ],
+   [
+    "^einfach\\.json – Basis-Pack (\\S+)$",
+    "einfach.json – pakiet bazowy $1"
+   ],
+   [
+    "^Entwickler-Auswahl \\((\\d+) Mods\\) – siehe links\\.$",
+    "Wybór dewelopera ($1 modów) – zobacz po lewej."
+   ],
+   [
+    "^\\((\\d+) Mods, anderer Pack, andere Fassungen oder Reihenfolge\\)\\. Die Haken unten zeigen nur an\\.$",
+    "($1 modów, inny pakiet, inne wersje lub kolejność). Zaznaczenia poniżej są tylko do podglądu."
+   ],
+   [
+    "^(\\d+(?:,\\d)?)× – (\\d+) Felder \\(Maximum\\)$",
+    "$1× – $2 pól (maksimum)"
+   ],
+   [
+    "^(\\d+(?:,\\d)?)× – (\\d+) Felder$",
+    "$1× – $2 pól"
+   ],
+   [
+    "^(\\d+) Felder$",
+    "$1 pól"
+   ],
+   [
+    "^(\\d+) von (\\d+) an · (\\d+) immer an$",
+    "$1 z $2 wł. · $3 zawsze wł."
+   ],
+   [
+    "^(\\d+) von (\\d+) an$",
+    "$1 z $2 wł."
+   ],
+   [
+    "^(\\d+) immer an$",
+    "$1 zawsze wł."
+   ],
+   [
+    "^Was ist alles drin\\? (\\d+) Mods immer an \\((\\d+) davon MP-Pflicht\\)$",
+    "Co jest w środku? $1 modów zawsze włączonych (w tym $2 wymaganych w MP)"
+   ],
+   [
+    "^Was ist alles drin\\? (\\d+) Mods immer an$",
+    "Co jest w środku? $1 modów zawsze włączonych"
+   ],
+   [
+    "^Auswahl: genau das Basis-Pack \\(alle Schalter an\\) – (\\d+) Mods\\.$",
+    "Wybór: dokładnie pakiet bazowy (wszystkie przełączniki wł.) – $1 modów."
+   ],
+   [
+    "^Auswahl: (.+) \\((\\d+) Mods, Reihenfolge fest\\)\\. „Prüfen“ zeigt die Prüfsumme, „Anwenden“ baut ein\\.$",
+    "Wybór: $1 ($2 modów, stała kolejność). „Sprawdź” pokazuje sumę kontrolną, „Zastosuj” instaluje."
+   ],
+   [
+    "^(.+) \\((\\d+) Mods, davon (\\d+) zum Ein-/Ausschalten\\) · Zuordnung$",
+    "$1 ($2 modów, w tym $3 do włączania/wyłączania) · przypisanie"
+   ],
+   [
+    "^(.+) · Prüfsumme$",
+    "$1 · suma kontrolna"
+   ],
+   [
+    "^Spiel: (.+)$",
+    "Gra: $1"
+   ],
+   [
+    "^Heimnetz (.+) · Internet \\(Tailscale\\) (\\S+) – Gerät „(.+)“$",
+    "Sieć domowa $1 · Internet (Tailscale) $2 – urządzenie „$3”"
+   ],
+   [
+    "^Heimnetz (.+) · Internet \\(Tailscale\\) (\\S+)$",
+    "Sieć domowa $1 · Internet (Tailscale) $2"
+   ],
+   [
+    "^Heimnetz (.+) · Tailscale installiert, aber nicht verbunden$",
+    "Sieć domowa $1 · Tailscale zainstalowany, ale niepołączony"
+   ],
+   [
+    "^Heimnetz (.+) · Tailscale nicht installiert \\(nur für Internet nötig\\)$",
+    "Sieć domowa $1 · Tailscale niezainstalowany (potrzebny tylko przez internet)"
+   ],
+   [
+    "^Internet \\(Tailscale\\) (\\S+) – Gerät „(.+)“$",
+    "Internet (Tailscale) $1 – urządzenie „$2”"
+   ],
+   [
+    "^Standardwert (-?[\\d.,]+) einstellen$",
+    "Ustaw wartość domyślną $1"
+   ],
+   [
+    "^Originalwert (-?[\\d.,]+) einstellen$",
+    "Ustaw wartość oryginalną $1"
+   ],
+   [
+    "^Standard (-?[\\d.,]+)$",
+    "Domyślnie $1"
+   ],
+   [
+    "^Einstellungen \\((\\d+)\\) – (\\d+) geändert$",
+    "Ustawienia ($1) – zmienione: $2"
+   ],
+   [
+    "^Einstellungen \\((\\d+)\\)$",
+    "Ustawienia ($1)"
+   ],
+   [
+    "^Die Laune der (Brains|Knockers|Vampyre|Voodoos|Wiggles|[A-Za-z]+)-Zwerge fällt nie unter diesen Wert\\. Unter etwa 25–30 % streiken Zwerge \\(eigene Laune minus ein Zehntel des Volks-Durchschnitts unter 0,2\\) – ab 30 streiken sie praktisch nie\\.$",
+    "Nastrój krasnoludów $1 nigdy nie spada poniżej tej wartości. Poniżej ok. 25–30 % krasnoludy strajkują (własny nastrój minus jedna dziesiąta średniej plemienia poniżej 0,2) – od 30 praktycznie nigdy nie strajkują."
+   ],
+   [
+    "^Die Nahrung \\(Sättigung\\) der (Brains|Knockers|Vampyre|Voodoos|Wiggles|[A-Za-z]+)-Zwerge fällt nie unter diesen Wert\\. Unter 40 % verlieren Zwerge Laune und gehen bevorzugt essen, unter 20 % Lebenspunkte \\(Verhungern\\) – ab 40 hungern sie nie\\.$",
+    "Najedzenie (sytość) krasnoludów $1 nigdy nie spada poniżej tej wartości. Poniżej 40 % krasnoludy tracą nastrój i chętniej idą jeść, poniżej 20 % tracą punkty życia (głód) – od 40 nigdy nie głodują."
+   ],
+   [
+    "^Die Wachheit \\(Gegenteil von Müdigkeit\\) der (Brains|Knockers|Vampyre|Voodoos|Wiggles|[A-Za-z]+)-Zwerge fällt nie unter diesen Wert\\. Unter 40 % gehen Zwerge schlafen, arbeiten langsamer und verlieren Laune, unter 10 % Lebenspunkte – ab 40 schlafen sie nur noch freiwillig\\.$",
+    "Czujność (przeciwieństwo zmęczenia) krasnoludów $1 nigdy nie spada poniżej tej wartości. Poniżej 40 % krasnoludy idą spać, pracują wolniej i tracą nastrój, poniżej 10 % tracą punkty życia – od 40 śpią już tylko dobrowolnie."
+   ],
+   [
+    "^Gehirngröße der (Brains|Knockers|Vampyre|Voodoos|Wiggles|[A-Za-z]+)-Zwerge höchstens so groß \\(in %\\)\\. Sie wächst über Generationen \\(Kind = größeres Elterngehirn \\+ 20\\) und durch Bücher \\(\\+30\\)\\. Über 200 nur mit ChangeGameSettings „Maximale Erfahrung“ \\(das Spiel kappt dort ohnehin\\)\\.$",
+    "Maksymalny rozmiar mózgu krasnoludów $1 (w %). Rośnie z pokolenia na pokolenie (dziecko = większy mózg rodzica + 20) i dzięki książkom (+30). Powyżej 200 tylko z ChangeGameSettings „Maksymalne doświadczenie” (gra i tak tam obcina)."
+   ],
+   [
+    "^(\\d+) Zwerge$",
+    "$1 krasnoludów"
+   ],
+   [
+    "^alle (\\d+) min$",
+    "co $1 min"
+   ],
+   [
+    "^(\\d+)% · (\\d+) T\\.$",
+    "$1% · $2 dni"
+   ],
+   [
+    "^(\\d+) je Std\\.$",
+    "$1 na godz."
+   ],
+   [
+    "^höchstens (\\d+)$",
+    "najwyżej $1"
+   ],
+   [
+    "^(\\d+) % Kristallerz$",
+    "$1 % rudy kryształu"
+   ],
+   [
+    "^Platz (\\d+)$",
+    "Miejsce $1"
+   ],
+   [
+    "^KI-Platz (\\d+)$",
+    "Miejsce AI $1"
+   ],
+   [
+    "^(\\d+) custom$",
+    "$1 własnych"
+   ],
+   [
+    "^\\(Spielstand (.+)\\)(:?)$",
+    "(zapis gry $1)$2"
+   ],
+   [
+    "^Du hast die neueste Version \\((.+)\\)\\.$",
+    "Masz najnowszą wersję ($1)."
+   ],
+   [
+    "^Neue Version (.+)$",
+    "Nowa wersja $1"
+   ],
+   [
+    "^\\(du hast (.+)\\)$",
+    "(masz $1)"
+   ],
+   [
+    "^Aktualisiert auf (.+)$",
+    "Zaktualizowano do $1"
+   ],
+   [
+    "^\\((\\d+) Dateien; alte Fassung in (.+)\\)\\. Der Modmanager startet neu …$",
+    "($1 plików; stara wersja w $2). Menedżer modów uruchamia się ponownie …"
+   ],
+   [
+    "^\\((\\d+) Dateien; alte Fassung in (.+)\\)\\.$",
+    "($1 plików; stara wersja w $2)."
+   ],
+   [
+    "^Danach bitte „Empfohlen“ bzw\\. dein Pack wieder$",
+    "Następnie ponownie"
+   ],
+   [
+    "^anwenden$",
+    "zastosuj"
+   ],
+   [
+    "^\\(Spiel vorher schließen\\)\\.$",
+    "„Zalecane” lub swój pakiet (najpierw zamknij grę)."
+   ],
+   [
+    "^(\\d+) von (\\d+) gewählt$",
+    "wybrano $1 z $2"
+   ],
+   [
+    "^(\\d+) min$",
+    "$1 min"
+   ],
+   [
+    "^(\\d+) online · (\\d+) offline$",
+    "$1 online · $2 offline"
+   ],
+   [
+    "^Offline — (\\d+)$",
+    "Offline — $1"
+   ],
+   [
+    "^Online — (\\d+)$",
+    "Online — $1"
+   ],
+   [
+    "^Mehrspieler · Spielzeit (\\d+) min$",
+    "Gra wieloosobowa · czas gry $1 min"
+   ],
+   [
+    "^Einzelspieler · Spielzeit (\\d+) min$",
+    "Gra jednoosobowa · czas gry $1 min"
+   ],
+   [
+    "^Keine offenen Spiele \\((\\d+) Hosts antworten\\)$",
+    "Brak otwartych gier (odpowiada hostów: $1)"
+   ],
+   [
+    "^Heimnetz (\\S+)$",
+    "Sieć domowa $1"
+   ],
+   [
+    "^\\(von dir: „(.+)“\\)$",
+    "(od ciebie: „$1”)"
+   ],
+   [
+    "^\\(ältere Fassung (\\d+)\\)$",
+    "(starsza wersja $1)"
+   ],
+   [
+    "^(\\d+) ältere Fassung\\(en\\) in der Auswahl \\(aus einem alten Pack\\)\\.$",
+    "Starsze wersje w wyborze (ze starego pakietu): $1."
+   ],
+   [
+    "^Original (-?[\\d.,]+)$",
+    "Oryginał $1"
+   ],
+   [
+    "^Original \\((\\d+)\\)$",
+    "Oryginał ($1)"
+   ],
+   [
+    "^(\\d+) Änderungen, (\\d+) Dateien · Diggles-RE \\(eigener Mod, Einstellungen wählbar\\)$",
+    "Zmiany: $1, pliki: $2 · Diggles-RE (własny mod, ustawienia do wyboru)"
+   ],
+   [
+    "^(\\d+) Änderungen · Diggles-RE \\(eigener Mod, Einstellungen wählbar\\)$",
+    "Zmiany: $1 · Diggles-RE (własny mod, ustawienia do wyboru)"
+   ],
+   [
+    "^(\\d+) Änderungen · Community-Mod (.+) von (.+) \\(DigglesMods, GPL-3\\), umgewandelt mit dre_import\\.py · GPL-3\\.0$",
+    "Zmiany: $1 · mod społeczności $2 autorstwa $3 (DigglesMods, GPL-3), przekonwertowany przez dre_import.py · GPL-3.0"
+   ],
+   [
+    "^(\\d+) Änderungen, (\\d+) Dateien · (.+)$",
+    "Zmiany: $1, pliki: $2 · $3"
+   ],
+   [
+    "^(\\d+) Änderungen · (.+)$",
+    "Zmiany: $1 · $2"
+   ],
+   [
+    "^(.+) \\(du\\)$",
+    "$1 (ty)"
+   ],
+   [
+    "Werte\\ fest\\ \\(M5,\\ Nutzer\\ 08\\.12\\.\\)\\ –\\ nicht\\ einstellbar:\\ Alter\\ (\\S+),\\ Bevölkerung\\ (\\S+),\\ Gehirn\\ (\\S+)\\.\\ Das\\ Gehirn\\ stellst\\ du\\ je\\ Platz\\ unter\\ Parteien\\ ein;\\ die\\ Grundwerte\\ bleiben,\\ weil\\ die\\ Zivilisationsstufe\\ \\(Laune,\\ Kinderwunsch\\)\\ davon\\ abhängt\\.",
+    "Wartości stałe (M5, użytkownik 08.12.) – nieustawialne: wiek $1, populacja $2, mózg $3. Mózg ustawiasz dla każdego miejsca w Stronach; wartości podstawowe zostają, bo zależy od nich poziom cywilizacji (nastrój, chęć posiadania dzieci)."
+   ],
+   [
+    "Jeder\\ zusätzlich\\ eingeschaltete\\ Gegenstand\\ bekommt\\ zwei\\ Spielstand\\-Werte\\ \\(Bauplan\\ und\\ Erfindungsfortschritt\\),\\ nummeriert\\ in\\ der\\ Reihenfolge\\ der\\ eingeschalteten\\ Gegenstände\\.\\ Schaltest\\ du\\ mitten\\ in\\ einer\\ Kampagne\\ etwas\\ ein\\ oder\\ aus,\\ verrutschen\\ diese\\ Nummern:\\ Erfindungsfortschritte\\ werden\\ vertauscht\\ oder\\ gehen\\ verloren\\.\\ Original\\-Gegenstände\\ betrifft\\ das\\ nicht\\.\\ Höchstens\\ (\\d+)\\ zusätzliche\\ Gegenstände\\ \\(512\\ Werte\\ je\\ Objekt,\\ das\\ Spiel\\ belegt\\ schon\\ 459,\\ 5\\ bleiben\\ für\\ die\\ Kampfpuppe\\ frei\\)\\.",
+    "Każdy dodatkowo włączony przedmiot dostaje dwie wartości zapisu (plan budowy i postęp wynalazku), numerowane w kolejności włączonych przedmiotów. Jeśli włączysz lub wyłączysz coś w środku kampanii, numery się przesuną: postępy wynalazków zostaną zamienione lub utracone. Nie dotyczy to oryginalnych przedmiotów. Najwyżej $1 dodatkowych przedmiotów (512 wartości na obiekt, gra zajmuje już 459, 5 zostaje wolnych dla kukły treningowej)."
+   ],
+   [
+    "^MP: getestet.*$",
+    "MP: przetestowano"
+   ],
+   [
+    "^MP: ungetestet.*$",
+    "MP: jeszcze nie testowano"
+   ],
+   [
+    "^MP: alle.*$",
+    "MP: wszyscy gracze"
+   ],
+   [
+    "^MP: gemischt.*$",
+    "MP: mieszane"
+   ],
+   [
+    "^MP: nur Test.*$",
+    "MP: tylko do testów"
+   ],
+   [
+    "^MP: nur Anzeige.*$",
+    "MP: tylko wyświetlanie (lokalnie)"
+   ],
+   [
+    "^MP: Koop.*$",
+    "MP: kooperacja"
+   ],
+   [
+    "^MP: egal.*$",
+    "MP: bez wpływu"
+   ],
+   [
+    "^MP: .+$",
+    "MP: zob. uwagę (po niemiecku)"
+   ],
+   [
+    "^Noch nicht im Mehrspieler getestet\\..*$",
+    "Jeszcze nie testowano w trybie wieloosobowym."
+   ],
+   [
+    "^\\(ältere Fassung (.+)\\)$",
+    "(starsza wersja $1)"
+   ],
+   [
+    "^alle (\\d+) an/aus$",
+    "wszystkie $1 wł./wył."
+   ],
+   [
+    "^alle (\\d+) · Bedienung$",
+    "wszystkie $1 · Obsługa"
+   ],
+   [
+    "^alle Bedienung$",
+    "wszystkie Obsługa"
+   ],
+   [
+    "^alle (\\d+) · Bugfixes$",
+    "wszystkie $1 · Poprawki błędów"
+   ],
+   [
+    "^alle Bugfixes$",
+    "wszystkie Poprawki błędów"
+   ],
+   [
+    "^alle (\\d+) · BugFix\\-Texte$",
+    "wszystkie $1 · Teksty BugFix"
+   ],
+   [
+    "^alle BugFix\\-Texte$",
+    "wszystkie Teksty BugFix"
+   ],
+   [
+    "^alle (\\d+) · Bugfix$",
+    "wszystkie $1 · Poprawka"
+   ],
+   [
+    "^alle Bugfix$",
+    "wszystkie Poprawka"
+   ],
+   [
+    "^alle (\\d+) · Community$",
+    "wszystkie $1 · Społeczność"
+   ],
+   [
+    "^alle Community$",
+    "wszystkie Społeczność"
+   ],
+   [
+    "^alle (\\d+) · Diagnose$",
+    "wszystkie $1 · Diagnostyka"
+   ],
+   [
+    "^alle Diagnose$",
+    "wszystkie Diagnostyka"
+   ],
+   [
+    "^alle (\\d+) · Diggles\\-RE\\ Komfort$",
+    "wszystkie $1 · Wygoda Diggles-RE"
+   ],
+   [
+    "^alle Diggles\\-RE\\ Komfort$",
+    "wszystkie Wygoda Diggles-RE"
+   ],
+   [
+    "^alle (\\d+) · Extras$",
+    "wszystkie $1 · Dodatki"
+   ],
+   [
+    "^alle Extras$",
+    "wszystkie Dodatki"
+   ],
+   [
+    "^alle (\\d+) · Fehlerbehebung$",
+    "wszystkie $1 · Poprawki błędów"
+   ],
+   [
+    "^alle Fehlerbehebung$",
+    "wszystkie Poprawki błędów"
+   ],
+   [
+    "^alle (\\d+) · Funktion$",
+    "wszystkie $1 · Funkcja"
+   ],
+   [
+    "^alle Funktion$",
+    "wszystkie Funkcja"
+   ],
+   [
+    "^alle (\\d+) · KI$",
+    "wszystkie $1 · SI"
+   ],
+   [
+    "^alle KI$",
+    "wszystkie SI"
+   ],
+   [
+    "^alle (\\d+) · Karten$",
+    "wszystkie $1 · Mapy"
+   ],
+   [
+    "^alle Karten$",
+    "wszystkie Mapy"
+   ],
+   [
+    "^alle (\\d+) · Komfort$",
+    "wszystkie $1 · Wygoda"
+   ],
+   [
+    "^alle Komfort$",
+    "wszystkie Wygoda"
+   ],
+   [
+    "^alle (\\d+) · Koop$",
+    "wszystkie $1 · Kooperacja"
+   ],
+   [
+    "^alle Koop$",
+    "wszystkie Kooperacja"
+   ],
+   [
+    "^alle (\\d+) · Mehrspieler$",
+    "wszystkie $1 · Tryb wieloosobowy"
+   ],
+   [
+    "^alle Mehrspieler$",
+    "wszystkie Tryb wieloosobowy"
+   ],
+   [
+    "^alle (\\d+) · Sonstige$",
+    "wszystkie $1 · Inne"
+   ],
+   [
+    "^alle Sonstige$",
+    "wszystkie Inne"
+   ],
+   [
+    "^alle (\\d+) · Spielinhalt$",
+    "wszystkie $1 · Zawartość gry"
+   ],
+   [
+    "^alle Spielinhalt$",
+    "wszystkie Zawartość gry"
+   ],
+   [
+    "^alle (\\d+) · Spielregel$",
+    "wszystkie $1 · Zasada gry"
+   ],
+   [
+    "^alle Spielregel$",
+    "wszystkie Zasada gry"
+   ],
+   [
+    "^alle (\\d+) · Spielwerte$",
+    "wszystkie $1 · Wartości gry"
+   ],
+   [
+    "^alle Spielwerte$",
+    "wszystkie Wartości gry"
+   ],
+   [
+    "^alle (\\d+) · Technik$",
+    "wszystkie $1 · Technika"
+   ],
+   [
+    "^alle Technik$",
+    "wszystkie Technika"
+   ],
+   [
+    "^alle (\\d+) · Test$",
+    "wszystkie $1 · Test"
+   ],
+   [
+    "^alle Test$",
+    "wszystkie Test"
+   ],
+   [
+    "^alle (\\d+) · mp$",
+    "wszystkie $1 · mp"
+   ],
+   [
+    "^alle mp$",
+    "wszystkie mp"
+   ],
+   [
+    "^alle (\\d+) · Koop\\-Kampagne\\ zu\\ zweit$",
+    "wszystkie $1 · Kampania w kooperacji dla dwóch"
+   ],
+   [
+    "^alle Koop\\-Kampagne\\ zu\\ zweit$",
+    "wszystkie Kampania w kooperacji dla dwóch"
+   ],
+   [
+    "^alle (\\d+) · Mehrspieler\\ allgemein$",
+    "wszystkie $1 · Tryb wieloosobowy ogólnie"
+   ],
+   [
+    "^alle Mehrspieler\\ allgemein$",
+    "wszystkie Tryb wieloosobowy ogólnie"
+   ],
+   [
+    "^alle (\\d+) · Fehlerbehebung:\\ Lager,\\ Material,\\ Arbeit$",
+    "wszystkie $1 · Poprawki: magazyn, materiały, praca"
+   ],
+   [
+    "^alle Fehlerbehebung:\\ Lager,\\ Material,\\ Arbeit$",
+    "wszystkie Poprawki: magazyn, materiały, praca"
+   ],
+   [
+    "^alle (\\d+) · Fehlerbehebung:\\ Bauen,\\ Türen,\\ Aufzüge$",
+    "wszystkie $1 · Poprawki: budowanie, drzwi, windy"
+   ],
+   [
+    "^alle Fehlerbehebung:\\ Bauen,\\ Türen,\\ Aufzüge$",
+    "wszystkie Poprawki: budowanie, drzwi, windy"
+   ],
+   [
+    "^alle (\\d+) · Fehlerbehebung:\\ Zwerge,\\ Essen,\\ Freizeit$",
+    "wszystkie $1 · Poprawki: krasnale, jedzenie, czas wolny"
+   ],
+   [
+    "^alle Fehlerbehebung:\\ Zwerge,\\ Essen,\\ Freizeit$",
+    "wszystkie Poprawki: krasnale, jedzenie, czas wolny"
+   ],
+   [
+    "^alle (\\d+) · Fehlerbehebung:\\ Farmen\\ und\\ Pflanzen$",
+    "wszystkie $1 · Poprawki: farmy i rośliny"
+   ],
+   [
+    "^alle Fehlerbehebung:\\ Farmen\\ und\\ Pflanzen$",
+    "wszystkie Poprawki: farmy i rośliny"
+   ],
+   [
+    "^alle (\\d+) · Fehlerbehebung:\\ Kampagne,\\ Geschichte,\\ Kampf$",
+    "wszystkie $1 · Poprawki: kampania, fabuła, walka"
+   ],
+   [
+    "^alle Fehlerbehebung:\\ Kampagne,\\ Geschichte,\\ Kampf$",
+    "wszystkie Poprawki: kampania, fabuła, walka"
+   ],
+   [
+    "^alle (\\d+) · Absturz\\-\\ und\\ Nummernschutz$",
+    "wszystkie $1 · Ochrona przed awariami i numerami"
+   ],
+   [
+    "^alle Absturz\\-\\ und\\ Nummernschutz$",
+    "wszystkie Ochrona przed awariami i numerami"
+   ],
+   [
+    "^spielt als Mitspieler ·$",
+    "gra jako gość ·"
+   ],
+   [
+    "^Spielstände \\(([\\d.,]+) MB\\) · Archiv: (\\d+) Ordner, zuletzt (.+)$",
+    "Zapisy gry ($1 MB) · archiwum: $2 folderów, ostatni $3"
+   ],
+   [
+    "^(\\d+) Änderungen, (\\d+) Dateien, (\\d+) passen nicht auf Steam \\(übersprungen\\) · Community-Mod (.+?) von (.+?) \\(DigglesMods, GPL-3\\), umgewandelt mit dre_import\\.py(.*)$",
+    "$1 zmian, $2 plików, $3 nie pasuje do wersji Steam (pominięto) · mod społeczności $4 autorstwa $5 (DigglesMods, GPL-3), przekonwertowany przez dre_import.py$6"
+   ],
+   [
+    "^(\\d+) Änderungen, (\\d+) passen nicht auf Steam \\(übersprungen\\) · Community-Mod (.+?) von (.+?) \\(DigglesMods, GPL-3\\), umgewandelt mit dre_import\\.py(.*)$",
+    "$1 zmian, $2 nie pasuje do wersji Steam (pominięto) · mod społeczności $3 autorstwa $4 (DigglesMods, GPL-3), przekonwertowany przez dre_import.py$5"
+   ]
+  ]
+ }
+}

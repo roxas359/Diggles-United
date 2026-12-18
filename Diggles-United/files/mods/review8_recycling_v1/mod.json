@@ -1,0 +1,29 @@
+{
+ "name": "review8_recycling",
+ "version": "1",
+ "kategorie": "mp",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": true,
+ "beschreibung": "Recyceln-Teil von Review 8 (26.11.), abgetrennt am 08.12. (M4): Recyceln eines Gegenstands, den der andere PC steuert, nur nach angenommenem Aufnehmen; recycle_intern prüft die Steuerung vorab und lässt den Gegenstand bei gescheitertem Löschen sichtbar (kein Material aus dem Nichts). Gehört zu Recycling (MP).",
+ "braucht": [
+  "recycling"
+ ],
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "int($dre_st) != $dre_ich} { pickup $evtitem; tasklist_add this \"recycle $evtitem\" } else {",
+   "neu": "int($dre_st) != $dre_ich} { set dre_pr [pickup $evtitem]; if {$dre_pr != \"false\"} { tasklist_add this \"recycle $evtitem\" } } else {   ;# DRE review8: nur wenn das Aufnehmen angenommen wurde\r\n\t\t\t\t"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "\t\t//delete item\r\n\t\tset_hoverable $item_ref 0\r\n\t\tset_visibility $item_ref 0\r\n\t\tdel $item_ref\r\n",
+   "neu": "\t\t//delete item\r\n\t\tset_hoverable $item_ref 0\r\n\t\tset_visibility $item_ref 0\r\n\t\tif {[catch {del $item_ref}]} { catch {set_visibility $item_ref 1; set_hoverable $item_ref 1}; catch { play_anim dontknow }; return 0 }   ;# DRE review8 (Review 26.11.): steuert der andere PC den Gegenstand (illegal del), nicht lokal unsichtbar lassen und kein Material erzeugen\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "proc recycle_intern {item_ref} {\r\n\tif {![obj_valid $item_ref] || [is_contained $item_ref] || [get_lock $item_ref]} {\r\n",
+   "neu": "proc recycle_intern {item_ref} {\r\n\t;# DRE review8 v3 (Review 26.11.): steuert der andere PC den Gegenstand noch, gar nicht erst anfangen (vorher wurde der Inhalt schon ausgeraeumt, dann scheiterte del)\r\n\tif {[obj_valid $item_ref] && [llength [info commands dre_steuerung]] && ![catch {net localid} dre_ich] && ![catch {dre_steuerung $item_ref} dre_st] && int($dre_st) >= 0 && int($dre_st) != $dre_ich} {\r\n\t\tlog \"[get_objname this]: recycle item $item_ref gehoert gerade dem anderen PC\"\r\n\t\tcatch { rotate_tofront; play_anim dontknow }\r\n\t\treturn 0\r\n\t}\r\n\tif {![obj_valid $item_ref] || [is_contained $item_ref] || [get_lock $item_ref]} {\r\n"
+  }
+ ],
+ "dateien": []
+}

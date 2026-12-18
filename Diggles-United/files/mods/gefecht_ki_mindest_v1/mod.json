@@ -1,0 +1,19 @@
+{
+ "name": "gefecht_ki_mindest",
+ "version": "1",
+ "beschreibung": "Gefecht allein (Einzelspieler > Freies Spiel): Der Haken „Mindestwerte setzen (50 %)“ im Kampftrupp (nur KI) gilt jetzt auch hier. Vorher griff er nur in der Mehrspieler-Lobby, weil das Spiel KI-Plätze im Einzelspieler nicht als KI kennzeichnet. Die KIs verhungerten nach etwa 3 Spielstunden.",
+ "mp": "kein Einfluss (nur Gefecht allein, ::dre_gefecht)",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "kategorie": "Mehrspieler",
+ "braucht": [
+  "mp_parteien_v45",
+  "gefecht_mod_v1"
+ ],
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "if {[string match mindest_* $schluessel] && [info exists ::PlayerTypes] && [lindex $::PlayerTypes $platz] == 2} {\r\n",
+   "neu": "if {[string match mindest_* $schluessel] && (([info exists ::dre_gefecht] && $platz > 0) || ([info exists ::PlayerTypes] && [lindex $::PlayerTypes $platz] == 2))} { ;# DRE gefecht_ki_mindest v1 (18.12.): Gefecht allein - KI-Plaetze 1-3 (PlayerTypes ist dort die Haltung, nie 2)\r\n"
+  }
+ ]
+}

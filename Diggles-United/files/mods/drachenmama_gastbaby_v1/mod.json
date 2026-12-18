@@ -1,0 +1,24 @@
+{
+ "name": "drachenmama_gastbaby",
+ "version": "1",
+ "kategorie": "Funktion",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "Koop",
+ "beschreibung": "Koop: Ist das Drachenbaby des Hosts tot, springt bei der Drachenmama das lebende Drachenbaby des Mitspielers ein (friedliche Übergabe statt Kampf). Solange das Gast-Baby lebt, wird die Mama nach dem Tod des Host-Babys auch nicht vorzeitig feindlich. Mod aus = wie bisher (nur das Host-Baby zählt).",
+ "dateien": [],
+ "kopien": [],
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Lava.tcl",
+   "alt": "\t\t\tset baby [obj_query this \"-class Drachenbaby -owner 0\"]",
+   "neu": "\t\t\tset baby [obj_query this \"-class Drachenbaby -owner 0\"]\r\n\t\t\t;# DRE drachenmama_gastbaby v1 (Diggles-RE, eigener Code, Nutzer 29.11. T2-19): Koop - ist kein Host-Baby da, springt das lebende Baby des\r\n\t\t\t;# Mitspielers ein. Sein PC steuert es (ein Besitzwechsel beim Host ginge nicht durch) -> Host legt an derselben Stelle ein Ersatz-Baby an\r\n\t\t\t;# (Name + dunkle Textur), der Gast-PC loescht sein Baby (dre_del). Danach wie beim Host-Baby (Besitzer 7, lav_175).\r\n\t\t\tif {$baby == 0} {\r\n\t\t\t\tcatch {\r\n\t\t\t\t\tif {[dre_seq_koop]} {\r\n\t\t\t\t\t\tset dre_gb [lindex [lnand 0 [obj_query 0 -class Drachenbaby -owner 5 -cloaked 1 -limit 1]] 0]\r\n\t\t\t\t\t\tif {$dre_gb != \"\" && $dre_gb != 0 && [get_attrib $dre_gb atr_Hitpoints] >= 0.01} {\r\n\t\t\t\t\t\t\tset dre_nb [new Drachenbaby]\r\n\t\t\t\t\t\t\tset_pos $dre_nb [get_pos $dre_gb]\r\n\t\t\t\t\t\t\tcatch { set_objname $dre_nb [get_objname $dre_gb] }\r\n\t\t\t\t\t\t\tcatch { set_texturevariation $dre_nb 1 }\r\n\t\t\t\t\t\t\tset_owner $dre_nb 0\r\n\t\t\t\t\t\t\tdre_del $dre_gb\r\n\t\t\t\t\t\t\tcatch { dre_log \"DRE drachenmama_gastbaby: Gast-Baby $dre_gb springt ein -> Ersatz $dre_nb bei [get_pos $dre_nb]\" }\r\n\t\t\t\t\t\t\tset baby $dre_nb\r\n\t\t\t\t\t\t}\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t}",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/characters/drachenb.tcl",
+   "alt": "if {[get_owner this] != 5} { catch { sm_set_event Drachenbaby_tot } }",
+   "neu": "if {[get_owner this] != 5} {\r\n\t\t\t\t;# DRE drachenmama_gastbaby v1 (T2-19): lebt im Koop noch ein Baby des Mitspielers, springt es bei der Drachenmama ein -> kein Drachenbaby_tot\r\n\t\t\t\t;# (sonst waere die Mama schon vorher feindlich, drache.tcl get_enemy_classes)\r\n\t\t\t\tset dre_gl 0\r\n\t\t\t\tcatch { if {[net localid] == 0} { foreach dre_b [lnand 0 [obj_query 0 -class Drachenbaby -owner 5 -cloaked 1]] { if {$dre_b != [get_ref this] && [get_attrib $dre_b atr_Hitpoints] >= 0.01} { set dre_gl 1 } } } }\r\n\t\t\t\tif {!$dre_gl} { catch { sm_set_event Drachenbaby_tot } } else { catch { dre_log \"DRE drachenmama_gastbaby: Host-Baby [get_ref this] tot, Gast-Baby lebt - Drachenbaby_tot nicht gesetzt\" } }\r\n\t\t\t}",
+   "anzahl": 1
+  }
+ ]
+}

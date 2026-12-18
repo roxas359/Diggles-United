@@ -1,0 +1,15 @@
+{
+ "name": "troll_schlaf_v1",
+ "version": "1",
+ "beschreibung": "Trolle: Die Karten-Aktion „sleep“ ohne Zahlen bricht nicht mehr mit einem Tcl-Fehler ab – der Troll legt sich wie vorgesehen 4–8 Runden schlafen.",
+ "mp": "beide PCs gleich (Trolle laufen beim steuernden PC)",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "kategorie": "Fehlerbehebung",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/characters/t_procs.tcl",
+   "alt": "proc TR_sleep {args {4 8}} {\r\n\tset min [lindex $args 0]\r\n",
+   "neu": "proc TR_sleep {{dre_mm {4 8}} args} {   ;# DRE troll_schlaf v1 (16.12.): Original \"proc TR_sleep {args {4 8}}\" = Pflicht-Parameter args + Parameter \"4\" -> Karten-Aktion \"sleep\" ohne Zahlen brach mit Tcl-Fehler ab, der Troll legte sich nicht hin\r\n\tset args [concat $dre_mm $args]\r\n\tif {[llength $args] < 2} { set args {4 8} }\r\n\tset min [lindex $args 0]\r\n"
+  }
+ ]
+}

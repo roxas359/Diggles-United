@@ -1,0 +1,28 @@
+{
+ "name": "koop_intro_kamera_v2",
+ "version": "2",
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "Koop-Kampagne: Nach dem Intro fährt die Kamera des Gasts einmal genau auf die Mitte seiner eigenen Zwerge (sobald sie da sind), statt an der letzten Stelle der Host-Kamera stehen zu bleiben. Notbremse: Datei diggles_re_ohne_gastkamera im Spielordner.",
+ "braucht": [
+  "mp_koop_v51"
+ ],
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\tif {[net localid] != 0} { catch { dre_koop_kamera } }   ;# v11b (W570/W618): nach Lade-Lobby/Tor stand die Kamera des Gasts in der Kartenecke\n",
+   "neu": "\tif {[net localid] != 0} { set dre_ik 0; catch { set dre_ik [dre_koop_kamera] }; if {$dre_ik != 1} { set ::dre_intro_kam [gettime]; log \"DRE koop_intro_kamera v2: noch keine eigenen Zwerge - Kamera faehrt nach dem Intro hin\" } }   ;# v11b (W570/W618): nach Lade-Lobby/Tor stand die Kamera des Gasts in der Kartenecke; DRE koop_intro_kamera v2\n"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\tif {[info exists ::dre_zuschauer] && ([gettime] - $::dre_zuschauer > 8 || [gettime] < $::dre_zuschauer)} { dre_koop_zuschauen_ende \"keine Host-Kamera\" }   ;# v16/v16g\n",
+   "neu": "\tif {[info exists ::dre_zuschauer] && ([gettime] - $::dre_zuschauer > 8 || [gettime] < $::dre_zuschauer)} { dre_koop_zuschauen_ende \"keine Host-Kamera\" }   ;# v16/v16g\n\tcatch { dre_koop_intro_kamera }   ;# DRE koop_intro_kamera v2\n"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "proc dre_koop_heilen {} {\n",
+   "neu": "# DRE koop_intro_kamera v2 (Diggles-RE, eigener Code, 15.12., Nutzer-Antwort zu W2983): Beim Koop-Kampagnen-Start stand die Gast-Kamera nach dem\n# Intro dort, wo die Host-Kamera zuletzt war (x ~245), die Gast-Zwerge erscheinen erst ~40 s danach ~50 Felder daneben. dre_koop_nach_laden\n# merkt sich beim Gast ohne eigene Zwerge ::dre_intro_kam; der Gast-Takt faehrt die Kamera einmal zur Mitte der eigenen Zwerge (dre_mpg_kamera,\n# v2: genau auf die Mitte), sobald keine Sequenz mehr laeuft und eigene Zwerge da sind. Nach 15 Spielminuten ohne Zwerge: aufgeben.\n# Notbremse: Datei diggles_re_ohne_gastkamera im Spielordner (wie gast_kamera).\nproc dre_koop_intro_kamera {} {\n\tif {![info exists ::dre_intro_kam] || [net localid] == 0} { return }\n\tif {[info exists ::dre_zuschauer] || [info exists ::dre_seq_laeuft]} { return }\n\tset t [gettime]\n\tif {$t - $::dre_intro_kam > 900 || $t < $::dre_intro_kam} { unset ::dre_intro_kam; log \"DRE koop_intro_kamera v2: keine eigenen Zwerge - aufgegeben\"; return }\n\tif {[file exists diggles_re_ohne_gastkamera]} { unset ::dre_intro_kam; return }\n\tset l [obj_query 0 -class Zwerg -owner [net localid] -limit 5]\n\tif {$l == 0 || $l == \"\"} { return }\n\tunset ::dre_intro_kam\n\tset sx 0.0; set sy 0.0; set n 0\n\tforeach z $l { if {![catch {get_pos $z} p] && [lindex $p 0] > 0} { set sx [expr {$sx + [lindex $p 0]}]; set sy [expr {$sy + [lindex $p 1]}]; incr n } }\n\tif {$n == 0 || [catch {get_view} v] || [llength $v] < 5} { catch { dre_koop_kamera }; return }\n\tcatch { set_view [expr {$sx / $n}] [expr {$sy / $n - 1.5}] [lindex $v 2] [lindex $v 3] [lindex $v 4] }   ;# v2: immer genau zentrieren (v1: gast_kamera brach bei < 40 Feldern ab)\n\tlog \"DRE koop_intro_kamera v2: eigene Zwerge da ([llength $l]) - Kamera hingefahren\"\n}\nproc dre_koop_heilen {} {\n"
+  }
+ ]
+}

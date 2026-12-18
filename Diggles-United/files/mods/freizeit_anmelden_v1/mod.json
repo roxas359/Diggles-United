@@ -1,0 +1,26 @@
+{
+ "name": "freizeit_anmelden",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "noetig fuer Koop (lokal, beide PCs)",
+ "voraussetzung": "verweis_schutz v4+ (dre_verweise_v4_objekte in z_procs.tcl, jede Minute, erstmals 30 s nach dem Laden) - im Pack danach einreihen",
+ "beschreibung": "Freizeitplaetze melden sich nur beim Bauen (obj_init) bei der Engine an. Nach dem Laden eines Koop-Spielstands fehlten die Plaetze des Gasts - seine Zwerge fanden weder Bett noch Essen, Bad oder Vergnuegen (Laune!). Jetzt werden aufgebaute Freizeitplaetze, die in der Engine-Liste fehlen, 30 s nach dem Laden und dann jede Minute nachgemeldet (alle Parteien, damit auch der Abbau beim Weltwechsel ohne Fehler laeuft). Dazu: stop_production faengt den Fehler der Kopie ohne Produktionsplaetze ab (Weltwechsel-Abbau beim Gast).",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "\t;# (c) Lager-Fachliste\r\n",
+   "neu": "\t;# (d) DRE freizeit_anmelden v1 (Diggles-RE, eigener Code, 16.12.): Freizeitplaetze (Betten, Feuerstelle/Kuechen, Baeder, Wohnzimmer,\r\n\t;# Theater/Disco/Bar/Bowling/Fitness, Bordell) melden sich nur in obj_init bei der Engine an (sparetime this announce). Nach dem Laden eines\r\n\t;# Koop-Spielstands fehlten die Plaetze des Gasts in dieser Liste auf BEIDEN PCs (Test 16.12. Trollburg: Gast-Zwerg im Freizeit-Zustand fand\r\n\t;# keinen einzigen Platz; SucheImUmkreis 0x5f4b20 sucht nur in der Liste). Jetzt: aufgebaute Plaetze aller Parteien, die sich selbst nicht\r\n\t;# finden, neu anmelden (announce ersetzt einen vorhandenen Eintrag, keine Doppelten). Auch die Kopien fremder Plaetze, damit ihr\r\n\t;# obj_exit beim Weltwechsel nicht mit 'sparetime place not found' abbricht.\r\n\tcatch { dre_freizeit_anmelden }\r\n\t;# (c) Lager-Fachliste\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "proc dre_verweise_v4_objekte {} {\r\n",
+   "neu": "proc dre_freizeit_anmelden {} {\r\n\tglobal dre_fz_gemeldet\r\n\tset art_l {Zelt sleep Luxusschlafzimmer sleep Industrieschlafzimmer sleep Mittelalterschlafzimmer sleep Feuerstelle eat Industriekueche eat Luxuskueche eat Mittelalterkueche eat Industriebad bath Luxusbad bath Mittelalterbad bath Industriewohnzimmer home Luxuswohnzimmer home Mittelalterwohnzimmer home Bar fun Bowlingbahn fun Disco fun Fitnessstudio fun Theater fun Bordell sex}   ;# Klasse Art (aus den obj_init der Klassen; Liste statt Array: Objekt-Arrays werden beim Laden zu leeren Werten)\r\n\tset kl {}; foreach {k t} $art_l { lappend kl $k }\r\n\tif {![info exists dre_fz_gemeldet]} { set dre_fz_gemeldet {} }\r\n\tset l [obj_query this -class $kl -limit 600 -cloaked 1]; if {$l == 0} { return 0 }\r\n\tset neu {}\r\n\tforeach o $l {\r\n\t\tif {[catch {get_boxed $o} bx] || $bx} { continue }\r\n\t\tset i [lsearch -exact $kl [get_objclass $o]]; if {$i < 0} { continue }; set art [lindex $art_l [expr {2*$i+1}]]\r\n\t\tif {![catch {sparetime $o queryrange $art 3} q] && [lsearch -exact $q $o] >= 0} { continue }\r\n\t\tif {[catch {sparetime $o announce $art}]} { continue }\r\n\t\tif {[lsearch -exact $dre_fz_gemeldet $o] < 0} { lappend dre_fz_gemeldet $o; lappend neu \"$o/[get_objclass $o]/[get_owner $o]\" }\r\n\t}\r\n\tif {[llength $neu]} { catch { dre_log \"DRE freizeit_anmelden v1: [llength $neu] Freizeitplatz/-plaetze angemeldet (fehlten in der Engine-Liste): $neu\" } }\r\n\treturn [llength $neu]\r\n}\r\nproc dre_verweise_v4_objekte {} {\r\n"
+  },
+  {
+   "datei": "data/Scripts/misc/genericprod.tcl",
+   "alt": "\t\t\t\tset_prod_slot_cnt this $slot 0\r\n",
+   "neu": "\t\t\t\tcatch {set_prod_slot_cnt this $slot 0}   ;# DRE freizeit_anmelden v1 (16.12.): Kopie beim Mitspieler ohne Produktionsplaetze - Weltwechsel-Abbau brach hier ab\r\n"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "name": "ki_grabhilfe_sicht",
+ "version": "2",
+ "beschreibung": "KI-Grabhilfe: Höhlen, die die KI-Grabhilfe sofort freigräbt, deckt sie jetzt auch für die KI auf. Vorher galten sie für die KI als unbekannt: Die Spiel-Engine bot dort keinen Bauplatz an, große Gebäude wie das Dojo blieben als Kiste liegen, und die KI grub immer neue riesige Höhlen. Auch schon gegrabene Höhlen aus Spielständen werden aufgedeckt. v2: Die Rechtecke der Grabfelder werden gemerkt; der Rückfall alle 32 KI-Takte deckt das ganze Grabfeld wieder auf (vorher nur ±11 Felder um die Höhlenmitte).",
+ "mp": "nur Host (KI)",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "kategorie": "Mehrspieler",
+ "braucht": [
+  "mp_ki_nahrung"
+ ],
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/ai/std_ai.tcl",
+   "alt": "\t\t\t\tif {$dre_gn} { ai_log \"DRE GRABHILFE: $dre_gn Grabschritte bei [expr {int([lindex $dre_c 0])}],[expr {int([lindex $dre_c 1])}] sofort gegraben\" }\r\n",
+   "neu": "\t\t\t\t;# DRE ki_grabhilfe_sicht v1 (17.12.): sofort gegrabene Felder hat kein Zwerg gesehen -> Kenntnis-Byte der Partei bleibt 0 und die Engine\r\n\t\t\t\t;# (ai_getprodlocations/ai_validlocation) nimmt dort keinen Bauplatz an. Nutzer-Runde 17.12.: 4 leere riesige Hoehlen ohne einen Platz,\r\n\t\t\t\t;# Dojo blieb als Kiste liegen, KI grub immer neue Hoehlen. Abhilfe: Grabfeld (+2 Felder Rand) fuer die KI-Partei aufdecken.\r\n\t\t\t\tif {$dre_gn} { catch { dre_gh_aufdecken $populationowner } }\r\n\t\t\t\tif {$dre_gn} { ai_log \"DRE GRABHILFE: $dre_gn Grabschritte bei [expr {int([lindex $dre_c 0])}],[expr {int([lindex $dre_c 1])}] sofort gegraben\" }\r\n"
+  },
+  {
+   "datei": "data/Scripts/ai/std_ai.tcl",
+   "alt": "\t;# DRE v12 (Ziel-Ausbau): ueberzaehlige Kisten",
+   "neu": "\t;# DRE ki_grabhilfe_sicht v1: auch schon gegrabene Hoehlen (z. B. aus einem Spielstand) alle 32 Takte fuer die KI aufdecken\r\n\tif {$iTickCounter%32 == 0 && [info exists ::dre_hoehlen]} { foreach dre_hc $::dre_hoehlen { catch { set dre_hx [expr {int([lindex $dre_hc 0])}]; set dre_hy [expr {int([lindex $dre_hc 1])}]; remove_black_fog $populationowner [expr {$dre_hx-11}] [expr {$dre_hy-15}] [expr {$dre_hx+11}] [expr {$dre_hy+2}] } } }\r\n\tif {$iTickCounter%32 == 0 && [info exists ::dre_gh_rechtecke]} { foreach dre_hr $::dre_gh_rechtecke { catch { if {[llength $dre_hr] == 4} { remove_black_fog $populationowner [lindex $dre_hr 0] [lindex $dre_hr 1] [lindex $dre_hr 2] [lindex $dre_hr 3] } } } } ;# DRE ki_grabhilfe_sicht v2: gemerkte Grabfelder\r\n\t;# DRE v12 (Ziel-Ausbau): ueberzaehlige Kisten"
+  },
+  {
+   "datei": "data/Scripts/ai/std_ai.tcl",
+   "alt": "proc dre_hoehle_fuer {k} {\r\n",
+   "neu": "proc dre_gh_aufdecken {owner} {\r\n\t;# DRE ki_grabhilfe_sicht v1: Rechteck um alle Felder des laufenden Grabfelds fuer die Partei aufdecken (remove_black_fog Spieler x1 y1 x2 y2)\r\n\tif {![info exists ::aDigField] || $::aDigField == \"\"} { return }\r\n\tset x1 100000; set y1 100000; set x2 -1; set y2 -1\r\n\tforeach e $::aDigField { set c [lindex $e 0]; set x [expr {int([lindex $c 0])}]; set y [expr {int([lindex $c 1])}]; if {$x < $x1} {set x1 $x}; if {$x > $x2} {set x2 $x}; if {$y < $y1} {set y1 $y}; if {$y > $y2} {set y2 $y} }\r\n\tif {$x2 < 0} { return }\r\n\tremove_black_fog $owner [expr {$x1-2}] [expr {$y1-2}] [expr {$x2+2}] [expr {$y2+2}]\r\n\t;# v2 (Plan 1818 Punkt 9, Review Fund 5): Rechteck merken - der 32-Takte-Rueckfall deckt damit das ganze Grabfeld auf, nicht nur +-11 um die Hoehlenmitte.\r\n\t;# Waechst das laufende Grabfeld, ersetzt das groessere Rechteck das letzte (ueberlappende). Liste statt Array (Arrays kommen nach dem Laden kaputt zurueck), hoechstens 40.\r\n\tset r [list [expr {$x1-2}] [expr {$y1-2}] [expr {$x2+2}] [expr {$y2+2}]]\r\n\tif {![info exists ::dre_gh_rechtecke]} { set ::dre_gh_rechtecke {} }\r\n\tset l [lindex $::dre_gh_rechtecke end]\r\n\tif {[llength $l] == 4 && [lindex $l 0] <= [lindex $r 2] && [lindex $r 0] <= [lindex $l 2] && [lindex $l 1] <= [lindex $r 3] && [lindex $r 1] <= [lindex $l 3]} {\r\n\t\tset r2 {}; foreach i {0 1 2 3} { set a [lindex $l $i]; set b [lindex $r $i]; if {($i < 2 && $a < $b) || ($i >= 2 && $a > $b)} { lappend r2 $a } else { lappend r2 $b } }; set r $r2 ;# Tcl 8.3: kein min/max\r\n\t\tset ::dre_gh_rechtecke [lreplace $::dre_gh_rechtecke end end $r]\r\n\t} else { lappend ::dre_gh_rechtecke $r; if {[llength $::dre_gh_rechtecke] > 40} { set ::dre_gh_rechtecke [lrange $::dre_gh_rechtecke end-39 end] } }\r\n}\r\nproc dre_hoehle_fuer {k} {\r\n"
+  }
+ ]
+}

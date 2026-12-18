@@ -1,0 +1,22 @@
+{
+ "name": "krug_hinweis",
+ "version": "1",
+ "kategorie": "Komfort",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "Nutzer 06.12.: Fenris' Krug (Lavawelt) heißt beim Darüberfahren „Krug (mit Pilzschnaps vergiften)“ / „mug (poison with mushroom schnapps)“. Klappt das Vergiften nicht, sagt eine Laufschrift warum: kein Pilzschnaps im Inventar, Krug schon vergiftet oder Fenris zu nah (Original: nur Kopfkratzen). Keine neuen Ereignisse oder Attribute.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/story/Lavawelt.tcl",
+   "alt": "\t\t} else {\r\n\t\t\ttasklist_add $user \"play_anim scratchhead\"\r\n\t\t\ttasklist_add $user \"play_anim dontknow\"\r\n\t\t}\r\n\t}\r\n\r\n\r\n\tmethod poison {} {",
+   "neu": "\t\t} else {\r\n\t\t\ttasklist_add $user \"play_anim scratchhead\"\r\n\t\t\ttasklist_add $user \"play_anim dontknow\"\r\n\t\t\t;# DRE krug_hinweis v1 (Nutzer 06.12.): sagen, warum es nicht geht\r\n\t\t\tcatch {\r\n\t\t\t\tset dre_de [expr {[catch {locale} dre_l] == 0 && $dre_l == \"de\"}]\r\n\t\t\t\tif {$idx < 0} {\r\n\t\t\t\t\tset dre_t [expr {$dre_de ? \"Zum Vergiften braucht der Zwerg Pilzschnaps im Inventar.\" : \"The diggle needs mushroom schnapps in his inventory to poison the mug.\"}]\r\n\t\t\t\t} elseif {$is_poisoned != 0} {\r\n\t\t\t\t\tset dre_t [expr {$dre_de ? \"Der Krug ist schon vergiftet.\" : \"The mug is already poisoned.\"}]\r\n\t\t\t\t} else {\r\n\t\t\t\t\tset dre_t [expr {$dre_de ? \"Fenris ist zu nah - erst wenn er weg ist, kann der Krug vergiftet werden.\" : \"Fenris is too close - wait until he is gone.\"}]\r\n\t\t\t\t}\r\n\t\t\t\tnewsticker new [get_owner $user] -text $dre_t -time 20 -color {255 220 120}\r\n\t\t\t}\r\n\t\t}\r\n\t}\r\n\r\n\r\n\tmethod poison {} {",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/messages.txt",
+   "alt": "## \"Fenris_Krug\"\r\nen \"mug\"\r\nde \"Krug\"\r\n",
+   "neu": "## \"Fenris_Krug\"\r\nen \"mug (poison with mushroom schnapps)\"\r\nde \"Krug (mit Pilzschnaps vergiften)\"\r\n",
+   "anzahl": 1
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "name": "koop_startgame_v1",
+ "version": "1",
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "Koop-Kampagne: keine 3 Fehlerzeilen „unknown method StartGame“ mehr beim Start. Verhalten unverändert (der Rest der Start-Einrichtung wird wie bisher übersprungen).",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "\t\tproc SpawnGnomes {} {\r\n\t\t\tglobal GnomeSpawnPoints\r\n\t\t\tforeach item $GnomeSpawnPoints {\r\n",
+   "neu": "\t\tproc SpawnGnomes {} {\r\n\t\t\tglobal GnomeSpawnPoints\r\n\t\t\t;# DRE koop_startgame v1 (Diggles-RE, eigener Code, 14.12.): Die Koop-Kampagne laeuft ueber InitDeathMatch, ihre Karte hat keine GnomeStartPoint.\r\n\t\t\t;# obj_query liefert dann 0, StartObj 0 scheiterte mit \"unknown method StartGame\" (3 Fehlerzeilen bei jedem Koop-Start) und brach den Rest\r\n\t\t\t;# von InitDeathMatch/Init ab. Gleiches Verhalten ohne Fehler: return -code return beendet die aufrufende Methode an derselben Stelle.\r\n\t\t\tif {$GnomeSpawnPoints == 0} { log \"DRE koop_startgame v1: keine GnomeStartPoint - Rest der Init wie bisher uebersprungen\"; return -code return }\r\n\t\t\tforeach item $GnomeSpawnPoints {\r\n"
+  }
+ ]
+}

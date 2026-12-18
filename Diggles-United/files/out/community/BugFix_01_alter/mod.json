@@ -1,0 +1,68 @@
+{
+ "name": "BugFix 01: Alters-Bug",
+ "version": "1.5",
+ "beschreibung": "Zwergenalter stimmt bei langen Spielen nicht mehr (Obergrenze des Attributs GnomeAge). Geburtszeit in eigener Variable, neue Methode getbirthtime bei Zwerg und Baby (ändert die Methodenliste – im MP auf allen PCs gleich nötig).",
+ "herkunft": "Community-Mod BugFix von cech12 (DigglesMods, GPL-3), umgewandelt mit dre_import.py",
+ "lizenz": "GPL-3.0",
+ "kategorie": "BugFix",
+ "gruppe": "BugFix",
+ "mp": "ungetestet",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/init/classinit.tcl",
+   "alt": "def_attrib GnomeAge\t-40000\t1000000\t0",
+   "neu": "def_attrib GnomeAge\t-40000\t100000000\t0",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/init/change_classinit.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/baby.tcl",
+   "alt": "\r\n\tmethod init {} {",
+   "neu": "method getbirthtime {} {\r\n\tglobal birthtime\r\n\treturn $birthtime\r\n}\r\n\r\n\r\n\tmethod init {} {",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_baby.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/baby.tcl",
+   "alt": "\t\tset_attrib this GnomeAge [gettime]",
+   "neu": "\t\tset birthtime [gettime]\r\n\t\tset_attrib this GnomeAge $birthtime",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_baby.tcl:14"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/baby.tcl",
+   "alt": "proc grow_up {} {\r\n\t\t\tglobal ",
+   "neu": "proc grow_up {} {\r\n\t\t\tglobal birthtime ",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_baby.tcl:23"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/baby.tcl",
+   "alt": "[gettime]-[get_attrib this GnomeAge]",
+   "neu": "[gettime]-$birthtime",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_baby.tcl:31"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "proc evt_zwerg_die_proc {} {\r\n\t\tglobal ",
+   "neu": "proc evt_zwerg_die_proc {} {\r\n\t\tglobal birthtime ",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_events.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "set age [expr {[gettime]-[get_attrib this GnomeAge]}]",
+   "neu": "set age [expr {[gettime]-$birthtime}]",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_events.tcl:9"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_methods.tcl",
+   "alt": "\r\nmethod init {} {",
+   "neu": "method getbirthtime {} {\r\n\tglobal birthtime\r\n\treturn $birthtime\r\n}\r\n\r\n\r\nmethod init {} {",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/zwerg/change_z_methods.tcl:1"
+  }
+ ]
+}

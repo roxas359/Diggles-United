@@ -1,0 +1,16 @@
+{
+ "name": "fanim_fix_v1",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "Gesichts-Animation: Ist die Stimmung eines Zwergs (current_common_mood) noch nicht gesetzt, brach play_anim (z. B. „dontknow“ nach einem Recycling ohne Material) mit dem Tcl-Fehler „can't use non-numeric string as operand of \"+\"“ ab. Jetzt gilt dann die normale Stimmung (4).",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_faceanim.tcl",
+   "alt": "set add [expr {14+$add}]\r\n",
+   "neu": "if {![string is integer -strict $add]} { set add 4 } ;# DRE fanim_fix v1 (18.12.): Stimmung noch leer -> normal\r\n\t\t\t\t\tset add [expr {14 + $add}]\r\n",
+   "anzahl": 2
+  }
+ ]
+}

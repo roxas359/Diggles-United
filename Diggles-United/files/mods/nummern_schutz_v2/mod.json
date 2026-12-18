@@ -1,0 +1,40 @@
+{
+ "name": "nummern_schutz",
+ "version": "2",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "ungetestet",
+ "beschreibung": "K57/K61 (Teil Planer-Aufträge): Der Engine-Planer speichert in seinen Schritten Objekt-NUMMERN und prüft nur, ob unter der Nummer noch ein Objekt steht. Wurde die Nummer neu vergeben (Weltwechsel, Löschen), schickte er den Zwerg zu einem falschen Objekt (Iselil: 'ernten' → Abbauen einer Großen Holzkiepe, die dabei gesperrt wird). Jetzt prüfen die Zwergen-Handler die Klasse: ernten nur Pilz/Brocken, abbauen nur Brocken, aufheben/bringen nur die angeforderte Klasse (-text1, ohne Unterstriche am Ende verglichen), arbeiten/bringen nur an Objekten mit Produktionsteil. Sonst gnome_failed_work (Planer löscht den Plan, plant neu). v2: Meldungen zusätzlich per dre_log ins Hüllen-Log (Hülle ab nacht84b), weil Tcl-log dort nicht ankommt.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "\t\tif {[get_objclass $objref]!=\"Pilz\"} {\r\n\t\t\tevt_autoprod_mine_new_proc\r\n",
+   "neu": "\t\t;# DRE nummern_schutz v1 (K57/K61): wiederverwendete Objektnummer - ernten nur Pilze und Brocken\r\n\t\tif {[get_objclass $objref]!=\"Pilz\" && ![string match -nocase *brocken [get_objclass $objref]]} {\r\n\t\t\tlog \"DRE nummern_schutz: [get_objname this] ernten $objref ist [get_objclass $objref], erwartet Pilz/Brocken - Auftrag abgelehnt\"; catch { dre_log \"DRE nummern_schutz: [get_objname this] ernten $objref ist [get_objclass $objref], erwartet Pilz/Brocken - Auftrag abgelehnt\" }; catch { gnome_failed_work this }; return\r\n\t\t}\r\n\t\tif {[get_objclass $objref]!=\"Pilz\"} {\r\n\t\t\tevt_autoprod_mine_new_proc\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "\t\tset obj_ref [event_get this -subject1]\r\n\t\tif {[obj_valid $obj_ref] == 0} {\r\n\t\t\treturn\r\n\t\t}\r\n",
+   "neu": "\t\tset obj_ref [event_get this -subject1]\r\n\t\tif {[obj_valid $obj_ref] == 0} {\r\n\t\t\treturn\r\n\t\t}\r\n\t\tif {![string match -nocase *brocken [get_objclass $obj_ref]]} { ;# DRE nummern_schutz v1 (K57: Iselil sollte eine Grosse Holzkiepe abbauen)\r\n\t\t\tlog \"DRE nummern_schutz: [get_objname this] abbauen $obj_ref ist [get_objclass $obj_ref], erwartet Brocken - Auftrag abgelehnt\"; catch { dre_log \"DRE nummern_schutz: [get_objname this] abbauen $obj_ref ist [get_objclass $obj_ref], erwartet Brocken - Auftrag abgelehnt\" }; catch { gnome_failed_work this }; return\r\n\t\t}\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "EVT_AUTOPROD_PICKUP\"\r\n\t\t}\r\n\r\n\t\tset evtitem [event_get this -subject1]\r\n\t\tif {[obj_valid $evtitem] == 0} {\r\n\t\t\treturn\r\n\t\t}\r\n",
+   "neu": "EVT_AUTOPROD_PICKUP\"\r\n\t\t}\r\n\r\n\t\tset evtitem [event_get this -subject1]\r\n\t\tif {[obj_valid $evtitem] == 0} {\r\n\t\t\treturn\r\n\t\t}\r\n\t\tset dre_ek [event_get this -text1]\r\n\t\tif {[regexp {^[A-Z][A-Za-z_]*$} $dre_ek] && [string trimright $dre_ek _] != [string trimright [get_objclass $evtitem] _]} { ;# DRE nummern_schutz v1\r\n\t\t\tlog \"DRE nummern_schutz: [get_objname this] aufheben $evtitem ist [get_objclass $evtitem], erwartet $dre_ek - Auftrag abgelehnt\"; catch { dre_log \"DRE nummern_schutz: [get_objname this] aufheben $evtitem ist [get_objclass $evtitem], erwartet $dre_ek - Auftrag abgelehnt\" }; catch { gnome_failed_work this }; return\r\n\t\t}\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "EVT_AUTOPROD_PICKUP_STORE\"\r\n\t\t}\r\n\r\n\t\tset evtitem [event_get this -subject1]\r\n\t\tif {[obj_valid $evtitem] == 0} {\r\n\t\t\treturn\r\n\t\t}\r\n",
+   "neu": "EVT_AUTOPROD_PICKUP_STORE\"\r\n\t\t}\r\n\r\n\t\tset evtitem [event_get this -subject1]\r\n\t\tif {[obj_valid $evtitem] == 0} {\r\n\t\t\treturn\r\n\t\t}\r\n\t\tset dre_ek [event_get this -text1]\r\n\t\tif {[regexp {^[A-Z][A-Za-z_]*$} $dre_ek] && [string trimright $dre_ek _] != [string trimright [get_objclass $evtitem] _]} { ;# DRE nummern_schutz v1\r\n\t\t\tlog \"DRE nummern_schutz: [get_objname this] aufheben $evtitem ist [get_objclass $evtitem], erwartet $dre_ek - Auftrag abgelehnt\"; catch { dre_log \"DRE nummern_schutz: [get_objname this] aufheben $evtitem ist [get_objclass $evtitem], erwartet $dre_ek - Auftrag abgelehnt\" }; catch { gnome_failed_work this }; return\r\n\t\t}\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "\t\tset current_workitem $workitem\r\n",
+   "neu": "\t\tset dre_ek [event_get this -text1]\r\n\t\tif {([regexp {^[A-Z][A-Za-z_]*$} $dre_ek] && [string trimright $dre_ek _] != [string trimright [get_objclass $workitem] _]) || [catch {get_prod_slot_list $workplace}]} { ;# DRE nummern_schutz v1\r\n\t\t\tlog \"DRE nummern_schutz: [get_objname this] bringen $workitem ist [get_objclass $workitem], erwartet $dre_ek an Werkstatt $workplace - Auftrag abgelehnt\"; catch { dre_log \"DRE nummern_schutz: [get_objname this] bringen $workitem ist [get_objclass $workitem], erwartet $dre_ek an Werkstatt $workplace - Auftrag abgelehnt\" }; catch { gnome_failed_work this }; return\r\n\t\t}\r\n\t\tset current_workitem $workitem\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "\t\tset current_worktask \"work\"\r\n\t\tset current_workplace [event_get this -subject1]\r\n",
+   "neu": "\t\tif {![obj_valid [event_get this -subject1]] || [catch {get_prod_slot_list [event_get this -subject1]}]} { ;# DRE nummern_schutz v1: Arbeitsplatz ohne Produktionsteil\r\n\t\t\tlog \"DRE nummern_schutz: [get_objname this] arbeiten an [event_get this -subject1] ohne Produktionsteil - Auftrag abgelehnt\"; catch { dre_log \"DRE nummern_schutz: [get_objname this] arbeiten an [event_get this -subject1] ohne Produktionsteil - Auftrag abgelehnt\" }; catch { gnome_failed_work this }; return\r\n\t\t}\r\n\t\tset current_worktask \"work\"\r\n\t\tset current_workplace [event_get this -subject1]\r\n"
+  }
+ ]
+}

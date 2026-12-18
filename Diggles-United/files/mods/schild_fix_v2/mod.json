@@ -1,0 +1,20 @@
+{
+ "name": "schild_fix",
+ "version": "2",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "ungetestet",
+ "beschreibung": "Schilde zaehlen im Kampf (Nutzer 23.11.: zusaetzlich zur Waffe). Das Original fragt die Schild-Klasse mit get_weapon_id ... true ab, das liefert fuer Schilde immer 0 - Schilde wirkten nie. v2 fragt mit false (Zwerge in genericfight.tcl, Monster mit Editor-Schild in t_procs.tcl). Braucht die Huelle ab nacht82r: Sie rechnet den Schildwert zum Abwehrwert der Waffe dazu (Schaden sinkt je nach Waffe um etwa 5-37 %). Ohne nacht82r wuerde das Schild die Waffe als Abwehr ERSETZEN (bewaffnete Zwerge naehmen mehr Schaden) - darum nur zusammen mit mp_huelle_v90 oder neuer.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/misc/genericfight.tcl",
+   "alt": "        \tset shld_id [get_weapon_id $shld true]\r\n",
+   "neu": "        \tset shld_id [get_weapon_id $shld false]   ;# DRE schild_fix v2 (Diggles-RE, 23.11.): Schild mit false abfragen - true liefert nur Angriffswaffen, Schilde zaehlten nie (KAMPF.md); Huelle nacht82r rechnet Waffe + Schild\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/characters/t_procs.tcl",
+   "alt": "\t\tset id [get_weapon_id $item true]\r\n\t\t//log \"set_shield_class [get_ref this] $id\"\r\n",
+   "neu": "\t\tset id [get_weapon_id $item false]   ;# DRE schild_fix v2 (Diggles-RE, 23.11.): Schild mit false abfragen (wie genericfight.tcl)\r\n\t\t//log \"set_shield_class [get_ref this] $id\"\r\n"
+  }
+ ]
+}

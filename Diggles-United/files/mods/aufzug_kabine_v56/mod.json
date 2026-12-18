@@ -1,0 +1,25 @@
+{
+ "name": "aufzug_kabine",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "Koop-Test 22.11.",
+ "beschreibung": "Aufzüge (Holz, Dampf, Kristall) legen ihre Kabine nur noch an, wenn sie noch keine Aufzug-Logik haben. Im Koop feuerte der Zeitgeber eines Gast-Aufzugs nach jedem Laden und jedem Gleichstand beim Gast erneut und legte jedes Mal eine überzählige Kabine bei {0 0 0} an, die über die Spielstände erhalten blieb (W1080). Vorhandene Reste räumt die Hülle ab nacht81s auf. Braucht die Hülle (Befehl dre_logik), ohne sie wie im Original.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/items/transport.tcl",
+   "alt": "\t\tset k [new Aufzugkabine]\r\n\t\tcreate_elevatorlogic this $k 1\r\n",
+   "neu": "\t\t;# DRE aufzug_kabine (Diggles-RE, eigener Code, 22.11., W1080): Kabine + Logik nur anlegen, wenn der Antrieb noch keine Logik hat.\r\n\t\t;# Der Zeitgeber eines Gast-Aufzugs steht im Host-Spielstand noch aus und feuerte nach jedem Laden beim Gast erneut - die neue Kabine\r\n\t\t;# blieb bei {0 0 0} liegen (create_elevatorlogic laesst eine vorhandene Logik unveraendert). Ohne Huelle wie im Original.\r\n\t\tif {[catch {dre_logik [get_ref this] 4} dre_lg] || !$dre_lg} {\r\n\t\t\tset k [new Aufzugkabine]\r\n\t\t\tcreate_elevatorlogic this $k 1\r\n\t\t}\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/items/transport.tcl",
+   "alt": "\t\tset k [new Dampfaufzugkabine]\r\n\t\tcreate_elevatorlogic this $k 1\r\n",
+   "neu": "\t\t;# DRE aufzug_kabine (Diggles-RE, eigener Code, 22.11., W1080): Kabine + Logik nur anlegen, wenn der Antrieb noch keine Logik hat.\r\n\t\t;# Der Zeitgeber eines Gast-Aufzugs steht im Host-Spielstand noch aus und feuerte nach jedem Laden beim Gast erneut - die neue Kabine\r\n\t\t;# blieb bei {0 0 0} liegen (create_elevatorlogic laesst eine vorhandene Logik unveraendert). Ohne Huelle wie im Original.\r\n\t\tif {[catch {dre_logik [get_ref this] 4} dre_lg] || !$dre_lg} {\r\n\t\t\tset k [new Dampfaufzugkabine]\r\n\t\t\tcreate_elevatorlogic this $k 1\r\n\t\t}\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/items/transport.tcl",
+   "alt": "\t\tset k [new Kristallaufzugkabine]\r\n\t\tcreate_elevatorlogic this $k 0\r\n",
+   "neu": "\t\t;# DRE aufzug_kabine (Diggles-RE, eigener Code, 22.11., W1080): Kabine + Logik nur anlegen, wenn der Antrieb noch keine Logik hat.\r\n\t\t;# Der Zeitgeber eines Gast-Aufzugs steht im Host-Spielstand noch aus und feuerte nach jedem Laden beim Gast erneut - die neue Kabine\r\n\t\t;# blieb bei {0 0 0} liegen (create_elevatorlogic laesst eine vorhandene Logik unveraendert). Ohne Huelle wie im Original.\r\n\t\tif {[catch {dre_logik [get_ref this] 4} dre_lg] || !$dre_lg} {\r\n\t\t\tset k [new Kristallaufzugkabine]\r\n\t\t\tcreate_elevatorlogic this $k 0\r\n\t\t}\r\n"
+  }
+ ]
+}

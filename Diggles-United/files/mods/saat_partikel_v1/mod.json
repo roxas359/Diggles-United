@@ -1,0 +1,20 @@
+{
+ "name": "saat_partikel",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "ungetestet",
+ "beschreibung": "Farm-Saat-Partikel bleiben nicht mehr haengen (Nutzer 24.11.: an der Farm-Einfahrt erschienen alle ~15 s orange-weisse Splitter, auf beiden PCs). prod_sowparticles schaltet die Partikelquelle 1 des arbeitenden Zwergs ein und erst am Ende der Farmarbeit aus; wird die Arbeit unterbrochen (stop_prod schaltet sie nicht aus), spruehte der Zwerg weiter. Jetzt merkt sich der Zwerg das Einschalten und schaltet die Quelle nach 40 s selbst aus, wenn er nicht schlaeft (die Schlaf-Partikel nutzen dieselbe Quelle 1). Ausserdem nach dem Laden einmal je Zwerg (nicht im Schlaf) Quelle 1 aus.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_work_prod.tcl",
+   "alt": "\tset_particlesource this 1 $onoff\r\n",
+   "neu": "\tset_particlesource this 1 $onoff\r\n\t;# DRE saat_partikel v1 (K48): Einschalten merken - z_events.tcl schaltet die Quelle nach 40 s aus, falls die Farmarbeit abbrach\r\n\tglobal dre_saat_t\r\n\tif {$onoff} { set dre_saat_t [gettime] } else { catch { unset dre_saat_t } }\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "\t\tevt_zwerg_attribupdate_proc\r\n",
+   "neu": "\t\t;# DRE saat_partikel v1 (K48): Saat-Partikel (Quelle 1) einer abgebrochenen Farmarbeit nach 40 s aus - nicht im Schlaf (Schlaf-Partikel = Quelle 1)\r\n\t\tglobal dre_saat_t is_sleeping\r\n\t\t;# nach dem Laden einmal je Zwerg und Sitzung (Merker = Prozedur, wird nicht gespeichert): haengende Quelle 1 aus\r\n\t\tif {[info commands dre_saat_ok] == \"\"} { proc dre_saat_ok {} {}; if {![info exists is_sleeping] || !$is_sleeping} { catch { set_particlesource this 1 0 } } }\r\n\t\tif {[info exists dre_saat_t] && ([gettime] - $dre_saat_t > 40 || [gettime] < $dre_saat_t)} {\r\n\t\t\tif {![info exists is_sleeping] || !$is_sleeping} { catch { set_particlesource this 1 0 } }\r\n\t\t\tunset dre_saat_t\r\n\t\t}\r\n\t\tevt_zwerg_attribupdate_proc\r\n"
+  }
+ ]
+}

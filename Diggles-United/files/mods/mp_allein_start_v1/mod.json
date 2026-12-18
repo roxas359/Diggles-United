@@ -1,0 +1,16 @@
+{
+ "name": "mp_allein_start_v1",
+ "version": "1",
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "„Karte generiert“ ganz allein (ohne KI und Mitspieler): Der Host bekommt wieder einen Startplatz mit Basis und Zwergen. Die Engine liefert für nur ein Team keinen gültigen Startplatz.",
+ "braucht": [],
+ "aenderungen": [
+  {
+   "datei": "data/GameScripts/multiplayer.tcl",
+   "alt": "\t\tset stposlist [get_mpstartpos [expr [lindex $map_size 0] - 32] [expr [lindex $map_size 0] - 32] $teamlist]\r\n",
+   "neu": "\t\tset stposlist [get_mpstartpos [expr [lindex $map_size 0] - 32] [expr [lindex $map_size 0] - 32] $teamlist]\r\n\t\tif {[llength $teamlist] == 1} { set stposlist [lrange [get_mpstartpos [expr [lindex $map_size 0] - 32] [expr [lindex $map_size 0] - 32] [list [lindex $teamlist 0] [lindex $teamlist 0]]] 0 0]; log \"DRE mp_allein_start v1: nur ein Spieler - Startplatz aus zwei Teams $stposlist\" } ;# DRE mp_allein_start v1: get_mpstartpos liefert fuer ein Team nur {-2147483644 -2147483644} (keine Basis)\r\n"
+  }
+ ]
+}

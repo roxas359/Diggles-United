@@ -1,0 +1,75 @@
+{
+ "name": "StoneDoor",
+ "version": "1.2",
+ "beschreibung": "Diese Mod f�gt dem Spiel eine Steint�r hinzu.",
+ "herkunft": "Community-Mod StoneDoor von Chris1231 (DigglesMods, GPL-3), umgewandelt mit dre_import.py",
+ "lizenz": "GPL-3.0",
+ "einstellungen": {},
+ "einstellungen_def": [],
+ "kategorie": "Community",
+ "mp": "getestet",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/misc/techtreetunes.tcl",
+   "alt": "set tttitems_Steinmetz\t\t\t\t{",
+   "neu": "set tttitems_Steinmetz\t\t\t\t{Steintuer ",
+   "anzahl": 2,
+   "herkunft": "Data/Scripts/misc/change_techtreetunes.tcl:1"
+  },
+  {
+   "datei": "data/Scripts/misc/techtreetunes.tcl",
+   "alt": "set tttmaterial_Steintuer\t\t\t{",
+   "neu": "set tttmaterial_Steintuer\t\t\t{Pilzstamm ",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/misc/change_techtreetunes.tcl:8"
+  }
+ ],
+ "dateien": [
+  {
+   "datei": "data/Scripts/text/doc/fr/tt_Steintuer.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/fr/tt_Steintuer.tcl",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/Scripts/text/doc/de/tt_Steintuer.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/de/tt_Steintuer.tcl",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/Scripts/text/doc/cz/tt_Steintuer.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/cz/tt_Steintuer.tcl",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/Scripts/text/doc/es/tt_Steintuer.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/es/tt_Steintuer.tcl",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/Scripts/text/doc/nl/tt_Steintuer.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/nl/tt_Steintuer.tcl",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/Scripts/text/doc/pl/tt_Steintuer.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/pl/tt_Steintuer.tcl",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/Scripts/text/doc/ru/tt_Steintuer.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/ru/tt_Steintuer.tcl",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/tt_Steintuer.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/en/tt_Steintuer.tcl",
+   "neu_angelegt": false
+  },
+  {
+   "datei": "data/Scripts/text/doc/it/tt_Steintuer.tcl",
+   "quelle": "dateien/data/Scripts/text/doc/it/tt_Steintuer.tcl",
+   "neu_angelegt": false
+  }
+ ],
+ "uebersprungen": []
+}

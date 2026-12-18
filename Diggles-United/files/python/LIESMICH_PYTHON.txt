@@ -1,0 +1,3 @@
+Python 3.12.10 (Windows embeddable package, 64 bit) von python.org - unveraendert, nur python312._pth um die Ordner
+des Modmanagers ergaenzt. Wird von "Diggles-United starten.bat" benutzt, damit unter Windows nichts installiert werden muss.
+Lizenz: LICENSE.txt (Python Software Foundation License). Quelle: https://www.python.org/downloads/release/python-31210/

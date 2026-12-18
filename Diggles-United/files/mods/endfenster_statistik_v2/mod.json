@@ -1,0 +1,105 @@
+{
+ "name": "endfenster_statistik_v2",
+ "version": "5",
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "Sieg-/Niederlagefenster am Ende einer freien Partie (Death Match, Counter Wiggles, Capture the Flag; allein und im Mehrspieler) zeigen die Partie-Statistik: Spielzeit und je Spieler Zwerge (höchstens), Geburten, Tode, verarbeitete Pilzstämme, Eisenerz, Golderz, Kristallerz, Gebäude (höchstens), Erfindungen – Spaltenköpfe als Spielsymbole, Sieger zuerst. Vor dem Packen wird frisch nachgezählt. Das Modus-Bild bleibt unter der Tabelle. Der Host schickt die Endwerte mit der Siegmeldung an alle PCs; Gäste legen die Partie auch in „Letzte Partien“ ab. Wer während der Partie ausscheidet, sieht wie bisher nur „Verloren“; am Partie-Ende bekommen alle das Fenster mit „Partie vorbei – gewonnen hat …“ und der Tabelle. | v3: Lobby-Parteien ohne Zählung erscheinen trotzdem als Zeile mit 0 (Test 12.12.: Zeilen fehlten nach sofortigem Aufgeben). | v2 (16.12.): Texte auch polnisch (ASCII, ungeprüft); KI-Plätze heißen im englischen Spiel „AI“.",
+ "braucht": [
+  "partie_statistik",
+  "mp_huelle"
+ ],
+ "dateien": [
+  {
+   "datei": "data/Scripts/misc/dre_endfenster.tcl",
+   "quelle": "dre_endfenster.tcl"
+  }
+ ],
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "       \t\t\tcall_method this ExecuteAll \"\r\n       \t\t\t\tlog \\\"game over\\\"\r\n       \t\t\t\tDMPlayerWin $WinStatus\r\n",
+   "neu": "       \t\t\tset dre_es {}; catch {if {![llength [info commands dre_ende_paket]]} {call scripts/misc/dre_endfenster.tcl}; set dre_s $WinStatus; if {[info exists ::dre_sieger]} {set dre_s $::dre_sieger}; set dre_es [dre_ende_paket DM $dre_s]} ;# DRE endfenster_statistik v1: Endstand fuer alle PCs\r\n       \t\t\tcall_method this ExecuteAll \"\r\n       \t\t\t\tlog \\\"game over\\\"\r\n       \t\t\t\tcatch {if {\\[get_owner this\\] == \\[net localid\\]} {if {!\\[llength \\[info commands dre_ende_merken\\]\\]} {call scripts/misc/dre_endfenster.tcl}; dre_ende_merken [list $dre_es]}} ;# DRE endfenster_statistik v1\r\n       \t\t\t\tDMPlayerWin $WinStatus\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "       \t\t\tcall_method this ExecuteAll \"\r\n       \t\t\t\tlog \\\"game over\\\"\r\n       \t\t\t\tCWPlayerWin $WinStatus [list $dre_cwsieger]\r\n",
+   "neu": "       \t\t\tset dre_es {}; catch {if {![llength [info commands dre_ende_paket]]} {call scripts/misc/dre_endfenster.tcl}; set dre_s $dre_cwsieger; set dre_es [dre_ende_paket CW $dre_s]} ;# DRE endfenster_statistik v1: Endstand fuer alle PCs\r\n       \t\t\tcall_method this ExecuteAll \"\r\n       \t\t\t\tlog \\\"game over\\\"\r\n       \t\t\t\tcatch {if {\\[get_owner this\\] == \\[net localid\\]} {if {!\\[llength \\[info commands dre_ende_merken\\]\\]} {call scripts/misc/dre_endfenster.tcl}; dre_ende_merken [list $dre_es]}} ;# DRE endfenster_statistik v1\r\n       \t\t\t\tCWPlayerWin $WinStatus [list $dre_cwsieger]\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "       \t\t\tcall_method this ExecuteAll \"\r\n       \t\t\t\tlog \\\"game over\\\"\r\n       \t\t\t\tCFPlayerWin $WinStatus\r\n",
+   "neu": "       \t\t\tset dre_es {}; catch {if {![llength [info commands dre_ende_paket]]} {call scripts/misc/dre_endfenster.tcl}; set dre_s $WinStatus; set dre_es [dre_ende_paket CF $dre_s]} ;# DRE endfenster_statistik v1: Endstand fuer alle PCs\r\n       \t\t\tcall_method this ExecuteAll \"\r\n       \t\t\t\tlog \\\"game over\\\"\r\n       \t\t\t\tcatch {if {\\[get_owner this\\] == \\[net localid\\]} {if {!\\[llength \\[info commands dre_ende_merken\\]\\]} {call scripts/misc/dre_endfenster.tcl}; dre_ende_merken [list $dre_es]}} ;# DRE endfenster_statistik v1\r\n       \t\t\t\tCFPlayerWin $WinStatus\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "\t\t\t\tloadtextwin Win_DM\r\n\t\t\t} else {\r\n\t\t\t\tnewsticker new [net localid] -text \"[lmsg player_won_",
+   "neu": "\t\t\t\tloadtextwin Win_DM\r\n\t\t\t} else {\r\n\t\t\t\tcatch {if {[info exists ::dre_ende_da]} {loadtextwin Lose_DM}} ;# DRE endfenster_statistik v1: am Partie-Ende alle mit Tabelle\r\n\t\t\t\tnewsticker new [net localid] -text \"[lmsg player_won_"
+  },
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "\t\t\tif { $WinStatus >= 0 } {\r\n       \t\t\tSMPlayerWin $WinStatus\r\n",
+   "neu": "\t\t\tif { $WinStatus >= 0 } {\r\n       \t\t\tcatch {if {![llength [info commands dre_ende_paket]]} {call scripts/misc/dre_endfenster.tcl}; dre_ende_merken [dre_ende_paket SM $WinStatus]} ;# DRE endfenster_statistik v1 (allein)\r\n       \t\t\tSMPlayerWin $WinStatus\r\n"
+  },
+  {
+   "datei": "data/Scripts/text/multiplayer/Win_DM_de.tcl",
+   "alt": "layout print \"/p/p/(ac)/(iidata/gui/docpix/Deathmatch_w.tga)/p\"\r\n",
+   "neu": "catch {call /scripts/misc/dre_endfenster.tcl; dre_endfenster_tabelle} ;# DRE endfenster_statistik v1: Partie-Statistik (Modus-Bild darunter)\r\nlayout print \"/p/p/(ac)/(iidata/gui/docpix/Deathmatch_w.tga)/p\"\r\n"
+  },
+  {
+   "datei": "data/Scripts/text/multiplayer/Win_DM_en.tcl",
+   "alt": "layout print \"/p/p/(ac)/(iidata/gui/docpix/Deathmatch_w.tga)/p\"\r\n",
+   "neu": "catch {call /scripts/misc/dre_endfenster.tcl; dre_endfenster_tabelle} ;# DRE endfenster_statistik v1: Partie-Statistik (Modus-Bild darunter)\r\nlayout print \"/p/p/(ac)/(iidata/gui/docpix/Deathmatch_w.tga)/p\"\r\n"
+  },
+  {
+   "datei": "data/Scripts/text/multiplayer/Lose_DM_de.tcl",
+   "alt": "layout print \"/p/p/(ac)/(iidata/gui/docpix/Deathmatch_l.tga)/p\"\r\n",
+   "neu": "catch {call /scripts/misc/dre_endfenster.tcl; dre_endfenster_tabelle} ;# DRE endfenster_statistik v1: Partie-Statistik (Modus-Bild darunter)\r\nlayout print \"/p/p/(ac)/(iidata/gui/docpix/Deathmatch_l.tga)/p\"\r\n"
+  },
+  {
+   "datei": "data/Scripts/text/multiplayer/Lose_DM_en.tcl",
+   "alt": "layout print \"/p/p/(ac)/(iidata/gui/docpix/Deathmatch_l.tga)/p\"\r\n",
+   "neu": "catch {call /scripts/misc/dre_endfenster.tcl; dre_endfenster_tabelle} ;# DRE endfenster_statistik v1: Partie-Statistik (Modus-Bild darunter)\r\nlayout print \"/p/p/(ac)/(iidata/gui/docpix/Deathmatch_l.tga)/p\"\r\n"
+  },
+  {
+   "datei": "data/Scripts/text/multiplayer/Win_CW_de.tcl",
+   "alt": "layout print \"/p/(ac)/(iidata/gui/docpix/CounterWiggles_w.tga)/p\"\r\n",
+   "neu": "catch {call /scripts/misc/dre_endfenster.tcl; dre_endfenster_tabelle} ;# DRE endfenster_statistik v1: Partie-Statistik (Modus-Bild darunter)\r\nlayout print \"/p/(ac)/(iidata/gui/docpix/CounterWiggles_w.tga)/p\"\r\n"
+  },
+  {
+   "datei": "data/Scripts/text/multiplayer/Win_CW_en.tcl",
+   "alt": "// ---- do not change anything below this line ---\r\n",
+   "neu": "catch {call /scripts/misc/dre_endfenster.tcl; dre_endfenster_tabelle} ;# DRE endfenster_statistik v1: Partie-Statistik (Modus-Bild darunter)\r\n\r\n// ---- do not change anything below this line ---\r\n"
+  },
+  {
+   "datei": "data/Scripts/text/multiplayer/Lose_CW_de.tcl",
+   "alt": "layout print \"/p/p/(ac)/(iidata/gui/docpix/CounterWiggles_l.tga)/p\"\r\n",
+   "neu": "catch {call /scripts/misc/dre_endfenster.tcl; dre_endfenster_tabelle} ;# DRE endfenster_statistik v1: Partie-Statistik (Modus-Bild darunter)\r\nlayout print \"/p/p/(ac)/(iidata/gui/docpix/CounterWiggles_l.tga)/p\"\r\n"
+  },
+  {
+   "datei": "data/Scripts/text/multiplayer/Lose_CW_en.tcl",
+   "alt": "layout print \"/p/p/(ac)/(iidata/gui/docpix/CounterWiggles_l.tga)/p\"\r\n",
+   "neu": "catch {call /scripts/misc/dre_endfenster.tcl; dre_endfenster_tabelle} ;# DRE endfenster_statistik v1: Partie-Statistik (Modus-Bild darunter)\r\nlayout print \"/p/p/(ac)/(iidata/gui/docpix/CounterWiggles_l.tga)/p\"\r\n"
+  },
+  {
+   "datei": "data/Scripts/text/multiplayer/Win_CF_de.tcl",
+   "alt": "layout print \"/p/(ac)/(iidata/gui/docpix/CaptureTheFlag_w.tga)/p\"\r\n",
+   "neu": "catch {call /scripts/misc/dre_endfenster.tcl; dre_endfenster_tabelle} ;# DRE endfenster_statistik v1: Partie-Statistik (Modus-Bild darunter)\r\nlayout print \"/p/(ac)/(iidata/gui/docpix/CaptureTheFlag_w.tga)/p\"\r\n"
+  },
+  {
+   "datei": "data/Scripts/text/multiplayer/Win_CF_en.tcl",
+   "alt": "// ---- do not change anything below this line ---\r\n",
+   "neu": "catch {call /scripts/misc/dre_endfenster.tcl; dre_endfenster_tabelle} ;# DRE endfenster_statistik v1: Partie-Statistik (Modus-Bild darunter)\r\n\r\n// ---- do not change anything below this line ---\r\n"
+  },
+  {
+   "datei": "data/Scripts/text/multiplayer/Lose_CF_de.tcl",
+   "alt": "layout print \"/p/(ac)/(iidata/gui/docpix/CaptureTheFlag_l.tga)/p\"\r\n",
+   "neu": "catch {call /scripts/misc/dre_endfenster.tcl; dre_endfenster_tabelle} ;# DRE endfenster_statistik v1: Partie-Statistik (Modus-Bild darunter)\r\nlayout print \"/p/(ac)/(iidata/gui/docpix/CaptureTheFlag_l.tga)/p\"\r\n"
+  },
+  {
+   "datei": "data/Scripts/text/multiplayer/Lose_CF_en.tcl",
+   "alt": "layout print \"/p/(ac)/(iidata/gui/docpix/CaptureTheFlag_l.tga)/p\"\r\n",
+   "neu": "catch {call /scripts/misc/dre_endfenster.tcl; dre_endfenster_tabelle} ;# DRE endfenster_statistik v1: Partie-Statistik (Modus-Bild darunter)\r\nlayout print \"/p/(ac)/(iidata/gui/docpix/CaptureTheFlag_l.tga)/p\"\r\n"
+  }
+ ]
+}

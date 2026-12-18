@@ -1,0 +1,23 @@
+{
+ "name": "ki_anmarsch_v1",
+ "version": "1",
+ "kategorie": "KI",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "KI-Überfälle über lange offene Gänge: Der Trupp bricht den Anmarsch nicht mehr nach 5 Minuten ab, solange er tatsächlich läuft (höchstens 20 Minuten).",
+ "braucht": [
+  "mp_ki_nahrung_v40"
+ ],
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/ai/std_ai.tcl",
+   "alt": "\tif {$iRaidState == $::RS_INTARGETZONE && $::dre_t3_wn >= 36} {",
+   "neu": "\t;# DRE ki_anmarsch v1 (Schicht 1312 Punkt 11): Das Original bricht einen Ueberfall nach 5 min Anmarsch ab (RAIDINGTIMEOUT). Bei langen offenen\r\n\t;# Gaengen (Zickzack, viele Treppen) kehrte der Trupp deshalb auf halbem Weg um. Solange der Anfuehrer laeuft (get_walkresult 2), die Zeitgrenze\r\n\t;# auffrischen - hoechstens 20 min nach Beginn des Ueberfalls.\r\n\tif {$iRaidState == $::RS_ONTHEWAY && $wr == 2 && [gettime] - $::dre_t3_start < 1200} { set ::iRaidingTimeOut $::RAIDINGTIMEOUT }\r\n\tif {$iRaidState == $::RS_INTARGETZONE && $::dre_t3_wn >= 36} {"
+  },
+  {
+   "datei": "data/Scripts/ai/std_ai.tcl",
+   "alt": "\tif {$fort} { set ::dre_t3_wn 0 } else { incr ::dre_t3_wn }",
+   "neu": "\t;# DRE ki_anmarsch v1: im Zickzack-Gang waechst der Luftlinien-Abstand oft, obwohl der Trupp laeuft -> Bewegung des Anfuehrers um mehr als\r\n\t;# 2 Felder je Takt zaehlt auch als Fortschritt (sonst Meldung \"Weg blockiert?\" und unnoetige Tuersuche).\r\n\tset dre_am_p [get_pos $leader]; if {[info exists ::dre_t3_lp] && [dre_t3_abst $dre_am_p $::dre_t3_lp] > 2.0} { set fort 1 }; set ::dre_t3_lp $dre_am_p\r\n\tif {$fort} { set ::dre_t3_wn 0 } else { incr ::dre_t3_wn }"
+  }
+ ]
+}

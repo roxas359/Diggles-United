@@ -1,0 +1,76 @@
+{
+ "name": "mp_material",
+ "version": "26",
+ "beschreibung": "Sichtweiten-Regel fuer Material in allen Mehrspieler-Arten (Koop und Deathmatch, Nutzer 18.11.): Rohstoffe und Nahrung gehoeren dem Spieler, in dessen Gebaeude-Sichtweite (set_fogofwar-Rechteck, jedes Gebaeude inkl. Lager, Grenzstein, Farm) sie liegen; naechstes Gebaeude gewinnt, bei etwa gleichem Abstand bleibt der Gegenstand. Der PC, der ihn steuert, gibt ihn ab, der Empfaenger legt ihn neu an (der Produktionsplaner nimmt nur selbst angelegte Gegenstaende). Ersetzt die Material-Uebergabe aus mp_koop v16j/v16k. Braucht Huelle ab nacht79r. v3: Wegfindungs-Sperren (Tueren, Tore, Bruecken) aus dem steuernden PC uebernehmen (Huelle nacht79s, Plan 6). v4: keine Brocken (Plan 5: Neuanlage setzte den Restinhalt auf 30). v5: Lager-Fachliste nach MP-Laden wieder aufbauen (Plan 5 Fall 3). v6: fremd gesteuerte Leitern ohne Leiter-Logik werden ergaenzt (Huelle ab nacht79v). v7 (19.11., Test V12): Aufzüge fremder Spieler (Logik nachholen, vorhandene Kabine), Zipfelmütze (Werte an alle PCs), Ruinen fremder Gebäude (Host räumt ab). v8 (20.11., Test V13): Lager-Reparatur passend zu BetterStorage (Versatz von Kiepen/Taucherglocke/Ringen/Schatzbuch zurueckgerechnet, Fachzahl aus max_slots). v9 (20.11., Test V16): Die Lager-Reparatur entfernt auch Fach-Eintraege, die nicht mehr im Inventar stehen (Gast-Lager nach dem gemeinsamen Laden, Test P2/W852). v10/v11 (20.11., Test V19): Lager-Reparatur räumt auch im Neuaufbau-Pfad ihre Hilfswerte auf (nichts mehr im Spielstand); Ruinen-Prüfung entfernt (widerlegt). v12 (20.11., Test V20): fremde Spielertueren bekommen beim anderen PC ihre Engine-Logik (wie Leitern; Takt holt die Huelle ab nacht80d nach) - Gast-Zwerge blieben vor Host-Tueren stehen. v13 (21.11., Review): Leitern zaehlen nicht mehr als Gebaeude (sie sind Typ elevator mit Sichtweite 8x8 - Material im Schacht des anderen wanderte sonst zum Leiter-Besitzer). v14 (K23): Tuer-Einstellung offen/verschlossen/automatisch nach dem Laden und bei Aenderung auf jedem PC aus den Produktions-Faechern in die Tuer-Logik. v15 (K23): Einrichtungs-Zeitgeber einer Tuer (feuert nach MP-Laden beim Gast erneut) behaelt eine vorhandene Einstellung statt \"Automatisch\". v16 (K30): Liegen Gegenstaende in einem selbst gesteuerten Lager neben ihrem Fach (nach dem Reload beim Gast am Boden), sortiert dieser PC sie mit der Original-Methode init des Lagers neu ein (alle 30 s geprueft, je Lager hoechstens alle 5 min). v17 (K30b, Nutzer 23.11.: nichts Falsches ins Lager): Der Einsammel-Zeitgeber evt_takeitems eines Lagers (obj_init +5 s, nimmt alles Material im Umkreis 1 auf) steht bei Gast-Lagern im Host-Spielstand offen und feuerte nach JEDEM gemeinsamen Laden beim Gast erneut (Stein 3061 vom Hoehlenboden ins Lager 1293). Jetzt wirkt er nur in den ersten 30 s nach dem Anlegen des Lagers (wie im Original). Gegenstaende ohne Merkmal 'im Lager' (get_instore 0) in Fachliste oder Inventar werden nach zwei Pruefungen (mind. 25 s) ausgetragen und freigegeben statt eingeraeumt; doppelte Fach-Eintraege bleiben nur im passenden Fach; init des Lagers (auch der Huellen-Aufruf beim anderen PC) und die K30-Neusortierung bewegen nur eingelagerte Gegenstaende. v18 (Nachtschicht 23.11., Pruefung der Einmal-Zeitgeber aus obj_init): Laufrad und Waffenfabrik legen in init Hilfsobjekte an (Laufradhamster bzw. 4 Kollisionskaesten Info_Coll_d), wenn ihr Merker -1 ist. Bei Gast-Gebaeuden steht im Host-Spielstand der Merker -1 und der Einrichtungs-Zeitgeber offen -> nach jedem gemeinsamen Laden kaeme ein weiterer Hamster bzw. 4 weitere Kaesten dazu (der alte bliebe liegen). Jetzt uebernimmt init ein vorhandenes Objekt an der Soll-Stelle (Abstand unter 0,3 bzw. 0,2) statt ein neues anzulegen; das Laufrad uebernimmt seinen Hamster ausserdem im 2-s-Takt, damit er nach dem Laden wieder mitlaeuft und beim Abbau mit geloescht wird. v19 (unabhaengiges Review 23.11.): (W2) Lager-Eintraege ohne instore werden nur noch ausgetragen, wenn der Gegenstand auch NICHT an seiner Fach-Lage liegt - ein richtig eingelagerter, vom anderen PC gesteuerter Gegenstand hat oft kein instore. (W1) Laufrad/Waffenfabrik uebernehmen Hamster/Kaesten nur, wenn derselbe PC sie steuert, und loeschen sie beim Abbau mit catch (kein 'illegal del'). Das 30-s-Fenster fuer evt_takeitems gilt nur im Mehrspieler (Objekt-Abgleich an); verpackte Lager werden nicht bereinigt; Hilfsvariablen und Merker raeumen sich auf. v20 (Review 23.11.): Ein falsch eingetragener Gegenstand, der noch auf der Pack-Ablage eines umgezogenen Lagers liegt (unsichtbar bei -100), wird beim Freigeben sichtbar vor das Lager gelegt statt dort verloren zu gehen. v21 (Nutzertest 23.11. abends): Fachlisten nach den Lager-Regeln - der Neuaufbau aus den Lagen (Plan 5 Fall 3) legte je zwei Kisten (auch verschiedene) in ein Fach, sobald sie in Reihe 1 lagen; die falsche Liste kam mit dem Host-Spielstand zum Gast und init legte nach jedem Laden je zwei Kisten auf dieselbe Stelle. Jetzt: Kiste nur in ein leeres Fach, sonst nur gleiche Klasse unter slot_size; schon kaputte Listen heilt jeder PC nach derselben Regel, der steuernde PC sortiert danach mit init neu ein. v22 (Nutzertest 23.11. 17:45): Tuer-Einstellung (offen/verschlossen/automatisch) geht jetzt in beide Richtungen - Gast-Zwerge kamen nicht durch geoeffnete Host-Tueren, weil beim Gast noch die alte Einstellung aus dem Spielstand galt (dre_mp_tuer, alle 3 s bei Aenderung, alle 30 s alle). v23 (Nutzertest 23.11. abends): Gegenstaende im Lager des anderen PCs liegen auch in der eigenen Kopie im Regal (vorher beim Host auf dem Boden vor dem Regal, uebereinander) - die Fach-Lage geht nicht uebers Netz (Behaelter), jeder PC setzt sie in seiner Kopie selbst (alle 10 s, nur Anzeige). v24 (Nutzertest 23.11. 22:14): Inhalt abgebauter (eingepackter) Lager wird auf jedem PC unsichtbar gelegt wie im Original (prepare_packtobox) - vorher schwebten die Gegenstaende an den alten Faechern. v25 (Review 24.11.): Abbau-Waechter auch in dre_mp_lager_falsch; y<-50-Pruefung nur noch bei fremden Lagern. v26 (05.12., Entwurf K67): Ausblenden eingepackter Lager nur für eingelagerte (is_contained) und selbst gesteuerte Gegenstände – vorher legte eine veraltete eigene Liste sichtbare fremde Objekte alle 10 s nach −100.",
+ "mp": "Linux-Probelauf 23.11., Koop-Test V92",
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/items/calls/tueren.tcl",
+   "alt": "\t\tcall_method this init\r\n\r\n\t\t;// pathfinding-Einfluss\r\n\t\tcreate_doorlogic this\r\n\t\tset_doorproperties this openforfriends\r\n",
+   "neu": "\t\t;# DRE mp_material v15 (Diggles-RE, eigener Code; Testkampagne 22.11., K23): Der Host fuehrt Zeitgeber fremd gesteuerter Objekte nicht aus -\r\n\t\t;# im Host-Spielstand steht dieser Einrichtungs-Zeitgeber einer Gast-Tuer deshalb noch aus und feuert nach JEDEM MP-Laden beim Gast:\r\n\t\t;# init stellte die Tuer auf \"Automatisch\" zurueck (gespeichert war \"Verschlossen\", save_KK21-Test/save_KV81-Tuer-Test). Hat die Tuer\r\n\t\t;# schon eine Einstellung in ihren Faechern, bleibt sie; nur eine neue Tuer (alle Faecher 0) wird wie im Original eingerichtet.\r\n\t\tset dre_m \"\"\r\n\t\tcatch { if {[get_prod_slot_cnt this _Offen] != 0} { set dre_m open } elseif {[get_prod_slot_cnt this _Verschlossen] != 0} { set dre_m closed } elseif {[get_prod_slot_cnt this _Automatisch] != 0} { set dre_m openforfriends } }\r\n\t\tif {$dre_m == \"\"} { call_method this init } else { set_collision this 1; set_prod_enabled this 0 }\r\n\r\n\t\t;// pathfinding-Einfluss\r\n\t\tcreate_doorlogic this\r\n\t\tif {$dre_m == \"\"} { set_doorproperties this openforfriends } else { set_doorproperties this $dre_m }\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/work/lager.tcl",
+   "alt": "\thandle_event evt_takeitems {\r\n\t\tset itemlist [lnand 0 [obj_query this -type material -boundingbox {-1 -1 -1 1 1 1}]]\r\n",
+   "neu": "\thandle_event evt_takeitems {\r\n\t\t;# DRE mp_material v17 (Diggles-RE, eigener Code; Testkampagne 23.11., K30b): Dieser Einmal-Zeitgeber (obj_init +5 s) steht bei einem Gast-Lager im\r\n\t\t;# Host-Spielstand offen (der Host fuehrt Zeitgeber fremd gesteuerter Objekte nicht aus) und feuerte nach JEDEM gemeinsamen Laden beim Gast sofort:\r\n\t\t;# er nahm einen Stein vom Hoehlenboden ins Lager. obj_init laeuft auch beim Laden (setzt dre_ti_t = Ladezeit, gespeicherte Werte kommen danach),\r\n\t\t;# der echte Zeitgeber feuert genau 5 s nach obj_init, der alte sofort nach dem Laden -> nur 4,5 bis 30 s nach dem Anlegen wirken lassen.\r\n\t\tglobal dre_ti_t\r\n\t\tif {![info exists dre_ti_t] || [gettime] - $dre_ti_t < 4.5} { return }\r\n\t\t;# v19 (Review G5): Obergrenze 30 s nur im Mehrspieler (Objekt-Abgleich gm+0x3d3 an) - im Einzelspieler darf ein Vorlagen-Lager auch spaeter einsammeln\r\n\t\tif {[gettime] - $dre_ti_t > 30 && ![catch {dre_gm 979}] && [dre_gm 979] == 1} { return }\r\n\t\tset itemlist [lnand 0 [obj_query this -type material -boundingbox {-1 -1 -1 1 1 1}]]\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/work/lager.tcl",
+   "alt": "\t\ttimer_event this evt_takeitems -repeat 0 -attime [expr {[gettime]+5}]\r\n",
+   "neu": "\t\tset dre_ti_t [gettime]   ;# DRE mp_material v17 (K30b): Anlegezeit fuer evt_takeitems\r\n\t\ttimer_event this evt_takeitems -repeat 0 -attime [expr {[gettime]+5}]\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/work/lager.tcl",
+   "alt": "\t\t\t\tfor {set j 0} {$j < [llength $slot]} {incr j} {\r\n\t\t\t\t    set item [lindex $slot $j]\r\n\t\t\t\t\tset_pos $item $pos\r\n\t\t\t\t\tset_visibility $item 1\r\n",
+   "neu": "\t\t\t\tfor {set j 0} {$j < [llength $slot]} {incr j} {\r\n\t\t\t\t    set item [lindex $slot $j]\r\n\t\t\t\t\t;# DRE mp_material v17 (K30b): nur eingelagerte Gegenstaende einraeumen (store_item setzt instore; ein falscher Fach-Eintrag aus dem\r\n\t\t\t\t\t;# Mehrspieler - z. B. ein Stein vom Boden - darf nicht ins Regal springen)\r\n\t\t\t\t\tif {[catch {get_instore $item} dre_is] || !$dre_is} { continue }\r\n\t\t\t\t\tset_pos $item $pos\r\n\t\t\t\t\tset_visibility $item 1\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/work/laufrad.tcl",
+   "alt": "\t\tif {$hamsterid <= 0} {\r\n\t\t\tset hamsterid [new Laufradhamster]\r\n",
+   "neu": "\t\t;# DRE mp_material v18 (Diggles-RE, eigener Code, 23.11.): vorhandenen Hamster an der Soll-Stelle uebernehmen statt einen weiteren anzulegen\r\n\t\t;# (Gast-Laufrad: im Host-Spielstand steht hamsterid -1 und der Einrichtungs-Zeitgeber offen -> sonst nach jedem MP-Laden ein Hamster mehr)\r\n\t\tif {$hamsterid <= 0 || ![obj_valid $hamsterid]} {\r\n\t\t\tset hamsterid -1\r\n\t\t\tset dre_hp [vector_add [get_pos this] {0 -0.35 0}]\r\n\t\t\tforeach dre_h [lnand 0 [obj_query this -class Laufradhamster -range 2 -limit 10]] { if {[vector_dist [get_pos $dre_h] $dre_hp] < 0.3 && ([catch {dre_steuerung $dre_h} dre_s1] || [catch {dre_steuerung [get_ref this]} dre_s2] || $dre_s1 == $dre_s2)} { set hamsterid $dre_h; break } }\r\n\t\t\tcatch {unset dre_hp dre_h}; catch {unset dre_s1}; catch {unset dre_s2}\r\n\t\t}\r\n\t\tif {$hamsterid <= 0} {\r\n\t\t\tset hamsterid [new Laufradhamster]\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/work/laufrad.tcl",
+   "alt": "\t\tglobal active hamsterid\r\n\r\n\t\tif {[get_boxed this]} {\r\n\t\t\treturn\r\n\t\t}\r\n",
+   "neu": "\t\tglobal active hamsterid\r\n\r\n\t\tif {[get_boxed this]} {\r\n\t\t\treturn\r\n\t\t}\r\n\t\t;# DRE mp_material v18: nach einem MP-Laden kennt das Gast-Laufrad seinen Hamster nicht (hamsterid -1 aus dem Host-Stand) -> uebernehmen\r\n\t\tif {$hamsterid <= 0 || ![obj_valid $hamsterid]} {\r\n\t\t\tset dre_hp [vector_add [get_pos this] {0 -0.35 0}]\r\n\t\t\tforeach dre_h [lnand 0 [obj_query this -class Laufradhamster -range 2 -limit 10]] { if {[vector_dist [get_pos $dre_h] $dre_hp] < 0.3 && ([catch {dre_steuerung $dre_h} dre_s1] || [catch {dre_steuerung [get_ref this]} dre_s2] || $dre_s1 == $dre_s2)} { set hamsterid $dre_h; set active 0; break } }\r\n\t\t\tcatch {unset dre_hp dre_h}; catch {unset dre_s1}; catch {unset dre_s2}\r\n\t\t}\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/work/waffenfabrik.tcl",
+   "alt": "\r\n\t\tif {$cbox1 == -1} {\r\n\t\t\tset cbox1 [new Info_Coll_d]\r\n",
+   "neu": "\r\n\t\t;# DRE mp_material v18 (Diggles-RE, eigener Code, 23.11.): vorhandene Kollisionskaesten an den Soll-Stellen uebernehmen statt neue anzulegen\r\n\t\t;# (Gast-Waffenfabrik: im Host-Spielstand cbox1..4 = -1 und Einrichtungs-Zeitgeber offen -> sonst nach jedem MP-Laden 4 Kaesten mehr)\r\n\t\tforeach {dre_v dre_o} {cbox1 {3.230 0.0 -0.66} cbox2 {1.035 0.0 -0.56} cbox3 {-1.156 0.0 -0.560} cbox4 {-3.334 0.0 -0.720}} {\r\n\t\t\tif {[set $dre_v] != -1 && [obj_valid [set $dre_v]]} { continue }\r\n\t\t\tset $dre_v -1\r\n\t\t\tset dre_sp [vector_add [get_pos this] $dre_o]\r\n\t\t\tforeach dre_c [lnand 0 [obj_query this -class Info_Coll_d -range 5 -limit 20]] { if {[vector_dist [get_pos $dre_c] $dre_sp] < 0.2 && ([catch {dre_steuerung $dre_c} dre_s1] || [catch {dre_steuerung [get_ref this]} dre_s2] || $dre_s1 == $dre_s2)} { set $dre_v $dre_c; break } }\r\n\t\t}\r\n\t\tforeach dre_x {dre_v dre_o dre_sp dre_c dre_s1 dre_s2} {catch {unset $dre_x}}; catch {unset dre_x}\r\n\t\tif {$cbox1 == -1} {\r\n\t\t\tset cbox1 [new Info_Coll_d]\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/work/laufrad.tcl",
+   "alt": "\t\t\tif {[obj_valid $hamsterid]} {\r\n\t\t\t\tdel $hamsterid\r\n\t\t\t}\r\n",
+   "neu": "\t\t\tif {[obj_valid $hamsterid]} {\r\n\t\t\t\tcatch {del $hamsterid}   ;# DRE mp_material v19 (Review W1): steuert ihn der andere PC, scheitert del ('illegal del') - Abbau nicht abbrechen\r\n\t\t\t}\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/work/waffenfabrik.tcl",
+   "alt": "if {$cbox1 != -1  &&  [obj_valid $cbox1]} { del $cbox1 }",
+   "neu": "if {$cbox1 != -1  &&  [obj_valid $cbox1]} { catch {del $cbox1} }"
+  },
+  {
+   "datei": "data/Scripts/classes/work/waffenfabrik.tcl",
+   "alt": "if {$cbox2 != -1  &&  [obj_valid $cbox2]} { del $cbox2 }",
+   "neu": "if {$cbox2 != -1  &&  [obj_valid $cbox2]} { catch {del $cbox2} }"
+  },
+  {
+   "datei": "data/Scripts/classes/work/waffenfabrik.tcl",
+   "alt": "if {$cbox3 != -1  &&  [obj_valid $cbox3]} { del $cbox3 }",
+   "neu": "if {$cbox3 != -1  &&  [obj_valid $cbox3]} { catch {del $cbox3} }"
+  },
+  {
+   "datei": "data/Scripts/classes/work/waffenfabrik.tcl",
+   "alt": "if {$cbox4 != -1  &&  [obj_valid $cbox4]} { del $cbox4 }",
+   "neu": "if {$cbox4 != -1  &&  [obj_valid $cbox4]} { catch {del $cbox4} }"
+  }
+ ],
+ "dateien": [
+  {
+   "datei": "data/Scripts/misc/dre_mp_material.tcl",
+   "quelle": "dre_mp_material.tcl"
+  }
+ ]
+}

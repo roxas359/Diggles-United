@@ -1,0 +1,30 @@
+{
+ "name": "ausscheiden_meldung_v2",
+ "version": "2",
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "Laufschrift am Partie-Ende bzw. beim Ausscheiden mit Spielernamen („Anna ist ausgeschieden“, „KI 3 hat gewonnen“) statt „Spieler 2 ist ausgeschieden“, und nur einmal je PC (vorher in Death Match/Capture the Flag mehrfach, weil die Meldung über alle Beobachter-Objekte läuft). Reine Anzeige. v2: keine zweite Zeile nach „hat aufgegeben“ und keine Zeile über das eigene Ausscheiden (dafür kommt der Zuschauer-Hinweis).",
+ "braucht": [
+  "mp_huelle"
+ ],
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "\t\tproc DMPlayerLose {iPlayer} {\r\n",
+   "neu": "\t\t;# DRE ausscheiden_meldung v2 (12.12.: eine Zeile): Laufschrift mit Spielernamen statt \"Spieler N\" und nur einmal je PC\r\n\t\t;# (ExecuteAll laeuft ueber alle Beobachter - wie cw_bombe v1 bei CW). Namen aus diggles_re_partie_namen.txt (Huelle, \"Zeile Typ Name\").\r\n\t\tproc dre_ticker_spieler {p art} {\r\n\t\t\tif {[get_owner this] != [net localid]} { return }\r\n\t\t\tif {$art == \"lost\" && ($p == [net localid] || [info exists ::dre_aufg_$p])} { return }   ;# v2: eigenes Ausscheiden meldet die Huelle, Aufgeben meldet aufgeben v3\r\n\t\t\tset n \"\"; set ty 0\r\n\t\t\tcatch { set f [open diggles_re_partie_namen.txt r]; while {[gets $f z] >= 0} { if {[llength $z] >= 3 && [lindex $z 0] == $p} { set ty [lindex $z 1]; set n [lindex $z 2] } }; close $f }\r\n\t\t\tif {$n == \"\"} { newsticker new [net localid] -text \"[lmsg player_${art}_[expr {$p + 1}]]\"; return }\r\n\t\t\tif {$ty == 2} { append n \" [expr {$p + 1}]\" }\r\n\t\t\tset de [expr {[catch {locale} l] || $l == \"de\"}]\r\n\t\t\tif {$art == \"lost\"} { set t [expr {$de ? \"$n ist ausgeschieden\" : \"$n is out\"}] } else { set t [expr {$de ? \"$n hat gewonnen\" : \"$n has won\"}] }\r\n\t\t\tnewsticker new [net localid] -text $t\r\n\t\t}\r\n\r\n\t\tproc DMPlayerLose {iPlayer} {\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "newsticker new [net localid] -text \"[lmsg player_lost_[expr $iPlayer + 1]]\"",
+   "neu": "catch {dre_ticker_spieler $iPlayer lost}",
+   "anzahl": 4
+  },
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "newsticker new [net localid] -text \"[lmsg player_won_[expr $iPlayer + 1]]\"",
+   "neu": "catch {dre_ticker_spieler $iPlayer won}",
+   "anzahl": 2
+  }
+ ]
+}

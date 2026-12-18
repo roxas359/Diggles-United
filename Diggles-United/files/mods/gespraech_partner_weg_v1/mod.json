@@ -1,0 +1,16 @@
+{
+ "name": "gespraech_partner_weg_v1",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "Freizeit-Gespräche: Ein gelöschter oder (beim Gast) unbekannter Gesprächspartner wird übersprungen. Vorher kam alle 0,1 s der Tcl-Fehler „invalid object“, das Gespräch brach ab.",
+ "braucht": [],
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_talk.tcl",
+   "alt": "\tforeach g $talk_partner {\r\n\t\tif {[dist_between this $g]>2} {\r\n",
+   "neu": "\tforeach g $talk_partner {\r\n\t\tif {![obj_valid $g]} { continue } ;# DRE gespraech_partner_weg v1: geloeschter/unbekannter Gespraechspartner (vorher 'invalid object' alle 0,1 s, W2878)\r\n\t\tif {[dist_between this $g]>2} {\r\n"
+  }
+ ]
+}

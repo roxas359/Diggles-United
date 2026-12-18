@@ -1,0 +1,16 @@
+{
+ "name": "gebaeude_namen_v1",
+ "version": "1",
+ "kategorie": "Bedienung",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "getestet 13.12. 06:19 Linux allein + 06:26 Linux-Host/Windows-Gast (W2815/W2816: Namen auf beiden PCs gleich, Produktions-Ansicht, Abgleich 0 abweichend)",
+ "beschreibung": "VORSCHLAG (Frage 1, Bericht 1312): Gebäude zeigen statt „Feuerstelle_2“ den übersetzten Namen mit Nummer („Feuerstelle 2“, englisch „Fireplace 2“) – in der Produktions-Ansicht und überall, wo das Spiel den Objektnamen zeigt. Gilt für neu entstehende Gebäude (auch Kartengebäude beim Partiestart); alte Spielstände behalten ihre Namen. Notbremse: Datei diggles_re_ohne_gebaeudenamen im Spielordner.",
+ "braucht": [],
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/misc/genericprod.tcl",
+   "alt": "\thandle_event evt_paralympics {\r\n\t\tif {[get_boxed this]} {\r\n",
+   "neu": "\thandle_event evt_paralympics {\r\n\t\t;# DRE gebaeude_namen v1 (Diggles-RE, eigener Code, 13.12., Bericht 1312 Frage 1): Gebaeude heissen in der Engine \"Klasse_Nummer\" (z. B. Feuerstelle_2,\r\n\t\t;# so auch in der Produktions-Ansicht). Einmal 2 s nach dem Anlegen bekommen sie den uebersetzten Klassennamen (lmsg, Sprache dieses PCs) + Nummer.\r\n\t\t;# Nur Namen genau im Muster Klasse_Nummer (eigene Namen aus Karten/Skripten bleiben). Notbremse: Datei diggles_re_ohne_gebaeudenamen.\r\n\t\tcatch {\r\n\t\t\tif {![file exists diggles_re_ohne_gebaeudenamen] && [regexp {^([A-Za-z0-9]+)_([0-9]+)$} [get_objname this] -> dre_gk dre_gn] && $dre_gk == [get_objclass this]} {\r\n\t\t\t\tset dre_gt [lmsg $dre_gk]\r\n\t\t\t\tif {$dre_gt != \"\"} { set_objname this \"$dre_gt $dre_gn\" }\r\n\t\t\t}\r\n\t\t}\r\n\t\tcatch { unset dre_gk dre_gn dre_gt }\r\n\t\tif {[get_boxed this]} {\r\n"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "name": "review8",
+ "version": "4",
+ "kategorie": "mp",
+ "herkunft": "Diggles-RE, eigener Code (Solo 26.11., Review 8)",
+ "mp": true,
+ "voraussetzung": "Recycling_mp, grab_weiter, steine_fix",
+ "beschreibung": "Review 8 (26.11.): Recyceln eines fremd gesteuerten Gegenstands nur nach angenommenem Aufnehmen; recycle_intern laesst ihn bei gescheitertem del sichtbar und erzeugt kein Material; grab_weiter: gescheiterter Lauf zum neuen Ansatz ohne Laune-Abzug/Zwangspause. v2: steine_fix setzt einen Fund, den der andere PC steuert, nicht mehr lokal um. v3: walkfail_tasks setzt sich selbst zurueck (wie Original z_dignwalk.tcl:982); recycle_intern prueft die Steuerung vorab, Wiederherstellung in catch. | v4 (M4, 08.12.): Recyceln-Teil ausgelagert in review8_recycling (gehört zu Recycling, im einfachen Modus mit ihm abwählbar).",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_dignwalk.tcl",
+   "alt": "\t\t\t\t\tset walkfail_tasks \"\"\r\n\t\t\t\t\ttasklist_add this \"walk_pos_dig \\{$dre_gw_w\\} \\{$dre_gw_p\\}\"",
+   "neu": "\t\t\t\t\tset walkfail_tasks \"\\\"set walkfail_tasks {}\\\" \\\"tasklist_clear this\\\" \\\"state_triggerfresh this work_idle\\\"\"   ;# DRE review8: scheitert der Lauf zum neuen Ansatz, ohne Laune-Abzug/Zwangspause aufhoeren\r\n\t\t\t\t\ttasklist_add this \"walk_pos_dig \\{$dre_gw_w\\} \\{$dre_gw_p\\}\""
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_dignwalk.tcl",
+   "alt": "proc dre_fund_befreien {item} {\r\n\tset ip [get_pos $item]\r\n",
+   "neu": "proc dre_fund_befreien {item} {\r\n\t;# DRE review8 v2 (Review 26.11.): steuert der andere PC den Fund, nicht lokal umsetzen (set_posbottom wirkte nur hier -> Lage weicht ab)\r\n\tif {[llength [info commands dre_steuerung]] && ![catch {net localid} dre_ich] && ![catch {dre_steuerung $item} dre_st] && int($dre_st) != $dre_ich} {return 0}\r\n\tset ip [get_pos $item]\r\n"
+  }
+ ],
+ "braucht": [
+  "grab_weiter",
+  "steine_fix"
+ ]
+}

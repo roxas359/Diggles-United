@@ -1,0 +1,36 @@
+{
+ "name": "audio_stuecke_v5",
+ "version": "5",
+ "kategorie": "Technik",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet (v3: Schluessel per format %.6f passten unter Windows nicht, W2839; v4 rundet auf Mikrosekunden)",
+ "beschreibung": "VORSCHLAG (Frage 8): Sprachausgabe der Sequenzen ohne die kurzen Hänger. Ein Mantel um seq_audiostream öffnet je Marke ein vorher geschnittenes Stück der Sprachdatei. Die Stücke erzeugt der Modmanager beim Anwenden auf diesem PC (Erzeuger mp3_stuecke.py, dre_erzeuger.py), nie verteilt; sie zählen nicht zur Pack-Prüfsumme (sprachabhängig) und werden beim Abschalten wie alle neuen Dateien entfernt. Ohne Stücke bleibt alles wie im Original. | v5 (14.12., Einfach-Prüfung): Anker in dre_koop.tcl unabhängig von koenig_ragnar (vorher baute das Pack ohne den König-Schalter nicht).",
+ "braucht": [],
+ "dateien": [
+  {
+   "datei": "data/Scripts/misc/dre_audio_stuecke.tcl",
+   "quelle": "dre_audio_stuecke.tcl"
+  }
+ ],
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/story/sequencer.tcl",
+   "alt": "\tcall data/scripts/misc/file_wrapper.tcl\r\n",
+   "neu": "\tcall data/scripts/misc/file_wrapper.tcl\r\n\tcatch {call data/scripts/misc/dre_audio_stuecke.tcl} ;# DRE audio_stuecke v4 (Vorschlag 1312)\r\n"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "proc dre_koop_ok {} { return 1 }\n",
+   "neu": "proc dre_koop_ok {} { return 1 }\ncatch {call scripts/misc/dre_audio_stuecke.tcl} ;# DRE audio_stuecke v1 (Vorschlag 1312): auch der Gast-Zuschauer\n"
+  }
+ ],
+ "erzeuger": {
+  "skript": "../../scripts/mp3_stuecke.py",
+  "args": [
+   "erzeuge",
+   "{data}",
+   "{aus}"
+  ],
+  "pruefsumme": false
+ }
+}

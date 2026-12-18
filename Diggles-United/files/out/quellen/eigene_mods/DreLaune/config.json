@@ -1,0 +1,365 @@
+{
+ "version": "1.48",
+ "author": "Diggles-RE",
+ "name": {
+  "en": "Mood in the late game",
+  "de": "Laune im Spätspiel"
+ },
+ "description": {
+  "en": "Dwarves get less disappointed by simpler spare-time places when the civilisation level rises. 1.45: hunger priority, sleep threshold, no eating when full, grace period for young adults, best living room, pub/beer gain % (defaults = original). 1.47: quality penalty % (only for equipment below the civilisation level), tolerance can be negative.",
+  "de": "Zwerge sind weniger enttäuscht von einfacheren Freizeit-Orten (Küche, Bett, Bad, Wohnzimmer), wenn die Zivilisationsstufe steigt – das ist im Spätspiel oft der größte Laune-Verlust. Außerdem: größerer Suchradius fürs Krankenhaus. Neu: Anteil der Erfahrung an der Zivilisationsstufe, Start-Erfahrung ausnehmen, Laune-Abbau in %, Mindest-Laune. 1.45: Hunger-Vorrang, Schlaf erst unter x % Wachheit, kein Essen ab 95 % Nahrung, Schonzeit für junge Erwachsene, bestes Wohnzimmer, Lokal-/Bier-Gewinn in % (alle Vorgaben wie im Original). 1.47: Qualitäts-Strafe in % (nur für Ausstattung unter der Zivilisationsstufe), Toleranz auch negativ (Vorgaben wie bisher)."
+ },
+ "settings": [
+  {
+   "id": "ENTTAEUSCHUNG",
+   "type": "int",
+   "default": 70,
+   "min": 0,
+   "max": 100,
+   "name": {
+    "de": "Laune-Verlust durch zu einfache Freizeit in % (Original 100)",
+    "en": "Mood loss from too simple spare time % (original 100)"
+   },
+   "description": {
+    "de": "Skaliert den laufenden Laune-Verlust, wenn Essen, Schlaf, Bad, Wohnzimmer oder Abwechslung unter der Zivilisationsstufe liegen (sparetime_update_disapp).",
+    "en": "Scales the ongoing mood loss from spare-time quality below the civilisation level."
+   }
+  },
+  {
+   "id": "TOLERANZ",
+   "type": "int",
+   "default": 10,
+   "min": -40,
+   "max": 40,
+   "name": {
+    "de": "Toleranz in Hundertstel (Original 0, auch negativ)",
+    "en": "Tolerance in hundredths (original 0, may be negative)"
+   },
+   "description": {
+    "de": "Wird zur Zivilisationsstufe jeder echten Freizeit-Stätte addiert (Feuerstelle, Küchen, Betten, Bäder, Wohnzimmer): erst eine höhere Volksstufe findet sie zu einfach. Das Spiel gibt jeder Stätte ohnehin 0,2 Puffer; negative Werte (bis −40; ab etwa −30 merken die Zwerge auch bei passender Stufe etwas) verkleinern diesen Puffer, dann merken die Zwerge schon eine Stufe Rückstand.",
+    "en": "Added to the civilisation level of every spare-time place. The game already adds a buffer of 0.2; negative values (down to -40) shrink it, so dwarves notice equipment one level too simple."
+   }
+  },
+  {
+   "id": "QUALITAETS_STRAFE",
+   "type": "int",
+   "default": 100,
+   "min": 0,
+   "max": 400,
+   "name": {
+    "de": "Strafe für zu einfache Ausstattung in % (Original 100)",
+    "en": "Penalty for too simple equipment % (original 100)"
+   },
+   "description": {
+    "de": "Nur der Laune-Verlust, weil Bett, Küche/Essplatz, Bad oder Wohnzimmer unter der Zivilisationsstufe liegen, wird mit diesem Wert gerechnet. Abwechslung beim Essen und bei den Lokalen sowie fehlende Vergnügungsarten bleiben gleich. Luxus-Ausstattung ist nicht betroffen, wenn ‚Bestes erreicht‘ (ANSPRUCH_DECKEL) an ist. 100 = wie bisher; z. B. 250 = Rückstand in der Ausstattung kostet 2,5-mal so viel Laune.",
+    "en": "Scales only the mood loss caused by bed, kitchen, bath or living room being below the civilisation level. Variety of food and pubs and missing fun activities are not affected. 100 = unchanged."
+   }
+  },
+  {
+   "id": "KRANKENHAUS_RADIUS",
+   "type": "int",
+   "default": 160,
+   "min": 40,
+   "max": 250,
+   "name": {
+    "de": "Krankenhaus-Suchradius (Original 40)",
+    "en": "Hospital search range (original 40)"
+   },
+   "description": {
+    "de": "Wie weit kranke Zwerge nach einem Krankenhaus suchen.",
+    "en": "How far sick dwarves look for a hospital."
+   }
+  },
+  {
+   "id": "KRANKENHAUS_AB",
+   "type": "int",
+   "default": 70,
+   "min": 10,
+   "max": 99,
+   "name": {
+    "de": "Krankenhaus erst unter Lebenspunkten in % (Original 97)",
+    "en": "Hospital below hit points % (original 97)"
+   },
+   "description": {
+    "de": "Im Original gilt schon ein Kratzer (unter 97 %) als Notfall und geht vor Essen und Schlafen – mit großem Suchradius laufen Zwerge dann weit.",
+    "en": "Below this hit-point level a dwarf treats going to hospital as an emergency."
+   }
+  },
+  {
+   "id": "ERFAHRUNG_ANTEIL",
+   "type": "int",
+   "default": 100,
+   "name": {
+    "de": "Erfahrungs-Anteil an der Zivilisationsstufe in % (Original 100)",
+    "en": "Erfahrungs-Anteil an der Zivilisationsstufe in % (Original 100)"
+   },
+   "description": {
+    "de": "Wie stark die Erfahrung der Zwerge die Zivilisationsstufe hebt (der Anteil der Gebäudearten bleibt). Wirkt auch zusammen mit ChangeGameSettings.",
+    "en": "Wie stark die Erfahrung der Zwerge die Zivilisationsstufe hebt (der Anteil der Gebäudearten bleibt). Wirkt auch zusammen mit ChangeGameSettings."
+   },
+   "min": 0,
+   "max": 100
+  },
+  {
+   "id": "START_ERFAHRUNG_ABZIEHEN",
+   "type": "bool",
+   "default": false,
+   "name": {
+    "de": "Start-Erfahrung zählt nicht zur Zivilisationsstufe",
+    "en": "Start-Erfahrung zählt nicht zur Zivilisationsstufe"
+   },
+   "description": {
+    "de": "Erfahrung, die Zwerge schon beim Spielstart haben (z. B. aus den Startbedingungen), hebt die Stufe nicht – nur Dazugelerntes.",
+    "en": "Erfahrung, die Zwerge schon beim Spielstart haben (z. B. aus den Startbedingungen), hebt die Stufe nicht – nur Dazugelerntes."
+   },
+   "value": false
+  },
+  {
+   "id": "ABBAU_ARBEIT",
+   "type": "int",
+   "default": 100,
+   "name": {
+    "de": "Laune-Abbau bei der Arbeit in % (Original 100)",
+    "en": "Laune-Abbau bei der Arbeit in % (Original 100)"
+   },
+   "description": {
+    "de": "Ständiger Laune-Verlust pro Takt während der Arbeit.",
+    "en": "Ständiger Laune-Verlust pro Takt während der Arbeit."
+   },
+   "min": 0,
+   "max": 200
+  },
+  {
+   "id": "ABBAU_RUHE",
+   "type": "int",
+   "default": 100,
+   "name": {
+    "de": "Laune-Abbau in Ruhe in % (Original 100)",
+    "en": "Laune-Abbau in Ruhe in % (Original 100)"
+   },
+   "description": {
+    "de": "Ständiger Laune-Verlust pro Takt außerhalb der Arbeit.",
+    "en": "Ständiger Laune-Verlust pro Takt außerhalb der Arbeit."
+   },
+   "min": 0,
+   "max": 200
+  },
+  {
+   "id": "MINDEST_LAUNE",
+   "type": "int",
+   "default": 0,
+   "name": {
+    "de": "Mindest-Laune (0 = aus, z. B. 40)",
+    "en": "Mindest-Laune (0 = aus, z. B. 40)"
+   },
+   "description": {
+    "de": "Die Laune fällt nie unter diesen Wert (von 100). Starker Hebel, z. B. für Kinder.",
+    "en": "Die Laune fällt nie unter diesen Wert (von 100). Starker Hebel, z. B. für Kinder."
+   },
+   "min": 0,
+   "max": 100
+  },
+  {
+   "id": "FUN_BEDARF_MAX",
+   "type": "int",
+   "default": 5,
+   "min": 2,
+   "max": 99,
+   "name": {
+    "de": "Höchster Fun-Bedarf (Original unbegrenzt = 99)",
+    "en": "Max fun need (original 99)"
+   },
+   "description": {
+    "de": "Der Bedarf an verschiedenen Vergnügungs-ARTEN ist int(Stufe × 10). Das Spiel kennt genau 5 Arten (z_spare_fun.tcl, Merker spt_fun_stations): 1) Gespräch, 2) Lokal – dazu zählen ALLE Freizeitstätten: Bar, Disco, Bowlingbahn, Fitnessstudio, Theater (zusammen nur EINE Art; welches Lokal, beeinflusst nur die Wahl: zuletzt besuchte werden etwas unattraktiver, Lieblingslokale attraktiver), 3) Wohnzimmer (Mittelalter/Industrie/Luxus), 4) Bordell, 5) Partner besuchen. Ab Stufe 0,6 verlangt das Original 6 und mehr Arten – nie erfüllbar, Dauer-Launeverlust. 5 = alle Arten nötig, 4 = eine darf fehlen. Nicht dazu zählen: Essen, Schlafen, Bad (eigene Bedürfnisse) sowie Tempel/Grabstein.",
+    "en": "Cap for the number of different fun activities needed."
+   }
+  },
+  {
+   "id": "SCHLAF_EINMAL",
+   "type": "bool",
+   "default": true,
+   "value": true,
+   "name": {
+    "de": "Fehler beheben: Schlafqualität nur einmal zählen",
+    "en": "Fix: count sleep quality once"
+   },
+   "description": {
+    "de": "Im Original wird der Laune-Verlust durch schlechten Schlaf doppelt abgezogen.",
+    "en": "The original subtracts the sleep-quality loss twice."
+   }
+  },
+  {
+   "id": "GESPRAECH_STUFE_MAX",
+   "type": "int",
+   "default": 100,
+   "min": 30,
+   "max": 100,
+   "name": {
+    "de": "Gespräche: Stufe zählt höchstens bis (in %, Original 100)",
+    "en": "Talk mood: civ level capped at %"
+   },
+   "description": {
+    "de": "Laune-Gewinn aus Gesprächen und eigenen Beschäftigungen = Wert × (1 − Stufe). Bei 70 bleibt bei jeder Stufe mindestens 30 % Gewinn (wichtig mit ChangeGameSettings, sonst ab Stufe 1 negativ).",
+    "en": ""
+   }
+  },
+  {
+   "id": "FRUCHTBARKEIT",
+   "type": "int",
+   "default": 100,
+   "min": 25,
+   "max": 400,
+   "name": {
+    "de": "Fruchtbarkeit in % (Original 100)",
+    "en": "Fertility % (original 100)"
+   },
+   "description": {
+    "de": "Skaliert die Zeugungschance (im Original stark von Laune, Nahrung und Lebenspunkten beider abhängig, hoch 2). Mehr Nachwuchs bis zum Bevölkerungsziel (höchstens 22, mit ChangeGameSettings mehr).",
+    "en": ""
+   }
+  },
+  {
+   "id": "ALTE_NICHT_INS_KRANKENHAUS",
+   "type": "bool",
+   "default": false,
+   "value": false,
+   "name": {
+    "de": "Altersschwache gehen nicht ins Krankenhaus",
+    "en": "Frail old dwarves skip the hospital"
+   },
+   "description": {
+    "de": "Zwerge in der letzten Lebensphase (Altersschwäche, sie verlieren laufend Lebenspunkte) gehen nicht mehr ins Krankenhaus. Im Original belegen sie Arzt und Bett oft bis zum Tod. Geschmackssache, Vorgabe aus (wie im Original). Idee aus RevisedPlanner (Saibantes).",
+    "en": "Dwarves in their final, frail phase no longer go to hospital (idea from RevisedPlanner)."
+   }
+  },
+  {
+   "id": "ANSPRUCH_DECKEL",
+   "type": "bool",
+   "default": false,
+   "value": false,
+   "name": {
+    "de": "Anspruch höchstens das Beste, was es gibt",
+    "en": "Demands capped at the best available"
+   },
+   "description": {
+    "de": "Wer schon den besten Ort eines Bereichs nutzt (Luxus-Schlafzimmer, -Bad, -Wohnzimmer, -Küche), verliert dort keine Laune mehr, auch wenn seine Zivilisationsstufe höher ist. Ohne den Schalter bleibt im späten Spiel trotz Luxus ein Dauerverlust. Vorgabe aus (wie im Original). Idee aus RevisedPlanner (Saibantes).",
+    "en": "Dwarves who already use the best place of a kind lose no mood there (idea from RevisedPlanner)."
+   }
+  },
+  {
+   "id": "ORTSWAHL_NAH",
+   "type": "bool",
+   "default": false,
+   "value": false,
+   "name": {
+    "de": "Freizeit: nächsten Spaß-Ort und nächstes Wohnzimmer wählen",
+    "en": "Spare time: pick the nearest fun place and living room"
+   },
+   "description": {
+    "de": "Im Original gewinnt bei der Wahl von Kneipe, Theater, Disco, Fitness, Bowling und Wohnzimmer der WEITESTE Ort in Reichweite (die Formel kippt, weil der Wunsch immer über 30 liegt). Mit dem Schalter gewinnt der nächste; der Ort des Partners und Lieblingsorte werden bevorzugt, kürzlich besuchte leicht gemieden. Vorgabe aus (wie im Original). Anstoß: RevisedPlanner (Saibantes).",
+    "en": "Original picks the farthest fun place/living room in range (formula flips). With this switch the nearest wins."
+   }
+  },
+  {
+   "id": "HUNGER_VORRANG",
+   "type": "int",
+   "default": 0,
+   "min": 0,
+   "max": 40,
+   "name": {
+    "de": "Hunger-Vorrang unter Nahrung in % (0 = aus, Original)",
+    "en": "Hunger priority below nutrition % (0 = off, original)"
+   },
+   "description": {
+    "de": "Liegt die Nahrung unter diesem Wert und ist Essen erreichbar, geht Essen vor Schlaf und Freizeit – auch gegen das Laune-Mindestziel. Im Original gilt Hunger nur bei Lebenspunkten unter 80 % als Notfall; schlecht gelaunte Zwerge konnten so verhungern. Wirkt sicher bis etwa 30 %.",
+    "en": "Below this nutrition level (and food reachable) eating comes before sleep and fun."
+   }
+  },
+  {
+   "id": "SCHLAF_AB",
+   "type": "int",
+   "default": 100,
+   "min": 50,
+   "max": 100,
+   "name": {
+    "de": "Schlafen erst unter Wachheit in % (Original 100)",
+    "en": "Sleep only below alertness % (original 100)"
+   },
+   "description": {
+    "de": "Ein Zwerg beginnt normalen Schlaf nur, wenn seine Wachheit unter diesem Wert liegt; sonst Freizeit. Laufender Schlaf und Notfall-Schlaf bleiben unberührt. Spart unnötige Wege ins Bett.",
+    "en": "A dwarf only starts normal sleep below this alertness; running sleep and emergencies are unchanged."
+   }
+  },
+  {
+   "id": "ESSEN_SATT",
+   "type": "bool",
+   "default": false,
+   "name": {
+    "de": "Kein normales Essen ab 95 % Nahrung",
+    "en": "No normal eating at 95 % nutrition"
+   },
+   "description": {
+    "de": "Satte Zwerge (Nahrung ab 95 %) beginnen keine normale Mahlzeit mehr, sondern machen Freizeit. Laufendes Essen und Notfälle bleiben.",
+    "en": "Full dwarves (nutrition >= 95 %) do not start a normal meal."
+   }
+  },
+  {
+   "id": "SCHONZEIT_JUNG",
+   "type": "int",
+   "default": 0,
+   "min": 0,
+   "max": 7200,
+   "name": {
+    "de": "Schonzeit für junge Erwachsene in Sekunden (0 = aus)",
+    "en": "Grace period for young adults in seconds (0 = off)"
+   },
+   "description": {
+    "de": "Frisch erwachsene Zwerge haben so lange keinen Laune-Verlust durch zu einfache oder zu eintönige Freizeit (Essen, Schlaf, Bad, Wohnzimmer, Abwechslung). Sie starten mit niedrigen Qualitäts-Merkern und verlören sonst im Spätspiel sofort viel Laune. Der Fun-Bedarf zählt weiter. 1800 = ein Spieltag.",
+    "en": "Freshly grown-up dwarves get no spare-time quality/variety loss for this long."
+   }
+  },
+  {
+   "id": "WOHNZIMMER_BESTES",
+   "type": "bool",
+   "default": false,
+   "name": {
+    "de": "Bestes Wohnzimmer wählen",
+    "en": "Choose the best living room"
+   },
+   "description": {
+    "de": "Bei der Wahl des Wohnzimmers zählt die Ausstattung: Ein Wohnzimmer unter der Zivilisationsstufe bekommt einen großen Aufschlag. So gewinnt das beste, bei Gleichstand das nächste. Gegenstück zu bad_wahl.",
+    "en": "Living room choice prefers rooms that match the civilisation level."
+   }
+  },
+  {
+   "id": "LOKAL_GEWINN",
+   "type": "int",
+   "default": 100,
+   "min": 0,
+   "max": 200,
+   "name": {
+    "de": "Laune-Gewinn in Lokalen in % (Original 100)",
+    "en": "Mood gain in pubs etc. % (original 100)"
+   },
+   "description": {
+    "de": "Skaliert alle Laune-Gewinne in Bar, Disco, Theater, Bowlingbahn und Fitnessstudio.",
+    "en": "Scales all mood gains in bar, disco, theatre, bowling and fitness."
+   }
+  },
+  {
+   "id": "BIER_GEWINN",
+   "type": "int",
+   "default": 100,
+   "min": 0,
+   "max": 200,
+   "name": {
+    "de": "Laune-Gewinn je Bier in % (Original 100)",
+    "en": "Mood gain per beer % (original 100)"
+   },
+   "description": {
+    "de": "Nur der Bier-Schluck in der Bar (im Original der stärkste Gewinn: 0,3 je Runde). Wirkt zusätzlich zu LOKAL_GEWINN.",
+    "en": "Only the beer sip in the bar; applies on top of LOKAL_GEWINN."
+   }
+  }
+ ]
+}

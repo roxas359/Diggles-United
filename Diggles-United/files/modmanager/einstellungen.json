@@ -1,0 +1,8 @@
+{
+ "spielordner": "",
+ "modordner": [
+  "../mods",
+  "../out/community"
+ ],
+ "packordner": "../mods"
+}

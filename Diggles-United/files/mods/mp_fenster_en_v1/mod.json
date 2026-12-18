@@ -1,0 +1,47 @@
+{
+ "name": "mp_fenster_en",
+ "version": "1",
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigene Übersetzung)",
+ "mp": "alle (nur Anzeige)",
+ "beschreibung": "Englische Fassungen der Mehrspieler-Fenster (Spielregeln beim Start, Gewinner- und Verliererfenster) für Counter Wiggles, Capture the Flag und Deathmatch. Im Original gibt es sie nur auf Deutsch – im englischen Spiel blieb das Fenster leer. Inhalt wie die deutschen Fenster samt Diggles-RE-Änderungen (Rundenzeit-Hinweis bei Counter Wiggles, Gewinnerfenster ohne „Weiter“).",
+ "aenderungen": [],
+ "dateien": [
+  {
+   "datei": "data/Scripts/text/multiplayer/Lose_CF_en.tcl",
+   "quelle": "dateien/Lose_CF_en.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/multiplayer/Lose_CW_en.tcl",
+   "quelle": "dateien/Lose_CW_en.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/multiplayer/Lose_DM_en.tcl",
+   "quelle": "dateien/Lose_DM_en.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/multiplayer/Start_CF_en.tcl",
+   "quelle": "dateien/Start_CF_en.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/multiplayer/Start_CW_en.tcl",
+   "quelle": "dateien/Start_CW_en.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/multiplayer/Start_DM_en.tcl",
+   "quelle": "dateien/Start_DM_en.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/multiplayer/Win_CF_en.tcl",
+   "quelle": "dateien/Win_CF_en.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/multiplayer/Win_CW_en.tcl",
+   "quelle": "dateien/Win_CW_en.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/multiplayer/Win_DM_en.tcl",
+   "quelle": "dateien/Win_DM_en.tcl"
+  }
+ ]
+}

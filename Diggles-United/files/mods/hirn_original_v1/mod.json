@@ -1,0 +1,41 @@
+{
+ "name": "hirn_original",
+ "version": "1",
+ "beschreibung": "Gehirn-Grundwert wie im Originalspiel (Start 100 %, Grenze 200 % für Plätze ohne eigenen Wert) – erhöht wird nur über die Parteien im Modmanager (Spieler 100/400, KI 300/600, Kampagne 200/600). Die Zivilisationsstufe rechnet fest mit den bisherigen Gewichten 3/6, Laune und Bevölkerung bleiben also gleich. Die Grenze beim Laden bleibt 600 %, alte Spielstände werden nicht gekappt.",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "kategorie": "Spielwerte",
+ "braucht": [
+  "mp_parteien"
+ ],
+ "nach": [
+  "ChangeGameSettings"
+ ],
+ "mp": "ungetestet",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/misc/genattribs.tcl",
+   "alt": "def_attrib atr_ExpMax \t\t0 ",
+   "neu": "def_attrib atr_ExpMax \t\t0 6 1 ;# DRE hirn_original v1: Ladegrenze 600 %, Startwert 1 (Original); vorher: ",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/misc/utility.tcl",
+   "alt": "proc randomize {base variance} {",
+   "neu": "proc get_civ_state {owner} {\r\n\t;# DRE hirn_original v1 (Nutzer 08.12.): Zivilisationsstufe immer mit den Gewichten 3/6 (wie bisher mit ChangeGameSettings 3/6),\r\n\t;# unabhaengig von der Gehirn-Grundeinstellung -> DreLaune/Bevoelkerung/KI unveraendert. Steht nach der ChangeGameSettings-Fassung und gilt deshalb.\r\n\t//get gnome list\r\n\tset gnomes [obj_query 0 -class Zwerg -owner $owner -cloaked 1]\r\n\tif {$gnomes==0} {set gnomes {}}\r\n\t//calculate sum of all exp of all gnomes\r\n\tset exp_sum 0\r\n\tforeach gnome $gnomes {\r\n\t\tset gnome_exp 0\r\n\t\tforeach attribut [get_expattrib] {\r\n\t\t\tfincr gnome_exp [get_attrib $gnome $attribut]\r\n\t\t}\r\n\t\t\r\n\t\t//scaling [0, MIN_EXP] with weight 1 and [MIN_EXP, MAX_EXP] with weight 1\r\n\t\tif {$gnome_exp > 3} {\r\n\t\t\tfincr exp_sum 1.0\r\n\t\t\tset gnome_exp [expr {$gnome_exp-3.0}]\r\n\t\t\t//MAX_EXP scaling\r\n\t\t\tfincr exp_sum [expr {$gnome_exp/(6.0-3.0)}]\r\n\t\t} else {\r\n\t\t\t//MIN_EXP scaling\r\n\t\t\tfincr exp_sum [expr {$gnome_exp/3.0}]\r\n\t\t}\r\n\t}\r\n\t//population scaling\r\n\tset exp_sum [expr {(22.0/22.0*$exp_sum)}]\r\n\t\r\n\treturn [expr {($exp_sum+[gamestats numbuiltprodclasses $owner])*0.01}]\r\n}\r\nproc randomize {base variance} {",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "\t\tset dre_m [dre_partei_zwergwert gehirn_max 0]\r\n",
+   "neu": "\t\t;# DRE hirn_original v1: Start-Gehirn der Partei (Modmanager \"Gehirn Start\") als Untergrenze - neue Zwerge/Babys starten mit dem\r\n\t\t;# Grundwert des Spiels (Original 100 %); KI (300) und Kampagne (k0/k5) bekommen so ihren Startwert auch fuer Nachwuchs. Nur anheben.\r\n\t\tset dre_m [dre_partei_zwergwert gehirn 0]\r\n\t\tif {[string is double -strict $dre_m] && $dre_m > 0 && [get_attrib this atr_ExpMax] < $dre_m / 100.0 - 0.0001} { set_attrib this atr_ExpMax [expr {$dre_m / 100.0}] }\r\n\t\tset dre_m [dre_partei_zwergwert gehirn_max 0]\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "mindest_nahrung gehirn_max ki_training baby_klau funde fund_kristall} $schluessel] < 0}",
+   "neu": "mindest_nahrung gehirn_max ki_training baby_klau funde fund_kristall gehirn} $schluessel] < 0}",
+   "anzahl": 1
+  }
+ ],
+ "dateien": []
+}

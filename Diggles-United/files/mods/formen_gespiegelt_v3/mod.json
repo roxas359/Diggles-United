@@ -1,0 +1,40 @@
+{
+ "name": "formen_gespiegelt_v3",
+ "version": "4",
+ "kategorie": "Technik",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "Erweitert BlockDB0/1/2 um die gespiegelten Formen ALLER Editor-Bausteine (+107 242 Formen, alte Formen und die 15 212 Formen von v1 unverändert) und legt zu jedem Baustein eine echt gespiegelte Fassung an (<Name>_dres, Startplätze multi_<Welt>_start_<Nr>_dres_<Spieler>, Variante b: _dresb_). Grundlage für den Editor-Haken „Bausteine mitspiegeln“. Abwärtsverträglich, fester Teil jedes Packs. Erzeugt lokal beim Anwenden (~1 min). | v3 (14.12., Plan 1414 C1/C2): gespiegelte Bausteine tauschen die Seiten-Klassen _l/_r nach fester Paarliste (pmp_werkzeug.PAARE_LR, 10 Paare, vorher nur Startplätze); der Zwischenspeicher-Schlüssel kennt jetzt auch die gelesenen Bausteinvorlagen (eingaben_liste) – ändert eine Mod eine Vorlage, wird neu erzeugt. | v4 (18.12.): Deko-Modelle, deren Bezugspunkt nicht in der Modellmitte liegt (z. B. Multi-Wände, Balken, Wurzeln), werden beim Spiegeln um den im Spiel gemessenen Versatz nachgerückt (scripts/deko_mitte.json) – vorher standen sie in gespiegelten Bausteinen bis zu 8 Felder daneben.",
+ "erzeuger": {
+  "skript": "../../scripts/spiegel_alles.py",
+  "code": [
+   "../../scripts/bdb_spiegel.py",
+   "../../scripts/start_spiegeln.py",
+   "../../scripts/baustein_spiegeln.py",
+   "../../scripts/pmp_werkzeug.py",
+   "../../scripts/spiegel_formen_reihenfolge.txt",
+   "../../scripts/spiegel_bausteine_liste.txt",
+   "../../scripts/deko_mitte.json"
+  ],
+  "args": [
+   "--alle-stufen",
+   "--alle-bausteine",
+   "{data}",
+   "{aus}"
+  ],
+  "eingaben": [
+   "data/BlockDB0.BDB",
+   "data/BlockDB1.BDB",
+   "data/BlockDB2.BDB"
+  ],
+  "eingaben_liste": {
+   "liste": "../../scripts/spiegel_bausteine_liste.txt",
+   "muster": [
+    "data/Templates/tcl/{n}.tcl",
+    "data/Templates/l2m/{n}.l2m"
+   ]
+  }
+ },
+ "aenderungen": [],
+ "dateien": []
+}

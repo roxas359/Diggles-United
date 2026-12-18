@@ -1,0 +1,47 @@
+{
+ "name": "cw_geisel",
+ "version": "1",
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "Counter Wiggles, Geiselmodus: Zwerge greifen Geiseln nie an – weder von selbst noch per Befehl (sie konnten ohnehin nicht sterben, die Zwerge liefen aber immer wieder hin). Ein Klick auf eine Geisel nimmt sie mit (wie bisher ALT+Klick).",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/init/eventgen.tcl",
+   "alt": "proc is_attackable {own obj bShift} {\r\n",
+   "neu": "proc is_attackable {own obj bShift} {\r\n\tif {[get_objclass $obj]==\"Geisel\"} {return 0}   ;# DRE cw_geisel v1 (Nutzer 09.12.): Geiseln (Counter Wiggles) nie angreifen - weder automatisch noch per Befehl\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/init/eventgen.tcl",
+   "alt": "\t\tif {$alternate} {\r\n\t\t\tif {$subclass==\"Geisel\"} {",
+   "neu": "\t\tif {$subclass==\"Geisel\"} {   ;# DRE cw_geisel v1: Klick auf eine Geisel = mitnehmen (wie ALT+Klick), Angriff gibt es nicht mehr\r\n\t\t\tevtgen_attrib -evtid evt_task_kidnap -subject1 $subpar -pos1 $pospar -cursor \"own\" -desc \"[get_objname $objpar] [lmsg kidnap] [lmsg Geisel]\"\r\n\t\t\treturn \"use\"\r\n\t\t}\r\n\t\tif {$alternate} {\r\n\t\t\tif {$subclass==\"Geisel\"} {",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "\thandle_event evt_task_attack {\r\n\t\tevt_task_attack_proc\r\n\t}",
+   "neu": "\thandle_event evt_task_attack {\r\n\t\tif {[catch {get_objclass [event_get this -subject1]} dre_gk] || $dre_gk != \"Geisel\"} { evt_task_attack_proc }   ;# DRE cw_geisel v1 (Nutzer 09.12.): Geiseln (Counter Wiggles) nie angreifen - weder automatisch noch per Befehl\r\n\t}",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "\thandle_event evt_task_defend {\r\n\t\tevt_task_defend_proc\r\n\t}",
+   "neu": "\thandle_event evt_task_defend {\r\n\t\tif {[catch {get_objclass [event_get this -subject1]} dre_gk] || $dre_gk != \"Geisel\"} { evt_task_defend_proc }   ;# DRE cw_geisel v1\r\n\t}",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/misc/genericfight.tcl",
+   "alt": "\t\t\t\t\t// keine herrenlosen Zwerge (Einsiedler, Torwächterin)\r\n   \t\t\t\t\tcontinue\r\n    \t\t\t}",
+   "neu": "\t\t\t\t\t// keine herrenlosen Zwerge (Einsiedler, Torwächterin)\r\n   \t\t\t\t\tcontinue\r\n    \t\t\t}\r\n\t\t\t\tif { [get_objclass $item] == \"Geisel\" } { continue }   ;# DRE cw_geisel v1",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/misc/genericfight.tcl",
+   "alt": "            \t\tif { [get_objclass $item] == \"Krake_\" } {\r\n            \t\t\tcontinue\r\n            \t\t}",
+   "neu": "            \t\tif { [get_objclass $item] == \"Krake_\" } {\r\n            \t\t\tcontinue\r\n            \t\t}\r\n\t\t\t\t\tif { [get_objclass $item] == \"Geisel\" } { continue }   ;# DRE cw_geisel v1: Geiseln halten keinen Kampf am Laufen",
+   "anzahl": 1
+  }
+ ],
+ "dateien": []
+}

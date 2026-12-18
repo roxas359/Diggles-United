@@ -1,0 +1,115 @@
+{
+ "name": "koop_sicht_v3",
+ "version": "3",
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "braucht": [
+  "mp_koop"
+ ],
+ "beschreibung": "Koop-Kampagne, Befunde 06.12. (Analyse decomp/out/a_sicht/ANALYSE_A.md): (1) Elfenwelt/Walhalla/Abspann: Die Story deckt mit set_fow_begin nur für Spieler 1 auf – jetzt auch für den Gast (zusätzlich spiegelt die Hülle ab nacht101 die Grenze). (2) Vor Walhalla gemeinsames Laden (Gleichstand), damit der Gast im Abspann die richtige Landschaft sieht (Schalter diggles_re_ohne_walhalla_gleichstand). (3) Laufschriften scroller5/6 (Abspann), scroller.bin (Fenris-Ende) und scroller2 (Walhalla) gehen an den Gast. (4) Rückfall-Uhr des Gasts 900 s statt 460 s. (5) Abspann-Ende über dre_partie_ende der Hülle (gegen den Absturz am Abspann-Ende), ohne neue Hülle wie bisher. v2 (06.12., Koop-Test KS-Portal): Nach einer Sequenz, in der die eigenen Zwerge weit gewandert sind (Elfenportal → Endkampf-Arena) oder beim Start im Tor geparkt waren, springt die Kamera des Gasts auf die eigenen Zwerge statt auf die veraltete Stelle (graues Bild). Dazu ein Tcl-Fehler weniger im Protokoll (Sichtweite-Heilung ohne tttfow). v3 (Review 07.12.): dre_koop_zwergpos in catch (ein Fehler dort haette Zuschauen/Kamera der Sequenz verhindert).",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/story/story.tcl",
+   "alt": "            \tset_fow_begin [expr $ofsy + 150]\r\n",
+   "neu": "            \tset_fow_begin [expr $ofsy + 150]\r\n            \tcatch { if {[dre_koop_an]} { set_fow_begin [expr $ofsy + 150] 5 } } ;# DRE koop_sicht v1 (Analyse A F1a): Grenze auch fuer den Gast\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Lava.tcl",
+   "alt": "\thandle_event evt_timer0 {\r\n\r\n\t\tset_fow_begin 2000\r\n\t\tset_light_begin 2000\r\n\t\tset_ground_begin 0\r\n\t\tset sequencescript \"unq_ende\"\r\n",
+   "neu": "\thandle_event evt_timer0 {\r\n\r\n\t\t;# DRE koop_sicht v1 (Analyse A F3a): erst Gleichstand - reset_map und die Bausteine von Walhalla/Abspann (Extro_470 obj_exit) laufen nur\r\n\t\t;# beim Host; ohne gemeinsames Laden sah der Gast im Abspann alte Landschaft (Felswand, Teile alter Bausteine). Merker steckt im Spielstand.\r\n\t\tglobal dre_gleich\r\n\t\tif {![info exists dre_gleich]} { set dre_gleich 0 }\r\n\t\tcatch { if {[dre_koop_an]} { set_fow_begin 2000 5 } }\r\n\t\tif {$dre_gleich == 0 && [dre_seq_koop] && [net localid] == 0 && ![file exists diggles_re_ohne_walhalla_gleichstand]} {\r\n\t\t\tset dre_gleich 1\r\n\t\t\tset_fow_begin 2000\r\n\t\t\tset_light_begin 2000\r\n\t\t\tset_ground_begin 0\r\n\t\t\tdre_senden \"dre_koop_gleichstand\"\r\n\t\t\ttimer_event this evt_timer0 -repeat 0 -userid 0 -attime [expr [gettime]+8]\r\n\t\t\treturn\r\n\t\t}\r\n\t\tset_fow_begin 2000\r\n\t\tset_light_begin 2000\r\n\t\tset_ground_begin 0\r\n\t\tset sequencescript \"unq_ende\"\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Lava.tcl",
+   "alt": "       \tset_fow_begin [expr $ofsy + 200]\r\n",
+   "neu": "       \tset_fow_begin [expr $ofsy + 200]\r\n       \tcatch { if {[dre_koop_an]} { set_fow_begin [expr $ofsy + 200] 5 } } ;# DRE koop_sicht v1 (F1a)\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/sequences/Menue/st019_end_2.tcl",
+   "alt": "-scroller start data/gui/scroller5.bin\r\n",
+   "neu": "-scroller start data/gui/scroller5.bin\r\ncatch {dre_senden \"dre_koop_scroller scroller5.bin\"}\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/sequences/Menue/st019_end_2.tcl",
+   "alt": "-scroller start data/gui/scroller6.bin\r\n",
+   "neu": "-scroller start data/gui/scroller6.bin\r\ncatch {dre_senden \"dre_koop_scroller scroller6.bin\"}\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/sequences/Menue/st019_end_2.tcl",
+   "alt": "set_fow_begin 100\r\n",
+   "neu": "set_fow_begin 100\r\ncatch { if {[dre_koop_an]} { set_fow_begin 100 5 } }\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/sequences/Lava/lav_450.tcl",
+   "alt": "-scroller start data/gui/scroller.bin\r\n",
+   "neu": "-scroller start data/gui/scroller.bin\r\ncatch {dre_senden \"dre_koop_scroller scroller.bin\"}\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/sequences/Lava/unq_ende.tcl",
+   "alt": "-scroller start \"Data\\\\GUI\\\\scroller2.bin\"\r\n",
+   "neu": "-scroller start \"Data\\\\GUI\\\\scroller2.bin\"\r\ncatch {dre_senden \"dre_koop_scroller scroller2.bin\"}\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Schwefel.tcl",
+   "alt": "\t\tcatch { dre_senden \"dre_koop_spielende sieg 460\" } ;# DRE mp_koop v11: Gast - Abspann-Hinweis, eigene Uhr ins Hauptmenue\r\n",
+   "neu": "\t\tcatch { dre_senden \"dre_koop_spielende sieg 900\" } ;# DRE mp_koop v11: Gast - Abspann-Hinweis, eigene Uhr ins Hauptmenue ;# DRE koop_sicht v1 (F3c): nur Rueckfall, der Abspann dauerte 511 s\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/story/Trigger_Schwefel.tcl",
+   "alt": "\t\tscroller stop\r\n\t\tgametime stop\r\n\t\tgui_new_game 1\r\n\t}\r\n}",
+   "neu": "\t\tscroller stop\r\n\t\t;# DRE koop_sicht v1 (Analyse A F4): Spielende ueber die Huelle (Koop-Zeilen gehen noch raus, Autosave/Abgleich ruhen, dann gui_new_game) - Absturz 06.12. 16:20:58\r\n\t\tif {[catch { dre_partie_ende \"gametime stop; gui_new_game 1\" }]} { gametime stop; gui_new_game 1 }\r\n\t}\r\n}",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\tcall_method $fr timer_delete 5\n\tif {[info exists ::dre_koop_sicht_n]}",
+   "neu": "\tcall_method $fr timer_delete 20 ;# DRE koop_sicht v1 (F1e): Host-Aufdecker leben 10-15 s oder laenger, hier vorher nur 5 s\n\tif {[info exists ::dre_koop_sicht_n]}",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\tcatch { set_view $x $y $z $a $b }\n}\n",
+   "neu": "\tcatch { set_view $x $y $z $a $b }\n\tcatch { dre_koop_kamsicht $x $y }   ;# DRE koop_sicht v1 (F1d)\n}\n# DRE koop_sicht v1 (Analyse A F1d, Nutzer 06.12.: Darsteller der Host-Sequenzen lagen beim Gast im Nebel - Statisten haben Besitzer 6/7 und\n# decken fuer niemanden auf): Solange der Gast zuschaut, deckt ein eigener Aufdecker um die Host-Kamera auf, ohne Sichtlinie (negative\n# Reichweite wie Info_Fog_Aufdecker). Er wandert mit der Kamera und verschwindet 3 s nach dem Zuschauen. Schalter: diggles_re_ohne_kamsicht.\nproc dre_koop_kamsicht {x y} {\n\tif {[net localid] == 0 || [file exists diggles_re_ohne_kamsicht]} { return }\n\tif {![string is double -strict $x] || ![string is double -strict $y]} { return }\n\tif {![info exists ::dre_kamfr] || [catch {obj_valid $::dre_kamfr} ok] || !$ok} {\n\t\tsel /obj; set ::dre_kamfr [new FogRemover]\n\t\tcatch { set_owner $::dre_kamfr [net localid] }; catch { set_fogofwar $::dre_kamfr -40 -25 }\n\t\tcatch { dre_log \"DRE koop_sicht: Kamera-Sicht an ($::dre_kamfr)\" }\n\t}\n\tcatch { set_pos $::dre_kamfr [list $x $y 10] }\n}\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\tunset ::dre_zuschauer\n\tcatch { set_sequence 0 }\n",
+   "neu": "\tunset ::dre_zuschauer\n\tcatch { if {[info exists ::dre_kamfr]} { if {[obj_valid $::dre_kamfr]} { call_method $::dre_kamfr timer_delete 3 }; unset ::dre_kamfr } }   ;# DRE koop_sicht v1 (F1d)\n\tcatch { set_sequence 0 }\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "set ::dre_zu_ladung [expr {[info exists ::dre_koop_ladezahl] ? $::dre_koop_ladezahl : 0}]",
+   "neu": "set ::dre_zu_ladung [expr {[info exists ::dre_koop_ladezahl] ? $::dre_koop_ladezahl : 0}]; set ::dre_zu_zwerg {}; catch { set ::dre_zu_zwerg [dre_koop_zwergpos] }",
+   "anzahl": 2
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\tif {[info exists ::dre_zu_ladung] && $::dre_zu_ladung != $dre_lz} { catch { dre_koop_kamera } } elseif",
+   "neu": "\t;# DRE koop_sicht v2 (Test 06.12. KS-Portal 460a): eigene Zwerge waren beim Merken im Tor geparkt bzw. sind waehrend der Sequenz weit\n\t;# gewandert (Endkampf-Arena) -> gemerkte Stelle zeigt ins Leere (graues Bild) -> Kamera auf die eigenen Zwerge\n\tset dre_gew 0; catch { set dre_gew [dre_koop_zwerge_gewandert] }\n\tif {([info exists ::dre_zu_ladung] && $::dre_zu_ladung != $dre_lz) || $dre_gew} { catch { dre_koop_kamera } } elseif",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\tcatch { unset ::dre_zu_view }\n\tif {$grund != \"\"} { log \"DRE KOOP v16g: Zuschauen beendet ($grund)\" }\n}\n",
+   "neu": "\tcatch { unset ::dre_zu_view }\n\tcatch { unset ::dre_zu_zwerg }\n\tif {$grund != \"\"} { log \"DRE KOOP v16g: Zuschauen beendet ($grund)\" }\n}\n# DRE koop_sicht v2: Stelle des ersten eigenen Zwergs mit gueltiger Position ({} = keiner, z. B. alle im Tor bei -100/-100)\nproc dre_koop_zwergpos {} {\n\tset l [obj_query 0 -class Zwerg -owner [net localid] -cloaked 1]; if {$l == 0} { return {} }\n\tforeach z $l { set p [get_pos $z]; if {[lindex $p 0] > 0 && [lindex $p 1] > 0} { return [list $z [lindex $p 0] [lindex $p 1]] } }\n\treturn {}\n}\nproc dre_koop_zwerge_gewandert {} {\n\tif {![info exists ::dre_zu_zwerg]} { return 0 }\n\tset jetzt [dre_koop_zwergpos]; if {$jetzt == {}} { return 0 }\n\tif {$::dre_zu_zwerg == {}} { return 1 }\n\tforeach {z x y} $::dre_zu_zwerg break\n\tif {![obj_valid $z]} { return 1 }\n\tset p [get_pos $z]; if {[lindex $p 0] <= 0} { return 1 }\n\treturn [expr {abs([lindex $p 0] - $x) > 40 || abs([lindex $p 1] - $y) > 40}]\n}\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "if {[catch {obj_eval $b {list $::tttfow_x $::tttfow_y}} t] || [llength $t] != 2} { continue }",
+   "neu": "if {[catch {obj_eval $b {if {[info exists ::tttfow_x] && [info exists ::tttfow_y]} {list $::tttfow_x $::tttfow_y}}} t] || [llength $t] != 2} { continue }   ;# DRE koop_sicht v2: ohne tttfow kein Tcl-Fehler im Protokoll (W2266: 10 je Minute)",
+   "anzahl": 1
+  }
+ ]
+}

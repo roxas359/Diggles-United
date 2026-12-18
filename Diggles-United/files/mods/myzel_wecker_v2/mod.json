@@ -1,0 +1,26 @@
+{
+ "name": "myzel_wecker",
+ "version": "2",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "egal (je PC für die eigenen Myzele)",
+ "voraussetzung": "material_wache_v2, werkstatt_wechsel_v1 (Auslöser), Hülle mit dre_zeitgeber (ab nacht82j)",
+ "beschreibung": "Natur-Pilz-Myzele, die auf Nachwuchs warten, aber keinen Zeitgeber mehr haben, werden alle 60 s einmal angestoßen. Danach laufen sie wieder im Original-Takt. Zusammen mit pilz_frei wachsen Natur-Pilze wieder nach. | v2 (Review 26.11.): Ist der Zeitgeber unlesbar (\"-\"), nicht wecken.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "proc from_wall {item} {\r\n",
+   "neu": ";# DRE myzel_wecker v1 (Diggles-RE, eigener Code, Solo 25.11. abends, K74): Pilz-Myzele (Natur-Pilze nach der Ernte) ohne Zeitgeber wecken.\r\n;# Befund Koop-Test V167 18:03: alle 4 Myzele der Karte warteten auf Nachwuchs (nopilz 1), keines hatte einen Zeitgeber (dre_zeitgeber) - sie\r\n;# versuchten nie wieder zu wachsen. nachwuchs_pilz (pilz.tcl) stellt den Zeitgeber am Ende selbst neu.\r\nproc dre_myzel_wecken {} {\r\n\tif {[llength [info commands dre_zeitgeber]] == 0} { return }\r\n\tset dre_ich [dre_mw_ich]\r\n\tset dre_ml [obj_query 0 -class PilzMyzel -limit 500 -cloaked 1]\r\n\tif {$dre_ml == 0} { return }\r\n\tset dre_n 0\r\n\tforeach dre_m $dre_ml {\r\n\t\tif {$dre_m == 0 || ![dre_mw_selbst $dre_m $dre_ich]} continue\r\n\t\tset dre_np 0; catch { set dre_np [ref_get $dre_m nopilz] }\r\n\t\tif {$dre_np != 1} continue\r\n\t\tset dre_zg -; catch { set dre_zg [dre_zeitgeber $dre_m] }\r\n\t\tif {$dre_zg == \"-\" || [llength $dre_zg] > 1} continue   ;# v2 (Review 26.11.): unlesbar = nicht wecken\r\n\t\tcatch { obj_eval $dre_m {nachwuchs_pilz} }\r\n\t\tincr dre_n\r\n\t}\r\n\tif {$dre_n} { catch { dre_log \"DRE myzel_wecker: $dre_n Pilz-Myzel(e) ohne Zeitgeber geweckt\" } }\r\n}\r\n\r\nproc from_wall {item} {\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "catch { dre_werkstatt_wechsel } } }",
+   "neu": "catch { dre_werkstatt_wechsel }; catch { dre_myzel_wecken } } }"
+  }
+ ],
+ "braucht": [
+  "material_wache",
+  "werkstatt_wechsel",
+  "mp_huelle"
+ ]
+}

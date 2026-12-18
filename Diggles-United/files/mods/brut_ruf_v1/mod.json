@@ -1,0 +1,15 @@
+{
+ "name": "brut_ruf",
+ "version": "1",
+ "beschreibung": "Kristall- und Lavabrut: Ruft eine Brut ihre Nachbarn zu Hilfe, bevor deren Skript bereit ist (direkt nach dem Start einer neuen Karte), gibt es keinen Tcl-Fehler mehr, und das Brüllen folgt trotzdem.",
+ "mp": "egal (lokal)",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "kategorie": "Fehlerbehebung",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/characters/brut.tcl",
+   "alt": "\t\t\t\t\tcall_method $b implant_enemy $current_enemy\r\n",
+   "neu": "\t\t\t\t\tcatch {call_method $b implant_enemy $current_enemy}   ;# DRE brut_ruf v1 (16.12.): Brut ohne fertiges Skript (direkt nach dem Start einer neuen Karte) -> sonst \"unknown method implant_enemy\", call_others brach vor roar ab\r\n"
+  }
+ ]
+}

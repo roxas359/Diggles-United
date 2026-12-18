@@ -1,0 +1,27 @@
+{
+ "name": "mp_teams",
+ "beschreibung": "Koop/Teams: gleiche Teamnummer in der Lobby = verbündet; Deathmatch endet erst, wenn nur noch ein Team lebt; alle im Siegerteam bekommen das Siegfenster",
+ "aenderungen": [
+  {
+   "datei": "data/GameScripts/multiplayer.tcl",
+   "alt": "//\tenum PlayerType",
+   "neu": "// DRE mp_teams: gleiches Team (>= 0) = verbuendet, sonst Feind. multiplayer.tcl laeuft auf allen PCs -> gleiche\r\n// Diplomatie ueberall (set_diplomacy wird NICHT uebers Netz abgeglichen, Test 08.11. L81/W123).\r\nfor {set i 0} {$i < 8} {incr i} {\r\n\tfor {set j 0} {$j < 8} {incr j} {\r\n\t\tif {$i != $j && [set PlayerType_$i] != 0 && [set PlayerType_$j] != 0} {\r\n\t\t\tif {[set PlayerTeam_$i] >= 0 && [set PlayerTeam_$i] == [set PlayerTeam_$j]} { set_diplomacy $i $j ally } else { set_diplomacy $i $j enemy }\r\n\t\t}\r\n\t}\r\n}\r\n\r\n//\tenum PlayerType",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "\tif {$PlayerAliveCount<=1} {\r\n    \t\t\tlog \"Alle Spieler tot\"",
+   "neu": "\t;# DRE mp_teams: Ende erst, wenn nur noch ein Team lebt (Spieler ohne Team = eigenes Team)\r\n    \t\tglobal PlayerTeams\r\n    \t\tset dre_teams {}\r\n    \t\tfor {set i 0} {$i < 8} {incr i} { if {[lindex $PlayerAlive $i]} { set t -1; catch {set t [lindex $PlayerTeams $i]}; if {$t == \"\" || $t < 0} { set t \"p$i\" }; if {[lsearch -exact $dre_teams $t] < 0} { lappend dre_teams $t } } }\r\n    \t\tif {[llength $dre_teams]<=1} {\r\n    \t\t\tset dre_sieger {}; for {set i 0} {$i < 8} {incr i} { if {[lindex $PlayerAlive $i]} { lappend dre_sieger $i } }\r\n    \t\t\tcatch {call_method this ExecuteAll \"set ::dre_sieger [list $dre_sieger]\"}\r\n    \t\t\tlog \"Alle Spieler tot\"",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "\t\tproc DMPlayerWin {iPlayer} {\r\n\t\t\tif {[net localid] == $iPlayer} {\r\n",
+   "neu": "\t\tproc DMPlayerWin {iPlayer} {\r\n\t\t\t;# DRE mp_teams: alle Lebenden des Siegerteams (Liste vom Host per ExecuteAll) bekommen das Siegfenster\r\n\t\t\tif {[info exists ::dre_sieger] && [lsearch -exact $::dre_sieger [net localid]] >= 0} {set iPlayer [net localid]}\r\n\t\t\tif {[net localid] == $iPlayer} {\r\n",
+   "anzahl": 1
+  }
+ ],
+ "mp": "getestet",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "kategorie": "Mehrspieler"
+}

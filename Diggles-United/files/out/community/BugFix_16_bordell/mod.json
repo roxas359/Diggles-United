@@ -1,0 +1,19 @@
+{
+ "name": "BugFix 16: Bordell",
+ "version": "1.5",
+ "beschreibung": "Zwerg bleibt nach abgebrochenem Besuch nicht unsichtbar.",
+ "herkunft": "Community-Mod BugFix von cech12 (DigglesMods, GPL-3), umgewandelt mit dre_import.py",
+ "lizenz": "GPL-3.0",
+ "kategorie": "BugFix",
+ "gruppe": "BugFix",
+ "mp": "ungetestet",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/sparetime/bordell.tcl",
+   "alt": "\t\tproc guest_break {who} {\r\n\t\t\tglobal guest progress breaked current_worker\r\n\t\t\tset rlst [list]\r\n\t\t\tif {$progress} {\r\n\t\t\t\tset breaked $progress\r\n\t\t\t\tif {$progress==4} {\r\n\t\t\t\t\topen_bed\r\n\t\t\t\t\tswitch_visibility $who 1\r\n\t\t\t\t\tlappend rlst \"play_anim brothelcstop\"",
+   "neu": "\t\tproc guest_break {who} {\r\n\t\t\tglobal guest progress breaked current_worker finished\r\n\t\t\tset rlst [list]\r\n\t\t\tif {$progress} {\r\n\t\t\t\tset breaked $progress\r\n\t\t\t\tif {($progress>=4) && !$finished} {\r\n\t\t\t\t\topen_bed\r\n\t\t\t\t\tswitch_visibility $who 1\r\n\t\t\t\t\tlappend rlst \"play_anim brothelcstop\"",
+   "anzahl": 1,
+   "herkunft": "Data/Scripts/classes/sparetime/change_bordell.tcl:1"
+  }
+ ]
+}

@@ -1,0 +1,169 @@
+{
+ "version": "0.22",
+ "author": "Diggles-RE",
+ "name": {
+  "de": "Drachenbaby: schneller und kleiner Angriff",
+  "en": "Dragon baby: faster, small attack"
+ },
+ "description": {
+  "de": "Extra: Das Drachenbaby (Ei vom Drachenpapa, Bruthöhle Schwefelwelt, Abgabe bei der Drachenmama in der Lavawelt) läuft und klettert schneller (Bewegung seiner vorhandenen Animationen verlängert), folgt den Zwergen zügiger und beißt wilde Monster, die seine Zwerge angreifen (vorhandener Biss). Keine neuen Animationen, keine neuen Ereignisse. 0.21: zufälliger Name (aus den männlichen Zwergennamen), Eintrag mit Namen in der Zwergliste (Klick holt die Kamera), Schalter „Folgt den Zwergen“ (aus: läuft allein überallhin). 0.22: Drachenbaby-Zeile auch in der englischen Zwergliste.",
+  "en": "Extra: dragon baby walks/climbs faster, follows sooner, bites wild monsters attacking its dwarves. 0.22: dragon baby line also in the English dwarf list."
+ },
+ "dre_kategorie": "Extras",
+ "settings": [
+  {
+   "id": "FOLGEN",
+   "type": "bool",
+   "default": false,
+   "name": {
+    "de": "Folgt den Zwergen",
+    "en": "Follows the dwarves"
+   },
+   "description": {
+    "de": "An (Original): Das Drachenbaby läuft im Leerlauf zum nächsten eigenen Zwerg und läuft nur dorthin, wo ein eigener Zwerg in der Nähe ist. Aus: Es bleibt, wo man es hinschickt, und kann allein erkunden.",
+    "en": ""
+   }
+  },
+  {
+   "id": "LAUF_TEMPO",
+   "type": "int",
+   "default": 28,
+   "min": 6,
+   "max": 50,
+   "name": {
+    "de": "Lauftempo am Boden in Zehntel Feldern/s (28 = 2,8 ≈ Zwerg auf Reithamster; Original ≈ 6–8)"
+   },
+   "description": {
+    "de": "Verlängert die Bewegung der vorhandenen Lauf- und Hüpf-Animation (Datei 3db/drache01.3db). Die Beine laufen nicht schneller – bei hohen Werten gleitet das Baby sichtbar."
+   }
+  },
+  {
+   "id": "KLETTER_TEMPO",
+   "type": "int",
+   "default": 8,
+   "min": 1,
+   "max": 30,
+   "name": {
+    "de": "Tempo an Wänden und Leitern in Zehntel Feldern/s (8 ≈ Zwerg klettert schnell; Original hoch 2,6 / seitlich 0,5)"
+   },
+   "description": {
+    "de": "Schwebe-Animationen; nie langsamer als das Original."
+   }
+  },
+  {
+   "id": "FOLGE_TAKT",
+   "type": "int",
+   "default": 1,
+   "min": 1,
+   "max": 6,
+   "name": {
+    "de": "Folgen: prüft alle N Leerlauf-Takte, ob ein eigener Zwerg in der Nähe ist (Original 6)"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "FOLGE_ABSTAND",
+   "type": "int",
+   "default": 5,
+   "min": 2,
+   "max": 12,
+   "name": {
+    "de": "Folgen: läuft los, wenn kein eigener Zwerg näher als so viele Felder ist (Original 5)"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "AUFHOLEN",
+   "type": "int",
+   "default": 0,
+   "min": 0,
+   "max": 80,
+   "name": {
+    "de": "Notlösung Aufholen: weiter als so viele Felder weg → neben den Zwerg setzen (0 = aus)"
+   },
+   "description": {
+    "de": "Nur falls das Baby trotz Tempo hängen bleibt."
+   }
+  },
+  {
+   "id": "ANGRIFF",
+   "type": "bool",
+   "default": true,
+   "value": true,
+   "name": {
+    "de": "Kleiner Angriff: beißt wilde Monster in der Nähe (vorhandene Biss-Animation)"
+   },
+   "description": {
+    "de": "Aus = wie Original (Angriff nur auf Befehl bzw. zur Abwehr)."
+   }
+  },
+  {
+   "id": "NUR_VERTEIDIGEN",
+   "type": "bool",
+   "default": true,
+   "value": true,
+   "name": {
+    "de": "Nur verteidigen: greift nur Monster an, die gerade einen eigenen Zwerg oder das Baby angreifen"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ANGRIFF_REICHWEITE",
+   "type": "int",
+   "default": 6,
+   "min": 2,
+   "max": 15,
+   "name": {
+    "de": "Angriff: Suchradius in Feldern"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "ANGRIFF_MIN_LP",
+   "type": "int",
+   "default": 60,
+   "min": 0,
+   "max": 100,
+   "name": {
+    "de": "Angriff nur mit mindestens so viel Gesundheit in %"
+   },
+   "description": {
+    "de": "Schützt die Geschichte: stirbt das Baby, muss man gegen die Drachenmama kämpfen."
+   }
+  },
+  {
+   "id": "BISS_STAERKE",
+   "type": "int",
+   "default": 100,
+   "min": 25,
+   "max": 400,
+   "name": {
+    "de": "Biss-Stärke in % (Original 100 = 1,0; Lavabrut 300–450)"
+   },
+   "description": {
+    "de": ""
+   }
+  },
+  {
+   "id": "FLUCHT_LP",
+   "type": "int",
+   "default": 30,
+   "min": 0,
+   "max": 80,
+   "name": {
+    "de": "Flucht aus dem Kampf unter so viel Gesundheit in % (Original 0 = nie)"
+   },
+   "description": {
+    "de": "Läuft zur eigenen Feuerstelle/zum Krankenhaus; heilt danach langsam (1 % je 10 s)."
+   }
+  }
+ ]
+}

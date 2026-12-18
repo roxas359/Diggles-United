@@ -1,0 +1,25 @@
+{
+ "name": "lager_klassen",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "getestet",
+ "beschreibung": "Lager lagern auch die neuen Gegenstände ein: Troll-Waffen und -Schilde, Spaß-Waffen und Dolch 1 (Waffen), Hamsterkarren (Werkzeuge), IQ-Trank (Tränke). Vorher fehlten sie in den festen Klassenlisten des Lagers.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/work/lager.tcl",
+   "alt": "\t\t\t\tlappend classes Steinschleuder PfeilUndBogen Buechse Schild Schild_1 Schild_2 Metallschild Schild_3 Kristallschild Schild_unq_1 Schild_unq_2 Drachenschuppe Keule Dolch_2 Axt_1 Schwert_1 Axt_unq_1 Schwert Axt_3 Schwert_4  Axt_unq_3 Streitaxt Schwert_2 Axt_2 Axt_unq_2 Schwert_3 Lichtschwert Axt_4 Axt_unq_4 Amulett_1 Amulett_2 Amulett_3\r\n",
+   "neu": "\t\t\t\tlappend classes Steinschleuder PfeilUndBogen Buechse Schild Schild_1 Schild_2 Metallschild Schild_3 Kristallschild Schild_unq_1 Schild_unq_2 Drachenschuppe Keule Dolch_2 Axt_1 Schwert_1 Axt_unq_1 Schwert Axt_3 Schwert_4  Axt_unq_3 Streitaxt Schwert_2 Axt_2 Axt_unq_2 Schwert_3 Lichtschwert Axt_4 Axt_unq_4 Amulett_1 Amulett_2 Amulett_3\r\n\t\t\t\t;# DRE lager_klassen v1 (Diggles-RE, Schicht 01.12., E6): neue Waffen (Troll-Ausruestung, Spass-Waffen, Waffenkammer) (nur Klassen, die es gibt)\r\n\t\t\t\tforeach dre_k {Dolch_1 Krumsaebel Streitkolben Lanze_1 Lanze_2 Hellebarde Zauberstab Trollschild_1 Trollschild_2 Trollschild_3 AK47 MP5 M4 Para M3_super_90 Duals Awp Deagle} { if {[lsearch -exact $classes $dre_k] < 0 && ![catch {get_class_flags $dre_k}]} { lappend classes $dre_k } }\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/work/lager.tcl",
+   "alt": "\t\t\t\tlappend classes Reithamster Kettensaege Presslufthammer Hoverboard Kristallstrahl Taucherglocke Holzkiepe Grosse_Holzkiepe Schubkarren\r\n",
+   "neu": "\t\t\t\tlappend classes Reithamster Kettensaege Presslufthammer Hoverboard Kristallstrahl Taucherglocke Holzkiepe Grosse_Holzkiepe Schubkarren\r\n\t\t\t\t;# DRE lager_klassen v1 (Diggles-RE, Schicht 01.12., E6): Hamsterkarren (nur Klassen, die es gibt)\r\n\t\t\t\tforeach dre_k {Hamsterkarren} { if {[lsearch -exact $classes $dre_k] < 0 && ![catch {get_class_flags $dre_k}]} { lappend classes $dre_k } }\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/work/lager.tcl",
+   "alt": "\t\t\t\tlappend classes Heiltrank Kleiner_Heiltrank Grosser_Heiltrank Pilzschnaps Liebestrank Unverwundbarkeitstrank Unsichtbarkeitstrank Jungbrunnentrank Fruchtbarkeitstrank Wiederbelebung\r\n",
+   "neu": "\t\t\t\tlappend classes Heiltrank Kleiner_Heiltrank Grosser_Heiltrank Pilzschnaps Liebestrank Unverwundbarkeitstrank Unsichtbarkeitstrank Jungbrunnentrank Fruchtbarkeitstrank Wiederbelebung\r\n\t\t\t\t;# DRE lager_klassen v1 (Diggles-RE, Schicht 01.12., E6): IQ-Trank (DreIQTrank) (nur Klassen, die es gibt)\r\n\t\t\t\tforeach dre_k {IQ_Trank} { if {[lsearch -exact $classes $dre_k] < 0 && ![catch {get_class_flags $dre_k}]} { lappend classes $dre_k } }\r\n"
+  }
+ ]
+}

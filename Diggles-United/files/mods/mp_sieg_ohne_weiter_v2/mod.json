@@ -1,0 +1,41 @@
+{
+ "name": "mp_sieg_ohne_weiter_v2",
+ "version": "1",
+ "beschreibung": "Capture the Flag / Counter Wiggles: Das Gewinnerfenster zeigt nur noch „Gewonnen!!!“ – ohne anklickbares „Weiter“ und ohne Zusatztext. Bei Counter Wiggles bekommen die Verlierer jetzt ebenfalls ein Fenster (vorher nur eine Tickerzeile).",
+ "mp": "ungetestet",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "kategorie": "Mehrspieler",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/text/multiplayer/Win_CF_de.tcl",
+   "alt": "layout print \"/p/(ac)[restart]\"\r\n",
+   "neu": ""
+  },
+  {
+   "datei": "data/Scripts/text/multiplayer/Win_CW_de.tcl",
+   "alt": "layout print \"/(ac)/p[restart]\"\r\n",
+   "neu": ""
+  },
+  {
+   "datei": "data/Scripts/text/multiplayer/Win_CF_de.tcl",
+   "alt": "pickone {\t\"Du hast gewonnen!\"\r\n\t\t\t\"Mission erfüllt!\"\r\n\t\t\t\"Sieg!!!\"\r\n\t\t\t\"Gewonnen!!!\"\r\n\t\t\t\"Mission erfolgreich!\"\r\n\t\t}\r\n",
+   "neu": "layout print \"Gewonnen!!!\"   ;# DRE mp_sieg_ohne_weiter v2 (Nutzer 08.12., A5): nur noch \"Gewonnen!!!\"\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/text/multiplayer/Win_CW_de.tcl",
+   "alt": "pickone {\t\"Du hast gewonnen!\"\r\n\t\t\t\"Mission erfüllt!\"\r\n\t\t\t\"Sieg!!!\"\r\n\t\t\t\"Gewonnen!!!\"\r\n\t\t\t\"Mission erfolgreich!\"\r\n\t\t}\r\n",
+   "neu": "layout print \"Gewonnen!!!\"   ;# DRE mp_sieg_ohne_weiter v2 (Nutzer 08.12., A5): nur noch \"Gewonnen!!!\"\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "\t\t\t} else {\r\n\t\t\t\tif { $iPlayer == 0 } {\r\n",
+   "neu": "\t\t\t} else {\r\n\t\t\t\tcatch {loadtextwin Lose_CW}   ;# DRE mp_sieg_ohne_weiter v2 (P14): Verlierer bekommen ein Fenster (vorher nur die Tickerzeile)\r\n\t\t\t\tif { $iPlayer == 0 } {\r\n",
+   "anzahl": 1
+  }
+ ],
+ "braucht": [
+  "mp_cw_cf_meldung"
+ ]
+}

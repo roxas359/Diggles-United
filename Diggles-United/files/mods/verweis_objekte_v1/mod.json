@@ -1,0 +1,25 @@
+{
+ "name": "verweis_objekte",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "alle (je PC fuer die eigenen Objekte)",
+ "voraussetzung": "verweis_schutz v2, material_wache v2 (z_events.tcl Takt im ersten Zwerg, dre_mw_ich/dre_mw_selbst)",
+ "beschreibung": "Gespeicherte Objekt-Nummern in Werkstaetten (Arbeiter), Krankenhaus (Patient), Hamstern und Raupen (ihre Farm) werden alle 5 Minuten geprueft. Zeigt eine Nummer nicht mehr auf einen Zwerg bzw. eine Farm, wird sie geleert (Meldung 'DRE verweis_schutz v3' im Huellen-Log).",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_events.tcl",
+   "alt": "catch { dre_myzel_wecken } } }\r\n",
+   "neu": "catch { dre_myzel_wecken }; catch { dre_verweise_objekte } } }\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_procs.tcl",
+   "alt": "proc dre_verweise_pruefen {} {\r\n",
+   "neu": ";# DRE verweis_objekte v1 (Solo 26.11., Plan B6, NUMMERN_VERWEISE.md Nr. 8/14/17): Verweise in Gebaeuden und Tieren, alle 5 min im ersten Zwerg\r\n;# des eigenen Volks (mit material_wache). Zeigt die gespeicherte Nummer nicht mehr auf ein Objekt der erwarteten Klasse (nach Laden/Weltwechsel\r\n;# wiederverwendete Nummer), wird sie geleert: current_worker (Werkstatt) und patient (Krankenhaus) -> Zwerg, myfarm (Hamster)/farmed (Raupe) -> Farm.\r\nproc dre_verweise_objekte {} {\r\n\tglobal dre_vs3_t\r\n\tif {[info exists dre_vs3_t] && [gettime] - $dre_vs3_t < 300 && [gettime] >= $dre_vs3_t} { return 0 }\r\n\tset dre_vs3_t [gettime]\r\n\tset ich [dre_mw_ich]; set raus {}\r\n\tforeach {kl var soll} {Hamster myfarm Farm Raupe farmed Farm Krankenhaus patient Zwerg} {\r\n\t\tset l [obj_query this -class $kl -limit 1000 -cloaked 1]; if {$l == 0} { continue }\r\n\t\tforeach o $l {\r\n\t\t\tif {![dre_mw_selbst $o $ich]} { continue }\r\n\t\t\tif {[catch {obj_eval $o [list expr \"\\[info exists $var\\] ? \\$$var : 0\"]} w] || ![string is integer -strict $w] || $w <= 0} { continue }\r\n\t\t\tif {[obj_valid $w] && [get_objclass $w] == $soll} { continue }\r\n\t\t\tcatch { obj_eval $o [list set $var 0] }; lappend raus \"$kl $o $var=$w\"\r\n\t\t}\r\n\t}\r\n\tset l [obj_query this -type production -owner [get_owner this] -limit 600 -cloaked 1]; if {$l == 0} { set l {} }\r\n\tforeach o $l {\r\n\t\tif {![dre_mw_selbst $o $ich]} { continue }\r\n\t\tif {[catch {obj_eval $o {expr {[info exists current_worker] ? $current_worker : 0}}} w] || ![string is integer -strict $w] || $w <= 0} { continue }\r\n\t\tif {[obj_valid $w] && [get_objclass $w] == \"Zwerg\"} { continue }\r\n\t\tcatch { obj_eval $o {set current_worker 0} }; lappend raus \"[get_objclass $o] $o current_worker=$w\"\r\n\t}\r\n\tif {[llength $raus]} { catch { dre_log \"DRE verweis_objekte v1: Verweise geleert: $raus\" } }\r\n\treturn [llength $raus]\r\n}\r\nproc dre_verweise_pruefen {} {\r\n"
+  }
+ ],
+ "braucht": [
+  "verweis_schutz",
+  "material_wache"
+ ]
+}

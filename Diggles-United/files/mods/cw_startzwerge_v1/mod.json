@@ -1,0 +1,20 @@
+{
+ "name": "cw_startzwerge_v1",
+ "version": "1",
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "getestet",
+ "beschreibung": "Counter Wiggles startet mit der Zwergenzahl aus der Lobby (Standard 5) plus dem Partei-Zuschlag „Zwerge“ aus dem Modmanager, statt fest höchstens 3 je Spieler. Hat die Karte zu wenige Startpunkte für eine Seite, werden sie gleichmäßig verteilt (Meldung im Log). Schalter: diggles_re_ohne_cw_startzwerge.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "\t\tproc SpawnGnomes {} {",
+   "neu": "\t\t;# DRE cw_startzwerge v1 (Nutzer 09.12.): Counter Wiggles nimmt die Lobby-Zahl \"Zwerge\" (+ Partei-Zuschlag) je Spieler statt fest\r\n\t\t;# hoechstens 3 (Original InitPlayerData: CWOptGnomesPerTeam 3). Grenze: Startpunkte der Karte je Seite gleichmaessig verteilt.\r\n\t\t;# Laeuft beim Host nach LoadGnomeSpawnPoints (::dre_parteien ist dann gelesen), vor ActivateGnomeSpawnPoints.\r\n\t\t;# Schalter: Datei diggles_re_ohne_cw_startzwerge (dann Original).\r\n\t\tproc dre_cw_zwerge_tabelle {} {\r\n\t\t\tglobal GnomeOwnerTable CWPlayerTeams iNumGnomes GnomeSpawnPoints\r\n\t\t\tif {[file exists diggles_re_ohne_cw_startzwerge]} { log \"DRE cw_startzwerge: aus (Schalter)\"; return }\r\n\t\t\tset pts [obj_query this -class GnomeStartPoint -owner any]\r\n\t\t\tif {$pts == 0} { set pts {} }\r\n\t\t\tset n(0) 0; set n(1) 0; set m(0) 0; set m(1) 0\r\n\t\t\tforeach p $pts { if {[get_owner $p] == 0} { incr n(0) } else { incr n(1) } }\r\n\t\t\tforeach t $CWPlayerTeams { if {$t == 0 || $t == 1} { incr m($t) } }\r\n\t\t\tset tab {}; set txt {}\r\n\t\t\tfor {set i 0} {$i < 8} {incr i} {\r\n\t\t\t\tset t [lindex $CWPlayerTeams $i]\r\n\t\t\t\tif {$t != 0 && $t != 1} { lappend tab 0; continue }\r\n\t\t\t\tset soll [expr {$iNumGnomes + [dre_partei_wert $i zwerge 0]}]\r\n\t\t\t\tif {$soll < 1} { set soll 1 }\r\n\t\t\t\tset grenze [expr {$n($t) / ($m($t) > 0 ? $m($t) : 1)}]\r\n\t\t\t\tset ist [expr {$soll < $grenze ? $soll : $grenze}]\r\n\t\t\t\tif {$ist < 1} { set ist 1 }\r\n\t\t\t\tlappend tab $ist\r\n\t\t\t\tif {$ist < $soll} { lappend txt \"Spieler [expr {$i + 1}] $ist statt $soll (Karte: $n($t) Startpunkte fuer [expr {$t == 0 ? {Counters} : {Terrors}}])\" } else { lappend txt \"Spieler [expr {$i + 1}] $ist\" }\r\n\t\t\t}\r\n\t\t\tset GnomeOwnerTable $tab\r\n\t\t\tset GnomeSpawnPoints $pts   ;# alle Startpunkte (je einmal) anbieten - ActivateGnomeSpawnPoints verteilt nach GnomeOwnerTable, Rest wird geloescht\r\n\t\t\tlog \"DRE cw_startzwerge v1: Lobby $iNumGnomes, Startpunkte Counters $n(0) / Terrors $n(1) - [join $txt {, }]\"\r\n\t\t}\r\n\r\n\t\tproc SpawnGnomes {} {"
+  },
+  {
+   "datei": "data/Scripts/classes/story/GameObserver.tcl",
+   "alt": "\t\t\tLoadGnomeSpawnPoints\r\n\t\t\tActivateGnomeSpawnPoints",
+   "neu": "\t\t\tLoadGnomeSpawnPoints\r\n\t\t\tcatch dre_cw_zwerge_tabelle   ;# DRE cw_startzwerge v1\r\n\t\t\tActivateGnomeSpawnPoints"
+  }
+ ]
+}
