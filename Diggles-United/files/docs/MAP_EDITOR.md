@@ -19,8 +19,8 @@ Build your own multiplayer maps without programming. Runs in your browser, only 
 | rock walls | switch on **"Draw rock"**, drag on the map = solid rock wall; right-click deletes a wall; Esc ends |
 | block magnifier | **double-click** a block: large window with neighbours, grid and the objects the block brings along. Map objects (barrels, enemies, flags) can be placed there on quarter fields. |
 | change block objects | in the magnifier tick **"Change block objects"**: click mushrooms, stones, barrels, decoration, lights … to change values, drag = move, right-click/Del = delete or restore, "Original" = undo all. Only for this one block of this map. Needs the mod **baustein_aend** (host and players). |
-| fine positioning | tick **"Precise alignment (1 tile)"** (group *Grid*, default off): blocks snap to every tile instead of every 4; arrow keys move the selected block by 1 tile (off: 4). Small marks on the selected block show its exits: green = on the digging grid, red = 1 tile off. |
-| objects | type **"Objects"**: flag and drop points (CTF), bomb site / hostage / rescue zone (Counter Wiggles), barrels with content (healing potions, grilled mushrooms, weapons …), items, monsters. Objects must lie inside a block (cave/tunnel), otherwise they are stuck in the earth (the check warns). |
+| fine positioning | tick **"Precise alignment (1 tile)"** (group *Grid*, default off): blocks snap to every tile instead of every 4; arrow keys move the selected block by 1 tile (off: 4). Small marks on the selected block show its exits: green = on the digging grid, red = off the grid. |
+| objects | type **"Objects"**: flag and drop points (CTF), bomb site / hostage / rescue zone (Counter Wiggles), barrels with content (healing potions, grilled mushrooms, weapons …), items, monsters. Objects must lie inside a block (cave/tunnel), otherwise they are stuck in the earth (the check warns). Drag an object to move it. Objects inside a block move along when the block is dragged, moved with the arrow keys or aligned. |
 
 On the right: name, number of players (2–8), world (jungle/metal/crystal/lava), size, filling, cave share, rock frame.
 The **check** shows problems right away (missing/double start places, overlaps, map border).
@@ -38,11 +38,11 @@ The **check** shows problems right away (missing/double start places, overlaps, 
   If there is no room, the exit stays open and the check says so. Only with filling "none".
 
 ## Exits on the digging grid
-- Dwarves dig in steps of 2 tiles. If a block's exit (top/bottom or left/right) lies 1 tile next to this grid, the tunnel in the game ends
-  offset next to the dig marker. All original maps are on the grid; it mostly happens with mirrored blocks placed or moved by hand.
+- Dig markers sit on a 4-tile grid (2 tiles wide). If a block's exit (top/bottom or left/right) lies off this grid, the tunnel in the game
+  ends offset between two dig markers. All original maps are on the grid; it mostly happens with mirrored blocks placed or moved by hand.
 - **"Check exits"** (group *Grid*) marks such exits red and lists them; the check also warns, and saving warns but still saves.
-- **"Align"** moves each affected block by 1 tile where there is room (undo with ↶). If an end piece no longer fits next to a
-  neighbour afterwards, move that neighbour 1 tile with "Precise alignment" and press "Align" again.
+- **"Align"** moves each affected block by 1–2 tiles where there is room (undo with ↶). If an end piece no longer fits next to a
+  neighbour afterwards, move that neighbour with "Precise alignment" and press "Align" again.
 
 ## Capture the Flag
 Lobby: set "Mode" to "Capture The Flag" – the normal deathmatch maps appear. Every start place already has a flag and a drop point;

@@ -1,7 +1,7 @@
 {
-  "name": "test_v303b",
-  "version": "303b",
-  "beschreibung": "test_v303a + Hülle nacht139 (Behälter sofort, Syst 74)",
+  "name": "test_v303c",
+  "version": "303c",
+  "beschreibung": "test_v303b + starter_karten_v6/spiegel_starterkarten_erzeuger_v3 (Höhlen neben den Basen auf Ausgangshöhe, Troll Raid rechts 527)",
   "mods": [
     "mp_huelle_v290",
     "tuerfix_an_v2",
@@ -186,7 +186,7 @@
     "ki_tuer_weg_v3",
     "disco_fix_v1",
     "pt_wall_v6",
-    "starter_karten_v5",
+    "starter_karten_v6",
     "gespraech_gruppe_v1",
     "gespraech_partner_weg_v1",
     "koop_symbole_v1",
@@ -250,7 +250,7 @@
     "steine_aufraeumer_v1",
     "formen_gespiegelt_v3",
     "generator_ohne_spiegel_v1",
-    "spiegel_starterkarten_erzeuger_v2",
+    "spiegel_starterkarten_erzeuger_v3",
     "gast_kamera_v2",
     "gebaeude_namen_v1",
     "produktion_abstand_v1",

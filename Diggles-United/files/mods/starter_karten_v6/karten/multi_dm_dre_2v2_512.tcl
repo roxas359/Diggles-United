@@ -20,10 +20,10 @@ set temp_list {
 				{412	156	multi_lava_start_012_a_3	1}
 				{56	328	multi_lava_start_012_a_3	2}
 				{412	328	multi_lava_start_012_a_3	3}
-				{116	158	lava_hol_012_cut_a}
-				{372	158	lava_hol_012_cut_a}
-				{116	330	lava_hol_012_cut_a}
-				{372	330	lava_hol_012_cut_a}
+				{116	160	lava_hol_012_cut_a}
+				{372	160	lava_hol_012_cut_a}
+				{116	332	lava_hol_012_cut_a}
+				{372	332	lava_hol_012_cut_a}
 				{156	204	lava_hol_023_cut_a}
 				{332	204	lava_hol_023_cut_a}
 				{200	256	lava_hol_014_cut_a}
@@ -52,14 +52,14 @@ set temp_list {
 				{432	352	lava_gng_023_a}
 				{408	344	lava_gng_021_a}
 				{456	344	lava_gng_022_a}
-				{112	170	lava_gng_021_a}
-				{140	170	lava_gng_022_a}
-				{368	170	lava_gng_021_a}
-				{396	170	lava_gng_022_a}
-				{112	342	lava_gng_021_a}
-				{140	342	lava_gng_022_a}
-				{368	342	lava_gng_021_a}
-				{396	342	lava_gng_022_a}
+				{112	172	lava_gng_021_a}
+				{140	172	lava_gng_022_a}
+				{368	172	lava_gng_021_a}
+				{396	172	lava_gng_022_a}
+				{112	344	lava_gng_021_a}
+				{140	344	lava_gng_022_a}
+				{368	344	lava_gng_021_a}
+				{396	344	lava_gng_022_a}
 				{152	212	lava_gng_021_a}
 				{180	212	lava_gng_022_a}
 				{328	212	lava_gng_021_a}
@@ -91,10 +91,10 @@ set dre_ptwall {60 {{236 -8 7 495}}}
 
 ;# Objekte (Mod mp_karten erzeugt sie beim Host und setzt sie auf den Boden): {Klasse x y Besitzer ?Inhalt?}
 set dre_objekte {
-	{Schatztonne 128.5 168.5 -1 Heiltrank}
-	{Schatztonne 384.5 168.5 -1 Heiltrank}
-	{Schatztonne 128.5 340.5 -1 Heiltrank}
-	{Schatztonne 384.5 340.5 -1 Heiltrank}
+	{Schatztonne 128.5 170.5 -1 Heiltrank}
+	{Schatztonne 384.5 170.5 -1 Heiltrank}
+	{Schatztonne 128.5 342.5 -1 Heiltrank}
+	{Schatztonne 384.5 342.5 -1 Heiltrank}
 	{Schatztonne 168.5 212.5 -1 Kristall}
 	{Schatztonne 343.5 212.5 -1 Kristall}
 	{Schatztonne 210.5 266.5 -1 Gold}

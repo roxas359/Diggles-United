@@ -1,6 +1,6 @@
 {
  "version": 1,
- "stand": "Basis-Pack test_v303b (19.12., v1.1.2: Hülle nacht139 – Behälter-Änderungen nach ~2 s beim Mitspieler, Start-Inhalte gleich nach dem Laden, eigenes Volk des Gasts per Klick; neue Troll Raid (Startbasen aufs Grabraster))",
+ "stand": "Basis-Pack test_v303c (19.12., v1.1.3: Starterkarten v8 – Höhlen neben den Startbasen auf Ausgangshöhe, alle Ausgänge auf dem 4er-Grabraster, Troll Raid rechts korrigiert; Hülle nacht139 wie v1.1.2)",
  "hinweis": [
   "Zuordnung für die Einfach-Ansicht des Modmanagers. Ändern = diese Datei bearbeiten und die Seite neu laden (F5); der Modmanager muss nicht neu starten.",
   "basis_pack: Pack-Datei im Pack-Ordner (decomp/testmods). Seine Mods, Fassungen und REIHENFOLGE gelten in der Einfach-Ansicht immer – ein Haken nimmt einen Mod nur heraus oder setzt ihn an seinen festen Platz zurück, nie ans Ende (die Prüfsumme hängt an der Reihenfolge).",
@@ -9,7 +9,7 @@
   "Weitere Felder: gruppe (id aus gruppen), titel (Anzeigename, sonst Mod-Name), info (kurze Erklärung), mp_pflicht (ohne ihn laufen Mehrspieler/Koop fehlerhaft – nur Anzeige).",
   "Mods des Basis-Packs ohne Eintrag erscheinen im Kasten „Neu, noch nicht eingeordnet“ mit Haken. Prüfen: python3 decomp/tools/einfach_pruefen.py"
  ],
- "basis_pack": "test_v303b.json",
+ "basis_pack": "test_v303c.json",
  "gruppen": [
   {
    "id": "fehler",

@@ -26,8 +26,8 @@ set temp_list {
 				{408	272	swf_unq_troll_002_a_dres}
 				{460	276	urw_unq_troll_014_a_dres}
 				{492	276	urw_unq_troll_012_a_dres}
-				{525	268	multi_kris_start_010_dres_2	1}
-				{577	268	kris_hol_038_a_dres}
+				{527	268	multi_kris_start_010_dres_2	1}
+				{579	268	kris_hol_038_a_dres}
 				{232	348	lava_unq_troll_004}
 				{180	352	swf_unq_troll_002_a}
 				{148	356	urw_unq_troll_014_a}
@@ -38,8 +38,8 @@ set temp_list {
 				{408	352	swf_unq_troll_002_a_dres}
 				{460	356	urw_unq_troll_014_a_dres}
 				{492	356	urw_unq_troll_012_a_dres}
-				{525	348	multi_kris_start_010_dres_2	3}
-				{577	348	kris_hol_038_a_dres}
+				{527	348	multi_kris_start_010_dres_2	3}
+				{579	348	kris_hol_038_a_dres}
 				{296	256	lava_unq_troll_006_a}
 				{296	336	lava_unq_troll_006_a}
 				{228	284	urw_gng_021_a}
@@ -64,12 +64,12 @@ set temp_list {
 				{456	284	urw_gng_021_a}
 				{516	284	urw_gng_022_a}
 				{488	284	urw_gng_021_a}
-				{546	264	urw_gng_024_a}
-				{550	292	urw_gng_023_b}
-				{569	280	urw_gng_022_a}
-				{521	284	urw_gng_021_a}
-				{617	280	urw_gng_022_a}
-				{573	280	urw_gng_021_a}
+				{548	264	urw_gng_024_a}
+				{552	292	urw_gng_023_b}
+				{571	280	urw_gng_022_a}
+				{523	284	urw_gng_021_a}
+				{619	280	urw_gng_022_a}
+				{575	280	urw_gng_021_a}
 				{228	364	urw_gng_021_a}
 				{284	360	urw_gng_022_a}
 				{176	364	urw_gng_021_a}
@@ -92,12 +92,12 @@ set temp_list {
 				{456	364	urw_gng_021_a}
 				{516	364	urw_gng_022_a}
 				{488	364	urw_gng_021_a}
-				{546	344	urw_gng_024_a}
-				{550	372	urw_gng_023_b}
-				{569	360	urw_gng_022_a}
-				{521	364	urw_gng_021_a}
-				{617	360	urw_gng_022_a}
-				{573	360	urw_gng_021_a}
+				{548	344	urw_gng_024_a}
+				{552	372	urw_gng_023_b}
+				{571	360	urw_gng_022_a}
+				{523	364	urw_gng_021_a}
+				{619	360	urw_gng_022_a}
+				{575	360	urw_gng_021_a}
 				{292	280	urw_gng_021_a}
 				{340	280	urw_gng_022_a}
 				{292	360	urw_gng_021_a}
@@ -186,38 +186,38 @@ set dre_bs_aend {
 	{urw_unq_troll_014_a_dres 460 276 del Grillhamster 14.988 10.5}
 	{urw_unq_troll_014_a_dres 460 276 neu Axt_2 14.976 10.468 {13.84 {0 0 0} -1 true {{lock 1}}}}
 	{urw_unq_troll_014_a_dres 460 276 neu Steinschleuder 13.8 10.5 {14.01 {0 0 0} -1 true {{lock 1}}}}
-	{multi_kris_start_010_dres_2 525 268 del Grillhamster 5.5 18.5}
-	{multi_kris_start_010_dres_2 525 268 del Grillhamster 5.5 18.5}
-	{multi_kris_start_010_dres_2 525 268 del Grillhamster 5.5 18.5}
-	{multi_kris_start_010_dres_2 525 268 neu Grillhamster 5.5 18.5 {7.01 {0 0 0} -1 true {{lock 1}}}}
-	{multi_kris_start_010_dres_2 525 268 neu Grillhamster 5.5 18.5 {7.01 {0 0 0} -1 true {{lock 1}}}}
-	{multi_kris_start_010_dres_2 525 268 neu Grillhamster 5.5 18.5 {7.01 {0 0 0} -1 true {{lock 1}}}}
-	{multi_kris_start_010_dres_2 525 268 neu Grillhamster 5.5 18.5 {7.01 {0 0 0} -1 true {{lock 1}}}}
-	{multi_kris_start_010_dres_2 525 268 neu Grillhamster 5.5 18.5 {7.01 {0 0 0} -1 true {{lock 1}}}}
-	{multi_kris_start_010_dres_2 525 268 neu Grillhamster 5.5 18.5 {7.01 {0 0 0} -1 true {{lock 1}}}}
-	{multi_kris_start_010_dres_2 525 268 neu Grillhamster 5.5 18.5 {7.01 {0 0 0} -1 true {{lock 1}}}}
-	{multi_kris_start_010_dres_2 525 268 neu Grillhamster 5.5 18.5 {7.01 {0 0 0} -1 true {{lock 1}}}}
-	{multi_kris_start_010_dres_2 525 268 mov Raupe 14.5 18.5 {13.75 18.5}}
-	{multi_kris_start_010_dres_2 525 268 neu Pilz 14.5 18.5 {12.52 {0 0 0} -1 true {{age 3}}}}
-	{kris_hol_038_a_dres 577 268 neu Pilz 11.5 14.5 {12.52 {0 0 0} -1 true {{age 3}}}}
-	{kris_hol_038_a_dres 577 268 neu Pilz 12.5 14.5 {12.52 {0 0 0} -1 true {{age 3}}}}
-	{kris_hol_038_a_dres 577 268 neu Pilz 13.5 14.5 {12.52 {0 0 0} -1 true {{age 3}}}}
-	{kris_hol_038_a_dres 577 268 neu Pilz 25.5 14.5 {12.52 {0 0 0} -1 true {{age 3}}}}
-	{kris_hol_038_a_dres 577 268 neu Pilz 24.25 14.5 {12.52 {0 0 0} -1 true {{age 3}}}}
-	{kris_hol_038_a_dres 577 268 neu Schatztonne 29.5 14.5 {9.11 {0 0 0} -1 false {}}}
-	{kris_hol_038_a_dres 577 268 neu Schatztonne 30.5 14.5 {9.11 {0 0 0} -1 false {}}}
-	{kris_hol_038_a_dres 577 268 neu Keule 30.5 14.5 {9.11 {0 0 0} -1 true {{lock 1}}}}
-	{kris_hol_038_a_dres 577 268 neu Keule 30.5 14.5 {9.11 {0 0 0} -1 true {{lock 1}}}}
-	{kris_hol_038_a_dres 577 268 neu Keule 30.5 14.5 {9.11 {0 0 0} -1 true {{lock 1}}}}
-	{kris_hol_038_a_dres 577 268 neu Kristallstrahl 29.5 14.5 {9.11 {0 0 0} -1 true {{lock 1}}}}
-	{kris_hol_038_a_dres 577 268 neu Kristallstrahl 29.5 14.5 {9.11 {0 0 0} -1 true {{lock 1}}}}
-	{kris_hol_038_a_dres 577 268 neu Kristallstrahl 29.5 14.5 {9.11 {0 0 0} -1 true {{lock 1}}}}
-	{kris_hol_038_a_dres 577 268 del Pilzstamm 23.5 14.5}
-	{kris_hol_038_a_dres 577 268 del Pilzstamm 23.5 14.5}
-	{kris_hol_038_a_dres 577 268 del Pilzstamm 23.5 14.5}
-	{kris_hol_038_a_dres 577 268 neu Schild_1 23.5 14.5 {5.01 {0 0 0} -1 true {{lock 1}}}}
-	{kris_hol_038_a_dres 577 268 neu Schild_1 23.5 14.5 {5.01 {0 0 0} -1 true {{lock 1}}}}
-	{kris_hol_038_a_dres 577 268 neu Schild_1 23.5 14.5 {5.01 {0 0 0} -1 true {{lock 1}}}}
+	{multi_kris_start_010_dres_2 527 268 del Grillhamster 5.5 18.5}
+	{multi_kris_start_010_dres_2 527 268 del Grillhamster 5.5 18.5}
+	{multi_kris_start_010_dres_2 527 268 del Grillhamster 5.5 18.5}
+	{multi_kris_start_010_dres_2 527 268 neu Grillhamster 5.5 18.5 {7.01 {0 0 0} -1 true {{lock 1}}}}
+	{multi_kris_start_010_dres_2 527 268 neu Grillhamster 5.5 18.5 {7.01 {0 0 0} -1 true {{lock 1}}}}
+	{multi_kris_start_010_dres_2 527 268 neu Grillhamster 5.5 18.5 {7.01 {0 0 0} -1 true {{lock 1}}}}
+	{multi_kris_start_010_dres_2 527 268 neu Grillhamster 5.5 18.5 {7.01 {0 0 0} -1 true {{lock 1}}}}
+	{multi_kris_start_010_dres_2 527 268 neu Grillhamster 5.5 18.5 {7.01 {0 0 0} -1 true {{lock 1}}}}
+	{multi_kris_start_010_dres_2 527 268 neu Grillhamster 5.5 18.5 {7.01 {0 0 0} -1 true {{lock 1}}}}
+	{multi_kris_start_010_dres_2 527 268 neu Grillhamster 5.5 18.5 {7.01 {0 0 0} -1 true {{lock 1}}}}
+	{multi_kris_start_010_dres_2 527 268 neu Grillhamster 5.5 18.5 {7.01 {0 0 0} -1 true {{lock 1}}}}
+	{multi_kris_start_010_dres_2 527 268 mov Raupe 14.5 18.5 {13.75 18.5}}
+	{multi_kris_start_010_dres_2 527 268 neu Pilz 14.5 18.5 {12.52 {0 0 0} -1 true {{age 3}}}}
+	{kris_hol_038_a_dres 579 268 neu Pilz 11.5 14.5 {12.52 {0 0 0} -1 true {{age 3}}}}
+	{kris_hol_038_a_dres 579 268 neu Pilz 12.5 14.5 {12.52 {0 0 0} -1 true {{age 3}}}}
+	{kris_hol_038_a_dres 579 268 neu Pilz 13.5 14.5 {12.52 {0 0 0} -1 true {{age 3}}}}
+	{kris_hol_038_a_dres 579 268 neu Pilz 25.5 14.5 {12.52 {0 0 0} -1 true {{age 3}}}}
+	{kris_hol_038_a_dres 579 268 neu Pilz 24.25 14.5 {12.52 {0 0 0} -1 true {{age 3}}}}
+	{kris_hol_038_a_dres 579 268 neu Schatztonne 29.5 14.5 {9.11 {0 0 0} -1 false {}}}
+	{kris_hol_038_a_dres 579 268 neu Schatztonne 30.5 14.5 {9.11 {0 0 0} -1 false {}}}
+	{kris_hol_038_a_dres 579 268 neu Keule 30.5 14.5 {9.11 {0 0 0} -1 true {{lock 1}}}}
+	{kris_hol_038_a_dres 579 268 neu Keule 30.5 14.5 {9.11 {0 0 0} -1 true {{lock 1}}}}
+	{kris_hol_038_a_dres 579 268 neu Keule 30.5 14.5 {9.11 {0 0 0} -1 true {{lock 1}}}}
+	{kris_hol_038_a_dres 579 268 neu Kristallstrahl 29.5 14.5 {9.11 {0 0 0} -1 true {{lock 1}}}}
+	{kris_hol_038_a_dres 579 268 neu Kristallstrahl 29.5 14.5 {9.11 {0 0 0} -1 true {{lock 1}}}}
+	{kris_hol_038_a_dres 579 268 neu Kristallstrahl 29.5 14.5 {9.11 {0 0 0} -1 true {{lock 1}}}}
+	{kris_hol_038_a_dres 579 268 del Pilzstamm 23.5 14.5}
+	{kris_hol_038_a_dres 579 268 del Pilzstamm 23.5 14.5}
+	{kris_hol_038_a_dres 579 268 del Pilzstamm 23.5 14.5}
+	{kris_hol_038_a_dres 579 268 neu Schild_1 23.5 14.5 {5.01 {0 0 0} -1 true {{lock 1}}}}
+	{kris_hol_038_a_dres 579 268 neu Schild_1 23.5 14.5 {5.01 {0 0 0} -1 true {{lock 1}}}}
+	{kris_hol_038_a_dres 579 268 neu Schild_1 23.5 14.5 {5.01 {0 0 0} -1 true {{lock 1}}}}
 	{lava_unq_troll_004 232 348 neu Schatztonne 38.5 14.5 {9.11 {0 0 0} -1 false {}}}
 	{lava_unq_troll_004 232 348 neu Amulett_2 38.5 14.5 {9.11 {0 0 0} -1 true {{lock 1}}}}
 	{lava_unq_troll_004 232 348 neu Schatzbuch 14.75 14.5 {9.01 {0 0 0} -1 false {{exp_F_Twohanded 0.15}}}}
@@ -292,38 +292,38 @@ set dre_bs_aend {
 	{urw_unq_troll_014_a_dres 460 356 del Grillhamster 14.988 10.5}
 	{urw_unq_troll_014_a_dres 460 356 neu Axt_2 14.976 10.468 {13.84 {0 0 0} -1 true {{lock 1}}}}
 	{urw_unq_troll_014_a_dres 460 356 neu Steinschleuder 13.8 10.5 {14.01 {0 0 0} -1 true {{lock 1}}}}
-	{multi_kris_start_010_dres_2 525 348 del Grillhamster 5.5 18.5}
-	{multi_kris_start_010_dres_2 525 348 del Grillhamster 5.5 18.5}
-	{multi_kris_start_010_dres_2 525 348 del Grillhamster 5.5 18.5}
-	{multi_kris_start_010_dres_2 525 348 neu Grillhamster 5.5 18.5 {7.01 {0 0 0} -1 true {{lock 1}}}}
-	{multi_kris_start_010_dres_2 525 348 neu Grillhamster 5.5 18.5 {7.01 {0 0 0} -1 true {{lock 1}}}}
-	{multi_kris_start_010_dres_2 525 348 neu Grillhamster 5.5 18.5 {7.01 {0 0 0} -1 true {{lock 1}}}}
-	{multi_kris_start_010_dres_2 525 348 neu Grillhamster 5.5 18.5 {7.01 {0 0 0} -1 true {{lock 1}}}}
-	{multi_kris_start_010_dres_2 525 348 neu Grillhamster 5.5 18.5 {7.01 {0 0 0} -1 true {{lock 1}}}}
-	{multi_kris_start_010_dres_2 525 348 neu Grillhamster 5.5 18.5 {7.01 {0 0 0} -1 true {{lock 1}}}}
-	{multi_kris_start_010_dres_2 525 348 neu Grillhamster 5.5 18.5 {7.01 {0 0 0} -1 true {{lock 1}}}}
-	{multi_kris_start_010_dres_2 525 348 neu Grillhamster 5.5 18.5 {7.01 {0 0 0} -1 true {{lock 1}}}}
-	{multi_kris_start_010_dres_2 525 348 mov Raupe 14.5 18.5 {13.75 18.5}}
-	{multi_kris_start_010_dres_2 525 348 neu Pilz 14.5 18.5 {12.52 {0 0 0} -1 true {{age 3}}}}
-	{kris_hol_038_a_dres 577 348 neu Pilz 11.5 14.5 {12.52 {0 0 0} -1 true {{age 3}}}}
-	{kris_hol_038_a_dres 577 348 neu Pilz 12.5 14.5 {12.52 {0 0 0} -1 true {{age 3}}}}
-	{kris_hol_038_a_dres 577 348 neu Pilz 13.5 14.5 {12.52 {0 0 0} -1 true {{age 3}}}}
-	{kris_hol_038_a_dres 577 348 neu Pilz 25.5 14.5 {12.52 {0 0 0} -1 true {{age 3}}}}
-	{kris_hol_038_a_dres 577 348 neu Pilz 24.25 14.5 {12.52 {0 0 0} -1 true {{age 3}}}}
-	{kris_hol_038_a_dres 577 348 neu Schatztonne 29.5 14.5 {9.11 {0 0 0} -1 false {}}}
-	{kris_hol_038_a_dres 577 348 neu Schatztonne 30.5 14.5 {9.11 {0 0 0} -1 false {}}}
-	{kris_hol_038_a_dres 577 348 neu Keule 30.5 14.5 {9.11 {0 0 0} -1 true {{lock 1}}}}
-	{kris_hol_038_a_dres 577 348 neu Keule 30.5 14.5 {9.11 {0 0 0} -1 true {{lock 1}}}}
-	{kris_hol_038_a_dres 577 348 neu Keule 30.5 14.5 {9.11 {0 0 0} -1 true {{lock 1}}}}
-	{kris_hol_038_a_dres 577 348 neu Kristallstrahl 29.5 14.5 {9.11 {0 0 0} -1 true {{lock 1}}}}
-	{kris_hol_038_a_dres 577 348 neu Kristallstrahl 29.5 14.5 {9.11 {0 0 0} -1 true {{lock 1}}}}
-	{kris_hol_038_a_dres 577 348 neu Kristallstrahl 29.5 14.5 {9.11 {0 0 0} -1 true {{lock 1}}}}
-	{kris_hol_038_a_dres 577 348 del Pilzstamm 23.5 14.5}
-	{kris_hol_038_a_dres 577 348 del Pilzstamm 23.5 14.5}
-	{kris_hol_038_a_dres 577 348 del Pilzstamm 23.5 14.5}
-	{kris_hol_038_a_dres 577 348 neu Schild_1 23.5 14.5 {5.01 {0 0 0} -1 true {{lock 1}}}}
-	{kris_hol_038_a_dres 577 348 neu Schild_1 23.5 14.5 {5.01 {0 0 0} -1 true {{lock 1}}}}
-	{kris_hol_038_a_dres 577 348 neu Schild_1 23.5 14.5 {5.01 {0 0 0} -1 true {{lock 1}}}}
+	{multi_kris_start_010_dres_2 527 348 del Grillhamster 5.5 18.5}
+	{multi_kris_start_010_dres_2 527 348 del Grillhamster 5.5 18.5}
+	{multi_kris_start_010_dres_2 527 348 del Grillhamster 5.5 18.5}
+	{multi_kris_start_010_dres_2 527 348 neu Grillhamster 5.5 18.5 {7.01 {0 0 0} -1 true {{lock 1}}}}
+	{multi_kris_start_010_dres_2 527 348 neu Grillhamster 5.5 18.5 {7.01 {0 0 0} -1 true {{lock 1}}}}
+	{multi_kris_start_010_dres_2 527 348 neu Grillhamster 5.5 18.5 {7.01 {0 0 0} -1 true {{lock 1}}}}
+	{multi_kris_start_010_dres_2 527 348 neu Grillhamster 5.5 18.5 {7.01 {0 0 0} -1 true {{lock 1}}}}
+	{multi_kris_start_010_dres_2 527 348 neu Grillhamster 5.5 18.5 {7.01 {0 0 0} -1 true {{lock 1}}}}
+	{multi_kris_start_010_dres_2 527 348 neu Grillhamster 5.5 18.5 {7.01 {0 0 0} -1 true {{lock 1}}}}
+	{multi_kris_start_010_dres_2 527 348 neu Grillhamster 5.5 18.5 {7.01 {0 0 0} -1 true {{lock 1}}}}
+	{multi_kris_start_010_dres_2 527 348 neu Grillhamster 5.5 18.5 {7.01 {0 0 0} -1 true {{lock 1}}}}
+	{multi_kris_start_010_dres_2 527 348 mov Raupe 14.5 18.5 {13.75 18.5}}
+	{multi_kris_start_010_dres_2 527 348 neu Pilz 14.5 18.5 {12.52 {0 0 0} -1 true {{age 3}}}}
+	{kris_hol_038_a_dres 579 348 neu Pilz 11.5 14.5 {12.52 {0 0 0} -1 true {{age 3}}}}
+	{kris_hol_038_a_dres 579 348 neu Pilz 12.5 14.5 {12.52 {0 0 0} -1 true {{age 3}}}}
+	{kris_hol_038_a_dres 579 348 neu Pilz 13.5 14.5 {12.52 {0 0 0} -1 true {{age 3}}}}
+	{kris_hol_038_a_dres 579 348 neu Pilz 25.5 14.5 {12.52 {0 0 0} -1 true {{age 3}}}}
+	{kris_hol_038_a_dres 579 348 neu Pilz 24.25 14.5 {12.52 {0 0 0} -1 true {{age 3}}}}
+	{kris_hol_038_a_dres 579 348 neu Schatztonne 29.5 14.5 {9.11 {0 0 0} -1 false {}}}
+	{kris_hol_038_a_dres 579 348 neu Schatztonne 30.5 14.5 {9.11 {0 0 0} -1 false {}}}
+	{kris_hol_038_a_dres 579 348 neu Keule 30.5 14.5 {9.11 {0 0 0} -1 true {{lock 1}}}}
+	{kris_hol_038_a_dres 579 348 neu Keule 30.5 14.5 {9.11 {0 0 0} -1 true {{lock 1}}}}
+	{kris_hol_038_a_dres 579 348 neu Keule 30.5 14.5 {9.11 {0 0 0} -1 true {{lock 1}}}}
+	{kris_hol_038_a_dres 579 348 neu Kristallstrahl 29.5 14.5 {9.11 {0 0 0} -1 true {{lock 1}}}}
+	{kris_hol_038_a_dres 579 348 neu Kristallstrahl 29.5 14.5 {9.11 {0 0 0} -1 true {{lock 1}}}}
+	{kris_hol_038_a_dres 579 348 neu Kristallstrahl 29.5 14.5 {9.11 {0 0 0} -1 true {{lock 1}}}}
+	{kris_hol_038_a_dres 579 348 del Pilzstamm 23.5 14.5}
+	{kris_hol_038_a_dres 579 348 del Pilzstamm 23.5 14.5}
+	{kris_hol_038_a_dres 579 348 del Pilzstamm 23.5 14.5}
+	{kris_hol_038_a_dres 579 348 neu Schild_1 23.5 14.5 {5.01 {0 0 0} -1 true {{lock 1}}}}
+	{kris_hol_038_a_dres 579 348 neu Schild_1 23.5 14.5 {5.01 {0 0 0} -1 true {{lock 1}}}}
+	{kris_hol_038_a_dres 579 348 neu Schild_1 23.5 14.5 {5.01 {0 0 0} -1 true {{lock 1}}}}
 	{lava_unq_troll_006_a 296 256 del Buechse 37.5 26.5}
 	{lava_unq_troll_006_a 296 256 del Grillhamster 21.471 13.5}
 	{lava_unq_troll_006_a 296 256 del Grillhamster 21.471 13.5}

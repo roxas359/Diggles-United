@@ -18,8 +18,8 @@ set TempRatio 0
 set temp_list {
 				{40	116	multi_urw_start_010_a_0	0}
 				{172	116	multi_urw_start_010_a_0	1}
-				{100	118	urw_hol_001_a}
-				{136	118	urw_hol_001_a}
+				{100	128	urw_hol_001_a}
+				{136	128	urw_hol_001_a}
 				{44	188	urw_hol_013_c}
 				{188	188	urw_hol_013_c}
 				{40	24	urw_hol_022_b}
@@ -32,10 +32,10 @@ set temp_list {
 				{188	140	urw_gng_023_b}
 				{168	128	urw_gng_021_a}
 				{216	132	urw_gng_022_a}
-				{96	122	urw_gng_021_a}
-				{120	122	urw_gng_022_a}
-				{132	122	urw_gng_021_a}
-				{156	122	urw_gng_022_a}
+				{96	132	urw_gng_021_a}
+				{120	132	urw_gng_022_a}
+				{132	132	urw_gng_021_a}
+				{156	132	urw_gng_022_a}
 				{68	200	urw_gng_022_a}
 				{212	200	urw_gng_022_a}
 				{64	28	urw_gng_022_a}
@@ -49,8 +49,8 @@ set dre_ptwall {60 {{108 -8 7 239}}}
 
 ;# Objekte (Mod mp_karten erzeugt sie beim Host und setzt sie auf den Boden): {Klasse x y Besitzer ?Inhalt?}
 set dre_objekte {
-	{Schatztonne 110.5 122.5 -1 Heiltrank}
-	{Schatztonne 146.5 122.5 -1 Heiltrank}
+	{Schatztonne 110.5 132.5 -1 Heiltrank}
+	{Schatztonne 146.5 132.5 -1 Heiltrank}
 	{Schatztonne 52.5 30.5 -1 Gold}
 	{Schatztonne 203.5 30.5 -1 Gold}
 }

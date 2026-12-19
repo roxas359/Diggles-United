@@ -10,7 +10,7 @@ Playing over the internet needs a free virtual network such as <b>Tailscale</b> 
 </p>
 
 <p align="center">
-<a href="https://github.com/roxas359/Diggles-United/releases/download/v1.1.2/Diggles-United-v1.1.2.zip"><img src="https://img.shields.io/badge/Download-v1.1.2-2ea44f?style=for-the-badge" alt="Download v1.1.2"></a>
+<a href="https://github.com/roxas359/Diggles-United/releases/download/v1.1.3/Diggles-United-v1.1.3.zip"><img src="https://img.shields.io/badge/Download-v1.1.3-2ea44f?style=for-the-badge" alt="Download v1.1.3"></a>
 &nbsp; <a href="https://github.com/roxas359/Diggles-United/releases">all releases</a>
 </p>
 

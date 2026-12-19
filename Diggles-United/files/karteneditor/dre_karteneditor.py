@@ -508,15 +508,15 @@ def karte_sicher(k):
 
 
 def ausgaenge_neben_raster(spiel, k):
-    """19.12. (Plan 2019 P6): Ausgänge 1 Feld neben dem Grabraster (gleiche Regel wie ausgLage() im Browser): Rand = Lage + .ent/8 muss gerade
+    """19.12. (Plan 2019 P6): Ausgänge 1 Feld neben dem Grabraster (gleiche Regel wie ausgLage() im Browser): Rand = Lage + .ent/8 muss ≡ 2 mod 4
     sein (belegt an allen 14 Original-Mehrspielerkarten, 790 + 2334 Ausgänge; im Spiel gemessen 19.12.). -> Liste von Hinweisen."""
     kat = {b["n"]: b for b in katalog(spiel)}
     out = []
     for b in k.get("bausteine", []):
         t = kat.get(b["n"])
         if not t: continue
-        n = sum(1 for x, y, s in t.get("e", []) if not (x % 8 or y % 8) and ((int(b["x"]) + x // 8) if s in "OU" else (int(b["y"]) + y // 8)) % 2)
-        if n: out.append(f"{b['n']} @{b['x']},{b['y']}: {n} Ausgang/Ausgänge 1 Feld neben dem Grabraster – Knopf „Ausrichten“ (Raster)")
+        n = sum(1 for x, y, s in t.get("e", []) if not (x % 8 or y % 8) and ((int(b["x"]) + x // 8) if s in "OU" else (int(b["y"]) + y // 8)) % 4 != 2)
+        if n: out.append(f"{b['n']} @{b['x']},{b['y']}: {n} Ausgang/Ausgänge neben dem Grabraster – Knopf „Ausrichten“ (Raster)")
     return out
 
 
@@ -996,8 +996,9 @@ ul.kurz{margin:4px 0;padding-left:16px}ul.kurz li{margin:1px 0}.hilfe details{ma
 <div class="reihe"><label>Friedenszeit</label><input id="ptmin" type="number" min="1" max="1440" step="1" style="width:72px" oninput="ptMinSetzen(this.value)"> min <span class="klein" id="ptzahl"></span><span class="tip" tabindex="0" translate="no">i<span class="tipbox" translate="yes"><ul><li>Nach der Friedenszeit wird die Wand auf allen PCs grabbare Erde; Rahmen und anderer Fels bleiben.</li><li>Empfohlen: 8 Felder dick, von Fels bis Fels, Füllung „keine“.</li><li>Knopf „Friedenswand“ über der Karte: ziehen = neue Wand, Klick auf vorhandenen Fels = markieren/aufheben.</li><li>Gezählt wird Spielzeit: Pause hält sie an, bei Tempo ×4 vergehen 60 min in 15 echten Minuten.</li><li>Gestrichelt = wo der Fels im Spiel wirklich liegt; alle Prüfungen rechnen mit dieser Lage.</li></ul></span></span></div></div>
 <!-- 19.12. (Plan 2019 P6/P6b, Nutzer): Grabraster - Ausgänge prüfen/ausrichten, genaue Ausrichtung (1 Feld) -->
 <div class="gruppe"><h3>Raster</h3>
-<div class="reihe"><label style="min-width:0;color:var(--text);cursor:pointer"><input type="checkbox" id="genau" onchange="zeichne()"> Genaue Ausrichtung (1 Feld)</label><span class="tip" tabindex="0" translate="no">i<span class="tipbox" translate="yes"><ul><li>Aus (Standard): Bausteine rasten wie bisher alle 4 Felder ein.</li><li>An: Bausteine rasten auf jedes Feld ein; Pfeiltasten schieben den gewählten Baustein um 1 Feld (aus: 4 Felder).</li><li>Am gewählten Baustein zeigen kleine Marken die Ausgänge: grün = auf dem Grabraster, rot = 1 Feld daneben.</li></ul></span></span></div>
-<div class="reihe"><button onclick="ausgaengePruefen()" title="Prüft, ob alle Ausgänge der Bausteine auf dem Grabraster liegen (Zwerge graben in 2er-Schritten). Liegt ein Ausgang 1 Feld daneben, endet der Gang im Spiel versetzt neben der Grabmarkierung.">Ausgänge prüfen</button><button onclick="ausgaengeAusrichten()" title="Schiebt jeden Baustein mit Ausgängen neben dem Grabraster um 1 Feld, wo Platz ist (rückgängig mit ↶).">Ausrichten</button><span class="tip" tabindex="0" translate="no">i<span class="tipbox" translate="yes"><ul><li>Zwerge graben in 2er-Schritten. Liegt ein Ausgang oben/unten (oder links/rechts) 1 Feld neben diesem Raster, endet der Gang im Spiel versetzt.</li><li>Betroffene Ausgänge sind auf der Karte rot markiert, die Liste steht unter „Prüfung“.</li><li>Passiert vor allem bei gespiegelten Bausteinen, die von Hand gesetzt oder verschoben wurden. Die Original-Karten liegen alle auf dem Raster.</li><li>„Ausrichten“ schiebt betroffene Bausteine um 1 Feld; passt kein Endstück mehr dazwischen, den Nachbarn mit „Genaue Ausrichtung“ 1 Feld verschieben.</li></ul></span></span></div></div>
+<div class="reihe"><label style="min-width:0;color:var(--text);cursor:pointer"><input type="checkbox" id="genau" onchange="zeichne()"> Genaue Ausrichtung (1 Feld)</label><span class="tip" tabindex="0" translate="no">i<span class="tipbox" translate="yes"><ul><li>Aus (Standard): Bausteine rasten wie bisher alle 4 Felder ein.</li><li>An: Bausteine rasten auf jedes Feld ein; Pfeiltasten schieben den gewählten Baustein um 1 Feld (aus: 4 Felder).</li><li>Am gewählten Baustein zeigen kleine Marken die Ausgänge: grün = auf dem Grabraster, rot = daneben.</li></ul></span></span></div>
+<div class="reihe"><button onclick="ausgaengePruefen()" title="Prüft, ob alle Ausgänge der Bausteine auf dem Grabraster liegen (Grabmarken sitzen alle 4 Felder). Liegt ein Ausgang daneben, endet der Gang im Spiel versetzt neben der Grabmarkierung.">Ausgänge prüfen</button><button onclick="ausgaengeAusrichten()" title="Schiebt jeden Baustein mit Ausgängen neben dem Grabraster um 1–2 Felder, wo Platz ist (rückgängig mit ↶).">Ausrichten</button><span class="tip" tabindex="0" translate="no">i<span class="tipbox" translate="yes"><ul><li>Grabmarken sitzen alle 4 Felder (wie in allen Original-Karten). Liegt ein Ausgang oben/unten (oder links/rechts) 1–3 Felder neben diesem Raster, endet der Gang im Spiel versetzt.</li><li>Betroffene Ausgänge sind auf der Karte rot markiert, die Liste steht unter „Prüfung“.</li><li>Passiert vor allem bei gespiegelten Bausteinen, die von Hand gesetzt oder verschoben wurden. Die Original-Karten liegen alle auf dem Raster.</li><li>„Ausrichten“ schiebt betroffene Bausteine um 1–2 Felder; passt kein Endstück mehr dazwischen, den Nachbarn mit „Genaue Ausrichtung“ verschieben.</li></ul></span></span></div></div>
+<div id="ausgmeld" class="klein"></div>
 <div class="gruppe"><h3>Prüfung</h3><div id="pruef" class="klein">–</div></div>
 <div class="reihe" style="margin-top:10px"><button onclick="testen()">Im Spiel testen</button><button class="haupt" onclick="speichern()">Speichern</button><span class="tip" tabindex="0" translate="no">i<span class="tipbox" translate="yes"><ul><li>Gespeichert als <b>multi_dm_dre_&lt;name&gt;.tcl</b>; in der Lobby (Map: fest) heißt sie „&lt;Spieler&gt;P &lt;Name&gt;“.</li><li>Nur der Host braucht die Datei.</li><li>„Im Spiel testen“ lässt den echten Kartengenerator 10-mal laufen (Diggles muss laufen).</li></ul></span></span></div>
 <div id="meldung" class="klein"></div>
@@ -1047,6 +1048,11 @@ const OBJ=[
  ...['Hamster','Riesenhamster','Spinne','Troll','Drachenbaby','Drache','Raupe','Fresspflanze'].map(k=>({n:k,k:k,g:'Monster',f:'#d9655b'}))];
 let objStempel=null;
 function objInfo(o){return OBJ.find(d=>d.k==o.k&&(d.i||'')==(o.i||''))||OBJ.find(d=>d.k==o.k)||{n:o.k,k:o.k,g:'?',f:'#ccc'}}
+/* 19.12. (Nutzer-Test 09:25): Karten-Objekte (z. B. Fässer mit Heiltrank), die im Rechteck eines Bausteins liegen, wandern beim Verschieben
+   mit (Ziehen, Pfeiltasten, Ausrichten) - sonst stecken sie im Spiel in der Erde. Bausteine überlappen nicht, also gehört jedes Objekt höchstens einem. */
+function objImBaustein(i){const b=K.bausteine[i],t=info(b.n),r=[];(K.objekte||[]).forEach((o,j)=>{if(o.x>=b.x&&o.x<b.x+t.w&&o.y>=b.y&&o.y<b.y+t.h)r.push(j)});return r}
+function objMit(l,dx,dy){l.forEach(j=>{K.objekte[j].x+=dx;K.objekte[j].y+=dy})}
+let objZieh=null;
 function objBei(x,y){const l=K.objekte||[];for(let i=l.length-1;i>=0;i--){if(Math.abs(l[i].x-x)<=2&&Math.abs(l[i].y-y)<=2)return i}return -1}
 const FARBE=['#e05a4f','#4fa3e0','#5fc76a','#e0c34f','#b06fe0','#4fe0d0','#e08f4f','#cccccc'];
 let KAT=[],KM={},K=null,M=3,stempel=null,sel=-1,zieh=null,maus=null,VERLAUF=[],fels=false,felsStart=null;
@@ -1273,7 +1279,7 @@ function spiegeln(art){if(!K||!art)return;merken();let n=0;SPG_FEHLT=0;if(art=='
 function info(n){return KM[n]||{n:n,w:8,h:8,z:'',welt:'allg',art:'sonst',sp:-1}}
 var SZ_MITTE={};   /* 18.12. (Plan 1819 P14): Mitte der Zwerg-Startpunkte je Start-Baustein, wie DreSchonzone im Spiel rechnet */
 function szMitte(n){if(n in SZ_MITTE)return SZ_MITTE[n];SZ_MITTE[n]=null;fetch('/api/baustein?n='+encodeURIComponent(n)).then(r=>r.json()).then(r=>{const q=(r.objekte||[]).filter(o=>o.k=='GnomeStartPoint');SZ_MITTE[n]=q.length?[q.reduce((a,o)=>a+o.x,0)/q.length,q.reduce((a,o)=>a+o.y,0)/q.length]:false;zeichne()}).catch(e=>{SZ_MITTE[n]=false});return null}
-function zeichne(){if(!K)return;const c=$('kv'),g=c.getContext('2d');c.width=K.w*M;c.height=K.h*M;$('ktitel').innerHTML=esc(txt('Karte:'))+' <span translate="no">'+esc(K.titel||'')+'</span>';
+function zeichne(){if(!K)return;if(AUSG_SIG!==null&&AUSG_SIG!==ausgSig()){$('ausgmeld').innerHTML='';AUSG_SIG=null}const c=$('kv'),g=c.getContext('2d');c.width=K.w*M;c.height=K.h*M;$('ktitel').innerHTML=esc(txt('Karte:'))+' <span translate="no">'+esc(K.titel||'')+'</span>';
  g.fillStyle='#24211c';g.fillRect(0,0,c.width,c.height);
  g.strokeStyle='rgba(255,255,255,.04)';g.lineWidth=1;for(let x=0;x<=K.w;x+=16){g.beginPath();g.moveTo(x*M+.5,0);g.lineTo(x*M+.5,c.height);g.stroke()}
  for(let y=0;y<=K.h;y+=16){g.beginPath();g.moveTo(0,y*M+.5);g.lineTo(c.width,y*M+.5);g.stroke()}
@@ -1305,18 +1311,25 @@ function zeichne(){if(!K)return;const c=$('kv'),g=c.getContext('2d');c.width=K.w
 let problemIdx=new Set(),selObj=-1;
 /* 19.12. (Plan 2019 P6, Nutzer): Ausgänge auf dem Grabraster. Zwerge graben in 2er-Schritten (Zellpaare ungerade/gerade). Regel, belegt an allen
    14 Original-Mehrspielerkarten (790 Ausgänge oben/unten und 2334 links/rechts, ausnahmslos): Rand des Ausgangs = Lage + .ent-Wert/8 (bei *_dres
-   oben/unten schon +1, siehe ent_lesen in Python) ist GERADE. Im Spiel gemessen 19.12. (get_hmap, Troll Raid): dann ist der Schacht genau in den
-   Spalten (ungerade, gerade) hohl. Gleiche Regel in Python (ausgaenge_neben_raster, Warnung beim Speichern). */
+   oben/unten schon +1, siehe ent_lesen in Python) ist ≡ 2 mod 4 (19.12. 09:30 korrigiert: vorher nur „gerade“ geprüft - Nutzer-Grabmarken im Spiel bei x 545/549,
+   is_dig_marked; Original-Karten 788 von 788 Ausgängen ≡ 2 mod 4; Troll Raid x 525+23 = 548 ≡ 0 lag 2 Felder neben der Grabmarke). Gleiche Regel in Python (ausgaenge_neben_raster, Warnung beim Speichern). */
 function ausgLage(b){const t=info(b.n),r=[];(t.e||[]).forEach(([x,y,s])=>{if(x%8||y%8)return;const ou=s=='O'||s=='U',v=ou?b.x+x/8:b.y+y/8;
- r.push({s:s,ou:ou,ok:((v%2)+2)%2==0,px:ou?v:(s=='L'?b.x:b.x+t.w),py:ou?(s=='O'?b.y:b.y+t.h):v})});return r}
+ const rr=(((v-2)%4)+4)%4;r.push({s:s,ou:ou,r:rr,ok:rr==0,px:ou?v:(s=='L'?b.x:b.x+t.w),py:ou?(s=='O'?b.y:b.y+t.h):v})});return r}
+/* Verschiebung je Rest (Rand-2) mod 4: 1 -> -1 (sonst +3), 2 -> ±2, 3 -> +1 (sonst -3); Ausgänge einer Richtung mit verschiedenem Rest = mix */
+const AUSG_SCHUB={0:[0],1:[-1,3],2:[-2,2],3:[1,-3]};
 function ausgFalsch(){const l=[];if(!K)return l;K.bausteine.forEach((b,i)=>{const a=ausgLage(b),f=a.filter(e=>!e.ok);if(!f.length)return;
- const mix=(a.some(e=>e.ou&&e.ok)&&f.some(e=>e.ou))||(a.some(e=>!e.ou&&e.ok)&&f.some(e=>!e.ou));l.push({i:i,b:b,f:f,x:f.some(e=>e.ou),y:f.some(e=>!e.ou),mix:mix})});return l}
+ const rx=new Set(a.filter(e=>e.ou).map(e=>e.r)),ry=new Set(a.filter(e=>!e.ou).map(e=>e.r)),mix=rx.size>1||ry.size>1;
+ l.push({i:i,b:b,f:f,x:f.some(e=>e.ou),y:f.some(e=>!e.ou),dxs:rx.size==1?AUSG_SCHUB[[...rx][0]]:[0],dys:ry.size==1?AUSG_SCHUB[[...ry][0]]:[0],mix:mix})});return l}
 function ausgMarken(g){const zeig=new Set(ausgFalsch().map(f=>f.i));if(sel>=0)zeig.add(sel);if(zieh)zeig.add(zieh.i);const s=Math.max(3,M*1.5);
  zeig.forEach(i=>{const b=K.bausteine[i];if(!b)return;ausgLage(b).forEach(e=>{if(e.ok&&i!==sel&&!(zieh&&zieh.i===i))return;g.fillStyle=e.ok?'#5fd35f':'#ff4040';
   if(e.ou)g.fillRect((e.px-1)*M,e.py*M-s/2,2*M,s);else g.fillRect(e.px*M-s/2,(e.py-1)*M,s,2*M)})})}
+/* 19.12. (Nutzer-Test 09:07): Rückmeldung direkt unter den Knöpfen (grün = alles ok, rot = falsche Ausgänge); verschwindet, sobald sich ein
+   Baustein bewegt (ausgSig in zeichne), damit keine veraltete Meldung stehen bleibt. */
+let AUSG_SIG=null;function ausgSig(){return K?K.bausteine.map(b=>b.n+'@'+b.x+','+b.y).join('|'):''}
+function ausgMeld(gut,text){$('ausgmeld').innerHTML='<span class="'+(gut?'ok':'fehler')+'">'+esc(text)+'</span>';AUSG_SIG=ausgSig()}
 function ausgaengePruefen(){if(!K)return;const l=ausgFalsch();let n=0;K.bausteine.forEach(b=>{n+=ausgLage(b).length});
- $('meldung').textContent=l.length?l.length+' '+txt('Baustein(e) mit Ausgängen neben dem Grabraster (rot markiert):')+' '+l.map(f=>f.b.n+' @'+f.b.x+','+f.b.y).join(', ')+'. '+txt('„Ausrichten“ schiebt sie um 1 Feld.')
-  :txt('Alle Ausgänge liegen auf dem Grabraster')+' ('+n+') ✔';zeichne()}
+ if(l.length)ausgMeld(false,'✘ '+l.length+' '+txt('Baustein(e) mit Ausgängen neben dem Grabraster (rot markiert):')+' '+l.map(f=>f.b.n+' @'+f.b.x+','+f.b.y).join(', ')+'. '+txt('„Ausrichten“ schiebt sie um 1–2 Felder.'));
+ else ausgMeld(true,txt('Alle Ausgänge liegen auf dem Grabraster')+' ('+n+') ✔');zeichne()}
 /* Endstücke (gng_021-024), die an einem Ausgang des Bausteins hängen (von Hand gesetzt oder gespiegelt; die automatischen lässt das Öffnen weg),
    wandern mit ihm mit und zählen nicht als Hindernis. */
 const ENDST=/_gng_02[1-4]_[ab](_dres)?$/;
@@ -1340,13 +1353,19 @@ function ausgaengeAusrichten(){if(!K)return;if(!ausgFalsch().length){ausgaengePr
   return K.bausteine.some((c,j)=>{if(j==i||frei.includes(j))return false;const u=info(c.n);return x<c.x+u.w&&c.x<x+t.w&&y<c.y+u.h&&c.y<y+t.h})};
  const schieb=(l2,dx,dy)=>l2.forEach(j=>{K.bausteine[j].x+=dx;K.bausteine[j].y+=dy});
  l.forEach(f=>{const b=f.b,wo=b.n+' @'+b.x+','+b.y,a=anh.get(f.i)||[];if(f.mix){nein.push(wo);return}let best=null;
-  for(const dx of (f.x?[-1,1]:[0]))for(const dy of (f.y?[-1,1]:[0])){if(ue(f.i,b.x+dx,b.y+dy,a)||a.some(j=>ue(j,K.bausteine[j].x+dx,K.bausteine[j].y+dy,[f.i,...a])))continue;
+  for(const dx of f.dxs)for(const dy of f.dys){if(ue(f.i,b.x+dx,b.y+dy,a)||a.some(j=>ue(j,K.bausteine[j].x+dx,K.bausteine[j].y+dy,[f.i,...a])))continue;
    schieb([f.i,...a],dx,dy);const h=gangenden().hin.length;if(!best||h<best.h)best={dx:dx,dy:dy,h:h};schieb([f.i,...a],-dx,-dy)}
-  if(!best){nein.push(wo);return}schieb([f.i,...a],best.dx,best.dy);ok.push(b.n+' → '+b.x+','+b.y+(a.length?' (+'+a.length+' '+txt('Endstück(e)')+')':''))});
+  if(!best){nein.push(wo);return}objMit([f.i,...a].reduce((s,j)=>s.concat(objImBaustein(j)),[]),best.dx,best.dy);schieb([f.i,...a],best.dx,best.dy);ok.push(b.n+' → '+b.x+','+b.y+(a.length?' (+'+a.length+' '+txt('Endstück(e)')+')':''))});
  if(!ok.length&&!ea.length)VERLAUF.pop();
- $('meldung').textContent=(ea.length?ea.length+' '+txt('automatische Endstück(e) entfernt (entstehen beim Speichern neu).')+' ':'')+(ok.length?ok.length+' '+txt('Baustein(e) um 1 Feld verschoben (rückgängig mit ↶):')+' '+ok.join(', ')+'. ':'')+(nein.length?nein.length+' '+txt('Baustein(e) nicht verschoben (kein Platz oder Ausgänge in beide Richtungen falsch):')+' '+nein.join(', ')+'. ':'')
-  +(ok.length&&gangenden().hin.length>h0?txt('Danach bleibt an einem Ausgang kein Platz für das Endstück (siehe Prüfung) – den Nachbarbaustein mit „Genaue Ausrichtung“ 1 Feld wegschieben.'):'');
+ const rest=ausgFalsch().length,eng=ok.length&&gangenden().hin.length>h0;
+ ausgMeld(!nein.length&&!rest&&!eng,(ea.length?ea.length+' '+txt('automatische Endstück(e) entfernt (entstehen beim Speichern neu).')+' ':'')+(ok.length?ok.length+' '+txt('Baustein(e) verschoben (rückgängig mit ↶):')+' '+ok.join(', ')+'. ':'')+(nein.length?nein.length+' '+txt('Baustein(e) nicht verschoben (kein Platz oder Ausgänge in beide Richtungen falsch):')+' '+nein.join(', ')+'. ':'')
+  +(eng?txt('Danach bleibt an einem Ausgang kein Platz für das Endstück (siehe Prüfung) – den Nachbarbaustein mit „Genaue Ausrichtung“ wegschieben.'):'')
+  +(!nein.length&&!rest&&!eng?txt('Alle Ausgänge liegen auf dem Grabraster')+' ✔':''));
  zeichne()}
+/* 19.12. (Nutzer-Test 09:07): Hinweise, die im Spiel einen echten Fehler bedeuten (Gang bleibt offen, Ausgang neben dem Grabraster, Fels
+   weggelassen), rot statt grau - die übrigen (Mods nötig, Endstücke gesetzt) bleiben normale Hinweise. */
+const WARN_ROT=/offen \((anderer|Kartenrand|Fels)|neben dem Grabraster|fehlt im Spiel$|weggelassen$|kein Rechteck übrig/;
+function warnLi(x){return '<li'+(WARN_ROT.test(x)?' class="fehler"':'')+'>'+esc(x)+'</li>'}
 function pruefe(still){if(!K)return;const p=[],warn=[],gut=[];problemIdx=new Set();const bs=K.bausteine;
  const starts={};bs.forEach((b,i)=>{const t=info(b.n);if(t.art=='start'){const sp=spOf(b);(starts[sp]=starts[sp]||[]).push(i);if(t.feuer===false)warn.push(b.n+': Diese Startplatz-Variante hat im Original keine Feuerstelle – sie wird im Spiel per Mod (mp_karten) ergänzt');if(t.welt!=KURZ[K.zone])warn.push(b.n+': Startplatz einer anderen Welt')}
   if(!KM[b.n])p.push(b.n+': unbekannter Baustein');
@@ -1376,10 +1395,10 @@ function pruefe(still){if(!K)return;const p=[],warn=[],gut=[];problemIdx=new Set
  for(let i=0;i<bs.length;i++){const a=info(bs[i].n);for(let j=i+1;j<bs.length;j++){const b=info(bs[j].n);
   if(bs[i].x<bs[j].x+b.w&&bs[j].x<bs[i].x+a.w&&bs[i].y<bs[j].y+b.h&&bs[j].y<bs[i].y+a.h){p.push(bs[i].n+' und '+bs[j].n+' überlappen');problemIdx.add(i);problemIdx.add(j)}}}
  fairness().forEach(x=>warn.push(x));
- ausgFalsch().forEach(f=>warn.push(f.b.n+' @'+f.b.x+','+f.b.y+': '+f.f.length+' Ausgang/Ausgänge 1 Feld neben dem Grabraster – Knopf „Ausrichten“ (Raster)'));
+ ausgFalsch().forEach(f=>warn.push(f.b.n+' @'+f.b.x+','+f.b.y+': '+f.f.length+' Ausgang/Ausgänge neben dem Grabraster – Knopf „Ausrichten“ (Raster)'));
  {const ge=gangenden();if(ge.neu.length)warn.push(ge.neu.length+' offene Gangende(n) – werden beim Speichern mit Endstücken geschlossen (grün gestrichelt)');ge.hin.forEach(x=>warn.push(x))}
  $('pruef').innerHTML=(gut.length?gut.map(x=>'<div class="ok">✔ '+esc(x)+'</div>').join(''):'')+(p.length?'<span class="fehler">'+p.length+' Problem(e):</span><ul>'+p.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<div class="ok">Keine Probleme gefunden.</div>')+
-  (warn.length?'<span class="klein">Hinweise:</span><ul>'+warn.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'<div class="klein">'+bs.length+' Bausteine, '+(K.objekte||[]).length+' Objekte</div>';
+  (warn.length?'<span class="klein">Hinweise:</span><ul>'+warn.map(warnLi).join('')+'</ul>':'')+'<div class="klein">'+bs.length+' Bausteine, '+(K.objekte||[]).length+' Objekte</div>';
  if(!still)zeichne();return p}
 function zellenUeberlapp(pa,a,pb,b){if(!a.z||!b.z)return true;const x0=Math.max(pa.x,pb.x),x1=Math.min(pa.x+a.w,pb.x+b.w),y0=Math.max(pa.y,pb.y),y1=Math.min(pa.y+a.h,pb.y+b.h);
  for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++)if(a.z[(y-pa.y)*a.w+(x-pa.x)]!='0'&&b.z[(y-pb.y)*b.w+(x-pb.x)]!='0')return true;return false}
@@ -1586,18 +1605,19 @@ $('kv').addEventListener('mousemove',e=>{if(!K)return;const p=rasterPos(e);if(!f
   MEHR.o.forEach((i,k)=>{K.objekte[i].x=gruppe.o[k][0]+dx;K.objekte[i].y=gruppe.o[k][1]+dy});zeichne();return}if(fels){maus={x:Math.floor(p.x/4)*4,y:Math.floor(p.y/4)*4};$('mauspos').textContent=p.x+', '+p.y;if(felsStart)zeichne();return}
  if(objStempel){maus={ox:p.x+0.5,oy:p.y+0.5};$('mauspos').textContent=p.x+', '+p.y;zeichne();return}const hi=trefferBei(p.x,p.y);$('mauspos').textContent=p.x+', '+p.y+(hi>=0?' · '+K.bausteine[hi].n:'');
  if(stempel){const t=info(stempel);maus={x:snap(p.x-t.w/2),y:snap(p.y-t.h/2)};zeichne()}
- else if(zieh){const b=K.bausteine[zieh.i];b.x=snap(p.x-zieh.dx);b.y=snap(p.y-zieh.dy);zeichne()}});
+ else if(zieh){const b=K.bausteine[zieh.i];b.x=snap(p.x-zieh.dx);b.y=snap(p.y-zieh.dy);(zieh.o||[]).forEach(([j,x,y])=>{K.objekte[j].x=x+b.x-zieh.x0;K.objekte[j].y=y+b.y-zieh.y0});zeichne()}
+ else if(objZieh){const o=K.objekte[objZieh.i];if(o){o.x=p.x+0.5;o.y=p.y+0.5;objZieh.bewegt=true;zeichne()}}});
 $('kv').addEventListener('mouseleave',()=>{maus=null;zeichne()});
 $('kv').addEventListener('mousedown',e=>{if(!K||e.button!=0)return;const p=rasterPos(e);
  if(fels){felsStart={x:Math.floor(p.x/4)*4,y:Math.floor(p.y/4)*4,px:p.x,py:p.y};maus={x:felsStart.x,y:felsStart.y};zeichne();return}
  if(objStempel){merken();(K.objekte=K.objekte||[]).push({k:objStempel.k,x:p.x+0.5,y:p.y+0.5,b:objStempel.sp?0:-1,i:objStempel.i||''});selObj=K.objekte.length-1;sel=-1;if(!e.shiftKey){objStempel=null;palette()}zeichne();return}
  const oi=objBei(p.x+0.5,p.y+0.5);if(oi>=0&&MEHR.o.includes(oi)){merken();gruppe={x:p.x,y:p.y,b:MEHR.b.map(i=>[K.bausteine[i].x,K.bausteine[i].y]),o:MEHR.o.map(i=>[K.objekte[i].x,K.objekte[i].y])};return}
- if(oi>=0){mehrLeer();selObj=oi;sel=-1;zeichne();return}selObj=-1;
+ if(oi>=0){mehrLeer();selObj=oi;sel=-1;merken();objZieh={i:oi,bewegt:false};zeichne();return}selObj=-1;
  if(stempel){merken();const t=info(stempel);const nb={x:snap(p.x-t.w/2),y:snap(p.y-t.h/2),n:stempel};if(t.basis){nb.n=t.basis;nb.eig=t.eig;if(t.aend&&t.aend.length)nb.aend=JSON.parse(JSON.stringify(t.aend))}if(t.art=='start')nb.sp=naechsterSpieler();K.bausteine.push(nb);if(!e.shiftKey&&info(stempel).art=='start'){stempel=null;palette()}zeichne();return}
  const hit=trefferBei(p.x,p.y);
  if(hit>=0&&MEHR.b.includes(hit)){merken();gruppe={x:p.x,y:p.y,b:MEHR.b.map(i=>[K.bausteine[i].x,K.bausteine[i].y]),o:MEHR.o.map(i=>[K.objekte[i].x,K.objekte[i].y])};sel=-1;return}
- mehrLeer();sel=hit;if(sel>=0){merken();const b=K.bausteine[sel];zieh={i:sel,dx:p.x-b.x,dy:p.y-b.y}}else{band={x:p.x,y:p.y};maus=Object.assign(maus||{},{bx:p.x,by:p.y})}zeichne()});
-window.addEventListener('mouseup',()=>{zieh=null;gruppe=null;if(band){if(maus&&maus.bx!=null&&(Math.abs(maus.bx-band.x)>1||Math.abs(maus.by-band.y)>1))mehrAus(band.x,band.y,maus.bx,maus.by);band=null;zeichne()}if(fels&&felsStart&&maus){merken();
+ mehrLeer();sel=hit;if(sel>=0){merken();const b=K.bausteine[sel];zieh={i:sel,dx:p.x-b.x,dy:p.y-b.y,x0:b.x,y0:b.y,o:objImBaustein(sel).map(j=>[j,K.objekte[j].x,K.objekte[j].y])}}else{band={x:p.x,y:p.y};maus=Object.assign(maus||{},{bx:p.x,by:p.y})}zeichne()});
+window.addEventListener('mouseup',()=>{if(objZieh){if(!objZieh.bewegt)VERLAUF.pop();objZieh=null}zieh=null;gruppe=null;if(band){if(maus&&maus.bx!=null&&(Math.abs(maus.bx-band.x)>1||Math.abs(maus.by-band.y)>1))mehrAus(band.x,band.y,maus.bx,maus.by);band=null;zeichne()}if(fels&&felsStart&&maus){merken();
  if(pt&&maus.x==felsStart.x&&maus.y==felsStart.y&&felsBei(felsStart.px,felsStart.py)>=0){ptUmschalten(K.mat[felsBei(felsStart.px,felsStart.py)])}   // Klick auf vorhandenen Fels: Friedenswand an/aus
  else{const r=felsRechteck(felsStart,maus);(K.mat=K.mat||[]).push(r);if(pt){K.ptwall=K.ptwall||{min:+$('ptmin').value||60,r:[]};if(!istPT(r))K.ptwall.r.push([r[1],r[2],r[3],r[4]])}}
  felsStart=null;zeichne()}});
@@ -1607,9 +1627,9 @@ $('kv').addEventListener('contextmenu',e=>{e.preventDefault();if(stempel){stempe
  if(fels){const fi=felsBei(p.x,p.y);if(fi>=0){merken();K.mat.splice(fi,1);ptAufraeumen();zeichne()}return}const i=trefferBei(p.x,p.y);if(i>=0){merken();K.bausteine.splice(i,1);sel=-1;zeichne()}});
 window.addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;
  /* 19.12. (Plan 2019 P6b): Pfeiltasten schieben den gewählten Baustein (bzw. die Mehrfachauswahl) um 1 Feld (Genaue Ausrichtung) oder 4 */
- if(/^Arrow(Left|Right|Up|Down)$/.test(e.key)&&K&&!LU&&!/^(SELECT|TEXTAREA)$/.test(e.target.tagName)&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&(sel>=0||MEHR.b.length||MEHR.o.length)){e.preventDefault();
+ if(/^Arrow(Left|Right|Up|Down)$/.test(e.key)&&K&&!LU&&!/^(SELECT|TEXTAREA)$/.test(e.target.tagName)&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&(sel>=0||selObj>=0||MEHR.b.length||MEHR.o.length)){e.preventDefault();
   const st=$('genau').checked?1:4,dx=e.key=='ArrowLeft'?-st:e.key=='ArrowRight'?st:0,dy=e.key=='ArrowUp'?-st:e.key=='ArrowDown'?st:0;merken();
-  if(sel>=0){K.bausteine[sel].x+=dx;K.bausteine[sel].y+=dy}else{MEHR.b.forEach(i=>{K.bausteine[i].x+=dx;K.bausteine[i].y+=dy});MEHR.o.forEach(i=>{K.objekte[i].x+=dx;K.objekte[i].y+=dy})}
+  if(sel>=0){objMit(objImBaustein(sel),dx,dy);K.bausteine[sel].x+=dx;K.bausteine[sel].y+=dy}else if(selObj>=0){const o=K.objekte[selObj];if(o){o.x+=Math.sign(dx);o.y+=Math.sign(dy)}}else{MEHR.b.forEach(i=>{K.bausteine[i].x+=dx;K.bausteine[i].y+=dy});MEHR.o.forEach(i=>{K.objekte[i].x+=dx;K.objekte[i].y+=dy})}
   zeichne();return}
  if((e.key=='Delete'||e.key=='Backspace')&&mehrLoeschen())return;
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='c'&&mehrKopieren()){e.preventDefault();return}
@@ -1642,7 +1662,7 @@ async function speichern(){K.titel=$('titel').value.trim();if(!K.titel)return al
  if(p.length&&!confirm('Es gibt '+p.length+' Problem(e). Trotzdem speichern?'))return;let r=await api('/api/speichern',{karte:K});
  if(!r.ok&&r.vorhanden){if(!confirm(r.fehler+' Überschreiben?'))return;r=await api('/api/speichern',{karte:K,ueberschreiben:true})}
  if(r.ok){K.datei=r.datei;standMerken();try{localStorage.removeItem('dre_ke_entwurf')}catch(e){}}
- $('meldung').innerHTML=r.ok?'<span class="ok">Gespeichert: '+esc(r.datei)+'</span>'+(r.warnungen&&r.warnungen.length?'<ul>'+r.warnungen.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':''):'<span class="fehler">'+esc(r.fehler)+'</span>';lade()}
+ $('meldung').innerHTML=r.ok?'<span class="ok">Gespeichert: '+esc(r.datei)+'</span>'+(r.warnungen&&r.warnungen.length?'<ul>'+r.warnungen.map(warnLi).join('')+'</ul>':''):'<span class="fehler">'+esc(r.fehler)+'</span>';lade()}
 async function testen(){if(!K.dichte){$('meldung').innerHTML='<span class="ok">Füllung „keine“: Das Spiel legt nur deine Bausteine ab – kein Generator, immer zuverlässig.</span>';return}$('meldung').textContent='Generator läuft im Spiel … (bis zu 40 s)';const r=await api('/api/testen',{karte:K});
  $('meldung').innerHTML=r.ok?(r.gut>=8?'<span class="ok">':'<span class="fehler">')+'Generator: '+r.gut+' von '+r.laeufe.length+' Läufen erfolgreich</span> <span class="klein">('+r.laeufe.join(', ')+' Bausteine)</span>'+
   (r.gut<r.laeufe.length&&r.gut>0?'<br><span class="klein">Einzelne Fehlläufe sind normal – das Spiel versucht es bis zu 10-mal und nimmt sonst „keine Füllung“ (Mod mp_karten).</span>':'')+(r.gut==0?'<br><span class="fehler">Mit dieser Anordnung findet der Generator keine Füllung – das Spiel legt dann nur deine Bausteine ab. Tipp: Bausteine um 4–8 Felder verschieben oder „keine“ wählen.</span>':''):'<span class="fehler">'+esc(r.fehler)+'</span>'}

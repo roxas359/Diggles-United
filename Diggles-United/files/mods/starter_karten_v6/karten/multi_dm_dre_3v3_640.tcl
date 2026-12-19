@@ -22,12 +22,12 @@ set temp_list {
 				{540	308	multi_swf_start_010_a_1	3}
 				{56	468	multi_swf_start_010_a_1	4}
 				{540	468	multi_swf_start_010_a_1	5}
-				{116	150	swf_hol_014_a}
-				{504	150	swf_hol_014_a}
-				{116	310	swf_hol_014_a}
-				{504	310	swf_hol_014_a}
-				{116	470	swf_hol_014_a}
-				{504	470	swf_hol_014_a}
+				{116	152	swf_hol_014_a}
+				{504	152	swf_hol_014_a}
+				{116	312	swf_hol_014_a}
+				{504	312	swf_hol_014_a}
+				{116	472	swf_hol_014_a}
+				{504	472	swf_hol_014_a}
 				{220	568	swf_hol_027_d}
 				{404	568	swf_hol_027_d}
 				{168	384	swf_hol_027_b}
@@ -70,18 +70,18 @@ set temp_list {
 				{556	492	swf_gng_023_a}
 				{536	480	swf_gng_021_a}
 				{584	484	swf_gng_022_a}
-				{112	162	swf_gng_021_a}
-				{136	162	swf_gng_022_a}
-				{500	162	swf_gng_021_a}
-				{524	162	swf_gng_022_a}
-				{112	322	swf_gng_021_a}
-				{136	322	swf_gng_022_a}
-				{500	322	swf_gng_021_a}
-				{524	322	swf_gng_022_a}
-				{112	482	swf_gng_021_a}
-				{136	482	swf_gng_022_a}
-				{500	482	swf_gng_021_a}
-				{524	482	swf_gng_022_a}
+				{112	164	swf_gng_021_a}
+				{136	164	swf_gng_022_a}
+				{500	164	swf_gng_021_a}
+				{524	164	swf_gng_022_a}
+				{112	324	swf_gng_021_a}
+				{136	324	swf_gng_022_a}
+				{500	324	swf_gng_021_a}
+				{524	324	swf_gng_022_a}
+				{112	484	swf_gng_021_a}
+				{136	484	swf_gng_022_a}
+				{500	484	swf_gng_021_a}
+				{524	484	swf_gng_022_a}
 				{216	572	swf_gng_021_a}
 				{236	572	swf_gng_022_a}
 				{400	572	swf_gng_021_a}
@@ -119,12 +119,12 @@ set dre_ptwall {60 {{300 -8 7 623}}}
 
 ;# Objekte (Mod mp_karten erzeugt sie beim Host und setzt sie auf den Boden): {Klasse x y Besitzer ?Inhalt?}
 set dre_objekte {
-	{Schatztonne 126.5 160.5 -1 Heiltrank}
-	{Schatztonne 514.5 160.5 -1 Heiltrank}
-	{Schatztonne 126.5 320.5 -1 Heiltrank}
-	{Schatztonne 514.5 320.5 -1 Heiltrank}
-	{Schatztonne 126.5 480.5 -1 Heiltrank}
-	{Schatztonne 514.5 480.5 -1 Heiltrank}
+	{Schatztonne 126.5 162.5 -1 Heiltrank}
+	{Schatztonne 514.5 162.5 -1 Heiltrank}
+	{Schatztonne 126.5 322.5 -1 Heiltrank}
+	{Schatztonne 514.5 322.5 -1 Heiltrank}
+	{Schatztonne 126.5 482.5 -1 Heiltrank}
+	{Schatztonne 514.5 482.5 -1 Heiltrank}
 	{Schatztonne 228.5 574.5 -1 Kristall}
 	{Schatztonne 411.5 574.5 -1 Kristall}
 	{Schatztonne 176.5 390.5 -1 Gold}

@@ -18,8 +18,8 @@ set TempRatio 0
 set temp_list {
 				{56	244	multi_swf_start_010_a_1	0}
 				{412	244	multi_swf_start_010_a_1	1}
-				{116	246	swf_hol_014_a}
-				{376	246	swf_hol_014_a}
+				{116	248	swf_hol_014_a}
+				{376	248	swf_hol_014_a}
 				{208	408	swf_hol_011_b}
 				{276	408	swf_hol_011_b}
 				{36	304	swf_hol_014_d}
@@ -38,10 +38,10 @@ set temp_list {
 				{428	268	swf_gng_023_a}
 				{408	256	swf_gng_021_a}
 				{456	260	swf_gng_022_a}
-				{112	258	swf_gng_021_a}
-				{136	258	swf_gng_022_a}
-				{372	258	swf_gng_021_a}
-				{396	258	swf_gng_022_a}
+				{112	260	swf_gng_021_a}
+				{136	260	swf_gng_022_a}
+				{372	260	swf_gng_021_a}
+				{396	260	swf_gng_022_a}
 				{204	424	swf_gng_021_a}
 				{236	424	swf_gng_022_a}
 				{272	424	swf_gng_021_a}
@@ -71,8 +71,8 @@ set dre_ptwall {60 {{236 -8 7 495}}}
 
 ;# Objekte (Mod mp_karten erzeugt sie beim Host und setzt sie auf den Boden): {Klasse x y Besitzer ?Inhalt?}
 set dre_objekte {
-	{Schatztonne 126.5 256.5 -1 Heiltrank}
-	{Schatztonne 386.5 256.5 -1 Heiltrank}
+	{Schatztonne 126.5 258.5 -1 Heiltrank}
+	{Schatztonne 386.5 258.5 -1 Heiltrank}
 	{Schatztonne 222.5 420.5 -1 Kristall}
 	{Schatztonne 289.5 420.5 -1 Kristall}
 	{Schatztonne 224.5 106.5 -1 Eisen}

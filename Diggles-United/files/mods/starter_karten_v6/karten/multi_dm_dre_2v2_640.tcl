@@ -20,10 +20,10 @@ set temp_list {
 				{540	200	multi_urw_start_010_a_0	1}
 				{56	412	multi_urw_start_010_a_0	2}
 				{540	412	multi_urw_start_010_a_0	3}
-				{116	202	urw_hol_001_a}
-				{504	202	urw_hol_001_a}
-				{116	414	urw_hol_001_a}
-				{504	414	urw_hol_001_a}
+				{116	212	urw_hol_001_a}
+				{504	212	urw_hol_001_a}
+				{116	424	urw_hol_001_a}
+				{504	424	urw_hol_001_a}
 				{68	572	urw_hol_022_b}
 				{548	572	urw_hol_022_b}
 				{48	536	urw_hol_019_e}
@@ -56,14 +56,14 @@ set temp_list {
 				{556	436	urw_gng_023_b}
 				{536	424	urw_gng_021_a}
 				{584	428	urw_gng_022_a}
-				{112	206	urw_gng_021_a}
-				{136	206	urw_gng_022_a}
-				{500	206	urw_gng_021_a}
-				{524	206	urw_gng_022_a}
-				{112	418	urw_gng_021_a}
-				{136	418	urw_gng_022_a}
-				{500	418	urw_gng_021_a}
-				{524	418	urw_gng_022_a}
+				{112	216	urw_gng_021_a}
+				{136	216	urw_gng_022_a}
+				{500	216	urw_gng_021_a}
+				{524	216	urw_gng_022_a}
+				{112	428	urw_gng_021_a}
+				{136	428	urw_gng_022_a}
+				{500	428	urw_gng_021_a}
+				{524	428	urw_gng_022_a}
 				{92	576	urw_gng_022_a}
 				{572	576	urw_gng_022_a}
 				{44	552	urw_gng_021_a}
@@ -101,10 +101,10 @@ set dre_ptwall {60 {{300 -8 7 623}}}
 
 ;# Objekte (Mod mp_karten erzeugt sie beim Host und setzt sie auf den Boden): {Klasse x y Besitzer ?Inhalt?}
 set dre_objekte {
-	{Schatztonne 126.5 206.5 -1 Heiltrank}
-	{Schatztonne 514.5 206.5 -1 Heiltrank}
-	{Schatztonne 126.5 418.5 -1 Heiltrank}
-	{Schatztonne 514.5 418.5 -1 Heiltrank}
+	{Schatztonne 126.5 216.5 -1 Heiltrank}
+	{Schatztonne 514.5 216.5 -1 Heiltrank}
+	{Schatztonne 126.5 428.5 -1 Heiltrank}
+	{Schatztonne 514.5 428.5 -1 Heiltrank}
 	{Schatztonne 80.5 578.5 -1 Kristall}
 	{Schatztonne 559.5 578.5 -1 Kristall}
 	{Schatztonne 60.5 548.5 -1 Gold}
