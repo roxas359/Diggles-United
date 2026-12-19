@@ -1,6 +1,6 @@
 {
  "version": 1,
- "stand": "Basis-Pack test_v301d (18.12., v1.1.0: Hülle nacht137b – Kartenvorwahl, CTF-Karten oben, Team-Sperre/-Hinweis; CTF-Teams; Schonzone Standard klein + Karten-Einstellung; Zoom 6,0; Deko-Versatz gespiegelter Bausteine; Troll Raid + Troll Raid CTF; BetterStorage-Recycling; fanim_fix)",
+ "stand": "Basis-Pack test_v302e (19.12., v1.1.1: eigene Namen je Baustein-Einbau (Troll-Wachen/Schläfer), Leitern und Ziegelwände in gespiegelten Bausteinen, Hülle nacht138 – CTF-Karten nach Abgabepunkten oben, Troll Raid CTF entfällt, CTF-Flagge ohne ObserverList-Fehler)",
  "hinweis": [
   "Zuordnung für die Einfach-Ansicht des Modmanagers. Ändern = diese Datei bearbeiten und die Seite neu laden (F5); der Modmanager muss nicht neu starten.",
   "basis_pack: Pack-Datei im Pack-Ordner (decomp/testmods). Seine Mods, Fassungen und REIHENFOLGE gelten in der Einfach-Ansicht immer – ein Haken nimmt einen Mod nur heraus oder setzt ihn an seinen festen Platz zurück, nie ans Ende (die Prüfsumme hängt an der Reihenfolge).",
@@ -9,7 +9,7 @@
   "Weitere Felder: gruppe (id aus gruppen), titel (Anzeigename, sonst Mod-Name), info (kurze Erklärung), mp_pflicht (ohne ihn laufen Mehrspieler/Koop fehlerhaft – nur Anzeige).",
   "Mods des Basis-Packs ohne Eintrag erscheinen im Kasten „Neu, noch nicht eingeordnet“ mit Haken. Prüfen: python3 decomp/tools/einfach_pruefen.py"
  ],
- "basis_pack": "test_v301d.json",
+ "basis_pack": "test_v302e.json",
  "gruppen": [
   {
    "id": "fehler",
@@ -1265,7 +1265,7 @@
   "starter_karten": {
    "gruppe": "mp",
    "art": "fest",
-   "info": "Starter-Karten für Gefechte (1v1 bis 3v3, dazu „1v1 Troll“, „Troll Raid“ und „Troll Raid CTF“): gespiegelt, Friedenswand in der Mitte, Teams auf derselben Seite"
+   "info": "Starter-Karten für Gefechte (1v1 bis 3v3, dazu „1v1 Troll“ und „Troll Raid“): gespiegelt, Friedenswand in der Mitte, Teams auf derselben Seite"
   },
   "partie_statistik": {
    "gruppe": "komfort",
@@ -1584,6 +1584,11 @@
    "gruppe": "fehler",
    "art": "fest",
    "info": "Gesichts-Animation ohne Tcl-Fehler, wenn die Stimmung eines Zwergs noch nicht gesetzt ist"
+  },
+  "bs_namen": {
+   "gruppe": "fehler",
+   "art": "fest",
+   "info": "Mehrfach eingebaute Bausteine bekommen eigene Namen je Einbau – Troll-Wachen, Schalter und Wegpunkte jeder Kopie bleiben getrennt (vorher starben Trolle in Troll Raid)"
   }
  }
 }

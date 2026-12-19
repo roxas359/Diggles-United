@@ -10,7 +10,7 @@ Playing over the internet needs a free virtual network such as <b>Tailscale</b> 
 </p>
 
 <p align="center">
-<a href="https://github.com/roxas359/Diggles-United/releases/download/v1.1.0/Diggles-United-v1.1.0.zip"><img src="https://img.shields.io/badge/Download-v1.1.0-2ea44f?style=for-the-badge" alt="Download v1.1.0"></a>
+<a href="https://github.com/roxas359/Diggles-United/releases/download/v1.1.1/Diggles-United-v1.1.1.zip"><img src="https://img.shields.io/badge/Download-v1.1.1-2ea44f?style=for-the-badge" alt="Download v1.1.1"></a>
 &nbsp; <a href="https://github.com/roxas359/Diggles-United/releases">all releases</a>
 </p>
 
@@ -54,8 +54,8 @@ The mod manager changes game files only when you press "Apply" and restores the 
 - Playable online games: Deathmatch, Capture the Flag, Counter Wiggles (incl. hostage mode); AI tribes as opponents
 - **Campaign in co-op** for two players (whole story, all worlds, cut-scenes for both)
 - **Improved AI:** not perfect, but clearly better than the original – it no longer starves, develops its settlement and equips its dwarves
-- Random maps in several sizes and fillings, nine starter maps (1v1 to 3v3, among them „1v1 Troll“ and the 2v2 map „Troll Raid“,
-  also as a Capture-the-Flag version), peace wall, start-place swapping
+- Random maps in several sizes and fillings, eight starter maps (1v1 to 3v3, among them „1v1 Troll“ and the 2v2 map „Troll Raid“;
+  every map with a flag point at each start place also works as Capture the Flag), peace wall, start-place swapping
 - **How you connect:** in your home network, or over the internet through a free virtual network such as
   **Tailscale** or **Radmin VPN** – no port forwarding on the router needed (see `PLAY_WITH_FRIENDS.txt`)
 - **Friends list** in the mod manager (like Steam/Discord): see which friends are online, in a lobby or in a game,
@@ -109,11 +109,11 @@ this is an unofficial fan project.
 
 <details><summary>Deutsch / Polski</summary>
 
-**Was drin ist:** Mehrspieler (Deathmatch, Capture the Flag, Counter Wiggles, Koop-Kampagne), neun Starter-Karten (u. a. „Troll Raid“, auch als CTF),
+**Was drin ist:** Mehrspieler (Deathmatch, Capture the Flag, Counter Wiggles, Koop-Kampagne), acht Starter-Karten (u. a. „Troll Raid“; jede Karte mit Abgabepunkten taugt auch für CTF),
 **verbesserte KI** (nicht perfekt, aber deutlich besser: verhungert nicht mehr, entwickelt sich und rüstet ihre Zwerge aus), über 70 eigene Fehlerbehebungen,
 Komfort-Funktionen, Modmanager (Deutsch/Englisch/Polnisch) und Karteneditor.
 
-**Co w środku:** multiplayer (Deathmatch, Capture the Flag, Counter Wiggles, kampania kooperacyjna), dziewięć map startowych (m.in. „Troll Raid”, także jako CTF),
+**Co w środku:** multiplayer (Deathmatch, Capture the Flag, Counter Wiggles, kampania kooperacyjna), osiem map startowych (m.in. „Troll Raid”; każda mapa z punktami zwrotu flagi nadaje się też do CTF),
 **ulepszona SI** (nie idealna, ale wyraźnie lepsza: nie głoduje, rozwija się i wyposaża krasnali), ponad 70 własnych poprawek błędów,
 funkcje wygody, menedżer modów (niemiecki/angielski/polski) i edytor map.
 

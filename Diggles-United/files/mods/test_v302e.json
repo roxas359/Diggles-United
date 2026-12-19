@@ -1,7 +1,7 @@
 {
- "name": "test_v301d",
- "version": "301d",
- "beschreibung": "test_v301c + fanim_fix_v1 (Tcl-Fehler Gesichts-Animation bei leerer Stimmung)",
+ "name": "test_v302e",
+ "version": "302e",
+ "beschreibung": "test_v302d + ctf_gast_flut v3 (Sieg nur ueber Host-Pruefung, Team sieht Gewonnen); Kandidat v1.1.1",
  "mods": [
   "mp_huelle_v290",
   "tuerfix_an_v2",
@@ -242,6 +242,7 @@
   "aufgeben_v3",
   "ausscheiden_meldung_v2",
   "baustein_aend_v1",
+  "bs_namen_v1",
   "koop_kamera_glatt_v3",
   "gast_gruppen_v1",
   "ki_anmarsch_v1",

@@ -1,0 +1,38 @@
+{
+ "name": "bs_namen_v1",
+ "version": "1",
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "Liegt derselbe Baustein mehrmals auf einer Karte (z. B. Original und Spiegel), bekommen die Namen seiner Objekte ab dem zweiten Einbau ein Anhängsel (_2, _3 …), auch in allen Verweisen (Wegpunkte, Schalter/Gitter, Nebel-Aufdecker). Behebt sterbende Troll-Wachen und vertauschte Schalter in Karten mit doppelten Bausteinen. Zwerge behalten ihren Namen. Außerdem: Eine Wache ohne Wegpunkte gibt ihre Aufgabe beim Tod nicht an einen schlafenden Troll weiter (sonst stirbt der gleich mit).",
+ "braucht": [
+  "baustein_aend_v1"
+ ],
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/misc/mp_tools.tcl",
+   "alt": "\tcatch {dre_bs_vorher $level} ;# DRE baustein_aend v1\r\n",
+   "neu": "\tcatch {dre_bs_vorher $level} ;# DRE baustein_aend v1\r\n\tcatch {unset ::dre_bsn_gesehen} ;# DRE bs_namen v1\r\n"
+  },
+  {
+   "datei": "data/Scripts/misc/mp_tools.tcl",
+   "alt": "\t\tset ::dre_bs_akt [list $template $x $y] ;# DRE baustein_aend v1\r\n\t\tcall \"data/templates/tcl/$template\"\r\n",
+   "neu": "\t\tset ::dre_bs_akt [list $template $x $y] ;# DRE baustein_aend v1\r\n\t\tcatch {dre_bsn_vor $template} ;# DRE bs_namen v1\r\n\t\tcall \"data/templates/tcl/$template\"\r\n"
+  },
+  {
+   "datei": "data/Scripts/misc/mp_tools.tcl",
+   "alt": "\t\tif { !$wassplit } { MapTemplateSet $x $y }\r\n",
+   "neu": "\t\tif { !$wassplit } { MapTemplateSet $x $y }\r\n\t\tcatch {dre_bsn_nach} ;# DRE bs_namen v1 (nach MapTemplateSet: viele Bausteine legen ihre Objekte erst dort an)\r\n"
+  },
+  {
+   "datei": "data/Scripts/misc/mp_tools.tcl",
+   "alt": "\r\nproc send_status_msg {msg {showloading 0}} {\r\n",
+   "neu": "\r\n;# DRE bs_namen v1 (Diggles-RE, eigener Code, 19.12.2026, Plan 1919 P8a/8c): Liegt derselbe Baustein mehrmals auf der Karte (Original,\r\n;# Spiegel _dres, weitere Kopien), haben seine Objekte dieselben Namen. Alles, was sich ueber den Namen in der ganzen Karte sucht,\r\n;# trifft dann doppelt: Troll-Wachen finden ihre Wegpunkte nicht (t_procs.tcl get_posinfo/find_info_obj_pos -> get_next_pos \"error\"\r\n;# -> error_freeze setzt atr_Hitpoints 0), Schalter/Gitter (switcherlist, target), Nebel-Aufdecker (koppeln) usw.\r\n;# Abhilfe: ab dem zweiten Einbau bekommt jeder Name aus dem Baustein (und jeder Verweis darauf in den Zusatzwerten) ein eigenes\r\n;# Anhaengsel _2, _3 ... Die Namen liest dre_bsn_namen aus der Baustein-Datei (auch Teil-Dateien zerlegter Bausteine).\r\n;# Host und Mitspieler bauen dieselbe Liste in derselben Reihenfolge -> gleiche Namen. Zwerge behalten ihren Namen (nur Anzeige).\r\nproc dre_bsn_namen {template} {\r\n\tset namen {}\r\n\tset dateien [list \"data/templates/tcl/$template\"]\r\n\tset i 0\r\n\twhile {$i < [llength $dateien]} {\r\n\t\tset d [lindex $dateien $i]; incr i\r\n\t\tif {[catch {set fh [open $d r]; set t [read $fh]; close $fh}]} { continue }\r\n\t\tforeach {m n} [regexp -all -inline {\\{name ([A-Za-z0-9_]+)\\}} $t] { if {[lsearch -exact $namen $n] < 0} { lappend namen $n } }\r\n\t\tif {$i == 1 && [string first \"split_template\" $t] >= 0} {\r\n\t\t\tforeach {m s} [regexp -all -inline {\\{\\s*(splt_[A-Za-z0-9_]+\\.tcl)\\s} $t] { lappend dateien \"data/templates/tcl/split/$s\" }\r\n\t\t}\r\n\t}\r\n\treturn $namen\r\n}\r\nproc dre_bsn_vor {template} {\r\n\tglobal dre_bsn_gesehen dre_bsn_map\r\n\tcatch {unset dre_bsn_map}\r\n\tset namen [dre_bsn_namen $template]\r\n\tif {![llength $namen]} { return }\r\n\tset kopie 0\r\n\tforeach n $namen { if {[info exists dre_bsn_gesehen($n)]} { set kopie 1; break } }\r\n\tif {!$kopie} { foreach n $namen { set dre_bsn_gesehen($n) 1 }; return }\r\n\tset k 2\r\n\twhile {1} {\r\n\t\tset frei 1\r\n\t\tforeach n $namen { if {[info exists dre_bsn_gesehen(${n}_$k)]} { set frei 0; break } }\r\n\t\tif {$frei} { break }\r\n\t\tincr k\r\n\t}\r\n\tforeach n $namen { set dre_bsn_map($n) ${n}_$k; set dre_bsn_gesehen(${n}_$k) 1 }\r\n\tcatch {log \"DRE bs_namen: $template weiterer Einbau -> Namen mit _$k ([llength $namen]: [lrange $namen 0 5])\"}\r\n\tif {![llength [info commands ::dre_bsn_cm_orig]]} {\r\n\t\trename ::call_method ::dre_bsn_cm_orig\r\n\t\tproc ::call_method {args} {\r\n\t\t\tif {[lindex $args 1] == \"Editor_Set_Info\" && [array exists ::dre_bsn_map]} {\r\n\t\t\t\tset kl \"\"; catch {set kl [get_objclass [lindex $args 0]]}\r\n\t\t\t\tif {$kl != \"Zwerg\" && $kl != \"PseudoZwerg\"} { set args [lreplace $args 2 2 [dre_bsn_info [lindex $args 2]]] }\r\n\t\t\t}\r\n\t\t\treturn [uplevel 1 [list eval ::dre_bsn_cm_orig $args]]\r\n\t\t}\r\n\t}\r\n}\r\n;# Zusatzwerte {{schluessel wert ...} ...}: nur die Werte anfassen, Namen als ganzes Wort ersetzen (auch in Code-Werten wie cmd)\r\nproc dre_bsn_info {info} {\r\n\tif {[catch {llength $info}]} { return $info }\r\n\tset r {}\r\n\tforeach e $info {\r\n\t\tif {[catch {llength $e} n] || $n < 2} { lappend r $e; continue }\r\n\t\tset w [lrange $e 1 end]\r\n\t\tforeach {a b} [array get ::dre_bsn_map] {\r\n\t\t\tregsub -all \"(^|\\[^A-Za-z0-9_\\])${a}(\\$|\\[^A-Za-z0-9_\\])\" $w \"\\\\1${b}\\\\2\" w\r\n\t\t\tregsub -all \"(^|\\[^A-Za-z0-9_\\])${a}(\\$|\\[^A-Za-z0-9_\\])\" $w \"\\\\1${b}\\\\2\" w\r\n\t\t}\r\n\t\tlappend r [concat [list [lindex $e 0]] $w]\r\n\t}\r\n\treturn $r\r\n}\r\nproc dre_bsn_nach {} {\r\n\tcatch {unset ::dre_bsn_map}\r\n\tif {[llength [info commands ::dre_bsn_cm_orig]]} { rename ::call_method {}; rename ::dre_bsn_cm_orig ::call_method }\r\n}\r\n\r\nproc send_status_msg {msg {showloading 0}} {\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/characters/t_methods.tcl",
+   "alt": "\t\t\tif { $occ == \"sleep\" } {\r\n\t\t\t\tcall_method $item transfer_mission \"guard\"",
+   "neu": "\t\t\tif { $occ == \"sleep\" && [llength $guard_poslist] } { ;# DRE bs_namen v1: eine Wache ohne Wegpunkte (z. B. Namen doppelt) gibt ihre Aufgabe nicht weiter - sonst stirbt der abloesende Schlaefer gleich mit (handle_guard -> get_next_pos error -> error_freeze)\r\n\t\t\t\tcall_method $item transfer_mission \"guard\""
+  }
+ ]
+}

@@ -159,6 +159,41 @@ def karte_ganz(text, T, versatz=0):
     return nl.join(aus), bausteine
 
 
+LEITER = re.compile(r'new (Leiter\w*) "" "\[expr \{([-0-9.e]+) \+ \$xoffset\}\] \[expr \{([-0-9.e]+) \+ \$yoffset\}\]')
+
+
+def leiter_bit7(aus):
+    """19.12. (Plan 1919 P9): Die Leiter-Messung der Engine (LadderLogic::MeasureShaft 0x60b1b0) prueft je Schritt nur die Zelle
+    RECHTS neben der Leiter auf Material-Bit 7 (pmp-Typ | 0x80) und bricht dort ab (decomp/out/einzeln/20b1b0.c). Im Original liegt
+    die Wandzelle mit Bit 7 links der Leiter; im Spiegel landet sie rechts -> alle gespiegelten Baustein-Leitern blieben 0,5 lang
+    (nur Fussstueck, Troll Raid 8/8 rechts). Abhilfe: in der gespiegelten Form fuer die Schachtzeilen jeder Leiter Bit 7 der rechten
+    Nachbarzelle = Bit 7 der linken (= Original-rechts), bis zur ersten Zeile, an der das Original stoppt. Gibt Zahl der Aenderungen."""
+    je_form = {}
+    for f in sorted(os.listdir(aus)):
+        if not f.endswith(".tcl") or "_dres" not in f: continue
+        t = lies(os.path.join(aus, f))
+        m = re.search(r"map_template\s+(\S+_dres)\.pmp", t)
+        if not m: continue
+        for k, x, y in LEITER.findall(t): je_form.setdefault(m[1], set()).add((float(x), float(y)))
+    n = 0
+    for form, leitern in sorted(je_form.items()):
+        fp = os.path.join(aus, form + ".pmp")
+        if not os.path.exists(fp): continue
+        p = pw.Pmp.lesen(fp); alt = bytes(p.typ)
+        for x, y in sorted(leitern):
+            c = int(x); r = (int(y * 8) - 2) >> 3
+            if c < 1 or c + 1 >= p.w or r < 0 or r >= p.h: continue
+            while r >= 0:
+                links = p.typ[r * p.w + c - 1] & 0x80
+                i = r * p.w + c + 1
+                p.typ[i] = (p.typ[i] & 0x7f) | links
+                if links or p.typ[r * p.w + c] & 0x80: break
+                r -= 1
+        if bytes(p.typ) != alt:
+            open(fp, "wb").write(p.bytes(p._rl)); n += sum(a != b for a, b in zip(alt, p.typ))
+    return n
+
+
 def main(a):
     stufen = "--alle-stufen" in a; ganz = "--ganz" in a; nur_bdb = "--nur-bdb" in a; versatz = 1 if "--raster" in a else 0
     alle = "--alle-bausteine" in a   # 13.12. (Plan 1313 P4): alle Editor-Bausteine spiegeln (Editor-Haken „Bausteine mitspiegeln“)
@@ -241,6 +276,7 @@ def main(a):
         baustein_spiegeln.main(data, b, aus)
         dateien.append((f"data/Templates/tcl/{b}_dres.tcl", b + "_dres.tcl"))
         if os.path.exists(os.path.join(aus, b + "_dres.l2m")): dateien.append((f"data/Templates/l2m/{b}_dres.l2m", b + "_dres.l2m"))
+    print(f"Leitern: Bit 7 neben {leiter_bit7(aus)} Zelle(n) angeglichen (Engine prueft nur rechts)")
     for f in formen:
         if os.path.exists(os.path.join(aus, f + "_dres.ent")): dateien.append((f"data/Templates/ent/{f}_dres.ent", f + "_dres.ent"))
     liste = [{"datei": d, "quelle": q} for d, q in dict(dateien).items()]

@@ -23,7 +23,7 @@ PLAY WITH FRIENDS
 - In the game: Multiplayer -> host a game, or join in the list. Details: button "Guide" in the "Multiplayer" tab.
 
 WHAT'S INSIDE (short)
-- Multiplayer: Deathmatch, Capture the Flag, Counter Wiggles, co-op campaign, nine starter maps (incl. "Troll Raid"),
+- Multiplayer: Deathmatch, Capture the Flag, Counter Wiggles, co-op campaign, eight starter maps (incl. "Troll Raid"),
   random maps. Improved AI: not perfect, but clearly better - it no longer starves, develops and equips its dwarves.
 - More than 70 own bug fixes plus the community BugFix mods, comfort functions, extras (switchable in the mod manager).
 
@@ -64,7 +64,7 @@ MIT FREUNDEN SPIELEN
 - Im Spiel: Mehrspieler -> Spiel eroeffnen bzw. in der Liste beitreten. Ausfuehrlich: Knopf "Anleitung" im Reiter "Mehrspieler".
 
 WAS DRIN IST (kurz)
-- Mehrspieler: Deathmatch, Capture the Flag, Counter Wiggles, Koop-Kampagne, neun Starter-Karten (u. a. "Troll Raid"),
+- Mehrspieler: Deathmatch, Capture the Flag, Counter Wiggles, Koop-Kampagne, acht Starter-Karten (u. a. "Troll Raid"),
   Zufallskarten. Verbesserte KI: nicht perfekt, aber deutlich besser - verhungert nicht mehr, entwickelt sich und ruestet ihre Zwerge aus.
 - Mehr als 70 eigene Fehlerbehebungen plus die BugFix-Mods der Community, Komfort-Funktionen, Extras (im Modmanager schaltbar).
 

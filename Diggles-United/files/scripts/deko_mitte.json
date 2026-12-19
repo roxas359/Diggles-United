@@ -1,6 +1,11 @@
 {
-"_info": "Diggles-RE 18.12.: Mitte der Modell-Huellbox je Deko-Klasse (x/y in Feldern = Modellwert*0,005, z = *0,01), gemessen im Spiel ueber Mesh+0x44..0x58 (C3DDB, Satz obj+0x39c, Mesh obj+0x3a0). Nur Klassen mit |x| >= 0,02. Gebraucht von pmp_werkzeug.objekte_spiegeln.",
+"_info": "Diggles-RE 18.12.: Mitte der Modell-Huellbox je Deko-Klasse (x/y in Feldern = Modellwert*0,005, z = *0,01), gemessen im Spiel ueber Mesh+0x44..0x58 (C3DDB, Satz obj+0x39c, Mesh obj+0x3a0). Nur Klassen mit |x| >= 0,02. Gebraucht von pmp_werkzeug.objekte_spiegeln. 19.12. (Plan 1919 P9): +477 Klassen nachgemessen (die Messung 18.12. hatte 1012 von 1996 Deko-Klassen der gespiegelten Bausteine ausgelassen, z. B. Multi_Wand_verlies_002 hinter Leitern).",
 "klassen": {
+"Dummy_Baumpilzbaum": [
+-0.065,
+-2.426,
+-0.238
+],
 "Dummy_Baumstumpf_moss_a": [
 -0.103,
 -0.937,
@@ -16,29 +21,154 @@
 -0.155,
 -0.022
 ],
+"Dummy_Bierfass": [
+0.141,
+-0.44,
+0.004
+],
+"Dummy_Brain_borg_a": [
+4.0,
+0.0,
+-8.0
+],
 "Dummy_Brain_borg_b": [
 4.0,
 0.0,
 -8.0
+],
+"Dummy_Brainposter_c": [
+-0.036,
+-2.006,
+1.024
 ],
 "Dummy_Brainposter_cc": [
 -0.027,
 -1.002,
 0.542
 ],
+"Dummy_Brainposter_f": [
+-0.036,
+-2.006,
+1.041
+],
+"Dummy_Ecke_kris_c": [
+-0.273,
+-0.042,
+-0.083
+],
+"Dummy_Ecke_kris_d": [
+0.328,
+-0.042,
+-0.083
+],
 "Dummy_Fahne_e": [
 0.582,
 0.557,
 0.006
+],
+"Dummy_Fahne_f": [
+0.721,
+0.705,
+0.05
 ],
 "Dummy_Fahne_g": [
 -0.033,
 0.792,
 0.142
 ],
+"Dummy_Fenris_karte": [
+-0.127,
+-0.155,
+0.531
+],
+"Dummy_Fenrishoehle_a": [
+0.267,
+-9.44,
+-21.116
+],
+"Dummy_Fenrishoehle_a_2": [
+-0.406,
+-8.964,
+-15.009
+],
+"Dummy_Fenrishoehle_a_3": [
+-0.666,
+-9.511,
+-14.918
+],
+"Dummy_Fenrishoehle_a_lava": [
+-9.989,
+0.988,
+-5.888
+],
+"Dummy_Fenrishoehle_a_quelle": [
+-9.427,
+-3.411,
+-14.726
+],
+"Dummy_Fenrishoehle_b": [
+0.551,
+-8.466,
+-16.439
+],
+"Dummy_Fenrishoehle_b_2": [
+-1.197,
+-8.037,
+-20.772
+],
+"Dummy_Fenrishoehle_b_3": [
+-0.439,
+-7.025,
+-20.826
+],
+"Dummy_Fenrishoehle_b_lava": [
+0.487,
+0.976,
+-5.513
+],
+"Dummy_Fenrishoehle_b_lava_w": [
+0.487,
+0.976,
+-5.513
+],
+"Dummy_Fenrishoehle_b_quelle": [
+0.5,
+-5.307,
+-20.064
+],
+"Dummy_Fenrishoehle_b_quelle_w": [
+0.5,
+-5.307,
+-20.064
+],
+"Dummy_Fenrishoehle_b_w": [
+0.551,
+-8.466,
+-16.439
+],
+"Dummy_Flasche": [
+0.166,
+-0.244,
+0.016
+],
+"Dummy_Frauaufsteller_a": [
+-0.163,
+-0.509,
+-0.537
+],
+"Dummy_Frauaufsteller_d": [
+0.131,
+-0.509,
+-0.537
+],
 "Dummy_Gelb_lore_a": [
 0.021,
 -0.363,
+0.0
+],
+"Dummy_Gelb_lore_b": [
+0.021,
+-0.369,
 0.0
 ],
 "Dummy_Gras_03": [
@@ -56,15 +186,35 @@
 -0.216,
 0.003
 ],
+"Dummy_Haken_a": [
+-0.022,
+0.089,
+0.0
+],
 "Dummy_Haken_b": [
 0.044,
 0.134,
+0.0
+],
+"Dummy_Haken_d": [
+-0.022,
+0.089,
+0.0
+],
+"Dummy_Hoehlenmalerei_a": [
+6.903,
+1.307,
 0.0
 ],
 "Dummy_Holztisch_a": [
 0.03,
 -0.45,
 -0.006
+],
+"Dummy_Holztisch_b": [
+0.056,
+-0.434,
+-0.003
 ],
 "Dummy_Holzwand_c": [
 0.025,
@@ -86,10 +236,40 @@
 -0.08,
 0.142
 ],
+"Dummy_Kanone": [
+-0.151,
+-0.376,
+0.015
+],
 "Dummy_Kram_i": [
 0.033,
 0.075,
 0.217
+],
+"Dummy_Kram_j": [
+-0.03,
+-0.187,
+0.222
+],
+"Dummy_Kris_bigtreppe_a": [
+-0.938,
+0.04,
+0.258
+],
+"Dummy_Kris_bigtreppe_b": [
+-0.626,
+0.331,
+0.115
+],
+"Dummy_Kris_boden_b": [
+-0.258,
+-0.027,
+0.51
+],
+"Dummy_Kris_boden_c": [
+-0.225,
+-0.025,
+-0.136
 ],
 "Dummy_Kris_boden_d": [
 0.152,
@@ -100,6 +280,21 @@
 0.099,
 -0.047,
 0.138
+],
+"Dummy_Kris_boden_x": [
+-0.125,
+-0.05,
+-2.0
+],
+"Dummy_Kris_boden_y": [
+-0.125,
+0.012,
+-2.0
+],
+"Dummy_Kris_bogen_g": [
+1.0,
+-4.856,
+0.0
 ],
 "Dummy_Kris_einzel_a": [
 -0.155,
@@ -115,6 +310,31 @@
 -0.064,
 -0.761,
 1.59
+],
+"Dummy_Kris_einzel_big_a": [
+-0.574,
+-1.103,
+-5.167
+],
+"Dummy_Kris_einzel_big_b": [
+2.509,
+-0.571,
+-2.65
+],
+"Dummy_Kris_einzel_big_c": [
+1.833,
+-0.419,
+9.547
+],
+"Dummy_Kris_einzel_big_d": [
+0.431,
+0.155,
+-0.693
+],
+"Dummy_Kris_einzel_big_e": [
+0.317,
+-0.35,
+-0.771
 ],
 "Dummy_Kris_einzel_c": [
 0.042,
@@ -211,6 +431,16 @@
 0.554,
 0.674
 ],
+"Dummy_Kris_eis_a": [
+1.636,
+0.311,
+-4.32
+],
+"Dummy_Kris_eis_b": [
+-0.037,
+-2.16,
+-1.076
+],
 "Dummy_Kris_gelaender_b": [
 -0.901,
 -0.3,
@@ -261,6 +491,21 @@
 -0.899,
 0.216
 ],
+"Dummy_Kris_glassplitter_q": [
+0.184,
+-2.517,
+0.168
+],
+"Dummy_Kris_glassplitter_r": [
+0.761,
+-2.803,
+0.15
+],
+"Dummy_Kris_glassplitter_s": [
+0.109,
+-2.9,
+0.15
+],
 "Dummy_Kris_glassplitter_u": [
 0.099,
 -2.843,
@@ -270,6 +515,11 @@
 0.61,
 -2.5,
 0.15
+],
+"Dummy_Kris_glassplitter_w": [
+-0.241,
+-2.625,
+0.158
 ],
 "Dummy_Kris_grass_a": [
 -0.211,
@@ -281,6 +531,26 @@
 0.517,
 0.183
 ],
+"Dummy_Kris_kristall_d": [
+0.031,
+-0.795,
+0.148
+],
+"Dummy_Kris_kristall_f": [
+0.121,
+-0.88,
+0.185
+],
+"Dummy_Kris_kristall_j": [
+-0.05,
+-1.851,
+-0.004
+],
+"Dummy_Kris_kristall_m": [
+0.091,
+-2.361,
+0.441
+],
 "Dummy_Kris_kristall_n": [
 0.039,
 -2.127,
@@ -290,6 +560,16 @@
 0.121,
 -0.88,
 0.185
+],
+"Dummy_Kris_mittel_a": [
+-1.582,
+-0.034,
+-0.206
+],
+"Dummy_Kris_mittel_b": [
+-1.274,
+1.081,
+-0.256
 ],
 "Dummy_Kris_ov_a": [
 0.031,
@@ -341,10 +621,60 @@
 0.859,
 1.569
 ],
+"Dummy_Kris_riesen_bruecke_a": [
+0.324,
+0.894,
+-0.062
+],
+"Dummy_Kris_riesen_bruecke_b": [
+-0.47,
+0.838,
+0.73
+],
+"Dummy_Kris_riesen_bruecke_c": [
+-0.102,
+2.449,
+-1.193
+],
+"Dummy_Kris_riesenturm": [
+1.385,
+0.0,
+0.392
+],
+"Dummy_Kris_riesenturm_b": [
+1.385,
+0.305,
+-0.233
+],
 "Dummy_Kris_seule_e": [
 0.084,
 -1.208,
 -0.163
+],
+"Dummy_Kris_stacheln": [
+-1.768,
+-1.14,
+0.392
+],
+"Dummy_Kris_thron": [
+0.03,
+-1.906,
+-0.178
+],
+"Dummy_Kris_tor_burg_tl": [
+0.111,
+-1.75,
+-1.5
+],
+"Dummy_Kris_tor_burg_tr": [
+0.111,
+-1.75,
+1.493
+],
+"Dummy_Kris_turm_a": [
+0.037,
+-1.72,
+0.075
 ],
 "Dummy_Kris_um_a": [
 -0.258,
@@ -501,6 +831,46 @@
 -1.387,
 3.081
 ],
+"Dummy_Kris_ventilator_b": [
+0.065,
+-0.084,
+-2.928
+],
+"Dummy_Kris_ventilator_c": [
+0.065,
+-0.084,
+-3.939
+],
+"Dummy_Kris_waffekapu_a": [
+0.121,
+-0.135,
+-0.101
+],
+"Dummy_Kris_waffekapu_b": [
+-0.075,
+-0.136,
+-0.101
+],
+"Dummy_Kris_waffekapu_c": [
+0.022,
+-0.262,
+-0.043
+],
+"Dummy_Kris_waffekapu_d": [
+-0.121,
+-0.021,
+0.362
+],
+"Dummy_Kris_waffekapu_e": [
+-0.039,
+-0.47,
+0.001
+],
+"Dummy_Kris_waffekapu_f": [
+-0.031,
+-0.222,
+-0.076
+],
 "Dummy_Kris_wandgitter_o": [
 1.0,
 -1.0,
@@ -510,6 +880,41 @@
 1.0,
 1.0,
 0.0
+],
+"Dummy_Kris_zinnen_a": [
+-1.0,
+-0.173,
+0.316
+],
+"Dummy_Kris_zinnen_b": [
+-1.0,
+-0.173,
+0.316
+],
+"Dummy_Kris_zinnen_c": [
+0.158,
+-0.173,
+-2.0
+],
+"Dummy_Kris_zinnen_d": [
+0.158,
+-0.173,
+-2.0
+],
+"Dummy_Kris_zinnen_k": [
+-1.345,
+-0.173,
+0.316
+],
+"Dummy_Kris_zinnen_l": [
+-0.852,
+-0.173,
+0.316
+],
+"Dummy_Krokus": [
+-0.06,
+-0.593,
+0.109
 ],
 "Dummy_Langwurzelpilz_a": [
 -0.124,
@@ -526,6 +931,16 @@
 -0.22,
 -0.661
 ],
+"Dummy_Lav_bigbrocken_b": [
+0.739,
+-0.137,
+-0.593
+],
+"Dummy_Lav_blopp": [
+0.034,
+-0.061,
+-0.023
+],
 "Dummy_Lav_felsen_a00": [
 -1.993,
 -0.857,
@@ -536,10 +951,85 @@
 -4.142,
 5.246
 ],
+"Dummy_Lav_riese": [
+-0.184,
+-9.477,
+2.104
+],
+"Dummy_Lav_roehren_a00": [
+-0.063,
+-0.536,
+2.724
+],
+"Dummy_Lav_roehren_a01": [
+1.11,
+-0.048,
+-0.361
+],
+"Dummy_Lav_staebe_a00": [
+-0.2,
+-1.748,
+1.895
+],
+"Dummy_Lav_staebe_a01": [
+1.235,
+-1.356,
+-1.904
+],
+"Dummy_Lav_staebe_b00": [
+-0.268,
+-0.619,
+-0.16
+],
+"Dummy_Lav_staebe_b01": [
+0.317,
+-0.86,
+-1.229
+],
+"Dummy_Lav_staebe_c00": [
+0.648,
+0.129,
+2.089
+],
 "Dummy_Lav_staebe_c01": [
 0.478,
 0.024,
 0.448
+],
+"Dummy_Lav_zaehne_a": [
+0.572,
+-0.262,
+4.268
+],
+"Dummy_Lav_zaehne_b": [
+-0.996,
+-0.198,
+0.106
+],
+"Dummy_Lav_zaehne_bb": [
+-0.172,
+0.626,
+-0.408
+],
+"Dummy_Lava_4thring_tor": [
+1.332,
+-3.912,
+-3.866
+],
+"Dummy_Lava_fenster": [
+0.047,
+-8.091,
+0.36
+],
+"Dummy_Lava_fenster_b": [
+0.048,
+-7.795,
+0.062
+],
+"Dummy_Lava_hin_krater_d": [
+1.786,
+-7.328,
+-1.794
 ],
 "Dummy_Lava_krater_a": [
 -0.027,
@@ -671,6 +1161,16 @@
 0.723,
 0.829
 ],
+"Dummy_Lava_moos_ov_a": [
+0.068,
+0.204,
+0.168
+],
+"Dummy_Lava_moos_ov_b": [
+-0.03,
+0.073,
+0.184
+],
 "Dummy_Lava_moos_ov_d": [
 0.561,
 0.217,
@@ -696,10 +1196,20 @@
 -0.084,
 0.089
 ],
+"Dummy_Lava_moos_um_b": [
+-0.2,
+0.026,
+0.103
+],
 "Dummy_Lava_moos_um_d": [
 -0.071,
 -0.036,
 -0.054
+],
+"Dummy_Lava_moos_um_g": [
+-0.065,
+-0.072,
+0.009
 ],
 "Dummy_Lava_moos_um_i": [
 0.052,
@@ -761,6 +1271,11 @@
 0.211,
 -0.635
 ],
+"Dummy_Lava_pendel": [
+0.079,
+2.581,
+-32.962
+],
 "Dummy_Lava_seule_d": [
 -0.043,
 -0.981,
@@ -791,10 +1306,85 @@
 -0.117,
 0.0
 ],
+"Dummy_Lava_vulkan_a": [
+-0.124,
+-1.457,
+-7.474
+],
+"Dummy_Lava_vulkan_b": [
+0.041,
+-0.583,
+-10.279
+],
+"Dummy_Lava_vulkan_c": [
+1.175,
+-1.049,
+-12.501
+],
+"Dummy_Lava_vulkan_lava_b": [
+-0.214,
+-0.931,
+-6.801
+],
+"Dummy_Lava_vulkan_lava_c": [
+2.416,
+-1.267,
+-4.455
+],
 "Dummy_Lava_vulkan_quelle": [
 0.814,
 -0.429,
 -8.544
+],
+"Dummy_Lava_wand_vampy_ag": [
+-0.5,
+-1.0,
+0.0
+],
+"Dummy_Lava_zinnen_a": [
+0.25,
+-0.085,
+0.934
+],
+"Dummy_Lava_zinnen_b": [
+-0.217,
+-0.085,
+-2.0
+],
+"Dummy_Lava_zinnen_c": [
+1.217,
+-0.085,
+-2.0
+],
+"Dummy_Lava_zinnen_d": [
+-0.571,
+0.97,
+-0.143
+],
+"Dummy_Lava_zinnen_e": [
+-0.571,
+-0.56,
+-0.143
+],
+"Dummy_Lava_zinnen_g": [
+0.321,
+0.97,
+-0.143
+],
+"Dummy_Lava_zinnen_j": [
+-0.25,
+0.018,
+0.934
+],
+"Dummy_Lava_zinnen_q": [
+-0.195,
+-0.56,
+0.136
+],
+"Dummy_Lava_zinnen_s": [
+1.217,
+0.018,
+-1.0
 ],
 "Dummy_Lesepilz_a": [
 0.112,
@@ -826,15 +1416,130 @@
 1.435,
 0.544
 ],
+"Dummy_Lichtpunkt_a": [
+0.137,
+-0.015,
+-0.118
+],
+"Dummy_Lore_bruecke_b": [
+0.078,
+-1.68,
+-0.457
+],
+"Dummy_Lore_bruecke_c": [
+4.0,
+1.2,
+0.0
+],
+"Dummy_Lore_bruecke_d": [
+-4.0,
+1.2,
+0.0
+],
+"Dummy_Lore_bruecke_e": [
+4.0,
+2.223,
+0.0
+],
+"Dummy_Lore_bruecke_g": [
+-7.279,
+-0.681,
+-0.499
+],
+"Dummy_Lore_bruecke_g_b": [
+1.06,
+0.68,
+-3.172
+],
+"Dummy_Lore_bruecke_h": [
+2.0,
+1.223,
+0.0
+],
+"Dummy_Lore_bruecke_i": [
+-2.0,
+-0.777,
+0.0
+],
+"Dummy_Lore_stopper_a": [
+-0.422,
+-0.39,
+0.0
+],
+"Dummy_Lore_stopper_b": [
+0.422,
+-0.39,
+0.0
+],
+"Dummy_Lore_stuetze_k": [
+-0.347,
+-7.331,
+-6.088
+],
+"Dummy_Mannaufsteller_c": [
+-0.039,
+-0.468,
+-0.526
+],
+"Dummy_Mannaufsteller_d": [
+0.092,
+-0.472,
+-0.526
+],
+"Dummy_Met_haufen_b": [
+0.083,
+-0.322,
+1.007
+],
+"Dummy_Met_haufen_d": [
+0.042,
+-0.527,
+0.268
+],
+"Dummy_Met_haufen_e": [
+0.079,
+-0.36,
+0.287
+],
 "Dummy_Met_roehren_aa": [
 4.147,
 0.0,
 -8.41
 ],
+"Dummy_Met_zahnrad_f": [
+-0.692,
+0.0,
+29.286
+],
+"Dummy_Metallschild_f": [
+0.023,
+0.077,
+0.221
+],
+"Dummy_Metallschild_q": [
+0.021,
+0.002,
+0.231
+],
 "Dummy_Metawa_m": [
 0.022,
 -0.877,
 0.002
+],
+"Dummy_Metawa_r": [
+-0.029,
+-0.81,
+0.004
+],
+"Dummy_Metawa_t": [
+0.12,
+-0.284,
+0.004
+],
+"Dummy_Metawa_x": [
+-0.079,
+-0.805,
+0.08
 ],
 "Dummy_Moos_hm_b": [
 -0.091,
@@ -850,6 +1555,11 @@
 0.047,
 0.543,
 0.928
+],
+"Dummy_Moos_oh_e": [
+0.081,
+0.723,
+0.829
 ],
 "Dummy_Moos_ov_a": [
 0.068,
@@ -936,6 +1646,11 @@
 -0.024,
 -0.079
 ],
+"Dummy_Moos_um_o": [
+-0.031,
+-0.043,
+-0.084
+],
 "Dummy_Moos_uv_a": [
 0.036,
 0.357,
@@ -955,6 +1670,11 @@
 -0.182,
 0.596,
 -0.248
+],
+"Dummy_Moos_uv_h": [
+0.044,
+0.615,
+-0.127
 ],
 "Dummy_Moos_uv_m": [
 -0.215,
@@ -986,6 +1706,26 @@
 0.211,
 -0.635
 ],
+"Dummy_Multi_Abschluss_Titanic_2": [
+-1.0,
+0.05,
+0.05
+],
+"Dummy_Multi_Abschluss_Titanic_3": [
+-2.0,
+0.05,
+0.05
+],
+"Dummy_Multi_Abschluss_Titanic_4": [
+-3.0,
+0.05,
+0.05
+],
+"Dummy_Multi_Abschluss_Titanic_5": [
+-4.0,
+0.05,
+0.05
+],
 "Dummy_Multi_Abschluss_kaserne_uv_3": [
 2.0,
 0.05,
@@ -1003,6 +1743,26 @@
 ],
 "Dummy_Multi_Abschluss_kris_brainy_c_3": [
 2.0,
+0.05,
+0.05
+],
+"Dummy_Multi_Abschluss_kris_brainy_c_4": [
+3.0,
+0.05,
+0.05
+],
+"Dummy_Multi_Abschluss_met_2": [
+1.0,
+0.95,
+0.05
+],
+"Dummy_Multi_Abschluss_met_4": [
+3.0,
+0.95,
+0.05
+],
+"Dummy_Multi_Abschluss_verlies_2": [
+1.0,
 0.05,
 0.05
 ],
@@ -1046,10 +1806,50 @@
 0.05,
 0.05
 ],
+"Dummy_Multi_Abschuss_verlies_5": [
+4.0,
+0.05,
+0.05
+],
 "Dummy_Multi_Balken_e_hor_3": [
 2.0,
 0.0,
 0.0
+],
+"Dummy_Multi_Balken_verlies_5": [
+4.0,
+0.0,
+0.0
+],
+"Dummy_Multi_Boden_Titanic_2x1": [
+-1.0,
+-0.05,
+-2.0
+],
+"Dummy_Multi_Boden_Titanic_2x2": [
+-1.0,
+-0.05,
+-4.0
+],
+"Dummy_Multi_Boden_Titanic_3x1": [
+-2.0,
+-0.05,
+-2.0
+],
+"Dummy_Multi_Boden_Titanic_3x3": [
+-2.0,
+-0.05,
+-6.0
+],
+"Dummy_Multi_Boden_Titanic_4x1": [
+-3.0,
+-0.05,
+-2.0
+],
+"Dummy_Multi_Boden_Titanic_Teppich_001": [
+-3.0,
+-0.05,
+-4.0
 ],
 "Dummy_Multi_Boden_kaserne_2x1": [
 -1.0,
@@ -1061,40 +1861,180 @@
 -0.05,
 -4.0
 ],
+"Dummy_Multi_Boden_kaserne_2x3": [
+-1.0,
+-0.05,
+-6.0
+],
+"Dummy_Multi_Boden_kaserne_3x1": [
+-2.0,
+-0.05,
+-2.0
+],
 "Dummy_Multi_Boden_kaserne_3x2": [
 -2.0,
 -0.05,
 -4.0
+],
+"Dummy_Multi_Boden_kaserne_3x3": [
+-2.0,
+-0.05,
+-6.0
+],
+"Dummy_Multi_Boden_met_2x2": [
+1.0,
+-0.05,
+-4.0
+],
+"Dummy_Multi_Boden_met_2x3": [
+1.0,
+-0.05,
+-6.0
+],
+"Dummy_Multi_Boden_met_3x4": [
+2.0,
+-0.05,
+-8.0
+],
+"Dummy_Multi_Boden_tempel_2x1": [
+-1.0,
+-0.05,
+-2.0
+],
+"Dummy_Multi_Boden_tempel_2x2": [
+-1.0,
+-0.05,
+-4.0
+],
+"Dummy_Multi_Boden_tempel_2x3": [
+-1.0,
+-0.05,
+-6.0
+],
+"Dummy_Multi_Boden_tempel_3x1": [
+-2.0,
+-0.05,
+-2.0
+],
+"Dummy_Multi_Boden_tempel_3x3": [
+-2.0,
+-0.05,
+-6.0
+],
+"Dummy_Multi_Boden_vampy_2x4": [
+-1.0,
+-0.025,
+-8.0
+],
+"Dummy_Multi_Boden_vampy_3x3": [
+-2.0,
+-0.025,
+-6.0
+],
+"Dummy_Multi_Boden_vampy_3x4": [
+-2.0,
+-0.025,
+-8.0
+],
+"Dummy_Multi_Boden_verlies_2x1": [
+-1.0,
+-0.05,
+-2.0
 ],
 "Dummy_Multi_Boden_verlies_2x2": [
 1.0,
 -0.05,
 -4.0
 ],
+"Dummy_Multi_Boden_verlies_2x3": [
+1.0,
+-0.05,
+-6.0
+],
 "Dummy_Multi_Boden_verlies_3x1": [
 2.0,
 -0.05,
 -2.0
+],
+"Dummy_Multi_Boden_verlies_3x2": [
+-2.0,
+-0.05,
+-4.0
 ],
 "Dummy_Multi_Boden_verlies_3x3": [
 -2.0,
 -0.05,
 -6.0
 ],
+"Dummy_Multi_Boden_vorne_Titanic_5": [
+-4.0,
+0.05,
+-1.85
+],
 "Dummy_Multi_Boden_wohn_a_3x2": [
 2.0,
 -0.05,
 -4.0
+],
+"Dummy_Multi_Boden_wohn_a_3x3": [
+2.0,
+-0.05,
+-6.0
+],
+"Dummy_Multi_Decke_Titanic_2x1": [
+-1.0,
+0.0,
+2.0
+],
+"Dummy_Multi_Decke_Titanic_3x1": [
+-2.0,
+0.0,
+2.0
+],
+"Dummy_Multi_Decke_Titanic_3x2": [
+-2.0,
+0.0,
+0.0
+],
+"Dummy_Multi_Decke_Titanic_4x1": [
+-3.0,
+0.0,
+2.0
+],
+"Dummy_Multi_Decke_Titanic_5x1": [
+-4.0,
+0.0,
+2.0
+],
+"Dummy_Multi_Dummy_Lava_gng_001": [
+1.205,
+-0.937,
+-1.778
 ],
 "Dummy_Multi_Dummy_Lava_gng_002": [
 0.65,
 -0.824,
 -1.692
 ],
+"Dummy_Multi_Dummy_Lava_gng_003": [
+-0.2,
+-0.755,
+-1.635
+],
+"Dummy_Multi_Dummy_Lava_unq_001": [
+-1.193,
+-0.321,
+-6.084
+],
 "Dummy_Multi_Dummy_Lava_unq_002": [
 1.573,
 -0.989,
 3.364
+],
+"Dummy_Multi_Dummy_Lava_unq_003": [
+0.162,
+-0.446,
+-0.354
 ],
 "Dummy_Multi_Dummy_Lava_uv_001": [
 -0.11,
@@ -1125,6 +2065,11 @@
 -0.033,
 -1.603,
 -1.338
+],
+"Dummy_Multi_Holzgeruest_001": [
+-1.993,
+-0.961,
+-1.697
 ],
 "Dummy_Multi_Holzgeruest_002": [
 -1.048,
@@ -1171,6 +2116,101 @@
 -0.709,
 -1.671
 ],
+"Dummy_Multi_Kath_abschluss_x2": [
+1.0,
+0.05,
+0.05
+],
+"Dummy_Multi_Kath_abschluss_x3": [
+2.0,
+0.05,
+0.05
+],
+"Dummy_Multi_Kath_boden_2x2": [
+1.0,
+-0.025,
+-4.0
+],
+"Dummy_Multi_Kath_boden_2x3": [
+1.0,
+-0.025,
+-6.0
+],
+"Dummy_Multi_Kath_boden_3x1": [
+2.0,
+-0.025,
+-2.0
+],
+"Dummy_Multi_Kath_w3": [
+1.0,
+-5.0,
+6.0
+],
+"Dummy_Multi_Kath_w4": [
+1.0,
+-6.0,
+6.0
+],
+"Dummy_Multi_Kath_w5": [
+1.0,
+-6.0,
+6.0
+],
+"Dummy_Multi_Kath_w6": [
+1.0,
+-5.0,
+6.0
+],
+"Dummy_Multi_Kath_wand_2x3": [
+1.0,
+-3.0,
+0.0
+],
+"Dummy_Multi_Kath_wand_3x1": [
+2.0,
+-1.0,
+0.0
+],
+"Dummy_Multi_Kath_wand_3x2": [
+2.0,
+0.0,
+0.0
+],
+"Dummy_Multi_Kath_wand_3x3": [
+2.0,
+-3.0,
+0.0
+],
+"Dummy_Multi_Kath_wand_xtra": [
+2.0,
+-1.0,
+0.0
+],
+"Dummy_Multi_Knk_Bogen_a": [
+1.49,
+-0.707,
+-0.761
+],
+"Dummy_Multi_Knk_geruest_a": [
+1.0,
+-4.25,
+-3.607
+],
+"Dummy_Multi_Knk_geruest_c": [
+1.0,
+-3.762,
+-3.75
+],
+"Dummy_Multi_Knk_schrott_b": [
+0.453,
+-0.601,
+-1.301
+],
+"Dummy_Multi_Knk_schrott_c": [
+1.465,
+-0.419,
+-1.057
+],
 "Dummy_Multi_Kris_Abschluss_vorn_a": [
 -1.0,
 0.0,
@@ -1186,6 +2226,246 @@
 -0.05,
 -6.0
 ],
+"Dummy_Multi_Kris_Ecke_b_2": [
+1.0,
+-0.042,
+-0.083
+],
+"Dummy_Multi_Kris_Ecke_b_3": [
+2.0,
+-0.042,
+-0.083
+],
+"Dummy_Multi_Kris_Ecke_b_4": [
+3.0,
+-0.042,
+-0.083
+],
+"Dummy_Multi_Kris_boden_2x4": [
+1.0,
+-0.05,
+-8.0
+],
+"Dummy_Multi_Kris_boden_3x3": [
+2.0,
+-0.05,
+-6.0
+],
+"Dummy_Multi_Kris_boden_4x3": [
+3.0,
+-0.05,
+-6.0
+],
+"Dummy_Multi_Kris_bodengitter_3x1": [
+2.0,
+0.095,
+0.0
+],
+"Dummy_Multi_Kris_burg_hofabschluss": [
+1.0,
+-0.05,
+0.0
+],
+"Dummy_Multi_Kris_burgwall_2": [
+1.0,
+-1.423,
+-2.241
+],
+"Dummy_Multi_Kris_decke_brainy_2x1": [
+1.0,
+0.0,
+-2.0
+],
+"Dummy_Multi_Kris_decke_brainy_2x2": [
+1.0,
+0.0,
+-4.0
+],
+"Dummy_Multi_Kris_decke_brainy_2x3": [
+1.0,
+0.0,
+-6.0
+],
+"Dummy_Multi_Kris_gal_boden": [
+2.0,
+-0.05,
+-6.0
+],
+"Dummy_Multi_Kris_gal_decke_001": [
+3.0,
+0.012,
+-4.0
+],
+"Dummy_Multi_Kris_gal_decke_002": [
+2.0,
+0.012,
+-6.0
+],
+"Dummy_Multi_Kris_r1": [
+1.0,
+-0.05,
+-6.0
+],
+"Dummy_Multi_Kris_r10_bogen": [
+0.94,
+-3.0,
+-1.97
+],
+"Dummy_Multi_Kris_r1_bogen": [
+2.903,
+-2.771,
+-4.001
+],
+"Dummy_Multi_Kris_r1_bogen2": [
+1.0,
+-4.856,
+0.0
+],
+"Dummy_Multi_Kris_r1_decke": [
+2.0,
+0.012,
+-6.0
+],
+"Dummy_Multi_Kris_r1_wand": [
+2.0,
+-2.0,
+0.2
+],
+"Dummy_Multi_Kris_r2": [
+2.0,
+-0.05,
+-4.0
+],
+"Dummy_Multi_Kris_r2_bogen": [
+1.0,
+-3.0,
+0.0
+],
+"Dummy_Multi_Kris_r2_decke": [
+2.0,
+0.012,
+-4.0
+],
+"Dummy_Multi_Kris_r3": [
+3.0,
+-0.05,
+-4.0
+],
+"Dummy_Multi_Kris_r3_bogen": [
+3.94,
+-3.0,
+0.0
+],
+"Dummy_Multi_Kris_r3_decke": [
+3.0,
+0.012,
+-4.0
+],
+"Dummy_Multi_Kris_r3_wand": [
+1.0,
+-2.0,
+4.013
+],
+"Dummy_Multi_Kris_r4": [
+4.0,
+-0.05,
+-4.0
+],
+"Dummy_Multi_Kris_r4_bogen": [
+4.955,
+-3.0,
+0.0
+],
+"Dummy_Multi_Kris_r4_decke": [
+4.0,
+0.012,
+-4.0
+],
+"Dummy_Multi_Kris_r5_bogen": [
+5.008,
+-2.996,
+1.87
+],
+"Dummy_Multi_Kris_r5_decke": [
+6.0,
+0.012,
+-6.0
+],
+"Dummy_Multi_Kris_r6": [
+5.0,
+-0.05,
+-4.0
+],
+"Dummy_Multi_Kris_r6_decke": [
+5.0,
+0.012,
+-4.0
+],
+"Dummy_Multi_Kris_r6_wand": [
+3.0,
+-2.0,
+4.0
+],
+"Dummy_Multi_Kris_r7": [
+5.0,
+-0.05,
+-6.0
+],
+"Dummy_Multi_Kris_r7_decke": [
+5.0,
+0.012,
+-6.0
+],
+"Dummy_Multi_Kris_r7_wand": [
+1.0,
+-2.0,
+6.025
+],
+"Dummy_Multi_Kris_r8": [
+-1.0,
+-0.05,
+-6.0
+],
+"Dummy_Multi_Kris_r8_decke": [
+7.0,
+0.012,
+-6.0
+],
+"Dummy_Multi_Kris_r8_wand": [
+-1.0,
+-3.0,
+6.0
+],
+"Dummy_Multi_Kris_r9": [
+1.0,
+-0.05,
+-6.0
+],
+"Dummy_Multi_Kris_r9_bogen": [
+1.0,
+-3.0,
+-2.0
+],
+"Dummy_Multi_Kris_r9_decke": [
+1.0,
+0.012,
+-6.0
+],
+"Dummy_Multi_Kris_r9_wand_l": [
+-1.0,
+-3.0,
+6.0
+],
+"Dummy_Multi_Kris_r9_wand_r": [
+1.0,
+-3.0,
+6.0
+],
+"Dummy_Multi_Kris_wadn_l_6": [
+5.0,
+-1.0,
+0.0
+],
 "Dummy_Multi_Kris_wand_brainy_2x2": [
 1.0,
 -2.0,
@@ -1199,6 +2479,46 @@
 "Dummy_Multi_Kris_wand_brainy_2x3u": [
 1.0,
 -3.0,
+0.0
+],
+"Dummy_Multi_Kris_wand_brainy_a": [
+-1.0,
+-2.0,
+0.0
+],
+"Dummy_Multi_Kris_wand_brainy_b": [
+-1.0,
+-3.0,
+0.0
+],
+"Dummy_Multi_Kris_wand_brainy_c": [
+2.0,
+-2.0,
+0.0
+],
+"Dummy_Multi_Kris_wand_l_2": [
+1.0,
+-1.0,
+0.0
+],
+"Dummy_Multi_Kris_wand_m_2": [
+1.0,
+-1.0,
+0.0
+],
+"Dummy_Multi_Kris_wand_m_3": [
+2.0,
+-1.0,
+0.0
+],
+"Dummy_Multi_Kris_wand_o_2": [
+1.0,
+-1.0,
+0.0
+],
+"Dummy_Multi_Kris_wand_o_3": [
+2.0,
+-1.0,
 0.0
 ],
 "Dummy_Multi_Kris_wandgitter_2l": [
@@ -1216,15 +2536,60 @@
 -1.0,
 0.0
 ],
+"Dummy_Multi_Kris_zinne_3": [
+-1.0,
+-0.173,
+0.316
+],
+"Dummy_Multi_Kris_zinne_90g_4": [
+0.158,
+-0.173,
+-8.0
+],
+"Dummy_Multi_Lore_balken_3": [
+2.0,
+0.0,
+0.0
+],
+"Dummy_Multi_Lost_Wand_a": [
+1.0,
+-3.0,
+0.0
+],
+"Dummy_Multi_Lost_Wand_b": [
+1.0,
+-3.0,
+0.0
+],
+"Dummy_Multi_Metalltorwohnung": [
+0.036,
+0.91,
+-5.747
+],
 "Dummy_Multi_Moos_Mix_uh_001": [
 -1.746,
 -0.647,
 -3.334
 ],
+"Dummy_Multi_Moos_Mix_uh_002": [
+-1.151,
+-0.62,
+-1.504
+],
+"Dummy_Multi_Moos_Mix_uh_003": [
+1.734,
+-0.673,
+-0.785
+],
 "Dummy_Multi_Moos_Mix_uh_007": [
 0.06,
 -0.749,
 2.227
+],
+"Dummy_Multi_Moos_Mix_uh_008": [
+0.321,
+-0.632,
+-0.01
 ],
 "Dummy_Multi_Moos_Mix_uh_009": [
 1.179,
@@ -1250,6 +2615,11 @@
 0.106,
 -0.566,
 0.503
+],
+"Dummy_Multi_Moos_Mix_uh_10": [
+3.465,
+-1.565,
+4.022
 ],
 "Dummy_Multi_Moos_Mix_uh_11": [
 -0.507,
@@ -1291,6 +2661,11 @@
 -1.357,
 -2.388
 ],
+"Dummy_Multi_Moos_Mix_um_11": [
+0.602,
+-0.596,
+-1.748
+],
 "Dummy_Multi_Moos_Mix_um_12": [
 1.489,
 -0.07,
@@ -1316,6 +2691,16 @@
 -0.711,
 -2.528
 ],
+"Dummy_Multi_Moos_Mix_uv_002": [
+1.862,
+-0.082,
+-1.273
+],
+"Dummy_Multi_Moos_Mix_uv_010": [
+-0.528,
+-0.054,
+-2.035
+],
 "Dummy_Multi_Moos_Mix_uv_1": [
 -0.215,
 0.33,
@@ -1330,6 +2715,11 @@
 1.917,
 -0.076,
 -2.019
+],
+"Dummy_Multi_Moos_Mix_uv_12": [
+1.101,
+-0.076,
+-1.123
 ],
 "Dummy_Multi_Moos_Mix_uv_13": [
 1.867,
@@ -1386,6 +2776,21 @@
 -1.667,
 -1.381
 ],
+"Dummy_Multi_Moos_Mix_uv_8": [
+-0.234,
+-0.795,
+-0.7
+],
+"Dummy_Multi_Moos_Mix_uv_9": [
+0.889,
+-0.071,
+-1.23
+],
+"Dummy_Multi_Moos_feen": [
+1.107,
+-4.788,
+1.42
+],
 "Dummy_Multi_Moos_mix_uh_50": [
 0.514,
 -0.651,
@@ -1396,10 +2801,80 @@
 -0.613,
 -2.046
 ],
+"Dummy_Multi_Moos_mix_uv_001": [
+0.02,
+0.135,
+-1.461
+],
+"Dummy_Multi_Moos_mix_uv_50": [
+-0.965,
+-0.091,
+-2.143
+],
 "Dummy_Multi_Moos_mix_uv_52": [
 0.227,
 0.115,
 0.161
+],
+"Dummy_Multi_Obw_absperrung_c_3": [
+2.984,
+-0.373,
+0.048
+],
+"Dummy_Multi_Obw_rasen_001": [
+-3.0,
+-0.05,
+-10.0
+],
+"Dummy_Multi_Obw_rasen_002": [
+-3.0,
+-0.05,
+-10.0
+],
+"Dummy_Multi_Obw_rasen_003": [
+-2.0,
+-0.05,
+-8.0
+],
+"Dummy_Multi_Obw_rasen_2": [
+1.0,
+-0.05,
+-10.01
+],
+"Dummy_Multi_Obw_rasen_links": [
+-1.0,
+-0.05,
+-10.01
+],
+"Dummy_Multi_Obw_rasen_mitte_1": [
+1.0,
+-0.05,
+-10.01
+],
+"Dummy_Multi_Obw_rasen_mitte_2": [
+1.0,
+-0.05,
+-10.01
+],
+"Dummy_Multi_Obw_rasen_rechts": [
+-1.0,
+-0.05,
+-10.01
+],
+"Dummy_Multi_Obw_steinring": [
+-0.394,
+-3.685,
+-1.186
+],
+"Dummy_Multi_Rohr_Titanic_001": [
+-3.68,
+1.781,
+0.199
+],
+"Dummy_Multi_Rohr_Titanic_002": [
+-1.521,
+-1.291,
+0.654
 ],
 "Dummy_Multi_Swf_gng_m_01": [
 0.118,
@@ -1471,6 +2946,11 @@
 -1.089,
 3.164
 ],
+"Dummy_Multi_Swf_um_001": [
+-0.443,
+-0.663,
+-1.067
+],
 "Dummy_Multi_Swf_uv_001": [
 -0.132,
 -0.132,
@@ -1501,6 +2981,16 @@
 -0.144,
 -0.998
 ],
+"Dummy_Multi_Tempel_bogen_a": [
+0.99,
+-3.74,
+-3.65
+],
+"Dummy_Multi_Tempel_bogen_b": [
+3.0,
+-3.0,
+0.4
+],
 "Dummy_Multi_Troll_balken_2": [
 1.0,
 -0.722,
@@ -1511,20 +3001,335 @@
 -0.722,
 1.423
 ],
+"Dummy_Multi_Troll_balken_4": [
+2.84,
+-0.722,
+1.423
+],
+"Dummy_Multi_Troll_balken_5": [
+3.84,
+-0.722,
+1.443
+],
 "Dummy_Multi_Troll_seule_se": [
 2.114,
 -1.951,
 -1.271
+],
+"Dummy_Multi_Troll_zinnen_3": [
+0.987,
+-0.19,
+0.416
+],
+"Dummy_Multi_Troll_zinnen_5": [
+3.0,
+-0.19,
+0.416
+],
+"Dummy_Multi_Trollburg_Wand_001": [
+6.0,
+-1.0,
+-2.0
+],
+"Dummy_Multi_Trollburg_Wand_002": [
+4.99,
+-1.0,
+-4.0
+],
+"Dummy_Multi_Trollburg_Wand_003": [
+7.86,
+-1.0,
+-4.0
+],
+"Dummy_Multi_Trollburg_Wand_004": [
+4.0,
+-1.0,
+-4.0
+],
+"Dummy_Multi_Trollburg_Wand_005": [
+3.99,
+-1.0,
+-4.0
+],
+"Dummy_Multi_Trollburg_Wand_006": [
+2.0,
+-1.0,
+-4.0
+],
+"Dummy_Multi_Trollburg_Wand_007": [
+2.99,
+-1.0,
+-2.0
+],
+"Dummy_Multi_Trollburg_Wand_008": [
+3.0,
+-2.0,
+0.0
+],
+"Dummy_Multi_Trollburg_Wand_009": [
+4.0,
+-2.0,
+-2.0
+],
+"Dummy_Multi_Trollburg_Wand_010": [
+1.0,
+-2.0,
+-2.0
+],
+"Dummy_Multi_Trollburg_Wand_011": [
+2.0,
+-3.0,
+-2.0
+],
+"Dummy_Multi_Trollburg_Wand_012": [
+1.0,
+0.0,
+0.0
+],
+"Dummy_Multi_Trollburg_Wand_013": [
+-1.0,
+-1.0,
+-4.0
+],
+"Dummy_Multi_Trollburg_Wand_014": [
+3.87,
+1.0,
+-4.0
+],
+"Dummy_Multi_Trollburg_Wand_015": [
+4.37,
+-1.0,
+0.0
+],
+"Dummy_Multi_Trollburg_Wand_016": [
+3.0,
+-1.0,
+-4.0
+],
+"Dummy_Multi_Trollburg_Wand_017": [
+3.0,
+-1.0,
+0.0
+],
+"Dummy_Multi_Trollburg_Wand_018": [
+-1.0,
+-1.0,
+-4.0
+],
+"Dummy_Multi_Trollburg_Wand_019": [
+0.87,
+-1.0,
+-3.996
+],
+"Dummy_Multi_Vampy_Zinnen_001": [
+4.0,
+-1.145,
+-0.991
+],
+"Dummy_Multi_Vampy_Zinnen_003": [
+1.0,
+-1.5,
+-2.0
+],
+"Dummy_Multi_Vampy_Zinnen_004": [
+2.514,
+0.97,
+-4.62
+],
+"Dummy_Multi_Vampy_Zinnen_005": [
+3.29,
+-1.321,
+0.225
+],
+"Dummy_Multi_Vampy_Zinnen_007": [
+2.0,
+-1.5,
+-2.0
+],
+"Dummy_Multi_Vampy_Zinnen_008": [
+2.514,
+0.97,
+-0.609
+],
+"Dummy_Multi_Vampy_Zinnen_009": [
+5.91,
+-0.029,
+-3.945
+],
+"Dummy_Multi_Vampy_Zinnen_010": [
+6.135,
+-1.0,
+-3.85
+],
+"Dummy_Multi_Vampy_Zinnen_011": [
+2.0,
+0.97,
+-5.61
+],
+"Dummy_Multi_Vampy_Zinnen_012": [
+8.25,
+-0.085,
+0.934
+],
+"Dummy_Multi_Vampy_Zinnen_013": [
+5.0,
+-1.5,
+0.044
+],
+"Dummy_Multi_Vampy_Zinnen_014": [
+3.871,
+-1.0,
+-4.0
+],
+"Dummy_Multi_Vampy_Zinnen_015": [
+3.871,
+0.0,
+-4.85
+],
+"Dummy_Multi_Vampy_Zinnen_018": [
+4.0,
+-0.029,
+3.542
+],
+"Dummy_Multi_Vampy_Zinnen_020": [
+1.924,
+-1.0,
+-3.0
+],
+"Dummy_Multi_Vampy_Zinnen_021": [
+6.25,
+-0.085,
+0.934
+],
+"Dummy_Multi_Vampy_Zinnen_022": [
+-2.5,
+-0.029,
+-0.775
 ],
 "Dummy_Multi_Verlies_d": [
 1.0,
 -1.0,
 -2.0
 ],
+"Dummy_Multi_Voodoo_Seule_m_3": [
+-1.0,
+-1.483,
+-2.0
+],
+"Dummy_Multi_Voodoo_Seule_v_3": [
+1.0,
+-1.217,
+-2.0
+],
+"Dummy_Multi_Wand_Titanic_001": [
+-7.0,
+-1.0,
+-2.0
+],
+"Dummy_Multi_Wand_Titanic_003": [
+-7.0,
+-1.0,
+-2.0
+],
+"Dummy_Multi_Wand_Titanic_004": [
+-7.0,
+-3.0,
+0.0
+],
+"Dummy_Multi_Wand_Titanic_008": [
+-3.0,
+-1.0,
+0.0
+],
+"Dummy_Multi_Wand_Titanic_009": [
+-3.0,
+-1.0,
+0.0
+],
+"Dummy_Multi_Wand_Titanic_010": [
+-3.0,
+-1.0,
+0.0
+],
+"Dummy_Multi_Wand_Titanic_011": [
+-3.0,
+-1.0,
+0.0
+],
+"Dummy_Multi_Wand_Titanic_012": [
+-1.0,
+-1.0,
+0.0
+],
+"Dummy_Multi_Wand_Titanic_2x1": [
+-1.0,
+-1.0,
+0.0
+],
+"Dummy_Multi_Wand_Titanic_2x2": [
+-1.0,
+-2.0,
+0.0
+],
+"Dummy_Multi_Wand_Titanic_3x1": [
+-2.0,
+-1.0,
+0.0
+],
+"Dummy_Multi_Wand_Titanic_3x2": [
+-2.0,
+-2.0,
+0.0
+],
+"Dummy_Multi_Wand_Titanic_3x3": [
+-2.0,
+-3.0,
+0.0
+],
+"Dummy_Multi_Wand_Titanic_4x1": [
+-3.0,
+-1.0,
+0.0
+],
+"Dummy_Multi_Wand_Titanic_8x3": [
+-7.0,
+-3.0,
+0.0
+],
+"Dummy_Multi_Wand_Titanic_h_5": [
+-4.0,
+-1.0,
+0.0
+],
+"Dummy_Multi_Wand_decke_Titanic_6": [
+-5.0,
+-0.9,
+-1.85
+],
+"Dummy_Multi_Wand_kaserne_2x1_1": [
+-1.0,
+-1.0,
+0.0
+],
 "Dummy_Multi_Wand_kaserne_3x1_1": [
 -2.0,
 -1.0,
 0.0
+],
+"Dummy_Multi_Wand_kaserne_T": [
+1.0,
+-4.0,
+0.01
+],
+"Dummy_Multi_Wand_kaserne_s_4": [
+3.0,
+-2.0,
+0.2
+],
+"Dummy_Multi_Wand_kaserne_s_5": [
+5.0,
+-2.0,
+0.389
 ],
 "Dummy_Multi_Wand_kaserne_so_2": [
 1.0,
@@ -1541,10 +3346,25 @@
 -1.99,
 4.0
 ],
+"Dummy_Multi_Wand_verlies_002": [
+-2.0,
+-3.0,
+0.0
+],
 "Dummy_Multi_Wand_verlies_3x2": [
 2.0,
 0.0,
 0.005
+],
+"Dummy_Multi_Weiche_a": [
+2.0,
+-0.115,
+-6.978
+],
+"Dummy_Multi_Weiche_b": [
+2.0,
+-0.115,
+-7.978
 ],
 "Dummy_Multi_Zwergengerippe_mit_Hut": [
 0.166,
@@ -1556,10 +3376,150 @@
 -0.71,
 0.706
 ],
+"Dummy_Obw_absperrung_c": [
+0.949,
+-0.373,
+0.007
+],
+"Dummy_Obw_baum_a": [
+0.79,
+-10.36,
+0.636
+],
+"Dummy_Obw_baum_b": [
+0.09,
+-5.279,
+1.443
+],
+"Dummy_Obw_baum_c": [
+1.453,
+-5.29,
+1.181
+],
+"Dummy_Obw_baum_d": [
+1.455,
+-9.416,
+0.636
+],
+"Dummy_Obw_baum_e": [
+0.784,
+-5.313,
+1.62
+],
+"Dummy_Obw_baum_f": [
+0.237,
+-6.985,
+0.892
+],
+"Dummy_Obw_baum_g": [
+1.517,
+-12.685,
+0.994
+],
+"Dummy_Obw_baum_h": [
+1.037,
+-9.713,
+1.167
+],
+"Dummy_Obw_baum_i": [
+0.862,
+-10.739,
+0.636
+],
+"Dummy_Obw_baum_j": [
+-0.59,
+-5.442,
+2.841
+],
+"Dummy_Obw_baum_k": [
+1.149,
+-5.409,
+3.413
+],
+"Dummy_Obw_berg_a": [
+0.079,
+-7.194,
+-0.018
+],
+"Dummy_Obw_burg": [
+-2.059,
+-6.616,
+-31.613
+],
+"Dummy_Obw_burgputt_a": [
+-0.977,
+-0.316,
+-0.684
+],
+"Dummy_Obw_burgputt_b": [
+-0.023,
+-0.316,
+-0.684
+],
+"Dummy_Obw_burgputt_c": [
+-0.86,
+0.577,
+-0.684
+],
+"Dummy_Obw_burgputt_d": [
+-0.14,
+0.577,
+-0.684
+],
+"Dummy_Obw_burgputt_e": [
+-0.927,
+0.937,
+-0.684
+],
+"Dummy_Obw_burgputt_f": [
+-0.073,
+-1.063,
+-0.684
+],
+"Dummy_Obw_insel_b_a": [
+-8.13,
+-0.688,
+-26.271
+],
+"Dummy_Obw_insel_b_b": [
+2.005,
+0.187,
+-26.252
+],
+"Dummy_Obw_insel_b_c": [
+1.944,
+-1.298,
+-25.647
+],
+"Dummy_Obw_tribuene_c": [
+0.068,
+-1.055,
+-0.088
+],
+"Dummy_Obw_tribuene_d": [
+-1.257,
+-1.055,
+-0.088
+],
+"Dummy_Obw_wegweiser_a": [
+-0.674,
+-1.144,
+0.0
+],
+"Dummy_Obw_wegweiser_b": [
+0.712,
+-1.151,
+0.0
+],
 "Dummy_Obw_zaun_b": [
 0.168,
 -0.435,
 -1.48
+],
+"Dummy_Obw_zaun_d": [
+0.326,
+-0.418,
+-1.237
 ],
 "Dummy_Obw_zaun_e": [
 0.161,
@@ -1591,25 +3551,175 @@
 -0.535,
 0.087
 ],
+"Dummy_Rohr_a": [
+-0.186,
+0.231,
+1.434
+],
+"Dummy_Rohrmini_c": [
+0.174,
+0.005,
+0.55
+],
+"Dummy_Rohrmini_m": [
+0.085,
+-0.018,
+0.033
+],
+"Dummy_Rohrmini_o": [
+0.085,
+0.0,
+0.003
+],
 "Dummy_Rumpfknochen": [
 0.02,
 -0.094,
 -0.003
+],
+"Dummy_Schiene_a_c": [
+-0.5,
+-0.115,
+-0.001
+],
+"Dummy_Schiene_b": [
+0.164,
+-0.115,
+-0.291
+],
+"Dummy_Schiene_c": [
+-0.164,
+-0.115,
+-0.291
+],
+"Dummy_Schiene_d": [
+-0.158,
+-0.115,
+-0.672
+],
+"Dummy_Schiene_e": [
+0.158,
+-0.115,
+-0.672
+],
+"Dummy_Schiene_f": [
+0.336,
+-0.115,
+0.317
+],
+"Dummy_Schiene_g": [
+-0.336,
+-0.115,
+0.317
+],
+"Dummy_Schiene_loop": [
+-0.5,
+-7.33,
+0.001
+],
+"Dummy_Schiene_m": [
+0.036,
+-0.148,
+-0.001
+],
+"Dummy_Schiene_o": [
+2.067,
+0.862,
+0.001
+],
+"Dummy_Schiene_q": [
+-2.026,
+-1.129,
+0.0
+],
+"Dummy_Schiene_r": [
+-2.044,
+0.347,
+-0.001
+],
+"Dummy_Schiene_s": [
+2.044,
+0.347,
+0.001
+],
+"Dummy_Schiene_t": [
+2.016,
+-0.618,
+-0.001
+],
+"Dummy_Schiene_u": [
+-2.016,
+-0.618,
+0.0
+],
+"Dummy_Schiene_y": [
+4.115,
+1.873,
+5.79
+],
+"Dummy_Schiene_z": [
+-2.0,
+-0.115,
+2.0
 ],
 "Dummy_Schlabber_b": [
 -0.147,
 -1.371,
 -0.218
 ],
+"Dummy_Schlabber_c": [
+0.165,
+-1.331,
+-0.212
+],
 "Dummy_Schlabber_d": [
 0.383,
 -1.35,
 -0.239
 ],
+"Dummy_Schwefel_sumpf": [
+0.045,
+-0.117,
+0.0
+],
+"Dummy_Seule_o_g": [
+0.096,
+-0.188,
+0.0
+],
+"Dummy_Skelett_a": [
+-0.028,
+-0.16,
+0.028
+],
+"Dummy_Skelett_b": [
+0.034,
+-0.061,
+-0.154
+],
+"Dummy_Skelett_c": [
+-0.463,
+-0.336,
+-1.091
+],
+"Dummy_Skelett_e": [
+0.061,
+-0.159,
+1.248
+],
 "Dummy_Skelett_f": [
 -0.021,
 -0.197,
 0.566
+],
+"Dummy_Skelett_g": [
+0.182,
+-0.187,
+0.072
+],
+"Dummy_Skelett_h": [
+-0.204,
+0.099,
+0.372
 ],
 "Dummy_Spielkarten_c": [
 0.383,
@@ -1641,6 +3751,21 @@
 -0.261,
 0.029
 ],
+"Dummy_Stein_kante_o": [
+0.035,
+-0.204,
+0.15
+],
+"Dummy_Stein_kante_p": [
+-0.064,
+-0.19,
+0.165
+],
+"Dummy_Stein_kante_r": [
+-0.044,
+-0.295,
+0.184
+],
 "Dummy_Stein_o_a": [
 -0.035,
 0.812,
@@ -1666,14 +3791,34 @@
 -2.249,
 -0.127
 ],
+"Dummy_Stein_z_c": [
+-0.028,
+-1.248,
+-0.06
+],
 "Dummy_Stollen_a": [
 0.052,
 -1.585,
 0.622
 ],
+"Dummy_Stollenbahn_a": [
+-0.957,
+-0.988,
+0.0
+],
+"Dummy_Stollenbahn_b": [
+0.957,
+-0.988,
+0.0
+],
 "Dummy_Stollenbahn_c": [
 1.085,
 -1.277,
+-4.668
+],
+"Dummy_Stollenbahn_d": [
+-1.129,
+-1.248,
 -4.668
 ],
 "Dummy_Stollenbahn_e": [
@@ -1686,10 +3831,35 @@
 -1.615,
 -2.024
 ],
+"Dummy_Stollenbahn_i": [
+1.957,
+-0.988,
+0.0
+],
+"Dummy_Streckbank_a": [
+-0.252,
+-1.173,
+-0.174
+],
 "Dummy_Swf_bergwand": [
 0.111,
 0.629,
 -4.287
+],
+"Dummy_Swf_bigsta_a03": [
+0.848,
+-2.801,
+1.871
+],
+"Dummy_Swf_bruecke_end_a": [
+-2.736,
+1.09,
+1.002
+],
+"Dummy_Swf_bruecke_end_b": [
+1.498,
+1.208,
+1.385
 ],
 "Dummy_Swf_krst_mh_k": [
 0.038,
@@ -1811,6 +3981,11 @@
 0.242,
 -0.024
 ],
+"Dummy_Swf_krst_uv_j": [
+-0.022,
+0.181,
+-0.034
+],
 "Dummy_Swf_krst_uv_m": [
 -0.02,
 0.355,
@@ -1836,15 +4011,45 @@
 0.4,
 -0.598
 ],
+"Dummy_Swf_schlabber_a": [
+-0.171,
+-2.284,
+0.118
+],
+"Dummy_Swf_schlabber_b": [
+0.124,
+-2.562,
+1.058
+],
+"Dummy_Swf_schlabber_c": [
+-0.874,
+-0.37,
+0.877
+],
+"Dummy_Swf_schlabber_d": [
+0.807,
+-2.454,
+-7.08
+],
 "Dummy_Swf_sta_m_b": [
 -0.509,
 -1.5,
 0.001
 ],
+"Dummy_Swf_sta_m_b_big": [
+-1.018,
+-3.0,
+0.002
+],
 "Dummy_Swf_sta_m_c": [
 0.159,
 -1.175,
 -0.025
+],
+"Dummy_Swf_sta_m_c_big": [
+0.318,
+-2.365,
+-0.05
 ],
 "Dummy_Swf_sta_m_f": [
 -0.56,
@@ -1861,6 +4066,11 @@
 1.52,
 -0.096
 ],
+"Dummy_Swf_sta_o_c": [
+-0.023,
+0.419,
+0.088
+],
 "Dummy_Swf_sta_o_c_big": [
 -0.046,
 0.837,
@@ -1876,6 +4086,11 @@
 0.91,
 -0.179
 ],
+"Dummy_Swf_sta_o_e_big": [
+0.168,
+1.52,
+-0.096
+],
 "Dummy_Swf_sta_o_f_big": [
 0.141,
 1.728,
@@ -1884,6 +4099,11 @@
 "Dummy_Swf_sta_u_a": [
 -0.202,
 -0.663,
+-0.049
+],
+"Dummy_Swf_sta_u_a_big": [
+-0.202,
+-1.327,
 -0.049
 ],
 "Dummy_Swf_sta_u_b": [
@@ -1900,6 +4120,16 @@
 -0.04,
 -0.33,
 0.003
+],
+"Dummy_Swf_sta_u_g": [
+-0.048,
+-0.318,
+0.037
+],
+"Dummy_Swf_sta_u_i_big": [
+0.155,
+-0.892,
+0.0
 ],
 "Dummy_Swf_sta_u_j_big": [
 -0.354,
@@ -1931,6 +4161,11 @@
 0.273,
 0.661
 ],
+"Dummy_Swf_sta_vorne_c": [
+0.286,
+-0.06,
+2.426
+],
 "Dummy_Swf_sta_vorne_d": [
 0.517,
 0.604,
@@ -1946,7 +4181,27 @@
 -0.437,
 1.232
 ],
+"Dummy_Swf_sta_vorne_e_2": [
+0.113,
+-0.437,
+1.232
+],
+"Dummy_Swf_sta_vorne_f": [
+0.043,
+0.425,
+0.792
+],
 "Dummy_Swf_sta_vorne_g": [
+0.031,
+-0.472,
+1.03
+],
+"Dummy_Swf_sta_vorne_g_1": [
+0.031,
+-0.472,
+1.03
+],
+"Dummy_Swf_sta_vorne_g_2": [
 0.031,
 -0.472,
 1.03
@@ -1955,6 +4210,16 @@
 -0.038,
 0.738,
 0.049
+],
+"Dummy_Swf_sta_vorne_o_g_big": [
+-0.077,
+1.476,
+0.098
+],
+"Dummy_Swf_sta_vorne_o_n_big": [
+-0.077,
+1.726,
+0.098
 ],
 "Dummy_Swf_sta_vorne_u_a": [
 0.021,
@@ -1971,10 +4236,55 @@
 -0.679,
 0.005
 ],
+"Dummy_Swf_sta_vorne_u_e_big": [
+-0.479,
+-1.358,
+0.01
+],
 "Dummy_Tischlicht": [
 0.085,
 -0.453,
 -0.002
+],
+"Dummy_Titanic_bug": [
+1.398,
+-5.774,
+-4.756
+],
+"Dummy_Titanic_heck": [
+-2.228,
+-5.724,
+-1.351
+],
+"Dummy_Titanic_rboot_d": [
+0.236,
+-0.54,
+-1.12
+],
+"Dummy_Titanic_rboot_e": [
+0.581,
+-0.992,
+-0.945
+],
+"Dummy_Titanic_sessel_a": [
+0.03,
+-0.614,
+-0.087
+],
+"Dummy_Titanic_sofa_a": [
+-0.021,
+-0.587,
+-0.142
+],
+"Dummy_Titanic_sstein": [
+-0.022,
+-4.048,
+2.161
+],
+"Dummy_Titanic_tisch_b": [
+-0.053,
+-0.258,
+0.053
 ],
 "Dummy_Toilette": [
 -0.042,
@@ -1986,15 +4296,60 @@
 -0.326,
 -0.108
 ],
+"Dummy_Trohnmonster": [
+-0.436,
+-4.009,
+-0.207
+],
+"Dummy_Troll_zinnen_a": [
+-1.013,
+-0.19,
+0.416
+],
+"Dummy_Troll_zinnen_b": [
+-1.0,
+-0.173,
+0.348
+],
+"Dummy_Troll_zinnen_c": [
+0.02,
+-0.148,
+-2.0
+],
+"Dummy_Troll_zinnen_d": [
+0.024,
+-0.161,
+-2.0
+],
+"Dummy_Troll_zinnen_e": [
+-0.5,
+-0.196,
+0.368
+],
+"Dummy_Trollbett_a": [
+0.021,
+-1.53,
+0.193
+],
 "Dummy_Trollbett_b": [
 0.021,
 -1.754,
+-0.016
+],
+"Dummy_Trollbett_c": [
+0.021,
+-1.53,
 -0.016
 ],
 "Dummy_Urw_bas_aa": [
 -0.028,
 -0.182,
 0.113
+],
+"Dummy_Urw_bas_b": [
+0.03,
+-0.457,
+-0.028
 ],
 "Dummy_Urw_baumriese_a": [
 -0.032,
@@ -2021,10 +4376,20 @@
 -5.726,
 -0.049
 ],
+"Dummy_Urw_baumstumpf_d": [
+-3.227,
+-18.481,
+0.0
+],
 "Dummy_Urw_baumstumpf_e": [
 -0.356,
 -18.484,
 0.0
+],
+"Dummy_Urw_lianen_big_b": [
+0.198,
+1.261,
+0.006
 ],
 "Dummy_Urw_riesenwurzel_a": [
 -0.278,
@@ -2041,6 +4406,11 @@
 0.088,
 0.007
 ],
+"Dummy_Urw_riesenwurzel_d": [
+-0.136,
+0.088,
+0.002
+],
 "Dummy_Urw_sumpf": [
 0.045,
 -0.117,
@@ -2055,6 +4425,11 @@
 -0.064,
 0.123,
 0.0
+],
+"Dummy_Wecker": [
+-0.046,
+-0.305,
+-0.104
 ],
 "Dummy_Wiese_oval": [
 0.089,
@@ -2130,6 +4505,16 @@
 0.142,
 -0.362,
 0.243
+],
+"Dummy_kris_treppe_a": [
+0.595,
+-1.902,
+-5.957
+],
+"Dummy_kris_treppe_b": [
+-0.595,
+-1.902,
+-5.957
 ]
 }
 }

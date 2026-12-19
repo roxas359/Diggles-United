@@ -18,6 +18,14 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 HIER = os.path.dirname(os.path.abspath(__file__))
 KARTEN = os.path.normpath(os.path.join(HIER, "..", "karten"))
 SICHERUNG = os.path.join(KARTEN, "sicherung")   # 10.12.: JSON-Sicherungen des Editors
+def _du_version():   # 18.12. (Nutzer): Version oben rechts im Editor (aus dem Modmanager daneben) - ein alter Editor-Prozess nach dem Update faellt so auf
+    try:
+        with open(os.path.join(HIER, "..", "modmanager", "dre_modmanager.py"), encoding="utf-8") as f:
+            m = re.search(r'^MM_VERSION\s*=\s*"([^"]+)"', f.read(), re.M)
+        return m.group(1) if m else "?"
+    except OSError: return "?"
+VERSION = _du_version()
+START_STAND = os.path.getmtime(os.path.abspath(__file__))   # Stand der Editor-Datei beim Start dieses Prozesses
 EINST = os.path.join(HIER, "einstellungen.json")
 PORT = 8766
 WELTEN = {"urw": "Urwald", "swf": "Metall", "kris": "Kristall", "lava": "Lava"}
@@ -726,7 +734,10 @@ class H(BaseHTTPRequestHandler):
         if self.path.startswith("/api/") and (self.headers.get("Sec-Fetch-Site") or "").lower() in ("cross-site", "same-site"):
             return self.antwort({"fehler": "fremde Seite"}, 403)
         sp = einstellungen().get("spielordner", "")
-        if self.path == "/api/hier": return self.antwort({"hier": HIER})   # 17.12. (Review Fund 2): der Modmanager erkennt einen Editor aus einem alten Paketstand
+        if self.path == "/api/hier":   # 18.12.: + veraltet (Editor-Datei seit dem Start ersetzt, z. B. durch ein Update) -> der Modmanager startet ihn neu
+            try: veraltet = os.path.getmtime(os.path.abspath(__file__)) > START_STAND + 1 or _du_version() != VERSION
+            except OSError: veraltet = False
+            return self.antwort({"hier": HIER, "version": VERSION, "veraltet": veraltet})   # 17.12. (Review Fund 2): der Modmanager erkennt einen Editor aus einem alten Paketstand
         if self.path == "/" or self.path.startswith("/?"):
             # Vorladen: Katalog (und optional eine Karte) direkt in die Seite -> kein Nachladen, schnellerer Start
             from urllib.parse import urlparse, parse_qs
@@ -739,6 +750,9 @@ class H(BaseHTTPRequestHandler):
             l = sprache_wahl((q.get("l") or [""])[0])
             seite = SEITE.replace("/*VORLADEN*/", "window.VORLADEN=" + json.dumps(vor, ensure_ascii=False).replace("</", "<\\/") + ";")   # 17.12. (Sicherheits-Review 1): Kartentitel mit </script>
             seite = seite.replace("let SPR='',TX={};", "let SPR=" + json.dumps(l) + ",TX=" + json.dumps(sprachtabelle(l), ensure_ascii=False).replace("</", "<\\/") + ";", 1)
+            try: veraltet = os.path.getmtime(os.path.abspath(__file__)) > START_STAND + 1 or _du_version() != VERSION   # Datei seit dem Start ersetzt (Update)
+            except OSError: veraltet = False
+            seite = seite.replace("<!--VERSION-->", "v" + VERSION + (' <b class="fehler">' + sprachtabelle(l).get("– veraltet, bitte Editor neu starten", "– veraltet, bitte Editor neu starten") + "</b>" if veraltet else ""), 1)
             return self.antwort(seite, typ="text/html")
         if self.path.startswith("/api/texte?l="): return self.antwort(sprachtabelle(self.path.split("=", 1)[1][:2]))
         if self.path == "/api/stand":
@@ -856,7 +870,7 @@ ul.kurz{margin:4px 0;padding-left:16px}ul.kurz li{margin:1px 0}.hilfe details{ma
 .reihe .tip{margin-left:2px}.karte section .reihe label,.gruppe .reihe>label:first-child{min-width:64px}
 #anl .karte{width:min(720px,94vw);max-height:86vh;overflow:auto}#anl h3{font-size:13px;color:var(--akzent);margin:12px 0 4px}#anl ul{font-size:13px;line-height:1.55}
 </style></head><body>
-<header><h1>Diggles Karteneditor</h1><span class="klein" id="spiel"></span>
+<header><h1>Diggles Karteneditor</h1><span class="klein" id="spiel"></span><span class="klein" id="version" translate="no" style="position:fixed;right:8px;bottom:4px;opacity:.6;z-index:50"><!--VERSION--></span>
 <span style="margin-left:auto" class="reihe"><button onclick="neu()">Neue Karte</button>
 <select id="karten"></select><button onclick="oeffnen()">Öffnen</button><button onclick="$('anl').style.display='flex'" title="Steuerung und Tipps zum Editor">Anleitung</button><button onclick="meineAuf()" title="Eigene Karten an- und ausschalten (aus = nicht in der Lobby-Liste), löschen, exportieren und importieren">Meine Karten</button></span></header>
 <div id="mk" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;align-items:center;justify-content:center"><div class="karte" style="width:min(760px,94vw);max-height:86vh">
@@ -894,7 +908,7 @@ ul.kurz{margin:4px 0;padding-left:16px}ul.kurz li{margin:1px 0}.hilfe details{ma
 </div></div>
 <div id="lupe" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:45;align-items:center;justify-content:center"><div class="karte" style="max-width:97vw;max-height:95vh">
 <div class="reihe"><h2 id="lupetitel" style="margin:0;text-transform:none" translate="no"></h2><span style="margin-left:auto"></span>
-<button onclick="lupeRueck()" title="Rückgängig (Strg+Z)">↶</button><button onclick="lupeVor()" title="Wiederholen (Strg+Y)">↷</button>
+<button onclick="lupeRueck()" title="Rückgängig (Strg+Z)">↶</button><button onclick="lupeVor()" title="Wiederholen (Strg+Y)">↷</button><button onclick="bsAllesOrig()" title="Alle Änderungen an diesem Baustein auf dieser Karte zurücknehmen (Objekte, Fässer, Kampagnen-Objekte) – lässt sich mit ↶ rückgängig machen">Baustein auf Original</button>
 <select id="lupeobj" title="Objekt zum Setzen (wie die Objekte links)"></select>
 <label style="min-width:0;color:var(--text)" title="Deko und Lichter des Bausteins zeigen"><input type="checkbox" id="lupedeko" onchange="lupeZeichne()"> Deko</label>
 <label style="min-width:0;color:var(--text)" title="Unsichtbare Marker des Bausteins (Kollision, Nebel, Troll-Wege)"><input type="checkbox" id="lupeinfo" onchange="lupeZeichne()"> Marker</label>
@@ -915,7 +929,7 @@ ul.kurz{margin:4px 0;padding-left:16px}ul.kurz li{margin:1px 0}.hilfe details{ma
 <div id="palette"></div>
 </section>
 <section class="karte"><h2 id="ktitel">Karte</h2>
-<div class="reihe"><button onclick="zoom(1.25)" title="Vergrößern">＋</button><button onclick="zoom(0.8)" title="Verkleinern">－</button><button onclick="einpassen()" title="Ganze Karte zeigen">⤢</button><button onclick="rueckgaengig()" title="Rückgängig (Strg+Z)">↶</button><button onclick="wiederholen()" title="Wiederholen (Strg+Y)">↷</button><button onclick="startplaetze()" title="Startplätze für alle Spieler gleichmäßig verteilen">Startplätze automatisch</button><button onclick="ctfFassung()" title="Kopie „Name CTF“ mit allem, was Capture The Flag braucht: fehlende Flaggen- und Abgabepunkte werden an den Startplätzen gesetzt, dazu ein Prüfbericht. Die Karte selbst bleibt unverändert. In der Lobby stehen CTF-Karten im Modus Capture The Flag oben.">CTF-Fassung erstellen</button><select id="spiegel" title="Symmetrie: eine Hälfte auf die andere spiegeln (ersetzt die andere Hälfte; Bausteine behalten ihre Form)" onchange="spiegeln(this.value);this.value=''"><option value="">Spiegeln …</option><option value="lr">links → rechts</option><option value="ou">oben → unten</option><option value="vier">vierfach (oben links)</option></select><label title="Bausteine beim Spiegeln links↔rechts echt spiegeln (gespiegelte Fassung, Ausgänge auf dem Grabraster). Aus: Bausteine behalten ihre Form und werden nur verschoben. Oben↔unten wird immer nur verschoben. Braucht die Mod formen_gespiegelt_v3."><input type="checkbox" id="spgecht" checked>Bausteine mitspiegeln</label><button id="felsknopf" onclick="felsKnopf()" title="Felswände zeichnen: auf der Karte ziehen = Felsrechteck, Rechtsklick = Fels löschen">Fels zeichnen</button><button id="ptknopf" onclick="ptModus()" title="Friedenswand (Mod pt_wall): ziehen = neue Friedenswand, Klick auf vorhandenen Fels = als Friedenswand markieren/aufheben, Rechtsklick = löschen">Friedenswand</button><button onclick="ptAuto('v')" title="Senkrechte Friedenswand (3 Raster = 12 Felder breit) genau in der Mitte, über die ganze Kartenhöhe. Schaltet „Fels-Versatz ausgleichen“ ein, damit sie auch im Spiel mittig liegt.">┃ Mitte</button><button onclick="ptAuto('h')" title="Waagerechte Friedenswand (3 Raster = 12 Felder hoch) genau in der Mitte, über die ganze Kartenbreite. Schaltet „Fels-Versatz ausgleichen“ ein, damit sie auch im Spiel mittig liegt.">━ Mitte</button>
+<div class="reihe"><button onclick="zoom(1.25)" title="Vergrößern">＋</button><button onclick="zoom(0.8)" title="Verkleinern">－</button><button onclick="einpassen()" title="Ganze Karte zeigen">⤢</button><button onclick="rueckgaengig()" title="Rückgängig (Strg+Z)">↶</button><button onclick="wiederholen()" title="Wiederholen (Strg+Y)">↷</button><button onclick="startplaetze()" title="Startplätze für alle Spieler gleichmäßig verteilen">Startplätze automatisch</button><button onclick="ctfPruefen()" title="Prüft, ob die Karte alles hat, was Capture The Flag braucht (je Startplatz ein Flaggen- und ein Abgabepunkt), und setzt fehlende Punkte auf Wunsch an den Startplätzen (rückgängig mit ↶). Karten mit Abgabepunkt an jedem Startplatz stehen in der Lobby im Modus Capture The Flag oben.">CTF prüfen</button><select id="spiegel" title="Symmetrie: eine Hälfte auf die andere spiegeln (ersetzt die andere Hälfte; Bausteine behalten ihre Form)" onchange="spiegeln(this.value);this.value=''"><option value="">Spiegeln …</option><option value="lr">links → rechts</option><option value="ou">oben → unten</option><option value="vier">vierfach (oben links)</option></select><label title="Bausteine beim Spiegeln links↔rechts echt spiegeln (gespiegelte Fassung, Ausgänge auf dem Grabraster). Aus: Bausteine behalten ihre Form und werden nur verschoben. Oben↔unten wird immer nur verschoben. Braucht die Mod formen_gespiegelt_v3."><input type="checkbox" id="spgecht" checked>Bausteine mitspiegeln</label><button id="felsknopf" onclick="felsKnopf()" title="Felswände zeichnen: auf der Karte ziehen = Felsrechteck, Rechtsklick = Fels löschen">Fels zeichnen</button><button id="ptknopf" onclick="ptModus()" title="Friedenswand (Mod pt_wall): ziehen = neue Friedenswand, Klick auf vorhandenen Fels = als Friedenswand markieren/aufheben, Rechtsklick = löschen">Friedenswand</button><button onclick="ptAuto('v')" title="Senkrechte Friedenswand (3 Raster = 12 Felder breit) genau in der Mitte, über die ganze Kartenhöhe. Schaltet „Fels-Versatz ausgleichen“ ein, damit sie auch im Spiel mittig liegt.">┃ Mitte</button><button onclick="ptAuto('h')" title="Waagerechte Friedenswand (3 Raster = 12 Felder hoch) genau in der Mitte, über die ganze Kartenbreite. Schaltet „Fels-Versatz ausgleichen“ ein, damit sie auch im Spiel mittig liegt.">━ Mitte</button>
 </div>
 <!-- 12.12. (Nutzer: Karte sprang beim Anklicken einer Starthöhle): Mausposition, Auswahl und Spielerwahl in eigener Zeile mit fester Höhe, damit die Karte nie verrutscht -->
 <div class="reihe" style="height:38px;min-height:38px;box-sizing:border-box;align-items:center;flex-wrap:nowrap;overflow:hidden;white-space:nowrap;padding:2px 0"><span class="klein" id="mauspos" style="overflow:hidden;text-overflow:ellipsis"></span><span class="klein" id="auswahl" style="margin-left:auto;overflow:hidden;text-overflow:ellipsis"></span><select id="selsp" style="display:none" title="Spieler dieses Startplatzes (Tasten 1–8)" onchange="spielerSetzen(+this.value)"></select></div>
@@ -1192,10 +1206,9 @@ function spiegelnEinmal(ach){const W=K.w,H=K.h,L=ach=='x'?W:H;const mitte=L/2;
    if(r<a+l&&r+l>a&&r+2+l<=L)r+=2}return r};
  const echt=ach=='x'&&$('spgecht')&&$('spgecht').checked;
  /* 18.12. (P13): Deko mit Bezugspunkt ausserhalb der Modellmitte rueckt beim Spiegeln nach (wie pmp_werkzeug.objekte_spiegeln) */
- const dekoDx=(k,r)=>{const m=DEKOM[k];if(!m)return 0;const b=r?+r[1]||0:0,cc=r?+r[2]||0:0;return 2*m[0]*Math.cos(b)*Math.cos(cc)};
  quelle.forEach(b=>{const t=info(b.n),c={...b};let p=null;
   if(echt){p=spiegelPartner(b.n);if(!p)SPG_FEHLT++}
-  if(ach=='x'){if(p){c.n=p;c.x=spgE(b.x,t.w);delete c.eig;/* Objekt-Aenderungen mitspiegeln: x -> w - x, Drehung 2./3. Wert negiert (pmp_werkzeug.objekte_spiegeln) */if(b.aend)c.aend=b.aend.map(a=>{const q=JSON.parse(JSON.stringify(a));q.x=+(t.w-a.x-dekoDx(a.k,a.r)).toFixed(4);if(a.k)q.k=spgK(a.k);if(a.nx!=null)q.nx=+(t.w-a.nx-dekoDx(a.k,a.r)).toFixed(4);if(a.r)q.r=[a.r[0],-a.r[1]||0,-a.r[2]||0];return q})}else c.x=spgB(b.x,t.w)}else c.y=spgB(b.y,t.h);
+  if(ach=='x'){if(p){c.n=p;c.x=spgE(b.x,t.w);delete c.eig;delete c.eigsp;if(b.eig)c.eigsp=b.eig;else if(b.eigsp)c.eig=b.eigsp;/* 19.12. (Plan 1919 P11): gespiegelter eigener Baustein merkt sich seinen eigenen Baustein (eigsp) -> 'Baustein auf Original' setzt auf dessen gespiegelten Stand; zurueckgespiegelt wieder eig */if(b.aend)c.aend=spgAend(b.aend,t.w)}else c.x=spgB(b.x,t.w)}else c.y=spgB(b.y,t.h);
   if(t.art=='start')c.sp=neuSp(spOf(b));bs.push(c)});
  K.bausteine=bs;
  const pt=ptListe(),istP=r=>r[0]==0&&pt.some(q=>q[0]==r[1]&&q[1]==r[2]&&q[2]==r[3]&&q[3]==r[4]);const ptNeu=[];
@@ -1356,11 +1369,34 @@ function bsKand(p){const lx=p.x-LU.b.x,ly=p.y-LU.b.y,r=Math.max(.5,7/LU.S),L=[],
  return L.sort((a,b)=>a[0]-b[0]).map(e=>e[1])}
 function bsBei(p,zyk){const L=bsKand(p);if(!L.length)return -1;const i=L.indexOf(LU.bsel);
  if(i>=0&&(!zyk||L.length<2))return L[i];if(zyk&&i>=0&&LU.zyk&&Math.abs(LU.zyk.x-p.x)<.6&&Math.abs(LU.zyk.y-p.y)<.6)return L[(i+1)%L.length];return L[0]}
+/* Objekt-Aenderungen mitspiegeln: x -> w - x, Drehung 2./3. Wert negiert (pmp_werkzeug.objekte_spiegeln) */
+function dekoDx(k,r){const m=DEKOM[k];if(!m)return 0;const b=r?+r[1]||0:0,cc=r?+r[2]||0:0;return 2*m[0]*Math.cos(b)*Math.cos(cc)}
+function spgAend(l,w){return l.map(a=>{const q=JSON.parse(JSON.stringify(a));q.x=+(w-a.x-dekoDx(a.k,a.r)).toFixed(4);if(a.k)q.k=spgK(a.k);if(a.nx!=null)q.nx=+(w-a.nx-dekoDx(a.k,a.r)).toFixed(4);if(a.r)q.r=[a.r[0],-a.r[1]||0,-a.r[2]||0];return q})}
+function bsAllesOrig(){if(!LU)return;const b=K.bausteine[LU.i],e=b.eig?KM['eig:'+b.eig]:(b.eigsp?KM['eig:'+b.eigsp]:null),ziel=e&&e.aend&&e.aend.length?(b.eig?JSON.parse(JSON.stringify(e.aend)):spgAend(e.aend,LU.t.w)):null;if(JSON.stringify(b.aend||null)==JSON.stringify(ziel)){$('meldung').textContent=txt('Dieser Baustein ist schon im Original.');return}if(!confirm(txt('Alle Änderungen an diesem Baustein zurücksetzen?')))return;merken();if(ziel)b.aend=ziel;else delete b.aend;LU.sel=-1;LU.bsel=-1;LU.b=b;lupeZeichne();lupePanel();$('meldung').textContent=txt('Baustein auf Original zurückgesetzt.')}
 function lupeRueck(){rueckgaengig();if(LU){LU.sel=-1;LU.bsel=-1;LU.b=K.bausteine[LU.i]||LU.b;lupeZeichne();lupePanel()}}
 function lupeVor(){wiederholen();if(LU){LU.sel=-1;LU.bsel=-1;LU.b=K.bausteine[LU.i]||LU.b;lupeZeichne();lupePanel()}}
 async function bsKlassen(){const w=KURZ[K.zone]||'urw';if(BSKL._w==w)return;try{const r=await (await fetch('/api/bs_klassen?welt='+w)).json();BSKL={_w:w};(r.klassen||[]).forEach(e=>BSKL[e.k]=e);
  const s=$('lupeneu');let h='<option value="">'+esc(txt('+ Baustein-Objekt hinzufügen …'))+'</option>',gr='';const G={spiel:'Spielobjekte',start:'Spielobjekte',licht:'Licht',deko:'Deko'};
  (r.klassen||[]).forEach(e=>{const g=G[e.a]||'Deko';if(g!=gr){if(gr)h+='</optgroup>';gr=g;h+='<optgroup label="'+esc(txt(g))+'">'}h+='<option value="'+esc(e.k)+'">'+esc(objName(e.k))+(objName(e.k)!=e.k.replace(/_/g,' ')?' ['+esc(e.k)+']':'')+' ('+e.n+')</option>'});s.innerHTML=h+'</optgroup>'}catch(e){}}
+/* 19.12. (Plan 1919 P12): Zusatzwerte lesbar. Schatzbuch (misc_items.tcl Editor_Set_Info): Liste {Schlüssel Punkte}, das Spiel wählt
+   zufällig einen Eintrag; Zeichen 4–6 des Schlüssels = Fähigkeit; gültig nur mit Farbe: alle Fähigkeiten positiv, Stimmung auch negativ
+   ("Hit" = Gesundheit hat keine Farbe -> ungültig, daher nicht angeboten). Ändern = ein einziger Eintrag (zweites Editor_Set_Info ersetzt alles). */
+const INFO_NAMEN={aggr:'Angriffslust (0–1)',age:'Alter'};
+const SB_FAEH=[['exp_F_Defense','Verteidigung'],['exp_F_Kungfu','Kung-Fu'],['exp_F_Ballistic','Schusswaffen'],['exp_F_Twohanded','Zweihandkampf'],['exp_F_Sword','Schwertkampf'],['exp_Energie','Alchemie'],['atr_Mood','Stimmung'],['exp_Metall','Metalle'],['atr_ExpMax','Gehirngröße'],['exp_Stein','Steine'],['exp_Transport','Transport'],['exp_Service','Service'],['exp_Holz','Holz'],['exp_Nahrung','Nahrung']];
+function sbName(k){const f=SB_FAEH.find(x=>x[0]==k);return f?txt(f[1]):k}
+function sbFeld(o,d){const orig={};String(o.i||'').replace(/\{([A-Za-z_]+) (-?[\d.]+)\}/g,(m,k,v)=>{orig[k]=v});
+ const ae=o.neu!=null?(LU.b.aend[o.neu].v||{}):((bsAend(o).find(a=>a.a=='info')||{}).v||null);const e=Object.entries(ae||orig);
+ const k0=e.length?e[0][0]:'exp_Nahrung',p0=e.length?e[0][1]:'0.05';
+ let h=' <label style="min-width:0">'+esc(txt('Fähigkeit'))+' <select id="sbk" onchange="sbSetzen()">'+(!ae&&e.length>1?'<option value="">'+esc(txt('zufällig (Original)'))+'</option>':'')
+  +SB_FAEH.map(f=>'<option value="'+f[0]+'"'+((ae||e.length==1)&&f[0]==k0?' selected':'')+'>'+esc(txt(f[1]))+'</option>').join('')+'</select></label>'
+  +' <label style="min-width:0" title="'+esc(txt('Erfahrungspunkte, z. B. 0,05; negativ nur bei Stimmung (schlechtes Buch)'))+'">'+esc(txt('Punkte'))+' <input id="sbp" type="number" step="0.01" value="'+esc(p0)+'" style="width:76px" onchange="sbSetzen()"></label>';
+ if(!ae&&e.length>1)h+=' <span class="klein">'+esc(txt('zufällig aus:'))+' '+esc(e.map(([k,v])=>sbName(k)+' '+v).join(', '))+'</span>';
+ return h}
+function sbSetzen(){const o=bsListe()[LU.bsel];if(!o)return;const k=$('sbk').value;let p=+$('sbp').value;if(!k)return;
+ if(k!='atr_Mood'&&p<0)p=-p;const v={[k]:String(p)};
+ if(o.neu!=null){merken();K.bausteine[LU.i].aend[o.neu].v=v}
+ else{const orig={};String(o.i||'').replace(/\{([A-Za-z_]+) (-?[\d.]+)\}/g,(m,kk,vv)=>{orig[kk]=vv});const gleich=Object.keys(orig).length==1&&orig[k]===String(p);bsSetz(o,'info',gleich?null:{v})}
+ lupeZeichne();lupePanel()}
 function lupePanel(){const P=$('lupepanel');$('lupeneu').style.display=bsAn()?'':'none';$('lupehinw1').style.display=bsAn()?'none':'';$('lupehinw2').style.display=bsAn()?'':'none';if(bsAn())bsKlassen();lupeSeite();
  const o=LU.bsel>=0?bsListe()[LU.bsel]:null;if(!bsBearb(o)){P.innerHTML='';return}
  if(FASS.has(o.k)){const e=fassAkt();if(!e){P.innerHTML='';return}const weg=o.neu==null&&bsGeloescht(o),geae=e.neu.length||e.orig.some(m=>bsAend(bsListe()[m]).length)||(o.neu==null&&bsAend(o).length);
@@ -1368,10 +1404,14 @@ function lupePanel(){const P=$('lupepanel');$('lupeneu').style.display=bsAn()?''
    +(weg?'':' · <select id="fasskl" style="max-width:190px">'+fassOptionen((bsListe()[(e.neu.concat(e.orig))[0]]||{}).k)+'</select> × <input id="fassanz" type="number" min="1" max="9" value="1" style="width:44px"> <button onclick="fassSetzen()">'+esc(txt('Inhalt setzen'))+'</button>')
    +' <button onclick="fassWeg(fassAkt())">'+esc(txt(weg?'Wiederherstellen':'Löschen (mit Inhalt)'))+'</button>'+(geae&&o.neu==null?' <button onclick="fassOrig(fassAkt())">'+esc(txt('Original'))+'</button>':'');return}
  const d=o.neu!=null?(LU.b.aend[o.neu].v||{}):bsInfo(o);
- let h='<b translate="no">'+esc(objName(o.k))+'</b>';Object.entries(d).forEach(([k,v])=>{if(/^-?[\d.]+$/.test(v))h+=' <label style="min-width:0">'+esc(k)+' <input data-k="'+esc(k)+'" type="number" step="1" value="'+esc(v)+'" style="width:64px" onchange="bsWert(this)"></label>'});
+ let h='<b translate="no">'+esc(objName(o.k))+'</b>';
+ if(o.k=='Schatzbuch')h+=sbFeld(o,d);
+ else Object.entries(d).forEach(([k,v])=>{if(!/^-?[\d.]+$/.test(v))return;
+  if(k=='lock')h+=' <label style="min-width:0" title="'+esc(txt('Zwerge sammeln es nicht automatisch ein'))+'"><input data-k="lock" type="checkbox"'+(+v?' checked':'')+' onchange="bsWert(this)"> '+esc(txt('gesperrt (Zwerge sammeln es nicht automatisch)'))+'</label>';
+  else h+=' <label style="min-width:0">'+esc(INFO_NAMEN[k]?txt(INFO_NAMEN[k]):k)+' <input data-k="'+esc(k)+'" type="number" step="any" value="'+esc(v)+'" style="width:64px" onchange="bsWert(this)"></label>'});
  if(o.neu!=null)h+=' <button onclick="bsWeg()">'+esc(txt('Entfernen'))+'</button>';else{h+=' <button onclick="bsWeg()">'+esc(txt(bsGeloescht(o)?'Wiederherstellen':'Löschen'))+'</button>';if(bsAend(o).length)h+=' <button onclick="bsZurueck()">'+esc(txt('Original'))+'</button>'}
  P.innerHTML=h}
-function bsWert(inp){const o=bsListe()[LU.bsel];if(!o)return;const k=inp.dataset.k,v=String(+inp.value);if(o.neu!=null){merken();const a=K.bausteine[LU.i].aend[o.neu];a.v=Object.assign({},a.v,{[k]:v})}
+function bsWert(inp){const o=bsListe()[LU.bsel];if(!o)return;const k=inp.dataset.k,v=inp.type=='checkbox'?(inp.checked?'1':'0'):String(+inp.value);if(o.neu!=null){merken();const a=K.bausteine[LU.i].aend[o.neu];a.v=Object.assign({},a.v,{[k]:v})}
  else{const alt=bsAend(o).find(a=>a.a=='info'),v0=Object.assign({},alt?alt.v:{},{[k]:v});const orig={};String(o.i||'').replace(/\{([A-Za-z_]+) (-?[\d.]+)\}/g,(m,kk,vv)=>{orig[kk]=vv});Object.keys(v0).forEach(kk=>{if(orig[kk]===v0[kk])delete v0[kk]});bsSetz(o,'info',Object.keys(v0).length?{v:v0}:null)}
  lupeZeichne();lupePanel()}
 function bsWeg(){const o=bsListe()[LU.bsel];if(!o)return;if(FASS.has(o.k)){const e=fassAkt();if(e)fassWeg(e);return}
@@ -1479,25 +1519,25 @@ window.addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='z'){e.preventDefault();rueckgaengig()}
  if(e.key=='Escape'){stempel=null;sel=-1;if(fels)felsModus(false);palette();zeichne()}
  if(/^[1-8]$/.test(e.key)&&((sel>=0&&info(K.bausteine[sel].n).art=='start')||selObj>=0))spielerSetzen(+e.key-1)});
-/* 18.12. (Plan 1819 P12): CTF-Fassung - Kopie "<Name> CTF" (Dateiname mit "ctf": im Modus Capture The Flag oben in der Lobby, Huelle 137b).
-   CTF braucht je Startplatz CF_FlagPoint + CF_FlagRescuePoint (GameObserver LoadFlagSpawnPoints); 4 Startbausteine (urw_start_011/012) haben
-   keine - die fehlenden kommen als Kartenobjekte (Mod mp_karten) an den ersten Zwerg-Startpunkt, Besitzer = Spieler des Startplatzes. */
-async function ctfFassung(){if(!K)return;
- if(geaendert()&&confirm(txt('Die Karte hat ungespeicherte Änderungen. Erst speichern? (Abbrechen = die CTF-Fassung übernimmt sie trotzdem, die Karte selbst bleibt dann wie zuletzt gespeichert)'))){await speichern();if(geaendert())return}
- const tit=(($('titel').value||K.titel||'Karte').trim().replace(/\s+CTF$/i,''))+' CTF';
- if(!confirm(txt('Kopie erstellen und speichern:')+' „'+tit+'“'))return;
- const K2=JSON.parse(JSON.stringify(K));K2.titel=tit;delete K2.datei;K2.objekte=K2.objekte||[];const ber=[];let neu=0;
- const starts=K2.bausteine.filter(b=>info(b.n).art=='start');
+/* 19.12. (Plan 1919 P13, Nutzer 18.12.): "CTF prüfen" statt Kopie. Normale Karten sind schon CTF-fähig (Original-Startbausteine bringen
+   CF_FlagPoint + CF_FlagRescuePoint mit; ohne: urw_start_011/012). Prüft die Karte selbst; fehlende Punkte kommen auf Wunsch als Kartenobjekte
+   (Mod mp_karten) an den ersten Zwerg-Startpunkt, Besitzer = Spieler des Startplatzes. Lobby: Karten mit Abgabepunkt an jedem Startplatz stehen
+   im Modus Capture The Flag oben (Hülle nacht138). */
+async function ctfPruefen(){if(!K)return;
+ const ber=[],fehlt=[];K.objekte=K.objekte||[];
+ const starts=K.bausteine.filter(b=>info(b.n).art=='start');
  if(starts.length<2)ber.push('⚠ '+txt('Weniger als 2 Startplätze – CTF braucht mindestens 2.'));
  for(const b of starts){const sp=spOf(b);let ob=[];try{ob=(await (await fetch('/api/baustein?n='+encodeURIComponent(b.n))).json()).objekte||[]}catch(e){}
-  const weg=k=>(b.aend||[]).some(a=>a.a=='del'&&a.k==k),hat=k=>(ob.some(o=>o.k==k)&&!weg(k))||K2.objekte.some(o=>o.k==k&&o.b==sp);
+  const weg=k=>(b.aend||[]).some(a=>a.a=='del'&&a.k==k),hat=k=>(ob.some(o=>o.k==k)&&!weg(k))||K.objekte.some(o=>o.k==k&&o.b==sp);
   const g=ob.filter(o=>o.k=='GnomeStartPoint'),t=info(b.n),p=g.length?{x:b.x+g[0].x,y:b.y+g[0].y}:{x:b.x+t.w/2,y:b.y+t.h/2},z=[];
-  for(const k of ['CF_FlagPoint','CF_FlagRescuePoint']){if(hat(k))z.push(objName(k)+' ✔');else{K2.objekte.push({k,x:Math.round(p.x*4)/4,y:Math.round(p.y*4)/4,b:sp,i:''});neu++;z.push(objName(k)+' – '+txt('neu gesetzt'))}}
+  for(const k of ['CF_FlagPoint','CF_FlagRescuePoint']){if(hat(k))z.push(objName(k)+' ✔');else{fehlt.push({k,x:Math.round(p.x*4)/4,y:Math.round(p.y*4)/4,b:sp,i:''});z.push(objName(k)+' – '+txt('fehlt'))}}
   ber.push(txt('Spieler')+' '+(sp+1)+' ('+b.n+'): '+z.join(', '))}
- if(K2.ptwall&&K2.ptwall.min>30)ber.push(txt('Hinweis: Friedenswand')+' '+K2.ptwall.min+' min – '+txt('bis dahin kann niemand eine Flagge holen.'));
+ if(K.ptwall&&K.ptwall.min>30)ber.push(txt('Hinweis: Friedenswand')+' '+K.ptwall.min+' min – '+txt('bis dahin kann niemand eine Flagge holen.'));
  ber.push(txt('Sieg: eigene Flagge steht am eigenen Abgabepunkt und ein eigener Zwerg bringt die gegnerische Flagge dorthin (Teams gewinnen gemeinsam).'));
- K=K2;VERLAUF=[];VOR=[];sel=-1;formular();zeichne();await speichern();
- if(K.datei&&!geaendert())$('meldung').innerHTML+='<br><b>'+esc(txt('CTF-Prüfung'))+'</b> ('+neu+' '+esc(txt('Punkt(e) neu gesetzt'))+')<ul>'+ber.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'}
+ let neu=0;
+ if(fehlt.length&&confirm(fehlt.length+' '+txt('CTF-Punkt(e) fehlen. An den Startplätzen setzen? (rückgängig mit ↶, danach speichern)'))){merken();for(const o of fehlt)K.objekte.push(o);neu=fehlt.length;sel=-1;formular();zeichne()}
+ const ok=!fehlt.length||neu;
+ $('meldung').innerHTML='<b>'+esc(txt('CTF-Prüfung'))+'</b>: '+(ok?'<span class="ok">'+esc(txt('Die Karte ist CTF-fähig.'))+'</span>':'<span class="fehler">'+esc(txt('Es fehlen CTF-Punkte.'))+'</span>')+(neu?' ('+neu+' '+esc(txt('Punkt(e) neu gesetzt'))+' – '+esc(txt('bitte speichern'))+')':'')+'<ul>'+ber.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'}
 async function speichern(){K.titel=$('titel').value.trim();if(!K.titel)return alert('Bitte einen Namen eingeben');const p=pruefe();
  if(p.length&&!confirm('Es gibt '+p.length+' Problem(e). Trotzdem speichern?'))return;let r=await api('/api/speichern',{karte:K});
  if(!r.ok&&r.vorhanden){if(!confirm(r.fehler+' Überschreiben?'))return;r=await api('/api/speichern',{karte:K,ueberschreiben:true})}

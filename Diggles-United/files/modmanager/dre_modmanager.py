@@ -10,7 +10,7 @@ import re, json, os, shutil, subprocess, sys, threading, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 HIER = os.path.dirname(os.path.abspath(__file__))
-MM_VERSION = "1.1.0"   # B8/B10 (09.12.): Version des Modmanagers (Anzeige oben, 5 Klicks = Entwicklermodus; Update-Knopf vergleicht damit)
+MM_VERSION = "1.1.1"   # B8/B10 (09.12.): Version des Modmanagers (Anzeige oben, 5 Klicks = Entwicklermodus; Update-Knopf vergleicht damit)
 # 17.12. (Plan 13): Im Paket liegt alles ausser Startdateien/README/LICENSE in files/ (OBEN = Paketordner), und testmods heisst dort mods.
 WURZEL = os.path.normpath(os.path.join(HIER, ".."))
 OBEN = os.path.dirname(WURZEL) if os.path.basename(WURZEL).lower() == "files" else WURZEL   # 17.12. (Review): auch „Files“
@@ -1480,6 +1480,11 @@ def laa_stand(sp):
     an = False
     try: an = open(os.path.join(sp, "diggles_re_laa.txt")).read().strip() == "1"
     except Exception: pass
+    # 19.12. (Plan 1919 P5): beim Ausschalten bei offenem Spiel blieb die Kopie liegen -> aufräumen, sobald das Spiel zu ist
+    if sp and not an and os.path.isfile(os.path.join(sp, LAA_EXE)):
+        try:
+            if not spiel_offen(): os.remove(os.path.join(sp, LAA_EXE))
+        except Exception: pass
     return {"an": an, "windows": sys.platform.startswith("win"), "kopie": bool(sp) and os.path.isfile(os.path.join(sp, LAA_EXE))}
 
 
@@ -3263,8 +3268,8 @@ class H(BaseHTTPRequestHandler):
                 if laeuft:   # 17.12. (Review Fund 2): laeuft noch ein Editor aus einem anderen (alten) Paketordner, ihn beenden (ab v1.0.16)
                     try:
                         import urllib.request, urllib.error, time
-                        hier_ed = json.loads(urllib.request.urlopen("http://127.0.0.1:8766/api/hier", timeout=2).read().decode("utf-8")).get("hier", "")
-                        if os.path.normcase(os.path.normpath(hier_ed)) != os.path.normcase(os.path.normpath(os.path.join(HIER, "..", "karteneditor"))):
+                        ed = json.loads(urllib.request.urlopen("http://127.0.0.1:8766/api/hier", timeout=2).read().decode("utf-8")); hier_ed = ed.get("hier", "")
+                        if ed.get("veraltet") or ed.get("version") != MM_VERSION or os.path.normcase(os.path.normpath(hier_ed)) != os.path.normcase(os.path.normpath(os.path.join(HIER, "..", "karteneditor"))):   # 18.12.: auch nach einem Update im selben Ordner; 19.12.: Version != MM_VERSION (Editor aus v1.1.0 ohne "veraltet"/"version")
                             urllib.request.urlopen(urllib.request.Request("http://127.0.0.1:8766/api/beenden", data=b"{}", method="POST"), timeout=3)
                             time.sleep(1.5); laeuft = False
                     except urllib.error.HTTPError as ex: alt_ed = ex.code == 404   # alter Editor ohne /api/hier (bis v1.0.15): laesst sich nicht beenden -> Hinweis (Plan 1817 P10)
