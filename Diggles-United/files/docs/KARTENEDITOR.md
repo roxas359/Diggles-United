@@ -20,6 +20,7 @@ Eigene Mehrspieler-Karten bauen, ohne Programmierkenntnisse. Läuft im Browser, 
 | Felswände | **„Fels zeichnen“** einschalten, auf der Karte ziehen = undurchdringbare Felswand; Rechtsklick löscht eine Felswand; Esc beendet |
 | Baustein-Lupe | **Doppelklick** auf einen Baustein: großes Fenster mit Nachbarn, Raster und den Objekten, die der Baustein mitbringt (grau, beschriftet). Karten-Objekte (Fässer, Gegner, Flaggen) lassen sich darin auf Viertelfelder genau setzen und ziehen. |
 | Baustein-Objekte ändern | in der Lupe Haken **„Baustein-Objekte ändern“**: mitgebrachte Pilze, Steine, Tonnen, Deko, Licht … anklicken (Werte wie Pilz-Alter unten ändern), ziehen = verschieben, Rechtsklick/Entf = löschen bzw. wiederherstellen, „Original“ = Änderungen zurück; oben rechts ein Objekt wählen und auf eine freie Stelle klicken = neu (grün). Gilt nur für diesen einen Baustein dieser Karte. Braucht die Mod **baustein_aend** (Host und Mitspieler). |
+| Feinausrichtung | Haken **„Genaue Ausrichtung (1 Feld)“** (Gruppe *Raster*, Standard aus): Bausteine rasten auf jedes Feld statt alle 4 ein; Pfeiltasten schieben den gewählten Baustein um 1 Feld (aus: 4). Kleine Marken am gewählten Baustein zeigen seine Ausgänge: grün = auf dem Grabraster, rot = 1 Feld daneben. |
 | Objekte | Art **„Objekte“**: Flaggen-/Abgabepunkte (CTF), Bombenplatz/Geisel/Rettungszone (Counter), Fässer mit Inhalt (Heiltränke, Grillpilz, Waffen …), Gegenstände, Monster. Klick setzt, Rechtsklick/Entf löscht; bei Spielmodus-Punkten Spieler wie bei Startplätzen. Im Spiel fallen sie auf den Boden – sie müssen in einem Baustein (Höhle/Gang) liegen, sonst stecken sie in der Erde (die Prüfung warnt). |
 
 Rechts: Name, Spielerzahl (2–8), Welt (Urwald/Metall/Kristall/Lava), Größe, Füllung, Höhlenanteil, Felsrahmen.
@@ -48,6 +49,16 @@ Die **Prüfung** zeigt sofort Probleme an (fehlende/doppelte Startplätze, Über
   und die Prüfung sagt es.
 - Nur bei Füllung „keine“ – mit Füllung schließt der Spielgenerator selbst an die Ausgänge an.
 - Bestehende Karten: öffnen und neu speichern. Die Endstücke stehen danach als normale Bausteine in der Karte.
+
+## Ausgänge auf dem Grabraster (seit 19.12.)
+- Zwerge graben in 2er-Schritten. Liegt ein Ausgang (oben/unten oder links/rechts) 1 Feld neben diesem Raster, endet der Gang im Spiel versetzt
+  neben der Grabmarkierung. Regel: Rand des Ausgangs (Lage + .ent-Wert/8, bei `_dres` oben/unten +1) ist gerade – belegt an allen 14
+  Original-Mehrspielerkarten (790 + 2334 Ausgänge), im Spiel gemessen (get_hmap: Schacht in den Spalten ungerade/gerade hohl).
+- **„Ausgänge prüfen“** (Gruppe *Raster*) markiert solche Ausgänge rot und listet sie; die Prüfung warnt ebenfalls, Speichern warnt (speichert trotzdem).
+- **„Ausrichten“** schiebt betroffene Bausteine um 1 Feld, wo Platz ist (↶). Passt danach kein Endstück mehr zum Nachbarn, den Nachbarn mit
+  „Genaue Ausrichtung“ 1 Feld verschieben und nochmal „Ausrichten“.
+- Beim Öffnen einer Karte lässt der Editor die automatischen Endstücke weg (entstehen beim Speichern neu); vorher blieben sie beim Verschieben
+  eines Bausteins an der alten Stelle stehen.
 
 ## Spielmodus Capture the Flag
 Lobby: „Mode“ auf „Capture The Flag“ stellen – es erscheinen die normalen Deathmatch-Karten. Jeder Startplatz hat schon einen

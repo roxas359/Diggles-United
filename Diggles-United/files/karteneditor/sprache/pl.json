@@ -260,7 +260,8 @@
   "Friedenswand trennt die Spieler sauber: ": "Ściana pokoju czysto rozdziela graczy: ",
   ": liegt teilweise unter Fels – die Höhle bleibt offen, nur ihre Erdränder werden Fels": ": leży częściowo pod skałą – jaskinia zostaje otwarta, tylko jej ziemne brzegi stają się skałą",
   "gespiegelte(r) Baustein(e) – braucht die Mod formen_gespiegelt_v3 beim Host und bei allen Mitspielern": "odbity/e klocek/klocki – wymaga moda formen_gespiegelt_v3 u hosta i wszystkich graczy",
-  "Baustein(e) nicht auf dem 4er-Gitter (z. B. gespiegelte) – bei Füllung über 0 lässt der Kartengenerator sie weg, Füllung 0 wählen": "klocek/klocki poza siatką 4 pól (np. odbite) – przy wypełnieniu powyżej 0 generator map je pomija, wybierz wypełnienie 0"
+  "Baustein(e) nicht auf dem 4er-Gitter (z. B. gespiegelte) – bei Füllung über 0 lässt der Kartengenerator sie weg, Füllung 0 wählen": "klocek/klocki poza siatką 4 pól (np. odbite) – przy wypełnieniu powyżej 0 generator map je pomija, wybierz wypełnienie 0",
+  " Ausgang/Ausgänge 1 Feld neben dem Grabraster – Knopf „Ausrichten“ (Raster)": " wyjście/wyjścia o 1 pole obok siatki kopania – przycisk „Wyrównaj” (Siatka)"
  },
  "Ausschalten": "Wyłącz",
  "Einschalten": "Włącz",
@@ -436,5 +437,26 @@
  "Transport": "Transport",
  "Service": "Usługi",
  "Holz": "Drewno",
- "Nahrung": "Żywność"
+ "Nahrung": "Żywność",
+ "Raster": "Siatka",
+ "Genaue Ausrichtung (1 Feld)": "Dokładne wyrównanie (1 pole)",
+ "Aus (Standard): Bausteine rasten wie bisher alle 4 Felder ein.": "Wył. (domyślnie): klocki przyciągają się co 4 pola jak dotąd.",
+ "An: Bausteine rasten auf jedes Feld ein; Pfeiltasten schieben den gewählten Baustein um 1 Feld (aus: 4 Felder).": "Wł.: klocki przyciągają się do każdego pola; strzałki przesuwają wybrany klocek o 1 pole (wył.: o 4 pola).",
+ "Am gewählten Baustein zeigen kleine Marken die Ausgänge: grün = auf dem Grabraster, rot = 1 Feld daneben.": "Małe znaczniki pokazują wyjścia wybranego klocka: zielony = na siatce kopania, czerwony = 1 pole obok.",
+ "Ausgänge prüfen": "Sprawdź wyjścia",
+ "Ausrichten": "Wyrównaj",
+ "Prüft, ob alle Ausgänge der Bausteine auf dem Grabraster liegen (Zwerge graben in 2er-Schritten). Liegt ein Ausgang 1 Feld daneben, endet der Gang im Spiel versetzt neben der Grabmarkierung.": "Sprawdza, czy wszystkie wyjścia klocków leżą na siatce kopania (krasnale kopią co 2 pola). Jeśli wyjście jest o 1 pole obok, tunel w grze kończy się przesunięty obok znacznika kopania.",
+ "Schiebt jeden Baustein mit Ausgängen neben dem Grabraster um 1 Feld, wo Platz ist (rückgängig mit ↶).": "Przesuwa każdy klocek z wyjściami obok siatki kopania o 1 pole, jeśli jest miejsce (cofnij przez ↶).",
+ "Zwerge graben in 2er-Schritten. Liegt ein Ausgang oben/unten (oder links/rechts) 1 Feld neben diesem Raster, endet der Gang im Spiel versetzt.": "Krasnale kopią co 2 pola. Jeśli wyjście górne/dolne (lub lewe/prawe) leży o 1 pole obok tej siatki, tunel w grze kończy się przesunięty.",
+ "Betroffene Ausgänge sind auf der Karte rot markiert, die Liste steht unter „Prüfung“.": "Dotknięte wyjścia są zaznaczone na czerwono na mapie, lista jest w „Sprawdzenie”.",
+ "Passiert vor allem bei gespiegelten Bausteinen, die von Hand gesetzt oder verschoben wurden. Die Original-Karten liegen alle auf dem Raster.": "Zdarza się głównie przy lustrzanych klockach ustawionych lub przesuniętych ręcznie. Oryginalne mapy leżą w całości na siatce.",
+ "„Ausrichten“ schiebt betroffene Bausteine um 1 Feld; passt kein Endstück mehr dazwischen, den Nachbarn mit „Genaue Ausrichtung“ 1 Feld verschieben.": "„Wyrównaj” przesuwa dotknięte klocki o 1 pole; jeśli zakończenie tunelu już się nie mieści, przesuń sąsiada o 1 pole z „Dokładnym wyrównaniem”.",
+ "Baustein(e) mit Ausgängen neben dem Grabraster (rot markiert):": "klocek/klocki z wyjściami obok siatki kopania (zaznaczone na czerwono):",
+ "„Ausrichten“ schiebt sie um 1 Feld.": "„Wyrównaj” przesuwa je o 1 pole.",
+ "Alle Ausgänge liegen auf dem Grabraster": "Wszystkie wyjścia leżą na siatce kopania",
+ "Baustein(e) um 1 Feld verschoben (rückgängig mit ↶):": "klocek/klocki przesunięte o 1 pole (cofnij przez ↶):",
+ "Baustein(e) nicht verschoben (kein Platz oder Ausgänge in beide Richtungen falsch):": "klocek/klocki nieprzesunięte (brak miejsca lub wyjścia błędne w obu kierunkach):",
+ "Danach bleibt an einem Ausgang kein Platz für das Endstück (siehe Prüfung) – den Nachbarbaustein mit „Genaue Ausrichtung“ 1 Feld wegschieben.": "Potem przy jednym wyjściu brak miejsca na zakończenie (patrz Sprawdzenie) – odsuń sąsiedni klocek o 1 pole z „Dokładnym wyrównaniem”.",
+ "automatische Endstück(e) entfernt (entstehen beim Speichern neu).": "automatyczne zakończenie/zakończenia usunięte (powstaną ponownie przy zapisie).",
+ "Endstück(e)": "zakończenie/zakończenia"
 }

@@ -259,7 +259,8 @@
   "Friedenswand trennt die Spieler sauber: ": "Peace wall separates the players cleanly: ",
   ": liegt teilweise unter Fels – die Höhle bleibt offen, nur ihre Erdränder werden Fels": ": lies partly under rock – the cave stays open, only its earth edges become rock",
   "gespiegelte(r) Baustein(e) – braucht die Mod formen_gespiegelt_v3 beim Host und bei allen Mitspielern": "mirrored block(s) – needs the mod formen_gespiegelt_v3 for the host and all other players",
-  "Baustein(e) nicht auf dem 4er-Gitter (z. B. gespiegelte) – bei Füllung über 0 lässt der Kartengenerator sie weg, Füllung 0 wählen": "block(s) off the 4-cell grid (e.g. mirrored ones) – with fill above 0 the map generator drops them, choose fill 0"
+  "Baustein(e) nicht auf dem 4er-Gitter (z. B. gespiegelte) – bei Füllung über 0 lässt der Kartengenerator sie weg, Füllung 0 wählen": "block(s) off the 4-cell grid (e.g. mirrored ones) – with fill above 0 the map generator drops them, choose fill 0",
+  " Ausgang/Ausgänge 1 Feld neben dem Grabraster – Knopf „Ausrichten“ (Raster)": " exit(s) 1 tile off the digging grid – button “Align” (Grid)"
  },
  "Ausschalten": "Turn off",
  "Einschalten": "Turn on",
@@ -435,5 +436,26 @@
  "Transport": "Transport",
  "Service": "Service",
  "Holz": "Wood",
- "Nahrung": "Food"
+ "Nahrung": "Food",
+ "Raster": "Grid",
+ "Genaue Ausrichtung (1 Feld)": "Precise alignment (1 tile)",
+ "Aus (Standard): Bausteine rasten wie bisher alle 4 Felder ein.": "Off (default): building blocks snap every 4 tiles as before.",
+ "An: Bausteine rasten auf jedes Feld ein; Pfeiltasten schieben den gewählten Baustein um 1 Feld (aus: 4 Felder).": "On: building blocks snap to every tile; arrow keys move the selected block by 1 tile (off: 4 tiles).",
+ "Am gewählten Baustein zeigen kleine Marken die Ausgänge: grün = auf dem Grabraster, rot = 1 Feld daneben.": "Small marks show the exits of the selected block: green = on the digging grid, red = 1 tile off.",
+ "Ausgänge prüfen": "Check exits",
+ "Ausrichten": "Align",
+ "Prüft, ob alle Ausgänge der Bausteine auf dem Grabraster liegen (Zwerge graben in 2er-Schritten). Liegt ein Ausgang 1 Feld daneben, endet der Gang im Spiel versetzt neben der Grabmarkierung.": "Checks whether all exits of the building blocks lie on the digging grid (dwarves dig in steps of 2). If an exit is 1 tile off, the tunnel ends offset next to the dig marker in the game.",
+ "Schiebt jeden Baustein mit Ausgängen neben dem Grabraster um 1 Feld, wo Platz ist (rückgängig mit ↶).": "Moves every block with exits off the digging grid by 1 tile where there is room (undo with ↶).",
+ "Zwerge graben in 2er-Schritten. Liegt ein Ausgang oben/unten (oder links/rechts) 1 Feld neben diesem Raster, endet der Gang im Spiel versetzt.": "Dwarves dig in steps of 2. If a top/bottom (or left/right) exit is 1 tile off this grid, the tunnel ends offset in the game.",
+ "Betroffene Ausgänge sind auf der Karte rot markiert, die Liste steht unter „Prüfung“.": "Affected exits are marked red on the map; the list is under “Check”.",
+ "Passiert vor allem bei gespiegelten Bausteinen, die von Hand gesetzt oder verschoben wurden. Die Original-Karten liegen alle auf dem Raster.": "Happens mostly with mirrored blocks placed or moved by hand. The original maps are all on the grid.",
+ "„Ausrichten“ schiebt betroffene Bausteine um 1 Feld; passt kein Endstück mehr dazwischen, den Nachbarn mit „Genaue Ausrichtung“ 1 Feld verschieben.": "“Align” moves affected blocks by 1 tile; if an end piece no longer fits in between, move the neighbour 1 tile with “Precise alignment”.",
+ "Baustein(e) mit Ausgängen neben dem Grabraster (rot markiert):": "block(s) with exits off the digging grid (marked red):",
+ "„Ausrichten“ schiebt sie um 1 Feld.": "“Align” moves them by 1 tile.",
+ "Alle Ausgänge liegen auf dem Grabraster": "All exits are on the digging grid",
+ "Baustein(e) um 1 Feld verschoben (rückgängig mit ↶):": "block(s) moved by 1 tile (undo with ↶):",
+ "Baustein(e) nicht verschoben (kein Platz oder Ausgänge in beide Richtungen falsch):": "block(s) not moved (no room, or exits wrong in both directions):",
+ "Danach bleibt an einem Ausgang kein Platz für das Endstück (siehe Prüfung) – den Nachbarbaustein mit „Genaue Ausrichtung“ 1 Feld wegschieben.": "Afterwards one exit has no room for its end piece (see Check) – move the neighbouring block 1 tile away with “Precise alignment”.",
+ "automatische Endstück(e) entfernt (entstehen beim Speichern neu).": "automatic end piece(s) removed (recreated when saving).",
+ "Endstück(e)": "end piece(s)"
 }

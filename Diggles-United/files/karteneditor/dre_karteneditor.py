@@ -507,6 +507,49 @@ def karte_sicher(k):
         if not BS_WORT.fullmatch(str(b.get("n", ""))): raise ValueError("ungültiger Bausteinname")
 
 
+def ausgaenge_neben_raster(spiel, k):
+    """19.12. (Plan 2019 P6): Ausgänge 1 Feld neben dem Grabraster (gleiche Regel wie ausgLage() im Browser): Rand = Lage + .ent/8 muss gerade
+    sein (belegt an allen 14 Original-Mehrspielerkarten, 790 + 2334 Ausgänge; im Spiel gemessen 19.12.). -> Liste von Hinweisen."""
+    kat = {b["n"]: b for b in katalog(spiel)}
+    out = []
+    for b in k.get("bausteine", []):
+        t = kat.get(b["n"])
+        if not t: continue
+        n = sum(1 for x, y, s in t.get("e", []) if not (x % 8 or y % 8) and ((int(b["x"]) + x // 8) if s in "OU" else (int(b["y"]) + y // 8)) % 2)
+        if n: out.append(f"{b['n']} @{b['x']},{b['y']}: {n} Ausgang/Ausgänge 1 Feld neben dem Grabraster – Knopf „Ausrichten“ (Raster)")
+    return out
+
+
+def enden_entfernen(spiel, k):
+    """19.12. (Plan 2019 P6): Die Endstücke, die karte_schreiben an freie Ausgänge hängt, stehen in der Kartendatei als normale Bausteine.
+    Öffnet man die Karte wieder und verschiebt einen Baustein, blieben seine alten Endstücke an der alten Stelle stehen (Nutzer 19.12.: Startbasis
+    von Hand verschoben, Ausgänge trafen das Grabraster trotzdem nicht). Darum beim Öffnen weglassen, was gangenden() beim Speichern genau so neu
+    setzt: Endstück-Form der Kartenwelt, genau an der Stelle, die gangenden() für den Ausgang eines anderen Bausteins wählen würde, und nur dieser
+    Ausgang hängt daran. Nur bei Füllung „keine“ (sonst schließt der Generator). -> Anzahl entfernter Endstücke."""
+    if float(k.get("dichte") or 0) > 0 or k.get("enden", True) is False: return 0
+    kat = {b["n"]: b for b in katalog(spiel)}
+    welt = ZONE_KURZ.get(k.get("zone"), "urw")
+    namen = {endstueck_name(welt, s): s for s in "LROU"}
+    bs = k.get("bausteine", [])
+    punkte = {}
+    for i, b in enumerate(bs):
+        for x, y, s in (kat.get(b["n"]) or {}).get("e", []): punkte.setdefault((b["x"] * 8 + x, b["y"] * 8 + y), []).append(i)
+    weg = set()
+    for i, b in enumerate(bs):
+        if b["n"] not in namen: continue
+        for x, y, s in (kat.get(b["n"]) or {}).get("e", []):
+            l = [j for j in punkte.get((b["x"] * 8 + x, b["y"] * 8 + y), []) if j != i]
+            if len(l) != 1 or bs[l[0]]["n"] in namen: continue
+            a = bs[l[0]]; ta = kat.get(a["n"])
+            for ax, ay, s2 in ta.get("e", []):
+                if (a["x"] * 8 + ax, a["y"] * 8 + ay) != (b["x"] * 8 + x, b["y"] * 8 + y) or endstueck_name(welt, s2) != b["n"]: continue
+                cx, cy = a["x"] + ax // 8, a["y"] + ay // 8
+                soll = {"L": (a["x"] - 4, cy - 2), "R": (a["x"] + ta["w"], cy - 2), "O": (cx - 2, a["y"] - 4), "U": (cx - 2, a["y"] + ta["h"])}[s2]
+                if soll == (b["x"], b["y"]): weg.add(i)
+    k["bausteine"] = [b for i, b in enumerate(bs) if i not in weg]
+    return len(weg)
+
+
 def karte_schreiben(spiel, k, warnungen=None):
     karte_sicher(k)
     """Schreibt die Karte ins Spiel (+ JSON-Sicherung in KARTEN, immer Editor-Lage). warnungen: Liste, bekommt Hinweise angehängt."""
@@ -531,6 +574,7 @@ def karte_schreiben(spiel, k, warnungen=None):
         enden, eh = gangenden(spiel, k)
         if enden: warnungen.append(f"{len(enden)} offene Gangende(n) mit Endstücken geschlossen")
         warnungen.extend(eh)
+    warnungen.extend(ausgaenge_neben_raster(spiel, k))   # 19.12. (Plan 2019 P6): speichert trotzdem
     for b in k["bausteine"] + enden:
         sp = f"\t{int(b['sp'])}" if b.get("sp") is not None and "_start_" in b["n"] else ""
         zeilen.append(f"\t\t\t\t{{{int(b['x'])}\t{int(b['y'])}\t{b['n']}{sp}}}")
@@ -795,7 +839,8 @@ class H(BaseHTTPRequestHandler):
             if self.path == "/api/eigene_loeschen": return self.antwort(eigene_loeschen(str(d.get("name", ""))))
             if self.path == "/api/oeffnen":
                 datei = os.path.basename(d["datei"])
-                return self.antwort({"ok": True, "karte": karte_lesen(os.path.join(sp, "data", "GameScripts", datei))})
+                k = karte_lesen(os.path.join(sp, "data", "GameScripts", datei)); enden_entfernen(sp, k)   # 19.12. (Plan 2019 P6)
+                return self.antwort({"ok": True, "karte": k})
             if self.path == "/api/speichern":
                 # B8 (Nutzer 10.12.): Rueckfrage, wenn der Name eine ANDERE vorhandene Karte (an oder aus) ueberschreiben wuerde;
                 # Karten aus einem Mod-Pack (.dre_neu) werden nie ueberschrieben
@@ -949,6 +994,10 @@ ul.kurz{margin:4px 0;padding-left:16px}ul.kurz li{margin:1px 0}.hilfe details{ma
 <div class="reihe"><label style="min-width:0;color:var(--text);cursor:pointer"><input type="checkbox" id="enden" onchange="merken();K.enden=this.checked;zeichne();pruefe(true)"> offene Gangenden schließen</label><span class="tip" tabindex="0" translate="no">i<span class="tipbox" translate="yes">Häkchen = freie Ausgänge bekommen beim Speichern ein Endstück (grün gestrichelt). Nur bei Füllung „keine“.<br>Ohne Endstück sieht man an einem freien Ausgang im Spiel ein Loch (schwarz oder Himmel).</span></span></div></div>
 <div class="gruppe"><h3>Friedenswand</h3>
 <div class="reihe"><label>Friedenszeit</label><input id="ptmin" type="number" min="1" max="1440" step="1" style="width:72px" oninput="ptMinSetzen(this.value)"> min <span class="klein" id="ptzahl"></span><span class="tip" tabindex="0" translate="no">i<span class="tipbox" translate="yes"><ul><li>Nach der Friedenszeit wird die Wand auf allen PCs grabbare Erde; Rahmen und anderer Fels bleiben.</li><li>Empfohlen: 8 Felder dick, von Fels bis Fels, Füllung „keine“.</li><li>Knopf „Friedenswand“ über der Karte: ziehen = neue Wand, Klick auf vorhandenen Fels = markieren/aufheben.</li><li>Gezählt wird Spielzeit: Pause hält sie an, bei Tempo ×4 vergehen 60 min in 15 echten Minuten.</li><li>Gestrichelt = wo der Fels im Spiel wirklich liegt; alle Prüfungen rechnen mit dieser Lage.</li></ul></span></span></div></div>
+<!-- 19.12. (Plan 2019 P6/P6b, Nutzer): Grabraster - Ausgänge prüfen/ausrichten, genaue Ausrichtung (1 Feld) -->
+<div class="gruppe"><h3>Raster</h3>
+<div class="reihe"><label style="min-width:0;color:var(--text);cursor:pointer"><input type="checkbox" id="genau" onchange="zeichne()"> Genaue Ausrichtung (1 Feld)</label><span class="tip" tabindex="0" translate="no">i<span class="tipbox" translate="yes"><ul><li>Aus (Standard): Bausteine rasten wie bisher alle 4 Felder ein.</li><li>An: Bausteine rasten auf jedes Feld ein; Pfeiltasten schieben den gewählten Baustein um 1 Feld (aus: 4 Felder).</li><li>Am gewählten Baustein zeigen kleine Marken die Ausgänge: grün = auf dem Grabraster, rot = 1 Feld daneben.</li></ul></span></span></div>
+<div class="reihe"><button onclick="ausgaengePruefen()" title="Prüft, ob alle Ausgänge der Bausteine auf dem Grabraster liegen (Zwerge graben in 2er-Schritten). Liegt ein Ausgang 1 Feld daneben, endet der Gang im Spiel versetzt neben der Grabmarkierung.">Ausgänge prüfen</button><button onclick="ausgaengeAusrichten()" title="Schiebt jeden Baustein mit Ausgängen neben dem Grabraster um 1 Feld, wo Platz ist (rückgängig mit ↶).">Ausrichten</button><span class="tip" tabindex="0" translate="no">i<span class="tipbox" translate="yes"><ul><li>Zwerge graben in 2er-Schritten. Liegt ein Ausgang oben/unten (oder links/rechts) 1 Feld neben diesem Raster, endet der Gang im Spiel versetzt.</li><li>Betroffene Ausgänge sind auf der Karte rot markiert, die Liste steht unter „Prüfung“.</li><li>Passiert vor allem bei gespiegelten Bausteinen, die von Hand gesetzt oder verschoben wurden. Die Original-Karten liegen alle auf dem Raster.</li><li>„Ausrichten“ schiebt betroffene Bausteine um 1 Feld; passt kein Endstück mehr dazwischen, den Nachbarn mit „Genaue Ausrichtung“ 1 Feld verschieben.</li></ul></span></span></div></div>
 <div class="gruppe"><h3>Prüfung</h3><div id="pruef" class="klein">–</div></div>
 <div class="reihe" style="margin-top:10px"><button onclick="testen()">Im Spiel testen</button><button class="haupt" onclick="speichern()">Speichern</button><span class="tip" tabindex="0" translate="no">i<span class="tipbox" translate="yes"><ul><li>Gespeichert als <b>multi_dm_dre_&lt;name&gt;.tcl</b>; in der Lobby (Map: fest) heißt sie „&lt;Spieler&gt;P &lt;Name&gt;“.</li><li>Nur der Host braucht die Datei.</li><li>„Im Spiel testen“ lässt den echten Kartengenerator 10-mal laufen (Diggles muss laufen).</li></ul></span></span></div>
 <div id="meldung" class="klein"></div>
@@ -1238,6 +1287,7 @@ function zeichne(){if(!K)return;const c=$('kv'),g=c.getContext('2d');c.width=K.w
   malUmriss(g,t,b.x*M,b.y*M,M,f);g.strokeStyle=i==sel?'#d9a441':problemIdx.has(i)?'#d9655b':'rgba(255,255,255,.25)';g.lineWidth=i==sel||problemIdx.has(i)?2:1;
   g.strokeRect(b.x*M+.5,b.y*M+.5,t.w*M,t.h*M);if(t.art=='start'&&M>=2){g.fillStyle='#fff';g.font='bold '+Math.max(10,M*4)+'px system-ui';g.fillText('S'+(spOf(b)+1),b.x*M+3,b.y*M+Math.max(12,M*5))}});
  {const ge=gangenden();g.setLineDash([3,2]);g.strokeStyle='#7fd07f';g.lineWidth=1;ge.neu.forEach(b=>{g.strokeRect(b.x*M+.5,b.y*M+.5,4*M,4*M)});g.setLineDash([])}
+ ausgMarken(g);   /* 19.12. (Plan 2019 P6/P6b): Ausgänge grün/rot */
  {const r=K.schonzone>=0?K.schonzone:40;if(r>0){g.setLineDash([6,4]);g.strokeStyle='rgba(240,90,80,.8)';g.lineWidth=1.5;K.bausteine.forEach(b=>{if(!/_start_/.test(b.n))return;const m=szMitte(b.n);if(!m)return;g.beginPath();g.arc((b.x+m[0])*M,(b.y+m[1])*M,r*M,0,7);g.stroke()});g.setLineDash([])}}   /* 18.12. Plan 1819 P14: Schonzone */
  if(stempel&&maus){const t=info(stempel);g.globalAlpha=.5;malUmriss(g,t,maus.x*M,maus.y*M,M,'#d9a441');g.globalAlpha=1}
  (K.objekte||[]).forEach((o,i)=>{const d=objInfo(o);g.fillStyle=d.f;g.beginPath();g.arc(o.x*M,o.y*M,Math.max(4,M*1.6),0,7);g.fill();g.strokeStyle=i===selObj?'#fff':'#000';g.lineWidth=i===selObj?2:1;g.stroke();
@@ -1253,6 +1303,50 @@ function zeichne(){if(!K)return;const c=$('kv'),g=c.getContext('2d');c.width=K.w
  if(istStart||istObj){if(ss.options.length!=8)ss.innerHTML=[0,1,2,3,4,5,6,7].map(s=>'<option value="'+s+'">Spieler '+(s+1)+'</option>').join('');ss.value=istObj?K.objekte[selObj].b:spOf(K.bausteine[sel])}
  if(selObj>=0&&K.objekte[selObj])$('auswahl').textContent=objInfo(K.objekte[selObj]).n+' @ '+K.objekte[selObj].x+','+K.objekte[selObj].y;pruefe(true)}
 let problemIdx=new Set(),selObj=-1;
+/* 19.12. (Plan 2019 P6, Nutzer): Ausgänge auf dem Grabraster. Zwerge graben in 2er-Schritten (Zellpaare ungerade/gerade). Regel, belegt an allen
+   14 Original-Mehrspielerkarten (790 Ausgänge oben/unten und 2334 links/rechts, ausnahmslos): Rand des Ausgangs = Lage + .ent-Wert/8 (bei *_dres
+   oben/unten schon +1, siehe ent_lesen in Python) ist GERADE. Im Spiel gemessen 19.12. (get_hmap, Troll Raid): dann ist der Schacht genau in den
+   Spalten (ungerade, gerade) hohl. Gleiche Regel in Python (ausgaenge_neben_raster, Warnung beim Speichern). */
+function ausgLage(b){const t=info(b.n),r=[];(t.e||[]).forEach(([x,y,s])=>{if(x%8||y%8)return;const ou=s=='O'||s=='U',v=ou?b.x+x/8:b.y+y/8;
+ r.push({s:s,ou:ou,ok:((v%2)+2)%2==0,px:ou?v:(s=='L'?b.x:b.x+t.w),py:ou?(s=='O'?b.y:b.y+t.h):v})});return r}
+function ausgFalsch(){const l=[];if(!K)return l;K.bausteine.forEach((b,i)=>{const a=ausgLage(b),f=a.filter(e=>!e.ok);if(!f.length)return;
+ const mix=(a.some(e=>e.ou&&e.ok)&&f.some(e=>e.ou))||(a.some(e=>!e.ou&&e.ok)&&f.some(e=>!e.ou));l.push({i:i,b:b,f:f,x:f.some(e=>e.ou),y:f.some(e=>!e.ou),mix:mix})});return l}
+function ausgMarken(g){const zeig=new Set(ausgFalsch().map(f=>f.i));if(sel>=0)zeig.add(sel);if(zieh)zeig.add(zieh.i);const s=Math.max(3,M*1.5);
+ zeig.forEach(i=>{const b=K.bausteine[i];if(!b)return;ausgLage(b).forEach(e=>{if(e.ok&&i!==sel&&!(zieh&&zieh.i===i))return;g.fillStyle=e.ok?'#5fd35f':'#ff4040';
+  if(e.ou)g.fillRect((e.px-1)*M,e.py*M-s/2,2*M,s);else g.fillRect(e.px*M-s/2,(e.py-1)*M,s,2*M)})})}
+function ausgaengePruefen(){if(!K)return;const l=ausgFalsch();let n=0;K.bausteine.forEach(b=>{n+=ausgLage(b).length});
+ $('meldung').textContent=l.length?l.length+' '+txt('Baustein(e) mit Ausgängen neben dem Grabraster (rot markiert):')+' '+l.map(f=>f.b.n+' @'+f.b.x+','+f.b.y).join(', ')+'. '+txt('„Ausrichten“ schiebt sie um 1 Feld.')
+  :txt('Alle Ausgänge liegen auf dem Grabraster')+' ('+n+') ✔';zeichne()}
+/* Endstücke (gng_021-024), die an einem Ausgang des Bausteins hängen (von Hand gesetzt oder gespiegelt; die automatischen lässt das Öffnen weg),
+   wandern mit ihm mit und zählen nicht als Hindernis. */
+const ENDST=/_gng_02[1-4]_[ab](_dres)?$/;
+function ausgAnhang(i){const b=K.bausteine[i],t=info(b.n),pk=new Set((t.e||[]).map(e=>(b.x*8+e[0])+','+(b.y*8+e[1])));const r=[];
+ K.bausteine.forEach((c,j)=>{if(j==i||!ENDST.test(c.n))return;if((info(c.n).e||[]).some(e=>pk.has((c.x*8+e[0])+','+(c.y*8+e[1]))))r.push(j)});return r}
+/* Automatische Endstücke als Bausteine (Karte vor dem 19.12. geöffnet, z. B. wiederhergestellter Entwurf): gleiche Regel wie enden_entfernen in
+   Python - Endstück-Form der Kartenwelt genau an der Stelle, die gangenden() für einen Ausgang setzen würde. Ausrichten entfernt sie (entstehen
+   beim Speichern neu), sonst blockieren sie das Verschieben. */
+function endenAuto(){if(!K||+K.dichte>0||K.enden===false)return [];const w=KURZ[K.zone]||'urw',nm={};['L','R','O','U'].forEach(s=>{nm[endName(w,s)]=s});
+ const pk={};K.bausteine.forEach((b,i)=>{(info(b.n).e||[]).forEach(e=>{const k=(b.x*8+e[0])+','+(b.y*8+e[1]);(pk[k]=pk[k]||[]).push(i)})});
+ const weg=[];K.bausteine.forEach((b,i)=>{if(!(b.n in nm))return;(info(b.n).e||[]).forEach(e=>{const k=(b.x*8+e[0])+','+(b.y*8+e[1]),l=(pk[k]||[]).filter(j=>j!=i);
+  if(l.length!=1)return;const a=K.bausteine[l[0]];if(a.n in nm)return;const ta=info(a.n);
+  (ta.e||[]).forEach(([ax,ay,s2])=>{if((a.x*8+ax)+','+(a.y*8+ay)!=k||endName(w,s2)!=b.n)return;const cx=a.x+Math.floor(ax/8),cy=a.y+Math.floor(ay/8);
+   const p={L:[a.x-4,cy-2],R:[a.x+ta.w,cy-2],O:[cx-2,a.y-4],U:[cx-2,a.y+ta.h]}[s2];if(p[0]==b.x&&p[1]==b.y&&!weg.includes(i))weg.push(i)})})});return weg}
+function ausgaengeAusrichten(){if(!K)return;if(!ausgFalsch().length){ausgaengePruefen();return}merken();const ok=[],nein=[];
+ const ea=endenAuto();if(ea.length){K.bausteine=K.bausteine.filter((b,i)=>!ea.includes(i));sel=-1;mehrLeer()}
+ let l=ausgFalsch();const h0=gangenden().hin.length;
+ const haupt=l.filter(f=>!ENDST.test(f.b.n)),anh=new Map(haupt.map(f=>[f.i,ausgAnhang(f.i)])),mit=new Set([].concat(...anh.values()));
+ l=haupt.concat(l.filter(f=>ENDST.test(f.b.n)&&!mit.has(f.i)));
+ const ue=(i,x,y,frei)=>{const t=info(K.bausteine[i].n);if(x<0||y<0||x+t.w>K.w||y+t.h>K.h)return true;
+  return K.bausteine.some((c,j)=>{if(j==i||frei.includes(j))return false;const u=info(c.n);return x<c.x+u.w&&c.x<x+t.w&&y<c.y+u.h&&c.y<y+t.h})};
+ const schieb=(l2,dx,dy)=>l2.forEach(j=>{K.bausteine[j].x+=dx;K.bausteine[j].y+=dy});
+ l.forEach(f=>{const b=f.b,wo=b.n+' @'+b.x+','+b.y,a=anh.get(f.i)||[];if(f.mix){nein.push(wo);return}let best=null;
+  for(const dx of (f.x?[-1,1]:[0]))for(const dy of (f.y?[-1,1]:[0])){if(ue(f.i,b.x+dx,b.y+dy,a)||a.some(j=>ue(j,K.bausteine[j].x+dx,K.bausteine[j].y+dy,[f.i,...a])))continue;
+   schieb([f.i,...a],dx,dy);const h=gangenden().hin.length;if(!best||h<best.h)best={dx:dx,dy:dy,h:h};schieb([f.i,...a],-dx,-dy)}
+  if(!best){nein.push(wo);return}schieb([f.i,...a],best.dx,best.dy);ok.push(b.n+' → '+b.x+','+b.y+(a.length?' (+'+a.length+' '+txt('Endstück(e)')+')':''))});
+ if(!ok.length&&!ea.length)VERLAUF.pop();
+ $('meldung').textContent=(ea.length?ea.length+' '+txt('automatische Endstück(e) entfernt (entstehen beim Speichern neu).')+' ':'')+(ok.length?ok.length+' '+txt('Baustein(e) um 1 Feld verschoben (rückgängig mit ↶):')+' '+ok.join(', ')+'. ':'')+(nein.length?nein.length+' '+txt('Baustein(e) nicht verschoben (kein Platz oder Ausgänge in beide Richtungen falsch):')+' '+nein.join(', ')+'. ':'')
+  +(ok.length&&gangenden().hin.length>h0?txt('Danach bleibt an einem Ausgang kein Platz für das Endstück (siehe Prüfung) – den Nachbarbaustein mit „Genaue Ausrichtung“ 1 Feld wegschieben.'):'');
+ zeichne()}
 function pruefe(still){if(!K)return;const p=[],warn=[],gut=[];problemIdx=new Set();const bs=K.bausteine;
  const starts={};bs.forEach((b,i)=>{const t=info(b.n);if(t.art=='start'){const sp=spOf(b);(starts[sp]=starts[sp]||[]).push(i);if(t.feuer===false)warn.push(b.n+': Diese Startplatz-Variante hat im Original keine Feuerstelle – sie wird im Spiel per Mod (mp_karten) ergänzt');if(t.welt!=KURZ[K.zone])warn.push(b.n+': Startplatz einer anderen Welt')}
   if(!KM[b.n])p.push(b.n+': unbekannter Baustein');
@@ -1282,6 +1376,7 @@ function pruefe(still){if(!K)return;const p=[],warn=[],gut=[];problemIdx=new Set
  for(let i=0;i<bs.length;i++){const a=info(bs[i].n);for(let j=i+1;j<bs.length;j++){const b=info(bs[j].n);
   if(bs[i].x<bs[j].x+b.w&&bs[j].x<bs[i].x+a.w&&bs[i].y<bs[j].y+b.h&&bs[j].y<bs[i].y+a.h){p.push(bs[i].n+' und '+bs[j].n+' überlappen');problemIdx.add(i);problemIdx.add(j)}}}
  fairness().forEach(x=>warn.push(x));
+ ausgFalsch().forEach(f=>warn.push(f.b.n+' @'+f.b.x+','+f.b.y+': '+f.f.length+' Ausgang/Ausgänge 1 Feld neben dem Grabraster – Knopf „Ausrichten“ (Raster)'));
  {const ge=gangenden();if(ge.neu.length)warn.push(ge.neu.length+' offene Gangende(n) – werden beim Speichern mit Endstücken geschlossen (grün gestrichelt)');ge.hin.forEach(x=>warn.push(x))}
  $('pruef').innerHTML=(gut.length?gut.map(x=>'<div class="ok">✔ '+esc(x)+'</div>').join(''):'')+(p.length?'<span class="fehler">'+p.length+' Problem(e):</span><ul>'+p.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<div class="ok">Keine Probleme gefunden.</div>')+
   (warn.length?'<span class="klein">Hinweise:</span><ul>'+warn.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'<div class="klein">'+bs.length+' Bausteine, '+(K.objekte||[]).length+' Objekte</div>';
@@ -1483,7 +1578,7 @@ window.addEventListener('keydown',e=>{if(!LU||e.target.tagName=='INPUT'||e.targe
  else if((e.key=='Delete'||e.key=='Backspace')&&LU.bsel>=0&&bsBearb(bsListe()[LU.bsel])){bsWeg();e.stopImmediatePropagation();e.preventDefault()}},true);
 $('kv').addEventListener('dblclick',e=>{if(!K)return;const p=rasterPos(e),hit=trefferBei(p.x,p.y);if(hit>=0){zieh=null;lupeAuf(hit)}});
 function rasterPos(e){const r=$('kv').getBoundingClientRect();return{x:Math.floor((e.clientX-r.left)/M),y:Math.floor((e.clientY-r.top)/M)}}
-function snap(v){return Math.round(v/4)*4}
+function snap(v){return $('genau')&&$('genau').checked?Math.round(v):Math.round(v/4)*4}   // 19.12. (Plan 2019 P6b): „Genaue Ausrichtung (1 Feld)“
 function felsRechteck(a,b){const x0=Math.max(0,Math.min(a.x,b.x)),y0=Math.max(0,Math.min(a.y,b.y)),x1=Math.min(K.w,Math.max(a.x,b.x)+4),y1=Math.min(K.h,Math.max(a.y,b.y)+4);return [0,x0,y0,Math.max(4,x1-x0),Math.max(4,y1-y0)]}
 $('kv').addEventListener('mousemove',e=>{if(!K)return;const p=rasterPos(e);if(!fels&&!objStempel&&!stempel){maus=Object.assign(maus||{},{bx:p.x,by:p.y})}
  if(band){zeichne();return}
@@ -1511,6 +1606,11 @@ $('kv').addEventListener('contextmenu',e=>{e.preventDefault();if(stempel){stempe
  const oi=objBei(p.x+0.5,p.y+0.5);if(oi>=0){merken();K.objekte.splice(oi,1);selObj=-1;zeichne();return}
  if(fels){const fi=felsBei(p.x,p.y);if(fi>=0){merken();K.mat.splice(fi,1);ptAufraeumen();zeichne()}return}const i=trefferBei(p.x,p.y);if(i>=0){merken();K.bausteine.splice(i,1);sel=-1;zeichne()}});
 window.addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;
+ /* 19.12. (Plan 2019 P6b): Pfeiltasten schieben den gewählten Baustein (bzw. die Mehrfachauswahl) um 1 Feld (Genaue Ausrichtung) oder 4 */
+ if(/^Arrow(Left|Right|Up|Down)$/.test(e.key)&&K&&!LU&&!/^(SELECT|TEXTAREA)$/.test(e.target.tagName)&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&(sel>=0||MEHR.b.length||MEHR.o.length)){e.preventDefault();
+  const st=$('genau').checked?1:4,dx=e.key=='ArrowLeft'?-st:e.key=='ArrowRight'?st:0,dy=e.key=='ArrowUp'?-st:e.key=='ArrowDown'?st:0;merken();
+  if(sel>=0){K.bausteine[sel].x+=dx;K.bausteine[sel].y+=dy}else{MEHR.b.forEach(i=>{K.bausteine[i].x+=dx;K.bausteine[i].y+=dy});MEHR.o.forEach(i=>{K.objekte[i].x+=dx;K.objekte[i].y+=dy})}
+  zeichne();return}
  if((e.key=='Delete'||e.key=='Backspace')&&mehrLoeschen())return;
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='c'&&mehrKopieren()){e.preventDefault();return}
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='v'){e.preventDefault();mehrEinfuegen();return}
