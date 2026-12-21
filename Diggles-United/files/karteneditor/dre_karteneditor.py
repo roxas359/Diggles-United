@@ -1355,7 +1355,7 @@ function ausgaengeAusrichten(){if(!K)return;if(!ausgFalsch().length){ausgaengePr
  l.forEach(f=>{const b=f.b,wo=b.n+' @'+b.x+','+b.y,a=anh.get(f.i)||[];if(f.mix){nein.push(wo);return}let best=null;
   for(const dx of f.dxs)for(const dy of f.dys){if(ue(f.i,b.x+dx,b.y+dy,a)||a.some(j=>ue(j,K.bausteine[j].x+dx,K.bausteine[j].y+dy,[f.i,...a])))continue;
    schieb([f.i,...a],dx,dy);const h=gangenden().hin.length;if(!best||h<best.h)best={dx:dx,dy:dy,h:h};schieb([f.i,...a],-dx,-dy)}
-  if(!best){nein.push(wo);return}objMit([f.i,...a].reduce((s,j)=>s.concat(objImBaustein(j)),[]),best.dx,best.dy);schieb([f.i,...a],best.dx,best.dy);ok.push(b.n+' → '+b.x+','+b.y+(a.length?' (+'+a.length+' '+txt('Endstück(e)')+')':''))});
+  if(!best){nein.push(wo);return}objMit([...new Set([f.i,...a].reduce((s,j)=>s.concat(objImBaustein(j)),[]))],best.dx,best.dy);schieb([f.i,...a],best.dx,best.dy);ok.push(b.n+' → '+b.x+','+b.y+(a.length?' (+'+a.length+' '+txt('Endstück(e)')+')':''))});
  if(!ok.length&&!ea.length)VERLAUF.pop();
  const rest=ausgFalsch().length,eng=ok.length&&gangenden().hin.length>h0;
  ausgMeld(!nein.length&&!rest&&!eng,(ea.length?ea.length+' '+txt('automatische Endstück(e) entfernt (entstehen beim Speichern neu).')+' ':'')+(ok.length?ok.length+' '+txt('Baustein(e) verschoben (rückgängig mit ↶):')+' '+ok.join(', ')+'. ':'')+(nein.length?nein.length+' '+txt('Baustein(e) nicht verschoben (kein Platz oder Ausgänge in beide Richtungen falsch):')+' '+nein.join(', ')+'. ':'')
@@ -1597,27 +1597,34 @@ window.addEventListener('keydown',e=>{if(!LU||e.target.tagName=='INPUT'||e.targe
  else if((e.key=='Delete'||e.key=='Backspace')&&LU.bsel>=0&&bsBearb(bsListe()[LU.bsel])){bsWeg();e.stopImmediatePropagation();e.preventDefault()}},true);
 $('kv').addEventListener('dblclick',e=>{if(!K)return;const p=rasterPos(e),hit=trefferBei(p.x,p.y);if(hit>=0){zieh=null;lupeAuf(hit)}});
 function rasterPos(e){const r=$('kv').getBoundingClientRect();return{x:Math.floor((e.clientX-r.left)/M),y:Math.floor((e.clientY-r.top)/M)}}
-function snap(v){return $('genau')&&$('genau').checked?Math.round(v):Math.round(v/4)*4}   // 19.12. (Plan 2019 P6b): „Genaue Ausrichtung (1 Feld)“
+function snap(v){return $('genau')&&$('genau').checked?Math.round(v):Math.round(v/4)*4}
+/* 19.12. (Schicht 2021, Test A3): Fang beim Setzen eines neuen Bausteins nach seinen eigenen Ausgängen - der Ausgangsrand muss ≡ 2 mod 4 liegen
+   (Grabraster). Original-Bausteine haben Phase 0 (wie bisher), gespiegelte (_dres) liegen um 1 Feld versetzt und rasteten vorher daneben ein. */
+function rasterPhase(n){const t=info(n);let px=null,py=null,mx=false,my=false;(t.e||[]).forEach(([x,y,s])=>{if(x%8||y%8)return;
+ if(s=='O'||s=='U'){const p=(((2-x/8)%4)+4)%4;if(px===null)px=p;else if(px!=p)mx=true}else{const p=(((2-y/8)%4)+4)%4;if(py===null)py=p;else if(py!=p)my=true}});
+ return{x:(px===null||mx)?0:px,y:(py===null||my)?0:py}}
+function snapB(v,ph){return $('genau')&&$('genau').checked?Math.round(v):Math.round((v-ph)/4)*4+ph}   // 19.12. (Plan 2019 P6b): „Genaue Ausrichtung (1 Feld)“
 function felsRechteck(a,b){const x0=Math.max(0,Math.min(a.x,b.x)),y0=Math.max(0,Math.min(a.y,b.y)),x1=Math.min(K.w,Math.max(a.x,b.x)+4),y1=Math.min(K.h,Math.max(a.y,b.y)+4);return [0,x0,y0,Math.max(4,x1-x0),Math.max(4,y1-y0)]}
 $('kv').addEventListener('mousemove',e=>{if(!K)return;const p=rasterPos(e);if(!fels&&!objStempel&&!stempel){maus=Object.assign(maus||{},{bx:p.x,by:p.y})}
  if(band){zeichne();return}
  if(gruppe){const dx=snap(p.x-gruppe.x),dy=snap(p.y-gruppe.y);MEHR.b.forEach((i,k)=>{K.bausteine[i].x=gruppe.b[k][0]+dx;K.bausteine[i].y=gruppe.b[k][1]+dy});
   MEHR.o.forEach((i,k)=>{K.objekte[i].x=gruppe.o[k][0]+dx;K.objekte[i].y=gruppe.o[k][1]+dy});zeichne();return}if(fels){maus={x:Math.floor(p.x/4)*4,y:Math.floor(p.y/4)*4};$('mauspos').textContent=p.x+', '+p.y;if(felsStart)zeichne();return}
  if(objStempel){maus={ox:p.x+0.5,oy:p.y+0.5};$('mauspos').textContent=p.x+', '+p.y;zeichne();return}const hi=trefferBei(p.x,p.y);$('mauspos').textContent=p.x+', '+p.y+(hi>=0?' · '+K.bausteine[hi].n:'');
- if(stempel){const t=info(stempel);maus={x:snap(p.x-t.w/2),y:snap(p.y-t.h/2)};zeichne()}
- else if(zieh){const b=K.bausteine[zieh.i];b.x=snap(p.x-zieh.dx);b.y=snap(p.y-zieh.dy);(zieh.o||[]).forEach(([j,x,y])=>{K.objekte[j].x=x+b.x-zieh.x0;K.objekte[j].y=y+b.y-zieh.y0});zeichne()}
- else if(objZieh){const o=K.objekte[objZieh.i];if(o){o.x=p.x+0.5;o.y=p.y+0.5;objZieh.bewegt=true;zeichne()}}});
+ if(stempel){const t=info(stempel),ph=rasterPhase(t.basis||stempel);maus={x:snapB(p.x-t.w/2,ph.x),y:snapB(p.y-t.h/2,ph.y)};zeichne()}
+ else if(zieh){const b=K.bausteine[zieh.i];b.x=zieh.x0+snap(p.x-zieh.dx-zieh.x0);b.y=zieh.y0+snap(p.y-zieh.dy-zieh.y0);   /* 19.12. (Review A1): nur die Verschiebung runden - Lage zum Grabraster (z. B. gespiegelt 525/527) bleibt erhalten */
+ (zieh.o||[]).forEach(([j,x,y])=>{K.objekte[j].x=x+b.x-zieh.x0;K.objekte[j].y=y+b.y-zieh.y0});zeichne()}
+ else if(objZieh){const o=K.objekte[objZieh.i];if(o&&(objZieh.bewegt||p.x!=objZieh.px||p.y!=objZieh.py)){o.x=p.x+0.5;o.y=p.y+0.5;objZieh.bewegt=true;zeichne()}}});   // 19.12. (Review): erst bei Feldwechsel, sonst rutscht ein Viertelfeld-Punkt beim Anklicken
 $('kv').addEventListener('mouseleave',()=>{maus=null;zeichne()});
 $('kv').addEventListener('mousedown',e=>{if(!K||e.button!=0)return;const p=rasterPos(e);
  if(fels){felsStart={x:Math.floor(p.x/4)*4,y:Math.floor(p.y/4)*4,px:p.x,py:p.y};maus={x:felsStart.x,y:felsStart.y};zeichne();return}
  if(objStempel){merken();(K.objekte=K.objekte||[]).push({k:objStempel.k,x:p.x+0.5,y:p.y+0.5,b:objStempel.sp?0:-1,i:objStempel.i||''});selObj=K.objekte.length-1;sel=-1;if(!e.shiftKey){objStempel=null;palette()}zeichne();return}
- const oi=objBei(p.x+0.5,p.y+0.5);if(oi>=0&&MEHR.o.includes(oi)){merken();gruppe={x:p.x,y:p.y,b:MEHR.b.map(i=>[K.bausteine[i].x,K.bausteine[i].y]),o:MEHR.o.map(i=>[K.objekte[i].x,K.objekte[i].y])};return}
- if(oi>=0){mehrLeer();selObj=oi;sel=-1;merken();objZieh={i:oi,bewegt:false};zeichne();return}selObj=-1;
- if(stempel){merken();const t=info(stempel);const nb={x:snap(p.x-t.w/2),y:snap(p.y-t.h/2),n:stempel};if(t.basis){nb.n=t.basis;nb.eig=t.eig;if(t.aend&&t.aend.length)nb.aend=JSON.parse(JSON.stringify(t.aend))}if(t.art=='start')nb.sp=naechsterSpieler();K.bausteine.push(nb);if(!e.shiftKey&&info(stempel).art=='start'){stempel=null;palette()}zeichne();return}
+ const oi=objBei(p.x+0.5,p.y+0.5);if(oi>=0&&MEHR.o.includes(oi)){const vor=VOR.slice();merken();gruppe={x:p.x,y:p.y,vor,vl:VERLAUF.length,mb:MEHR.b.slice(),mo:MEHR.o.slice(),b:MEHR.b.map(i=>[K.bausteine[i].x,K.bausteine[i].y]),o:MEHR.o.map(i=>[K.objekte[i].x,K.objekte[i].y])};return}
+ if(oi>=0){mehrLeer();selObj=oi;sel=-1;const vor=VOR.slice();merken();objZieh={i:oi,bewegt:false,px:p.x,py:p.y,vor:vor};zeichne();return}selObj=-1;
+ if(stempel){merken();const t=info(stempel),ph=rasterPhase(t.basis||stempel);const nb={x:snapB(p.x-t.w/2,ph.x),y:snapB(p.y-t.h/2,ph.y),n:stempel};if(t.basis){nb.n=t.basis;nb.eig=t.eig;if(t.aend&&t.aend.length)nb.aend=JSON.parse(JSON.stringify(t.aend))}if(t.art=='start')nb.sp=naechsterSpieler();K.bausteine.push(nb);if(!e.shiftKey&&info(stempel).art=='start'){stempel=null;palette()}zeichne();return}
  const hit=trefferBei(p.x,p.y);
- if(hit>=0&&MEHR.b.includes(hit)){merken();gruppe={x:p.x,y:p.y,b:MEHR.b.map(i=>[K.bausteine[i].x,K.bausteine[i].y]),o:MEHR.o.map(i=>[K.objekte[i].x,K.objekte[i].y])};sel=-1;return}
- mehrLeer();sel=hit;if(sel>=0){merken();const b=K.bausteine[sel];zieh={i:sel,dx:p.x-b.x,dy:p.y-b.y,x0:b.x,y0:b.y,o:objImBaustein(sel).map(j=>[j,K.objekte[j].x,K.objekte[j].y])}}else{band={x:p.x,y:p.y};maus=Object.assign(maus||{},{bx:p.x,by:p.y})}zeichne()});
-window.addEventListener('mouseup',()=>{if(objZieh){if(!objZieh.bewegt)VERLAUF.pop();objZieh=null}zieh=null;gruppe=null;if(band){if(maus&&maus.bx!=null&&(Math.abs(maus.bx-band.x)>1||Math.abs(maus.by-band.y)>1))mehrAus(band.x,band.y,maus.bx,maus.by);band=null;zeichne()}if(fels&&felsStart&&maus){merken();
+ if(hit>=0&&MEHR.b.includes(hit)){const vor=VOR.slice();merken();gruppe={x:p.x,y:p.y,vor,vl:VERLAUF.length,mb:MEHR.b.slice(),mo:MEHR.o.slice(),b:MEHR.b.map(i=>[K.bausteine[i].x,K.bausteine[i].y]),o:MEHR.o.map(i=>[K.objekte[i].x,K.objekte[i].y])};sel=-1;return}
+ mehrLeer();sel=hit;if(sel>=0){const vor=VOR.slice();merken();const b=K.bausteine[sel];zieh={i:sel,vor:vor,dx:p.x-b.x,dy:p.y-b.y,x0:b.x,y0:b.y,o:objImBaustein(sel).map(j=>[j,K.objekte[j].x,K.objekte[j].y])}}else{band={x:p.x,y:p.y};maus=Object.assign(maus||{},{bx:p.x,by:p.y})}zeichne()});
+window.addEventListener('mouseup',()=>{if(objZieh){if(!objZieh.bewegt){VERLAUF.pop();VOR=objZieh.vor}objZieh=null}if(zieh){const b=K.bausteine[zieh.i];if(b&&b.x==zieh.x0&&b.y==zieh.y0){VERLAUF.pop();VOR=zieh.vor}}zieh=null;   /* 19.12. (Review A1): Klick ohne Bewegung = kein Rückgängig-Schritt, Wiederholen-Liste bleibt */{const g=gruppe;gruppe=null;if(g&&VERLAUF.length==g.vl&&g.mb.every((i,k)=>K.bausteine[i]&&K.bausteine[i].x==g.b[k][0]&&K.bausteine[i].y==g.b[k][1])&&g.mo.every((i,k)=>K.objekte[i]&&K.objekte[i].x==g.o[k][0]&&K.objekte[i].y==g.o[k][1])){VERLAUF.pop();VOR=g.vor}}   /* 19.12. (Review 2021 Fund 7, Review Abend E1): auch für Mehrfachauswahl; gemerkte Auswahl + Verlaufslänge, gruppe zuerst leeren */if(band){if(maus&&maus.bx!=null&&(Math.abs(maus.bx-band.x)>1||Math.abs(maus.by-band.y)>1))mehrAus(band.x,band.y,maus.bx,maus.by);band=null;zeichne()}if(fels&&felsStart&&maus){merken();
  if(pt&&maus.x==felsStart.x&&maus.y==felsStart.y&&felsBei(felsStart.px,felsStart.py)>=0){ptUmschalten(K.mat[felsBei(felsStart.px,felsStart.py)])}   // Klick auf vorhandenen Fels: Friedenswand an/aus
  else{const r=felsRechteck(felsStart,maus);(K.mat=K.mat||[]).push(r);if(pt){K.ptwall=K.ptwall||{min:+$('ptmin').value||60,r:[]};if(!istPT(r))K.ptwall.r.push([r[1],r[2],r[3],r[4]])}}
  felsStart=null;zeichne()}});

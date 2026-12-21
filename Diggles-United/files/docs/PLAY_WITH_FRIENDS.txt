@@ -31,5 +31,7 @@ Way 3 – other VPN programs (Radmin VPN, Hamachi): one player creates a network
   the VPN network as public, tick that too). Radmin VPN is Windows-only.
 
 Tips
+  - In the game: key C shows/hides the chat, Enter = type/send, Esc = cancel. P pauses for everyone.
+    All keys: in the game F1 -> key assignment.
   - Game and mod manager may run at the same time; the friends list works without restarting.
   - A bug? Mod manager, tab "Bug report" -> "Pack bug report" and send the ZIP file (see the note there).

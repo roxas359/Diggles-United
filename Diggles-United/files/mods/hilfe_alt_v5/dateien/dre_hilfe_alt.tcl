@@ -1,3 +1,5 @@
+# DRE hilfe_alt v5 (Nutzer 20.12.: Tasten C/Enter/Esc fuer den Chat und P fuer Pause ergaenzt; "Erobern (einpacken)" -> Flagge tauschen,
+#   Nutzer: ALT+Klick holt die gegnerische Flagge ein und hisst die eigene, normaler Klick zerstoert; Polnisch als eigener Zweig, cp1250)
 # DRE hilfe_alt v4 (09.12., Nutzer: Mod-Hinweis ganz unten mit Leerzeile, "ALT + Knopf Loeschen"; Farbe nicht moeglich - kein Farbkuerzel in der Textauszeichnung)
 # DRE hilfe_alt v3 (08.12.: Tempo-Zeile umgebrochen, Nutzertest)
 # DRE hilfe_alt v2 (Diggles-RE, eigener Code, Nutzer 07.12.): Abschnitt "ALT + Klick" fuer die Seite Tastaturbelegung (hlp_index.tcl).
@@ -5,7 +7,13 @@
 # buildingconquer, convert, walk; evtgen_prod: Gebaeude ausgewaehlt + ALT auf Zwerg = workprod_prefer), misc/dre_x_erde.tcl (Erdblock),
 # Huelle nacht101c (ALT + Loeschen in der Grab-Leiste). Sprache ueber [locale].
 set dre_de [expr {[catch {locale} dre_l] == 0 && $dre_l == "de"}]
+set dre_pl [expr {!$dre_de && [info exists dre_l] && $dre_l == "pl"}]
 if {$dre_de} {
+	textwin print "/(tb30)P/(tb45)Pause (wie die Pause-Taste)/p"
+	textwin print "/p/(tb30)/(fn1)Chat (Mehrspieler)/(fn0)/p"
+	textwin print "/(tb30)C/(tb45)Chat ein-/ausblenden/p"
+	textwin print "/(tb30)Enter/(tb45)Chat: schreiben / senden/p"
+	textwin print "/(tb30)Escape/(tb45)Chat-Eingabe schließen/p"
 	textwin print "/p/(tb30)/(fn1)ALT + Taste/(fn0)/p"
 	textwin print "/(tb30)ALT + 1, 2, 4, 8/(tb62)Spieltempo x1, x2, x4, x8/p"
 	textwin print "/(tb62)(im Mehrspieler nur der Host)/p"
@@ -19,7 +27,7 @@ if {$dre_de} {
 	textwin print "/(tb30)Buch/(tb62)Lesen/p"
 	textwin print "/(tb30)Bombe/(tb62)Scharf machen / entschärfen/p"
 	textwin print "/(tb30)Verbündeter Zwerg/Gebäude/(tb62)Angreifen/p"
-	textwin print "/(tb30)Feindliches Gebäude/(tb62)Erobern (einpacken)/p"
+	textwin print "/(tb30)Feindliches Gebäude/(tb62)Erobern (Flagge tauschen)/p"
 	textwin print "/(tb30)Feindliches Baby/(tb62)Baby mitnehmen/p"
 	textwin print "/(tb30)Pilz, Gegenstand, Wand/(tb62)Nur hinlaufen/p"
 	textwin print "/p/(tb30)Gebäude ausgewählt, Klick auf .../p"
@@ -27,7 +35,39 @@ if {$dre_de} {
 	textwin print "/p/(tb30)Grab-Leiste:/p"
 	textwin print "/(tb30)ALT + Knopf \"Löschen\"/(tb62)Alle Grabmarkierungen löschen/p"
 	textwin print "/p/(tb30)ALT+Klick-Hotkeys benötigen zum Teil aktivierte Mods./p"
+} elseif {$dre_pl} {
+	textwin print "/(tb30)P/(tb45)Pauza (jak klawisz Pause)/p"
+	textwin print "/p/(tb30)/(fn1)Czat (gra wieloosobowa)/(fn0)/p"
+	textwin print "/(tb30)C/(tb45)Poka¿ / ukryj czat/p"
+	textwin print "/(tb30)Enter/(tb45)Czat: pisz / wyœlij/p"
+	textwin print "/(tb30)Escape/(tb45)Zamknij pole czatu/p"
+	textwin print "/p/(tb30)/(fn1)ALT + klawisz/(fn0)/p"
+	textwin print "/(tb30)ALT + 1, 2, 4, 8/(tb62)Szybkoœæ gry x1, x2, x4, x8/p"
+	textwin print "/(tb62)(gra wieloosobowa: tylko host)/p"
+	textwin print "/p/(tb30)/(fn1)ALT + klikniêcie/(fn0)/p"
+	textwin print "/(tb30)Wybrany krasnal, klikniêcie na .../p"
+	textwin print "/(tb30)Tunel (kamieñ w ekwipunku)/(tb62)Usyp blok ziemi/p"
+	textwin print "/(tb30)Narzêdzie, broñ, pojazd/(tb62)Recykling/p"
+	textwin print "/(tb30)Budynek (w³asny)/(tb62)Przydziel krasnala/p"
+	textwin print "/(tb30)Skrzynia na ziemi/(tb62)Podnieœ skrzyniê/p"
+	textwin print "/(tb30)Skrzynia w ekwipunku/(tb62)Recykling skrzyni/p"
+	textwin print "/(tb30)Ksi¹¿ka/(tb62)Czytaj/p"
+	textwin print "/(tb30)Bomba/(tb62)Uzbrój / rozbrój/p"
+	textwin print "/(tb30)Sojuszniczy krasnal/budynek/(tb62)Atakuj/p"
+	textwin print "/(tb30)Wrogi budynek/(tb62)Zdob¹dŸ (zamiana flagi)/p"
+	textwin print "/(tb30)Wrogie dziecko/(tb62)Zabierz dziecko/p"
+	textwin print "/(tb30)Grzyb, przedmiot, œciana/(tb62)Tylko podejdŸ/p"
+	textwin print "/p/(tb30)Wybrany budynek, klikniêcie na .../p"
+	textwin print "/(tb30)Krasnal/(tb62)Przydziel krasnala/p"
+	textwin print "/p/(tb30)Pasek kopania:/p"
+	textwin print "/(tb30)ALT + przycisk \"Usuñ\"/(tb62)Usuñ wszystkie w³asne znaczniki kopania/p"
+	textwin print "/p/(tb30)Niektóre skróty ALT+klikniêcie wymagaj¹ w³¹czonych modów./p"
 } else {
+	textwin print "/(tb30)P/(tb45)Pause (same as the Pause key)/p"
+	textwin print "/p/(tb30)/(fn1)Chat (multiplayer)/(fn0)/p"
+	textwin print "/(tb30)C/(tb45)Show / hide the chat/p"
+	textwin print "/(tb30)Enter/(tb45)Chat: type / send/p"
+	textwin print "/(tb30)Escape/(tb45)Close the chat input/p"
 	textwin print "/p/(tb30)/(fn1)ALT + key/(fn0)/p"
 	textwin print "/(tb30)ALT + 1, 2, 4, 8/(tb62)Game speed x1, x2, x4, x8/p"
 	textwin print "/(tb62)(multiplayer: host only)/p"
@@ -41,7 +81,7 @@ if {$dre_de} {
 	textwin print "/(tb30)Book/(tb62)Read/p"
 	textwin print "/(tb30)Bomb/(tb62)Arm / defuse/p"
 	textwin print "/(tb30)Allied diggle or building/(tb62)Attack/p"
-	textwin print "/(tb30)Enemy building/(tb62)Conquer (pack up)/p"
+	textwin print "/(tb30)Enemy building/(tb62)Conquer (swap the flag)/p"
 	textwin print "/(tb30)Enemy baby/(tb62)Take the baby along/p"
 	textwin print "/(tb30)Mushroom, item, wall/(tb62)Just walk there/p"
 	textwin print "/p/(tb30)Building selected, click on .../p"

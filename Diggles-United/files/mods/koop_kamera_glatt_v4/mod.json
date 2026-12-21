@@ -1,0 +1,24 @@
+{
+ "name": "koop_kamera_glatt_v4",
+ "version": "4a",
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "fehlerhaft – nicht verwenden (19.12.: set_view mit Kamerasatz meldet immer \"Invalid cameraset\", Engine-Fehler 0x628cfb je statt jne; W3340)",
+ "beschreibung": "Koop: Die Kamera des Gasts folgt der Host-Kamera in Sequenzen gleichmäßig: konstantes Tempo (Kamerasatz wie das Original 'samespeed') statt Anfahren/Abbremsen bei jeder Probe, kein harter Sprung nach kurzer Pause, Host schickt die stehende Kamera alle 0,5 s. Nur Anzeige. Notbremse: Datei diggles_re_ohne_kameraglatt im Spielordner.",
+ "braucht": [
+  "mp_koop_v51",
+  "koop_sicht_v3"
+ ],
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\tcatch { set_view $x $y $z $a $b }\n\tcatch { dre_koop_kamsicht $x $y }   ;# DRE koop_sicht v1 (F1d)\n}\n",
+   "neu": "\tif {[catch { dre_kg_ziel $x $y $z $a $b }]} { catch { set_view $x $y $z $a $b } }   ;# DRE koop_kamera_glatt v3\n\tcatch { dre_koop_kamsicht $x $y }   ;# DRE koop_sicht v1 (F1d)\n}\n# DRE koop_kamera_glatt v4 (Schicht 2021: konstantes Tempo, Pausengrenze 3 s; vorher v3) (Diggles-RE, eigener Code, Plan 1312 Punkt 12, 13.12.2026): Die Host-Kamera kommt waehrend einer Sequenz ~5-10x/s\n# (dre_koop_kamera_senden). v1/v2 fuhren die Gast-Kamera selbst in Tcl - die Huelle kann dre_koop_kamera_glatt aber nur ~7x/s ausfuehren\n# (Warteschlange, Messung W2764), das blieb stufig. v3 nutzt die eingebaute Kamerafahrt der Engine wie die Original-Sequenzen\n# (sequencer.tcl: set_view x y zoom dx dy move freeze speed camset): move 1 = die Engine faehrt im Bildtakt weich zum Ziel, jede neue Zeile\n# setzt nur das Ziel neu. Tempo 2,2 (gemessen 13.12.: Tempo 1 ~ 0,35 s Nachlauf, Tempo 4 ~ 0,09 s). Schnitte (grosser Sprung), Pausen > 1,5 s\n# und die Notbremse diggles_re_ohne_kameraglatt setzen die Kamera sofort wie bisher.\nproc dre_kg_ziel {x y z a b} {\n\tset jetzt [clock clicks -milliseconds]\n\tset hart 1\n\tif {[info exists ::dre_kg_zt] && [info exists ::dre_kg_ist] && [llength $::dre_kg_ist] == 5 && $jetzt - $::dre_kg_zt < 3000 && $jetzt >= $::dre_kg_zt} { set hart 0 }\n\tset ::dre_kg_zt_vor [expr {[info exists ::dre_kg_zt] ? $::dre_kg_zt : $jetzt}]\n\tset ::dre_kg_zt $jetzt\n\tif {!$hart && ![file exists diggles_re_ohne_kameraglatt]} {\n\t\tforeach {vx vy vz va vb} $::dre_kg_ist break\n\t\tif {abs($x - $vx) + abs($y - $vy) > 12 || abs($z - $vz) > 1.5 || abs($a - $va) > 0.8 || abs($b - $vb) > 0.8} { set hart 1 }\n\t} else { set hart 1 }\n\tset ::dre_kg_ist [list $x $y $z $a $b]\n\tif {$hart} { set_view $x $y $z $a $b; return }\n\t;# v4: konstantes Tempo ueber einen Kamerasatz (Original 'samespeed'); Fahrt dauert ~1,5 Probenabstaende (gleitend gemessen)\n\tset d [expr {$jetzt - $::dre_kg_zt_vor}]\n\tif {$d < 80} { set d 80 } elseif {$d > 600} { set d 600 }\n\tif {![info exists ::dre_kg_d]} { set ::dre_kg_d 200.0 }\n\tset ::dre_kg_d [expr {0.8 * $::dre_kg_d + 0.2 * $d}]\n\tset tempo [expr {1000.0 / (3.0 * $::dre_kg_d)}]\n\tif {$tempo < 1.0} { set tempo 1.0 } elseif {$tempo > 4.0} { set tempo 4.0 }\n\tif {[catch { camera_set 1.0 {{s 1.0 1.0}} }]} { set_view $x $y $z $a $b 1 0 2.2 0 } else { set_view $x $y $z $a $b 1 0 $tempo 1 }\n\tif {![info exists ::dre_kg_lt] || ![info exists ::dre_kg_n]} { set ::dre_kg_lt $jetzt; set ::dre_kg_n 0 }\n\tincr ::dre_kg_n\n\tif {$jetzt - $::dre_kg_lt >= 10000} { catch { dre_log \"koop_kamera_glatt v4: $::dre_kg_n gleichmaessige Fahrten (Probenabstand [expr {round($::dre_kg_d)}] ms) in [expr {($jetzt - $::dre_kg_lt) / 1000}] s\" }; set ::dre_kg_lt $jetzt; set ::dre_kg_n 0 }\n}\n# v3: die Engine faehrt selbst - der Aufruf aus der Huelle (nacht127j) bleibt erlaubt und tut nichts mehr\nproc dre_koop_kamera_glatt {} { return }\n"
+  },
+  {
+   "datei": "data/Scripts/misc/dre_koop.tcl",
+   "alt": "\tif {[info exists ::dre_kam_alt] && $::dre_kam_alt == $z && [clock seconds] - $::dre_kam_zeit < 2} { return }   ;# unveraendert: hoechstens alle 2 s\n\tset ::dre_kam_alt $z; set ::dre_kam_zeit [clock seconds]\n",
+   "neu": "\tif {[info exists ::dre_kam_alt] && $::dre_kam_alt == $z && [clock clicks -milliseconds] - $::dre_kam_zeit < 500 && [clock clicks -milliseconds] >= $::dre_kam_zeit} { return }   ;# unveraendert: hoechstens alle 0,5 s (koop_kamera_glatt v4, vorher 2 s)\n\tset ::dre_kam_alt $z; set ::dre_kam_zeit [clock clicks -milliseconds]\n"
+  }
+ ]
+}

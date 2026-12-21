@@ -10,7 +10,7 @@ Playing over the internet needs a free virtual network such as <b>Tailscale</b> 
 </p>
 
 <p align="center">
-<a href="https://github.com/roxas359/Diggles-United/releases/download/v1.1.3/Diggles-United-v1.1.3.zip"><img src="https://img.shields.io/badge/Download-v1.1.3-2ea44f?style=for-the-badge" alt="Download v1.1.3"></a>
+<a href="https://github.com/roxas359/Diggles-United/releases/download/v1.1.4/Diggles-United-v1.1.4.zip"><img src="https://img.shields.io/badge/Download-v1.1.4-2ea44f?style=for-the-badge" alt="Download v1.1.4"></a>
 &nbsp; <a href="https://github.com/roxas359/Diggles-United/releases">all releases</a>
 </p>
 
@@ -65,6 +65,7 @@ The mod manager changes game files only when you press "Apply" and restores the 
   lifespan, population target, minimum mood; AI style, attitude and expansion
 - Many synchronisation fixes (objects, buildings, storage, farms, doors, fights) and crash fixes for long games
 - Save and load multiplayer games together (load lobby)
+- **In-game chat:** key C shows a small chat box, Enter to type and send; P pauses the game for everyone
 
 **Bug fixes**
 - All community BugFix mods (DigglesMods, version 1.6.1) plus more than 70 own fixes of the original game: stuck dwarves,

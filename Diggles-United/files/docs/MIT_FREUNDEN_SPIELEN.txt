@@ -32,5 +32,7 @@ Weg 3 – andere VPN-Programme (Radmin VPN, Hamachi): Einer legt im VPN-Programm
   als öffentlich ein, auch dort anhaken). Radmin VPN gibt es nur für Windows.
 
 Tipps
+  - Im Spiel: Taste C blendet den Chat ein/aus, Enter = schreiben/senden, Esc = abbrechen. P pausiert für alle.
+    Alle Tasten: im Spiel F1 -> Tastaturbelegung.
   - Spiel und Modmanager dürfen gleichzeitig laufen; die Freunde-Liste wirkt ohne Neustart.
   - Fehler? Modmanager, Reiter "Fehlerbericht" -> "Fehlerbericht packen" und die ZIP-Datei schicken (siehe Hinweis dort).

@@ -1,0 +1,34 @@
+{
+ "name": "erob_abgleich_v1",
+ "version": "2",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "v2 (20.12.): Der Eroberungsstand wird mit der Objektnummer gesetzt, damit die Hülle (ab nacht140t) ihn an alle PCs schickt – die Fahne sinkt und steigt dann überall gleich. | Mehrspieler: Erobert ein Zwerg ein Gebäude, das ein anderer PC steuert, sinkt der Eroberungsbalken jetzt auch beim Besitzer, und die Eroberung passiert dort (vorher nur beim Angreifer sichtbar, Verteidigen wirkungslos). Einzelspieler unverändert.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_work_common.tcl",
+   "alt": "proc conquer_callback {building offset} {\r\n",
+   "neu": "# DRE erob_abgleich v1: Gebaeude von einem anderen PC gesteuert? (Mehrspieler; Einzelspieler/Fehler -> 0 = Original-Weg)\r\nproc dre_erob_fremd {b} {\r\n\tif {[catch {dre_steuerung $b} s] || [catch {net localid} ich]} { return 0 }\r\n\tif {$s < 0 || $ich < 0} { return 0 }\r\n\treturn [expr {$s != $ich}]\r\n}\r\n\r\nproc conquer_callback {building offset} {\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_work_common.tcl",
+   "alt": "\tif {[get_owner $building] != [get_owner this]} {\r\n\t\tset_diplomacy [get_owner $building] [get_owner this] enemy\r\n\t\tset_diplomacy [get_owner this] [get_owner $building] enemy\r\n",
+   "neu": "\tif {[get_owner $building] != [get_owner this]} {\r\n\t\tset_diplomacy [get_owner $building] [get_owner this] enemy\r\n\t\tset_diplomacy [get_owner this] [get_owner $building] enemy\r\n\t\tif {[dre_erob_fremd $building]} {\r\n\t\t\t;# DRE erob_abgleich v1: Das Gebaeude steuert ein anderer PC - set_prod_ownerstrength wirkte nur lokal (Besitzer sah den Balken nie sinken).\r\n\t\t\t;# Stand beim Steuernden aendern (call_method wird dorthin weitergeleitet), dort auch die Eroberung; lokal nur Anzeige.\r\n\t\t\tset strength [expr {$strength - $offset}]; if {$strength < 0.0} { set strength 0.0 }\r\n\t\t\tif {![info exists ::dre_erob_liste] || [lsearch -exact $::dre_erob_liste $building] < 0} { lappend ::dre_erob_liste $building }   ;# Liste statt Array (Arrays werden beim Laden leere Skalare)\r\n\t\t\ttasklist_add this \"prod_anim pullrope; call_method $building dre_erob_delta -$offset [get_owner this]; set_prod_ownerstrength $building $strength\"\r\n\t\t\ttasklist_add this \"conquer_callback $building $offset\"\r\n\t\t\treturn true\r\n\t\t}\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/classes/zwerg/z_work_common.tcl",
+   "alt": "\t} else {\r\n\t\tif {[get_attrib $building nt_Message] == 1} {\r\n\t\t\tset_attrib $building nt_Message 0\r\n\t\t}\r\n",
+   "neu": "\t} else {\r\n\t\tif {[get_attrib $building nt_Message] == 1} {\r\n\t\t\tset_attrib $building nt_Message 0\r\n\t\t}\r\n\t\tif {[info exists ::dre_erob_liste] && [set dre_i [lsearch -exact $::dre_erob_liste $building]] >= 0} {\r\n\t\t\t;# DRE erob_abgleich v1: Eroberung lief beim Steuernden - Meldung fuer den Eroberer hier\r\n\t\t\tset ::dre_erob_liste [lreplace $::dre_erob_liste $dre_i $dre_i]\r\n\t\t\tset id [newsticker new [get_owner this] -text \"[lmsg [get_objclass $building]] [lmsg wurdeerobert]\" -time [expr {3 * 60}]]\r\n\t\t\tnewsticker change $id -click \"newsticker delete $id; set_view [get_posx $building] [expr {[get_posy $building] -1}] 0 -0.35 0\"\r\n\t\t}\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/misc/genericprod.tcl",
+   "alt": "\tmethod nt_conquer_inform {} {\r\n",
+   "neu": "\t;# DRE erob_abgleich v1: Eroberungsstand beim steuernden PC aendern (call_method eines anderen PCs wird hierher weitergeleitet)\r\n\tmethod dre_erob_delta {d angreifer} {\r\n\t\tset s [expr {[get_prod_ownerstrength this] + $d}]\r\n\t\tif {$s > 1.0} { set s 1.0 }; if {$s < 0.0} { set s 0.0 }\r\n\t\tset_prod_ownerstrength [get_ref this] $s   ;# v2: Nummer statt \"this\" - die Huelle (nacht140t) gleicht den Stand dann an alle PCs ab (Fahne)\r\n\t\tif {$s <= 0.01 && [get_owner this] != $angreifer && [get_attrib this nt_Message] == 0} {\r\n\t\t\tset_attrib this nt_Message 1\r\n\t\t\tcall_method this nt_conquer_inform\r\n\t\t\tcall_method this change_owner $angreifer\r\n\t\t\tforeach item [call_method this prod_items] { set_prod_slot_cnt this $item 0 }\r\n\t\t\tadd_attrib this atr_Hitpoints -0.1\r\n\t\t}\r\n\t\treturn $s\r\n\t}\r\n\r\n\tmethod nt_conquer_inform {} {\r\n",
+   "anzahl": 1
+  }
+ ]
+}
