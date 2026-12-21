@@ -1,7 +1,7 @@
 {
  "name": "storymgr_wahl",
  "version": "1",
- "beschreibung": "Koop (06.12., StoryMgr-Pingpong): Sequenzen und Story-Objekte schicken ihre Koop-Zeilen (z. B. „Sequenz vorbei“) nur über den StoryMgr, den dieser PC selbst steuert – nie über einen vom Mitspieler gesteuerten Doppel-StoryMgr (sonst ging das Sequenzende verloren). Ohne Hülle wie bisher. Gehört zu Hülle ab nacht101f.",
+ "beschreibung": "Koop: Sequenzen melden ihr Ende immer über den eigenen Story-Verwalter. Vorher ging die Meldung „Sequenz vorbei“ manchmal verloren.",
  "mp": "ungetestet",
  "aenderungen": [
   {

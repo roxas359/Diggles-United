@@ -4,7 +4,7 @@
  "kategorie": "Mehrspieler",
  "herkunft": "Diggles-RE (eigener Code)",
  "mp": "ungetestet",
- "beschreibung": "„Aufgeben“ im Esc-Menü einer freien Partie (Death Match, Counter Wiggles, Capture the Flag; allein und im Mehrspieler, nicht Kampagne/Koop). Erster Klick fragt „Wirklich aufgeben?“, der zweite bestätigt: Die eigenen Zwerge und Babys verschwinden (zählen nicht als Tode), Gebäude bleiben, alle sehen „… hat aufgegeben“. Danach scheidet man aus wie beim Tod aller Zwerge (volle Sicht zum Zuschauen); sobald nur noch ein Team übrig ist, kommt das Endfenster mit Statistik. Allein gegen KI = Niederlage. Braucht Hülle ab nacht126. | v2: auch Capture the Flag endet, wenn nur noch ein Team übrig ist (aufgegeben oder ausgelöscht; vorher entschied dort nur die Flagge – das Spiel legte in CTF die Liste der lebenden Spieler gar nicht an). v3: Nur eine Laufschrift-Zeile „X hat aufgegeben“ bei den Mitspielern (die doppelte „ist ausgeschieden“-Zeile entfällt), beim Aufgebenden selbst nur der Zuschauer-Hinweis.",
+ "beschreibung": "„Aufgeben“ im Esc-Menü einer freien Partie (Death Match, Counter Wiggles, Capture the Flag; allein und im Mehrspieler, nicht Kampagne/Koop). Der erste Klick fragt nach, der zweite bestätigt: Deine Zwerge und Babys verschwinden (zählen nicht als Tode), Gebäude bleiben, alle sehen „… hat aufgegeben“. Danach schaust du mit voller Sicht zu; ist nur noch ein Team übrig, kommt das Endfenster mit Statistik – auch in Capture the Flag. Allein gegen KI zählt Aufgeben als Niederlage.",
  "braucht": [
   "mp_huelle"
  ],

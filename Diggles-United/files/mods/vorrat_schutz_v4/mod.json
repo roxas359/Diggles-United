@@ -5,7 +5,7 @@
  "herkunft": "Diggles-RE (eigener Mod)",
  "mp": "egal (lokal, je PC für die selbst gesteuerten Objekte)",
  "voraussetzung": "material_wache_v1 (Auslöser und Hilfsprozeduren dre_mw_ich/dre_mw_selbst)",
- "beschreibung": "Material, das der Spieler einem Zwerg per Befehl ins Inventar legt (und beim Laden Material im Inventar ohne Arbeitsauftrag), gilt als Vorrat: Der Planer darf es nicht mehr in Werkstätten bringen (Auftrag wird abgelehnt, Gegenstand für den Planer gesperrt). Sobald der Gegenstand das Zwerg-Inventar verlässt, sind Markierung und Sperre wieder weg. Meldungen „DRE vorrat_schutz“ im Hüllen-Log. v2: Beim Laden wird Essen nie als Vorrat markiert; die einmalige Lade-Markierung läuft nur noch einmal je Laden (fester ausführender Zwerg aus material_wache v2). v3: Beim Arbeiten (prod_putdown) legt der Zwerg zuerst Material ab, das kein Vorrat ist (vorher nahm er das erste passende Stück, oft den Vorrat). Beim Laden zählen nur Zwerge ganz ohne Arbeitsauftrag (v2 nahm auch grabende/bauende Zwerge mit). | v4 (Review 26.11.): KI-Zwerge markieren nie (std_ai schickt selbst evt_task_pickup); Merker nach gescheitertem Aufheben bzw. bei Planer-Auftrag geloescht; Lade-Markierung nur fuer Spieler-Zwerge und Merker in allen eigenen Zwergen.",
+ "beschreibung": "Material, das du einem Zwerg per Befehl ins Inventar legst, gilt als Vorrat: Der Arbeitsplaner bringt es nicht mehr in Werkstätten. Beim Arbeiten legt der Zwerg zuerst anderes Material ab. Sobald der Gegenstand das Inventar verlässt, ist er wieder normal. Essen wird nie als Vorrat markiert, KI-Zwerge auch nicht.",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/zwerg/z_events.tcl",

@@ -4,7 +4,7 @@
  "kategorie": "Fehlerbehebung",
  "herkunft": "Diggles-RE (eigener Mod)",
  "mp": "ungetestet",
- "beschreibung": "Zerstörte Gebäude und Türen versperren den Weg nicht mehr (Nutzer 24.11.: zerstörte Holztür, danach kam man nicht durch). Im Original bleibt das Wrack nach destroy noch 120 s stehen (Zerstört-Animation, evt_timer_delete) und behält seine Kollision; die Wegsperre der Tür ist zwar sofort weg (delete_transportlogic), aber das Wegstück Boden plant nicht durch das Wrack. Jetzt verliert das Wrack beim Zerstören sofort seine Kollision. v2: Im Koop schickt der steuernde PC beim Zerstören die Zeile dre_mp_wrack <Nummer> <Klasse>; der Mitspieler nimmt seiner Kopie ebenfalls sofort die Kollision (nur bei passender Klasse) – so muss auch er nicht 2 min warten.",
+ "beschreibung": "Zerstörte Gebäude und Türen versperren den Weg nicht mehr. Im Original blieb das Wrack noch 2 Minuten als Hindernis stehen. Im Mehrspieler gilt das sofort auf allen PCs.",
  "aenderungen": [
   {
    "datei": "data/Scripts/misc/genericprod.tcl",

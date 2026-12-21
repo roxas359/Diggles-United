@@ -760,6 +760,84 @@ def im_spiel_testen(spiel, k, laeufe=10):
     return {"ok": False, "fehler": "Spiel antwortete nicht passend: " + erg[:200]}
 
 
+def _diggles_da(p):
+    return bool(p) and os.path.isdir(os.path.join(p, "data", "Templates")) and any(os.path.isfile(os.path.join(p, x)) for x in ("Diggles.exe", "diggles.exe"))
+
+
+_ORDNER_PS = r"""
+Add-Type -AssemblyName System.Windows.Forms
+Add-Type -Namespace DreU -Name W -MemberDefinition @'
+[DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
+[DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, IntPtr p);
+[DllImport("kernel32.dll")] public static extern uint GetCurrentThreadId();
+[DllImport("user32.dll")] public static extern bool AttachThreadInput(uint a, uint b, bool f);
+[DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
+[DllImport("user32.dll")] public static extern bool BringWindowToTop(IntPtr h);
+[DllImport("user32.dll")] public static extern void keybd_event(byte k, byte s, uint f, UIntPtr e);
+'@
+[Console]::OutputEncoding = [Text.Encoding]::UTF8
+$o = New-Object System.Windows.Forms.Form
+$o.Text = $env:DRE_TITEL; $o.ShowInTaskbar = $true; $o.TopMost = $true; $o.FormBorderStyle = 'None'; $o.Opacity = 0
+$o.StartPosition = 'Manual'; $o.Location = New-Object System.Drawing.Point(-3000, -3000); $o.Size = New-Object System.Drawing.Size(1, 1)
+$o.Show(); [System.Windows.Forms.Application]::DoEvents()
+$fg = [DreU.W]::GetForegroundWindow()
+if ($fg -ne $o.Handle) {
+  $ft = [DreU.W]::GetWindowThreadProcessId($fg, [IntPtr]::Zero); $mt = [DreU.W]::GetCurrentThreadId()
+  if ($ft -and $ft -ne $mt) { [void][DreU.W]::AttachThreadInput($ft, $mt, $true) }
+  [void][DreU.W]::BringWindowToTop($o.Handle); [void][DreU.W]::SetForegroundWindow($o.Handle); $o.Activate()
+  if ($ft -and $ft -ne $mt) { [void][DreU.W]::AttachThreadInput($ft, $mt, $false) }
+  if ([DreU.W]::GetForegroundWindow() -ne $o.Handle) {
+    [DreU.W]::keybd_event(0x12, 0, 0, [UIntPtr]::Zero); [DreU.W]::keybd_event(0x12, 0, 2, [UIntPtr]::Zero)
+    [void][DreU.W]::SetForegroundWindow($o.Handle); $o.Activate()
+  }
+}
+[System.Windows.Forms.Application]::DoEvents()
+$d = New-Object System.Windows.Forms.FolderBrowserDialog
+$d.Description = $env:DRE_TITEL; $d.SelectedPath = $env:DRE_START; $d.ShowNewFolderButton = $false
+if ($d.ShowDialog($o) -eq [System.Windows.Forms.DialogResult]::OK) { [Console]::Out.Write($d.SelectedPath) }
+$o.Close(); $o.Dispose()
+"""
+
+
+_DIALOG_SPERRE = threading.Lock()
+
+
+def ordner_dialog(start="", titel="Diggles-Spielordner wählen"):
+    """21.12. (Plan 2112N V6, Nutzer): „Durchsuchen …“ öffnet das normale Ordner-Fenster des Betriebssystems (Windows: FolderBrowserDialog
+    über PowerShell, immer im Vordergrund; Linux: zenity/kdialog; macOS: osascript). Ersetzt die Ordnerliste in der Seite (zeigte die
+    eigene Ordnerstruktur im Programm, wirkte fremd). Der Server liest nichts selbst aus, er gibt nur den gewählten Pfad zurück.
+    Ergebnis: {"ok": True, "pfad": ...} | {"ok": True, "pfad": ""} (abgebrochen) | {"ok": False, "fehler": ...} (kein Fenster verfügbar)."""
+    import shutil as _sh
+    start = str(start or "").strip().strip('"')
+    if not os.path.isdir(start): start = os.path.dirname(start) if start and os.path.isdir(os.path.dirname(start)) else os.path.expanduser("~")
+    if not _DIALOG_SPERRE.acquire(blocking=False): return {"ok": False, "offen": True, "fehler": "Das Ordner-Fenster ist schon offen."}
+    try:
+        env = dict(os.environ, DRE_START=start, DRE_TITEL=titel); kw = {}
+        if os.name == "nt":
+            # 21.12. (W3512): Das Fenster lag 1x hinter dem aktiven Fenster und ohne Taskleisten-Eintrag (Vordergrund-Sperre von Windows:
+            # der Browser ist vorn, nicht unser Prozess). Jetzt: sichtbares, unsichtbar kleines Besitzer-Formular MIT Taskleisten-Eintrag
+            # (Titel = Fenstertitel), per AttachThreadInput an den Vordergrund-Faden nach vorn geholt; reicht das nicht, kurzer Alt-Trick.
+            ps = _ORDNER_PS
+            cmd = ["powershell", "-NoProfile", "-NonInteractive", "-STA", "-ExecutionPolicy", "Bypass",
+                   "-EncodedCommand", __import__("base64").b64encode(ps.encode("utf-16-le")).decode("ascii")]
+            kw["creationflags"] = 0x08000000   # CREATE_NO_WINDOW: kein schwarzes Konsolenfenster
+        elif sys.platform == "darwin":
+            cmd = ["osascript", "-e", 'POSIX path of (choose folder with prompt (system attribute "DRE_TITEL") '
+                   'default location (POSIX file (system attribute "DRE_START")))']
+        elif _sh.which("zenity"):
+            cmd = ["zenity", "--file-selection", "--directory", "--title=" + titel, "--filename=" + start.rstrip("/") + "/"]
+        elif _sh.which("kdialog"):
+            cmd = ["kdialog", "--title", titel, "--getexistingdirectory", start]
+        else:
+            return {"ok": False, "fehler": "Kein Ordner-Fenster verfügbar – bitte den Pfad einfügen."}
+        try: r = subprocess.run(cmd, capture_output=True, env=env, timeout=900, **kw)
+        except (OSError, subprocess.TimeoutExpired) as ex: return {"ok": False, "fehler": "Ordner-Fenster ließ sich nicht öffnen: " + str(ex)[:120]}
+        p = r.stdout.decode("utf-8", "replace").strip()
+        if sys.platform == "darwin" and p.endswith("/") and len(p) > 1: p = p[:-1]
+        return {"ok": True, "pfad": p if r.returncode == 0 and p and os.path.isdir(p) else ""}
+    finally:
+        _DIALOG_SPERRE.release()
+
 class H(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
 
@@ -835,10 +913,13 @@ class H(BaseHTTPRequestHandler):
         try:
             if self.path == "/api/spielordner":
                 e["spielordner"] = d.get("spielordner", ""); speichere_einstellungen(e); return self.antwort({"ok": True})
+            if self.path == "/api/ordner_dialog": return self.antwort(ordner_dialog(d.get("start", ""), d.get("titel") or "Diggles-Spielordner wählen"))   # 21.12. (Plan 2112N V6, Nutzer): System-Ordnerfenster statt Ordnerliste
             if self.path == "/api/eigene_speichern": return self.antwort(eigene_speichern(sp, d.get("name"), d.get("basis"), d.get("aend") or []))
             if self.path == "/api/eigene_loeschen": return self.antwort(eigene_loeschen(str(d.get("name", ""))))
             if self.path == "/api/oeffnen":
                 datei = os.path.basename(d["datei"])
+                if not os.path.isfile(os.path.join(sp, "data", "GameScripts", datei)):   # 21.12. (Review): freundlicher Satz statt "[Errno 2] ..."
+                    return self.antwort({"ok": False, "fehler": "Karte nicht gefunden (inzwischen gelöscht oder umbenannt?): " + datei})
                 k = karte_lesen(os.path.join(sp, "data", "GameScripts", datei)); enden_entfernen(sp, k)   # 19.12. (Plan 2019 P6)
                 return self.antwort({"ok": True, "karte": k})
             if self.path == "/api/speichern":
@@ -1020,10 +1101,12 @@ let TXT=null;function txt(t){if(SPR=='de'||!SPR||!t)return t;const n=sprNorm(t);
   for(const k of TXT)if(v.includes(k)){v=v.split(k).join('\u0001'+TXT.indexOf(k)+'\u0002');ok=true}
   if(ok)u=v.replace(/\u0001(\d+)\u0002/g,(m,i)=>TX.__teile[TXT[+i]])}
  if(!u)return t;return t.match(/^\s*/)[0]+u+t.match(/\s*$/)[0]}
+/* 21.12.: das naechste Element mit translate-Angabe entscheidet (wie in HTML) - sonst blieben die Hinweis-Kaesten (translate="yes" im "i" mit translate="no") deutsch */
+function nichtUebers(e){const c=e.closest('[translate]');return !!c&&c.getAttribute('translate')=='no'}
 function uebersetzen(root){if(SPR=='de'||!SPR||!root)return;
- if(root.nodeType==3){if(root.parentNode&&root.parentNode.closest&&root.parentNode.closest('[translate=no]'))return;const v=root.nodeValue,u=txt(v);if(u!==v)root.nodeValue=u;return}
+ if(root.nodeType==3){if(root.parentNode&&root.parentNode.closest&&nichtUebers(root.parentNode))return;const v=root.nodeValue,u=txt(v);if(u!==v)root.nodeValue=u;return}
  if(root.nodeType!=1)return;
- const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const L=[];let n;while((n=w.nextNode()))if(!/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName)&&!n.parentNode.closest('[translate=no]'))L.push(n);
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const L=[];let n;while((n=w.nextNode()))if(!/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName)&&!nichtUebers(n.parentNode))L.push(n);
  for(const n of L){const v=n.nodeValue;if(v&&/[A-Za-zÄÖÜäöüß]/.test(v)){const u=txt(v);if(u!==v)n.nodeValue=u}}
  const els=[root,...root.querySelectorAll('[title],[placeholder]')];for(const el of els)for(const a of ['title','placeholder']){const v=el.getAttribute&&el.getAttribute(a);if(v){const u=txt(v);if(u!==v)el.setAttribute(a,u)}}}
 async function spracheStart(){if(!SPR){const n=(navigator.language||'de').toLowerCase();SPR=n.startsWith('de')?'de':n.startsWith('pl')?'pl':'en';
@@ -1159,10 +1242,10 @@ function palette(){hilfeWerkzeug();const w=$('fwelt').value,a=$('fart').value,q=
   const d=document.createElement('div');d.className='bs'+(stempel==b.n?' an':'');d.appendChild(minibild(b,44));
   const t=document.createElement('div');t.className='t';t.innerHTML=(b.eig?'★ '+esc(b.eig):esc(b.art=='start'?b.form:b.n))+'<br><span class="klein">'+b.w+'×'+b.h+(b.eig?' · '+esc(txt('eigener Baustein aus'))+' '+esc(b.basis)+' · '+esc(txt('Rechtsklick = löschen')):b.art=='start'?' · Startplatz, Spieler frei wählbar':'')+'</span>';if(b.eig)d.oncontextmenu=e=>{e.preventDefault();eigenLoeschen(b.eig)};
   d.appendChild(t);d.onclick=()=>{stempel=stempel==b.n?null:b.n;objStempel=null;sel=-1;if(fels)felsModus(false);palette();zeichne()};p.appendChild(d)})}
-function neu(frage){if(frage!==false&&!verwerfenOk())return;K={titel:'Neue Karte',spieler:2,w:256,h:256,zone:'Urwald',dichte:0,bausteine:[],mat:[]};api('/api/rahmen',{w:256,h:256}).then(r=>{K.mat=r.mat;VERLAUF=[];VOR=[];standMerken();formular();einpassen()})}
+function neu(frage){if(frage!==false&&!verwerfenOk())return;K={titel:txt('Neue Karte'),spieler:2,w:256,h:256,zone:'Urwald',dichte:0,bausteine:[],mat:[]};api('/api/rahmen',{w:256,h:256}).then(r=>{K.mat=r.mat;VERLAUF=[];VOR=[];standMerken();formular();einpassen()})}
 var FUELL_MAX=384;   /* 14.12.: Füllung nur bis Kartengröße 384 (Objekt-Grenze) */
 function formular(){$('titel').value=K.titel;$('spieler').value=K.spieler;$('zone').value=K.zone;$('kw').value=K.w;$('kh').value=K.h;
- const ds=$('dichte');if(![...ds.options].some(o=>+o.value==K.dichte))ds.add(new Option('eigene ('+K.dichte+')',K.dichte));ds.value=K.dichte;[...ds.options].forEach(o=>o.disabled=+o.value>0&&Math.max(K.w,K.h)>FUELL_MAX);ds.title=Math.max(K.w,K.h)>FUELL_MAX?'Füllung gibt es nur bis Kartengröße '+FUELL_MAX+' (Objekt-Grenze der Engine)':'';$('hoehlen').value=K.hoehlen>0?'0.287':'0';$('fwelt').value=KURZ[K.zone]||'*';$('ptmin').value=K.ptwall&&K.ptwall.min?K.ptwall.min:60;$('felsaus').checked=!!K.fels_ausgleich;$('enden').checked=K.enden!==false;$('schonzone').value=String(K.schonzone>=0?K.schonzone:-1);if(!$('schonzone').value){$('schonzone').add(new Option('eigene ('+K.schonzone+')',K.schonzone));$('schonzone').value=String(K.schonzone)}palette()}
+ const ds=$('dichte');if(![...ds.options].some(o=>+o.value==K.dichte))ds.add(new Option('eigene ('+K.dichte+')',K.dichte));ds.value=K.dichte;[...ds.options].forEach(o=>o.disabled=+o.value>0&&Math.max(K.w,K.h)>FUELL_MAX);ds.title=Math.max(K.w,K.h)>FUELL_MAX?txt('Füllung gibt es nur bis Kartengröße '+FUELL_MAX+' (Objekt-Grenze der Engine)'):'';$('hoehlen').value=K.hoehlen>0?'0.287':'0';$('fwelt').value=KURZ[K.zone]||'*';$('ptmin').value=K.ptwall&&K.ptwall.min?K.ptwall.min:60;$('felsaus').checked=!!K.fels_ausgleich;$('enden').checked=K.enden!==false;$('schonzone').value=String(K.schonzone>=0?K.schonzone:-1);if(!$('schonzone').value){$('schonzone').add(new Option('eigene ('+K.schonzone+')',K.schonzone));$('schonzone').value=String(K.schonzone)}palette()}
 async function loeschen(){const f=$('karten').value;if(!f)return;if(!f.startsWith('multi_dm_dre_'))return alert('Nur eigene Karten (aus dem Editor) können gelöscht werden.');
  if(!confirm('Karte '+f+' wirklich löschen?'))return;const r=await api('/api/loeschen',{datei:f});$('meldung').innerHTML=r.ok?'<span class="ok">Gelöscht: '+esc(f)+'</span>':'<span class="fehler">'+esc(r.fehler)+'</span>';lade()}
 async function meineAuf(){$('mk').style.display='flex';$('mkalle').checked=false;await mkListe()}
@@ -1673,8 +1756,23 @@ async function speichern(){K.titel=$('titel').value.trim();if(!K.titel)return al
 async function testen(){if(!K.dichte){$('meldung').innerHTML='<span class="ok">Füllung „keine“: Das Spiel legt nur deine Bausteine ab – kein Generator, immer zuverlässig.</span>';return}$('meldung').textContent='Generator läuft im Spiel … (bis zu 40 s)';const r=await api('/api/testen',{karte:K});
  $('meldung').innerHTML=r.ok?(r.gut>=8?'<span class="ok">':'<span class="fehler">')+'Generator: '+r.gut+' von '+r.laeufe.length+' Läufen erfolgreich</span> <span class="klein">('+r.laeufe.join(', ')+' Bausteine)</span>'+
   (r.gut<r.laeufe.length&&r.gut>0?'<br><span class="klein">Einzelne Fehlläufe sind normal – das Spiel versucht es bis zu 10-mal und nimmt sonst „keine Füllung“ (Mod mp_karten).</span>':'')+(r.gut==0?'<br><span class="fehler">Mit dieser Anordnung findet der Generator keine Füllung – das Spiel legt dann nur deine Bausteine ab. Tipp: Bausteine um 4–8 Felder verschieben oder „keine“ wählen.</span>':''):'<span class="fehler">'+esc(r.fehler)+'</span>'}
+function ordnerBox(alt){let b=$('ordnerbox');if(b)return;b=document.createElement('div');b.id='ordnerbox';b.style.cssText='margin:10px;padding:12px;border:1px solid #c9a227;border-radius:8px';
+ const h=document.createElement('b');h.textContent='Spielordner wählen';const p=document.createElement('p');p.className='klein';p.textContent='Ordner, in dem Diggles installiert ist (mit Diggles.exe und dem Unterordner data).';
+ const z=document.createElement('div');z.className='reihe';const i=document.createElement('input');i.id='edpfad';i.style.cssText='flex:1;min-width:300px';i.value=alt;i.setAttribute('translate','no');
+ const k=(t,fn,cl)=>{const e=document.createElement('button');e.type='button';e.textContent=t;e.onclick=fn;if(cl)e.className=cl;return e};
+ const m=document.createElement('span');m.id='edpfadmeld';
+ z.append(i,k('Durchsuchen …',function(){ordnerDialog('edpfad',this)}),k('Übernehmen',async()=>{const v=i.value.trim();if(!v)return;await api('/api/spielordner',{spielordner:v});const s=await lade();if(s&&!s.spiel_ok){m.className='fehler';m.textContent='Dort ist kein Diggles (Unterordner data fehlt).'}},'haupt'),m);
+ const tp=document.createElement('p');tp.className='klein';tp.textContent='Tipp: In Steam Rechtsklick auf das Spiel → Verwalten → „Lokale Dateien durchsuchen“, dann den Pfad aus der Adresszeile kopieren und hier einfügen. GOG Galaxy: beim Spiel Einstellungen (Zahnrad) → Installation verwalten → Ordner anzeigen.';
+ b.append(h,p,z,tp);const hd=document.querySelector('header');if(hd)hd.after(b);else document.body.prepend(b)}
+/* 21.12. (Plan 2112N V6, Nutzer): „Durchsuchen …“ öffnet das Ordner-Fenster des Betriebssystems (Server /api/ordner_dialog) statt einer Ordnerliste in der Seite. */
+async function ordnerDialog(inp,knopf){const f=$(inp);if(!f)return;const m=$(inp+'meld'),t0=knopf&&knopf.textContent;if(knopf){knopf.disabled=true;knopf.textContent=txt('Ordner-Fenster ist offen …')}
+ let r=null;try{r=await api('/api/ordner_dialog',{start:f.value.trim(),titel:txt('Diggles-Spielordner wählen')})}catch(e){}
+ if(knopf){knopf.disabled=false;knopf.textContent=t0}
+ if(!r||!r.ok){if(m&&!(r&&r.offen)){m.className='fehler';m.textContent=txt('Kein Ordner-Fenster verfügbar – bitte den Pfad einfügen.')}return}
+ if(r.pfad){f.value=r.pfad;if(m){m.className='';m.textContent=''}}}
 async function lade(){const s=await api('/api/stand');$('spiel').textContent=s.spiel_ok?'Spiel: '+s.spielordner:'Spielordner nicht gesetzt';
- if(!s.spiel_ok){const p=prompt('Spielordner (mit Unterordner data):','');if(p){await api('/api/spielordner',{spielordner:p});return lade()}}
+ {const ob=$('ordnerbox');if(ob&&s.spiel_ok)ob.remove()}
+ if(!s.spiel_ok){ordnerBox(s.spielordner||'');return s}   /* 21.12. (Plan 2112N V6): Auswahl mit „Durchsuchen …“ statt Eingabefenster (das blockierte die Seite) */
  $('karten').innerHTML='<option value="">Karte öffnen …</option>'+s.karten.map(k=>'<option value="'+esc(k)+'">'+esc(k)+'</option>').join('');return s}
 /*VORLADEN*/
 function selbsttest(){const out=[];const c=$('kv');
@@ -1741,7 +1839,7 @@ function selbsttest(){const out=[];const c=$('kv');
 function filterFuellen(){$('fwelt').innerHTML='<option value="*">alle Welten</option>'+Object.keys(WELT).map(k=>'<option value="'+k+'">'+WELT[k]+'</option>').join('');
  $('fart').innerHTML='<option value="*">alle Arten</option>'+Object.keys(ART).map(k=>'<option value="'+k+'">'+ART[k]+'</option>').join('')}
 if(window.VORLADEN&&VORLADEN.kat.length){KAT=katSetzen(VORLADEN.kat);eigeneLaden();filterFuellen();if(VORLADEN.zoom)M=VORLADEN.zoom;
- if(VORLADEN.karte){K=VORLADEN.karte;if(!K.titel)K.titel=K.datei;formular();zeichne();standMerken()}else{K={titel:'Neue Karte',spieler:2,w:256,h:256,zone:'Urwald',dichte:0,bausteine:[],mat:rahmenJS(256,256)};formular();zeichne();standMerken();if(!VORLADEN.selbsttest)setTimeout(entwurfAnbieten,300)}lade();if(VORLADEN.selbsttest)selbsttest()}
+ if(VORLADEN.karte){K=VORLADEN.karte;if(!K.titel)K.titel=K.datei;formular();zeichne();standMerken()}else{K={titel:txt('Neue Karte'),spieler:2,w:256,h:256,zone:'Urwald',dichte:0,bausteine:[],mat:rahmenJS(256,256)};formular();zeichne();standMerken();if(!VORLADEN.selbsttest)setTimeout(entwurfAnbieten,300)}lade();if(VORLADEN.selbsttest)selbsttest()}
 else (async()=>{const s=await lade();if(!s.spiel_ok)return;KAT=katSetzen(await api('/api/katalog'));eigeneLaden();
  filterFuellen();neu(false);setTimeout(entwurfAnbieten,800)})();
 </script></body></html>"""

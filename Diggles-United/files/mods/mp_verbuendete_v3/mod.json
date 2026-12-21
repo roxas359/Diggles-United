@@ -4,7 +4,7 @@
  "kategorie": "Mehrspieler",
  "herkunft": "Diggles-RE (eigener Code)",
  "mp": "alle",
- "beschreibung": "Koop-Hilfen auch im freien Mehrspieler (ein Schalter, Nutzer 27.11., F3): Lager-Inhalt und Auftraege der Gast-Gebaeude an den Host, betaeubte Hamster, Wrack-Kollision, Lade-Reparaturen (Sperre 30 s, Hilfsobjekt-Reste, Partner/Schwangerschaft, Ess-Requisit) fuer alle; fuer Verbuendete (gleiches Lobby-Team) zusaetzlich Bauplatz frei, gemeinsame Karte, Grab-Vorschau. Braucht Huelle ab nacht86d. Aus = wie bisher (nur Koop-Kampagne). v2 (Review 27.11.): Host nimmt Gast-Meldungen nur fuer Gebaeude an, die er nicht selbst steuert (KI); M13 im freien MP vorerst aus. | v3 (28.11., Plan Nr. 2): Werte-Abgleich Gast -> Host auch im freien MP (dre_koop_werte, Huelle ab nacht86l), Schwangerschaft/Partner sofort (dre_koop_schwanger_melden, auch im Koop), M13 wieder an (ab 60 s nach dem Laden).",
+ "beschreibung": "Koop-Hilfen auch im freien Mehrspieler: Lager-Inhalte, Aufträge, Werte, Schwangerschaft und Partner der Zwerge des Mitspielers bleiben beim Host richtig, dazu Aufräumen nach dem Laden. Für Verbündete (gleiches Lobby-Team) zusätzlich: Bauplatz frei, gemeinsame Karte und Grab-Vorschau. Aus = nur in der Koop-Kampagne.",
  "aenderungen": [
   {
    "datei": "data/Scripts/misc/dre_koop.tcl",

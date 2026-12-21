@@ -4,7 +4,7 @@
  "kategorie": "Mehrspieler",
  "herkunft": "Diggles-RE (eigener Code)",
  "mp": "ungetestet",
- "beschreibung": "Wer in einer Mehrspieler-Partie (Gefecht, Counter Wiggles, Capture the Flag) ausscheidet, sieht danach die ganze Karte und kann zuschauen – auch wenn der Host die volle Sicht für die Partie ausgeschaltet hat. Die Mitspieler bekommen eine Meldung im Ticker. Braucht die Hülle ab nacht122.",
+ "beschreibung": "Wer in einer Mehrspieler-Partie (Gefecht, Counter Wiggles, Capture the Flag) ausscheidet, sieht danach die ganze Karte und kann zuschauen – auch wenn der Host die volle Sicht ausgeschaltet hat. Die Mitspieler bekommen eine Meldung.",
  "braucht": [
   "mp_huelle"
  ],

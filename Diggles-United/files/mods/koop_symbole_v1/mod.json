@@ -5,7 +5,7 @@
  "herkunft": "Diggles-RE (eigener Mod)",
  "mp": "Koop (beide PCs)",
  "voraussetzung": "mp_koop (dre_koop.tcl), Huelle ab nacht86f (dre_koop_an, dre_steuerung in jedem Interpreter)",
- "beschreibung": "Koop: Man sieht die Arbeitssymbole (z. B. Pfeil + Pilzhut, Hammer + Werkstatt) und die Warnsymbole (Hunger, Muedigkeit, Laune) auch ueber den Zwergen des Mitspielers. Nur Anzeige, aendert nichts am Spiel; im Einzelspiel und ohne Koop wirkungslos. | Technik v1: set_objworkicons/set_objicon werden im Zwerg-Interpreter umhuellt; nach dem Original-Befehl schickt der steuernde PC dre_koop_wsym/dre_koop_zsym (gleiche Zeile hoechstens alle 4 s); der Empfaenger prueft Klasse Zwerg, Steuerung = Absender, Namen/Zahlen und setzt das Symbol nur zur Anzeige.",
+ "beschreibung": "Koop: Man sieht die Arbeitssymbole (z. B. Pfeil + Pilzhut, Hammer + Werkstatt) und die Warnsymbole (Hunger, Müdigkeit, Laune) auch über den Zwergen des Mitspielers. Nur Anzeige; im Einzelspiel wirkungslos.",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/zwerg/z_procs.tcl",

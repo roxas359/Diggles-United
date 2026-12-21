@@ -430,6 +430,19 @@ def lade_pack(packdatei, modordner=None):
     return pack, mods
 
 
+def packcode_schreiben(spiel, packdatei):
+    """21.12. (Plan 2112N V2): nach "anwenden" von der Befehlszeile gleich diggles_re_packcode.txt auffrischen (wie der Modmanager),
+    sonst schickt die Huelle als Host den alten Pack-Code und das DU des Gasts meldet einen falschen Host-Stand. Nur wenn das
+    Hilfsskript daneben liegt (privates Repo); der Modmanager ruft anwenden() direkt und schreibt den Code selbst."""
+    skript = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts", "packcode_auffrischen.py"))
+    if not os.path.exists(skript):
+        return
+    import subprocess
+    r = subprocess.run([sys.executable, skript, spiel, packdatei], capture_output=True, text=True)
+    zeile = (r.stdout.strip() or r.stderr.strip()).splitlines()[-1:] or ["?"]
+    print(f"   Pack-Code {'aufgefrischt' if r.returncode == 0 else 'NICHT aufgefrischt'}: {zeile[0][:200]}")
+
+
 def main():
     a = sys.argv[1:]
     modordner = None
@@ -445,6 +458,7 @@ def main():
             print(f"   Pack-Prüfsumme {pz}")
             if AUSGELASSEN: print(f"   ({len(set(AUSGELASSEN))} Textänderung(en) anderer Sprachfassung ausgelassen, nur Anzeige)")
             for t in sorted(set(TEXT_PASST_NICHT)): print(f"   ACHTUNG Anzeigetext passt nicht (Datei vorhanden): {t}")
+            packcode_schreiben(spiel, packdatei)
         else:
             erg, pz = pruefen(spiel, mods)
             for d, ok in erg: print(f"   {'passt' if ok else 'WEICHT AB'}  {d}")

@@ -4,7 +4,7 @@
  "kategorie": "Spielinhalt",
  "herkunft": "Diggles-RE (eigener Code)",
  "mp": "ungetestet",
- "beschreibung": "Nutzer 07./08.12.: Zwei Schatztonnen der Kristallwelt enthalten je eine gekrönte Figur – einen normalen, arbeitenden Zwerg des Spielers, der die Tonne öffnet (im Koop auch des Gasts, mit dessen Volk), Krone wie in der Fenris-Endsequenz, keine Mütze. „Ragnar IV.“: Alte Sandburg, Tonne direkt rechts neben dem Bild (Säbel, verzierter Metallschild, Pfeil und Bogen, Reithamster; Schwert 18 %, Abwehr 8 %, Fernkampf 8 %). „Lagertha IV.“: Alte Trollburg, linke Kerkerzelle unten hinter dem Gitter (Krummsäbel, Trollschild 3, Pfeil und Bogen, Reithamster; Schwert 18 %, Abwehr 14 %, Fernkampf 8 %); ihr Schatzbuch entfällt. Alle anderen Fertigkeiten 0, Gehirn = Start-Gehirngröße der Partei, Lebensdauer wie die Partei. Nur in der Kampagne, je Figur einmal. v1 (Tonne am Thron der Trollburg) ist abgelöst. T4c Kronen-Kinder: Kinder von König und Königin (beide gekrönt) bekommen beim Erwachsenwerden eine Krone und tragen nie eine Mütze.",
+ "beschreibung": "Kampagne: Zwei Schatztonnen der Kristallwelt enthalten je eine gekrönte Figur – einen normalen Zwerg für den Spieler, der die Tonne öffnet (im Koop auch für den Mitspieler). „Ragnar IV.“ in der Alten Sandburg (Tonne rechts neben dem Bild) und „Lagertha IV.“ in der Alten Trollburg (linke Kerkerzelle unten) – mit Waffen, Schild, Bogen, Reithamster und etwas Kampferfahrung. Ihre gemeinsamen Kinder bekommen beim Erwachsenwerden ebenfalls eine Krone.",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/items/misc_items.tcl",

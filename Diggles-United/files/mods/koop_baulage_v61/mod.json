@@ -4,7 +4,7 @@
  "kategorie": "Mehrspieler",
  "herkunft": "Diggles-RE (eigener Mod)",
  "mp": "Koop-Test 22.11.",
- "beschreibung": "Mehrspieler: Ein frisch aufgestelltes Gebäude (auch Aufzug, Leiter) schickt am Ende des Aufbaus seine Lage noch einmal an den anderen PC. Dessen Kopie stand sonst auf der Lage des Zwergs beim Herausnehmen aus dem Inventar (z. B. Feuerstelle des Gasts beim Host 2 Felder weiter vorn, Gast-Aufzug roh und abgesackt), und über jeden Gleichstand kam diese falsche Lage zurück. v2: über die Hülle (dre_lage_neusenden, ab nacht81w) statt eines kleinen Versatzes – der Abgleich schickt erst ab 0,1 Abstand.",
+ "beschreibung": "Mehrspieler: Ein frisch aufgestelltes Gebäude (auch Aufzug, Leiter) steht beim anderen PC an derselben Stelle. Vorher stand die Kopie dort, wo der Zwerg es aus dem Inventar nahm (z. B. 2 Felder weiter vorn).",
  "aenderungen": [
   {
    "datei": "data/Scripts/misc/genericprod.tcl",

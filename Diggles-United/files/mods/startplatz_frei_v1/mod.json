@@ -4,7 +4,7 @@
  "kategorie": "Mehrspieler",
  "herkunft": "Diggles-RE (eigener Code)",
  "mp": "ungetestet",
- "beschreibung": "Fehlerbehebung (11.12.): Auf Karten mit mehr Startplätzen als Spielern bekamen die freien Startplätze Startzwerge für einen unbenutzten Spieler (meist Spieler 8). Der galt dann immer als lebendig – ein Gefecht endete nie dadurch, dass alle Gegner ausgeschieden sind, und in der Partie-Statistik stand ein „Spieler 8“. Jetzt werden die Zwergen-Startpunkte freier Startplätze beim Kartenaufbau entfernt.",
+ "beschreibung": "Auf Karten mit mehr Startplätzen als Spielern bekamen freie Startplätze Zwerge für einen unbenutzten Spieler (meist „Spieler 8“). Dadurch endete ein Gefecht nie, wenn alle Gegner ausgeschieden waren, und die Statistik zeigte einen „Spieler 8“. Jetzt werden die Startpunkte freier Plätze entfernt.",
  "braucht": [
   "mp_karten"
  ],

@@ -2,7 +2,7 @@
  "name": "gefecht_ki_mindest",
  "version": "1",
  "beschreibung": "Gefecht allein (Einzelspieler > Freies Spiel): Der Haken „Mindestwerte setzen (50 %)“ im Kampftrupp (nur KI) gilt jetzt auch hier. Vorher griff er nur in der Mehrspieler-Lobby, weil das Spiel KI-Plätze im Einzelspieler nicht als KI kennzeichnet. Die KIs verhungerten nach etwa 3 Spielstunden.",
- "mp": "kein Einfluss (nur Gefecht allein, ::dre_gefecht)",
+ "mp": "kein Einfluss (nur Gefecht allein)",
  "herkunft": "Diggles-RE (eigener Mod)",
  "kategorie": "Mehrspieler",
  "braucht": [

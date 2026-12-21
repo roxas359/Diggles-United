@@ -5,7 +5,7 @@
  "herkunft": "Diggles-RE (eigener Mod)",
  "mp": "egal (lokal, je PC für die eigenen Werkstätten)",
  "voraussetzung": "material_wache_v1, vorrat_schutz_v1 (Auslöser)",
- "beschreibung": "Beobachtung und Rückholung: Steht eine Werkstatt mit mehreren Aufträgen 3 min ohne Arbeiter und ohne Herstellung da, während für einen Auftrag das Material fehlt und ein anderer machbar wäre, schreibt der Mod eine Zeile „DRE werkstatt_wechsel … würde parken“ ins Hüllen-Log. Geparkt wird nicht mehr: Die Engine überspringt ein Fach ohne Material selbst (Messungen 25.11.). Von v1/v2 geparkte Aufträge holt er zurück, sobald das Material da ist. | v4 (Review 26.11.): dre_ww_seit nach dem Laden wieder als Feld anlegen (vorher brach die Pruefung bei der ersten haengenden Werkstatt still ab).",
+ "beschreibung": "Holt Werkstatt-Aufträge zurück, die ältere Fassungen dieses Mods geparkt hatten, sobald das Material da ist. Hängt eine Werkstatt länger, steht ein Hinweis im Protokoll.",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/zwerg/z_procs.tcl",

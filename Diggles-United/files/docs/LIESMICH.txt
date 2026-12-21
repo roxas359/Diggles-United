@@ -8,15 +8,16 @@ Diggles United – Mods und Mehrspieler für Diggles / Wiggles (Steam / GOG)
    Beim ersten Start nach dem Spielordner fragen lassen (der Ordner mit dem Unterordner "data").
    Sprache: Reiter "Einstellungen" (Deutsch / English / Polski).
    Tipp: Reiter "Einstellungen" -> "Verknüpfung auf dem Desktop anlegen" (mit Symbol, auch im Startmenü; dort Rechtsklick -> "An Taskleiste anheften").
+   Windows meldet „Der Computer wurde durch Windows geschützt“? Die Startdatei ist nicht signiert: „Weitere Informationen“ -> „Trotzdem ausführen“.
 3. Reiter "Mods": "Release-Zustand" klicken, dann "Anwenden". Wer mit einem Host spielt, übernimmt stattdessen dessen Mods:
    Reiter "Mehrspieler" -> Spielkarte des Hosts -> "Übernehmen und anwenden" (oder "Pack-Code vom Host einfügen"
    -> Prüfen -> Übernehmen -> Anwenden). Alle Mitspieler brauchen genau dieselben Mods: Die Lobby meldet "Mods gleich" bzw.
    zeigt die Unterschiede, und der Host kann erst starten, wenn alle gleich sind.
-4. Spiel starten: New game -> Multiplayer. Einer eröffnet ("Host game"), die anderen treten bei.
+4. Spiel starten: Mehrspieler. Einer eröffnet ("Freies Spiel" oder "Koop-Kampagne"), die anderen klicken in der Spieleliste "Join <Name>".
    Wie das im Heimnetz und über das Internet geht: MIT_FREUNDEN_SPIELEN.txt bzw. Knopf "Anleitung" im Reiter "Mehrspieler".
 5. Rückbau: Reiter "Mods" -> "Originalzustand" (stellt alle Originaldateien her, Spielstände bleiben).
 
-Extras: Karteneditor (Knopf links), Autosave/Startabstand/volle Sicht/Turbo im Reiter "Einstellungen" (Mehrspieler-Einstellungen),
+Extras: Karteneditor (Knopf im Menü links), Autosave/Startabstand/volle Sicht/Turbo im Reiter "Einstellungen" (Mehrspieler-Einstellungen),
 Reiter "Parteien" (Startbedingungen für Spieler und KI je Platz, gelten beim Host), Reiter "Fehlerbericht" (ZIP mit Spielstand,
 Pack und Log ohne IP-Adressen – zum Verschicken an den, der die Mods betreut).
 

@@ -4,7 +4,7 @@
  "kategorie": "Fehlerbehebung",
  "herkunft": "Diggles-RE (eigener Mod)",
  "mp": "alle (Koop: Treffer vom anderen PC kommen als evt_fight_get_hurt an)",
- "beschreibung": "Spinnen und Brut greifen einen Fernschuetzen an (laufen hin und kaempfen), statt sich ohne Gegenwehr abschiessen zu lassen - wie Troll und Wuker. Spinnen nur aus Warten/Streifen/Leerlauf/Erkunden/Aufgabe (nicht beim Totstellen, Haengen, Gefangensein, in Fallen), Brut nur aus dem Leerlauf und nicht gefangen. Ausloeser: Abwehr-Meldung des Angreifers und jeder Treffer. | v2 (Review 11 Nr. 2, 27.11.): gefangene Spinne greift nicht an (wie die Brut ::prisoned)",
+ "beschreibung": "Spinnen und Brut greifen einen Fernschützen an (laufen hin und kämpfen), statt sich ohne Gegenwehr abschießen zu lassen – wie Troll und Wuker. Nicht, solange sie sich tot stellen, hängen, gefangen sind oder in einer Falle stecken.",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/characters/spinne.tcl",

@@ -1,9 +1,9 @@
 How to play with friends
 ========================
 
-First (everyone): same mods. The host applies their pack and opens a game: New game -> Multiplayer -> Host game.
+First (everyone): same mods. The host applies their pack and opens a game: Multiplayer -> Free game (or Co-op campaign).
 The others: mod manager, tab "Multiplayer" -> the host's game card -> "Take over and apply" (close Wiggles first),
-then start the game -> New game -> Multiplayer -> search for games -> choose the host -> Join.
+then start the game -> Multiplayer -> in the game list "Join <host name>".
 The "Guide" button in the "Multiplayer" tab explains everything in the mod manager, too.
 
 Way 1 – Home network (everyone on the same Wi-Fi/router)

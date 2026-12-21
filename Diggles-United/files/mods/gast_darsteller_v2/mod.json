@@ -5,7 +5,7 @@
  "herkunft": "Diggles-RE (eigener Mod)",
  "mp": "Koop-Kampagne (Host steuert den Gast-Zwerg waehrend der Szene)",
  "voraussetzung": "mp_koop (sequencer.tcl dre_seq_leih_*, dre_senden; dre_koop.tcl dre_koop_seq), Huelle (dre_steuerung), geister_schutz v3 (Takt-Zeile)",
- "beschreibung": "Koop-Kampagne: Loest ein Zwerg des Mitspielers eine Zwischensequenz aus, spielt genau dieser Zwerg darin mit (statt eines Host-Zwergs als Ersatz). Waehrend der Szene steuert der Host ihn; danach bekommt der Mitspieler ihn zurueck. Abschalten: Datei diggles_re_ohne_gastdarsteller beim Host. | v2 (Review 26.11.): Rueckgabe auch, wenn das Szenen-Skript nicht laedt; 15 s Schonzeit beim Gast; verliehene Zwerge melden kein Inventar; Verleih-Eintraege nach dem Laden geloescht.",
+ "beschreibung": "Koop-Kampagne: Löst ein Zwerg des Mitspielers eine Zwischensequenz aus, spielt genau dieser Zwerg darin mit (statt eines Host-Zwergs als Ersatz). Während der Szene steuert ihn der Host, danach bekommt der Mitspieler ihn zurück – auch wenn die Szene abbricht.",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/story/sequencer.tcl",

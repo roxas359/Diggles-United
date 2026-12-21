@@ -4,7 +4,7 @@
  "kategorie": "Koop-Kampagne",
  "herkunft": "Diggles-RE (eigener Code)",
  "mp": "getestet",
- "beschreibung": "Startausstattung für die Kampagne: Beim Start einer NEUEN Kampagne bekommen Host und Gast einmal Startzwerge (v4: aus der Lobby-Zeile „Zwerge“, je Spieler), Werkzeug- und Waffenpaket, Erfahrung und Gehirngröße aus dem Modmanager (Parteien → Kampagne). Nur in der ersten Welt in den ersten 15 Spielminuten, nie nachträglich. v2 (01.12., Hostwechsel-Test): Die Startausstattungs-Werte gehen als eigene Zeile dre_koop_kparteien_ks an den Gast. v1 hatte sie an die Kampagnen-Zeile gehängt, die dadurch 408 Zeichen lang wurde; die Hülle lässt nur Zeilen unter 400 Zeichen durch und verwarf sie ganz. Der Gast bekam dann auch Lebensdauer, Geburten usw. nicht mehr (seit V232k). v3: Die Fertig-Meldung des Gasts kommt beim Host an (vorher lief sie im Zwerg-Interpreter ohne dre_koop_senden ins Leere). v4 (09.12.): Koop-Kampagne als Lobby-Modus – die Startzwerge je Spieler kommen aus der Lobby (5–10), nicht mehr aus dem Modmanager; beim Vorbau der frischen Kampagne wird nichts ausgestattet.",
+ "beschreibung": "Startausstattung für die Kampagne: Beim Start einer NEUEN Kampagne bekommen Host und Mitspieler einmal Startzwerge (in der Koop-Kampagne aus der Lobby, 5–10 je Spieler), Werkzeug- und Waffenpaket, Erfahrung und Gehirngröße aus dem Modmanager (Parteien → Kampagne). Nur in der ersten Welt in den ersten 15 Spielminuten, nie nachträglich.",
  "dateien": [
   {
    "datei": "data/Scripts/misc/dre_kstart.tcl",

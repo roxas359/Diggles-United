@@ -4,7 +4,7 @@
  "kategorie": "Fehlerbehebung",
  "herkunft": "Diggles-RE (eigener Mod)",
  "mp": "Koop-Test 22.11.",
- "beschreibung": "Aufzüge (Holz, Dampf, Kristall) legen ihre Kabine nur noch an, wenn sie noch keine Aufzug-Logik haben. Im Koop feuerte der Zeitgeber eines Gast-Aufzugs nach jedem Laden und jedem Gleichstand beim Gast erneut und legte jedes Mal eine überzählige Kabine bei {0 0 0} an, die über die Spielstände erhalten blieb (W1080). Vorhandene Reste räumt die Hülle ab nacht81s auf. Braucht die Hülle (Befehl dre_logik), ohne sie wie im Original.",
+ "beschreibung": "Aufzüge legen ihre Kabine nur einmal an. Im Koop entstand beim Mitspieler sonst nach jedem Laden eine überzählige Kabine, die im Spielstand blieb; vorhandene Reste räumt die Hülle auf.",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/items/transport.tcl",

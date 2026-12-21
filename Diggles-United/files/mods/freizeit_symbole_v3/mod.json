@@ -4,7 +4,7 @@
  "kategorie": "Komfort",
  "herkunft": "Diggles-RE (eigener Code, Idee: RevisedPlanner C12)",
  "mp": "alle (nur Anzeige; jeder PC entscheidet mit seinem eigenen Schalter)",
- "beschreibung": "Freizeit-Symbole: Checkt ein Zwerg in der Freizeit irgendwo ein (Bett, Zelt, Bad, Kneipe, Theater, Disco, Fitness …) oder geht ins Krankenhaus, zeigt er kurz ein Symbol seines Ziels und ein Zustandssymbol über dem Kopf. Ab v3 ein Schalter im Modmanager (Datei diggles_re_freizeit_symbole.txt): nur wer ihn anschaltet, sieht die Symbole – auch die der Partner-Zwerge im Koop. Der Mod selbst ist immer im Pack, der Schalter ändert die Prüfsumme nicht (keine Go-Sperre). Nur Anzeige.",
+ "beschreibung": "Freizeit-Symbole: Checkt ein Zwerg in der Freizeit irgendwo ein (Bett, Zelt, Bad, Kneipe, Theater, Disco, Fitness …) oder geht ins Krankenhaus, zeigt er kurz ein Symbol seines Ziels und seines Zustands über dem Kopf. Anzeigen per Schalter im Modmanager – nur wer ihn anschaltet, sieht die Symbole (im Koop auch die der Partner-Zwerge). Der Schalter ändert die Pack-Prüfsumme nicht. Nur Anzeige.",
  "braucht": [
   "koop_symbole"
  ],

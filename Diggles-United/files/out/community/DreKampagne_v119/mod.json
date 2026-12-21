@@ -1,7 +1,7 @@
 {
  "name": "DreKampagne",
  "version": "1.18",
- "beschreibung": "Nur Kampagne: KI-Völker (Voodoos, Knockers, Brains, Vampyre) beim Entstehen mit Werkzeug/Waffen/Erfahrung/Gehirngröße ausrüsten (auch ihre Kinder); Angriffswellen je Volk (Truppgröße, Abstand, Truppwahl, Nachsetzen – nur gegen Völker, die schon Feind sind; Bauen und Graben bleiben original); mehr Monster. Höchstalter je Volk einstellbar (1.12). Wirkt in neu begonnenen Kampagnen. Mehrspieler und Sandbox bleiben unberührt. 1.14: Die Werte können zur Laufzeit je Schwierigkeitsstufe kommen (Datei diggles_re_stufe.txt: standard/schwer/brutal, Tabelle dre_stufen.tcl aus schwierigkeit.json; ohne Datei gelten diese Einstellungen wie bisher). Im Koop gilt die Stufe des Hosts. 1.15: Das Höchstalter wechselt nicht zur Laufzeit (sonst stürben ältere KI-Zwerge sofort). 1.18 (07.12.): Vorgaben = Stufe „Schwer“; Brutal entschärft (Vampire/Brains Kampf-Zuschlag 0, Angriffe 60/40/30/20 min).",
+ "beschreibung": "Nur Kampagne: KI-Völker (Voodoos, Knockers, Brains, Vampyre) beim Entstehen mit Werkzeug, Waffen, Erfahrung und Gehirngröße ausrüsten (auch ihre Kinder); Angriffswellen je Volk (Truppgröße, Abstand, Truppwahl, Nachsetzen – nur gegen Völker, die schon Feind sind; Bauen und Graben bleiben original); mehr Monster; Höchstalter je Volk. Die Werte kommen aus der gewählten Schwierigkeit (Standard/Schwer/Brutal, Vorgabe „Schwer“), im Koop gilt die des Hosts. Wirkt in neu begonnenen Kampagnen; Mehrspieler und Sandbox bleiben unberührt.",
  "herkunft": "Diggles-RE (eigener Mod, Einstellungen wählbar)",
  "lizenz": "",
  "einstellungen": {

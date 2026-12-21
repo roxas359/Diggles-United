@@ -4,7 +4,7 @@
  "kategorie": "Fehlerbehebung",
  "herkunft": "Diggles-RE (eigener Code)",
  "mp": "ungetestet",
- "beschreibung": "Nutzer 06.12.: Der Zwergenkönig (Fenris-Endsequenz lav_450) trug neben der Krone die normale Mütze. Er ist ein gewöhnlicher Zwerg (Story-Partei), dessen Zwerg-init die Standardmütze anlegt. Jetzt: Nach dem init nimmt die Sequenz die Mütze ab, und die Mützen-Wechsel (prod_change_muetze) setzen beim Zwerg „Zwergenkönig“ keine Mütze mehr auf (bei einem schon vorhandenen König geht sie beim nächsten Mützenwechsel weg). Keine neuen Ereignisse oder Attribute.",
+ "beschreibung": "Der Zwergenkönig in der Fenris-Endsequenz trägt nur noch seine Krone, keine Zipfelmütze mehr darunter.",
  "aenderungen": [
   {
    "datei": "data/Scripts/sequences/Lava/lav_450.tcl",

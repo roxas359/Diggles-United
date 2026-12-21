@@ -2,10 +2,10 @@
  "name": "parteien_review6",
  "version": "1",
  "kategorie": "mp",
- "herkunft": "Diggles-RE, eigener Code (Solo 26.11., Review 6)",
+ "herkunft": "Diggles-RE, eigener Code",
  "mp": true,
  "voraussetzung": "mp_parteien, alter_fix",
- "beschreibung": "Review 6 (26.11.): Kampagnen-Schluessel ausserhalb der Liste zwischenspeichern (vorher je Zwerg jede Sekunde GameObserver-Abfrage); alter_fix erst bei feststehender Lebensdauer (Gast nach dem Laden); harte Hoechstzahl auch bei Zwillingen; geklaute Babys: Mutter muss ein Zwerg sein.",
+ "beschreibung": "Kleine Korrekturen zu den Parteien-Werten: weniger Rechenlast in der Kampagne, Lebensdauer-Korrektur erst nach dem Laden, harte Höchstzahl auch bei Zwillingen, „Geklaute Babys“ nur bei echter Zwergen-Mutter.",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/zwerg/z_procs.tcl",

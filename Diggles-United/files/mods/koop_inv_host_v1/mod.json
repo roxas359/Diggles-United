@@ -4,7 +4,7 @@
  "kategorie": "Koop-Kampagne",
  "herkunft": "Diggles-RE (eigener Code)",
  "mp": "getestet",
- "beschreibung": "Koop: Der Host meldet die Inventare seiner Zwerge an den Gast. Der Gast nimmt Gegenstände, die ein Host-Zwerg nicht mehr hat (z. B. eine aufgebaute Kristallleiter), aus seiner Kopie – so verschwindet beim Tod des Zwergs nichts mehr mit (E11).",
+ "beschreibung": "Koop: Der Host meldet die Inventare seiner Zwerge an den Mitspieler. Dessen PC nimmt Gegenstände, die ein Host-Zwerg nicht mehr hat (z. B. eine aufgebaute Kristallleiter), aus seiner Kopie – so verschwindet beim Tod des Zwergs nichts mehr mit.",
  "aenderungen": [
   {
    "datei": "data/Scripts/misc/dre_koop.tcl",

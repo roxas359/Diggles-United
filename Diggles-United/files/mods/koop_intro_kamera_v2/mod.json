@@ -4,7 +4,7 @@
  "kategorie": "Mehrspieler",
  "herkunft": "Diggles-RE (eigener Code)",
  "mp": "ungetestet",
- "beschreibung": "Koop-Kampagne: Nach dem Intro fährt die Kamera des Gasts einmal genau auf die Mitte seiner eigenen Zwerge (sobald sie da sind), statt an der letzten Stelle der Host-Kamera stehen zu bleiben. Notbremse: Datei diggles_re_ohne_gastkamera im Spielordner.",
+ "beschreibung": "Koop-Kampagne: Nach dem Intro fährt die Kamera des Mitspielers einmal auf die Mitte seiner eigenen Zwerge, statt an der letzten Stelle der Host-Kamera stehen zu bleiben.",
  "braucht": [
   "mp_koop_v51"
  ],

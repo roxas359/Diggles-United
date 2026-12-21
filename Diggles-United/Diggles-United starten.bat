@@ -7,5 +7,6 @@ if not exist "%~dp0files\python\python.exe" goto ohne
 :ohne
 where /q py && (py dre_modmanager.py & goto :eof)
 where /q python && (python dre_modmanager.py & goto :eof)
+echo Python was not found. Please unpack the ZIP again (folder files\python is missing) or install Python 3 (python.org).
 echo Python wurde nicht gefunden. Bitte die ZIP neu entpacken (Ordner python fehlt) oder Python 3 installieren (python.org).
 pause

@@ -4,7 +4,7 @@
  "kategorie": "KI",
  "herkunft": "Diggles-RE (eigener Mod)",
  "mp": "ungetestet",
- "beschreibung": "K53: Die KI wählte als Überfall-Ziel das erste feindliche Objekt nahe einem zufälligen eigenen Zwerg (target_search … 250), auch Türen – z. B. eine alte Tür an einer verlassenen Basis. Jetzt: Schwerpunkt der aufgebauten feindlichen Gebäude (mind. 3) und davon das nächste Gebäude bzw. der nächste Zwerg (ohne Türen/Fallen); sonst wie im Original. | v2: Grenzsteine sind nie Überfall-Ziel (Ersatz: nächstes Gebäude oder nächster Zwerg des Gegners im Umkreis 600) und zählen nicht zu den Gebäuden der Basis (Langlauf 11.12.: Trupp zog zu „Grenzstein_2“ und blieb stecken). | v3: Protokollzeile „KI-Ziel“ nur noch bei Zielwechsel (sonst je Wartezeit-Prüfung eine Zeile pro Spielminute).",
+ "beschreibung": "KI-Überfälle zielen auf die feindliche Basis: Ziel ist das Gebäude bzw. der Zwerg nahe dem Schwerpunkt der feindlichen Gebäude – nicht mehr irgendeine alte Tür an einer verlassenen Basis. Grenzsteine, Türen und Fallen sind nie Überfall-Ziel.",
  "aenderungen": [
   {
    "datei": "data/Scripts/ai/std_ai.tcl",

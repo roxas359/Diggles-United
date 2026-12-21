@@ -3,8 +3,8 @@
  "version": "3",
  "kategorie": "KI",
  "herkunft": "Diggles-RE (eigener Mod)",
- "mp": "Test (04.12.)",
- "beschreibung": "Punkt 2b (Nutzer 04.12.): KI-Völker sollen sich nicht heranschaufeln, aber Türen im Weg zerstören. Der Kampftrupp suchte Türen nur nahe der geraden Linie zum Ziel (höchstens 12 Felder seitlich). In „lava gleipnir“ lagen die blockierenden Türen weiter daneben (Kristalltür 6776: 45 Felder), die Vampire fanden keinen Weg, und jeder Überfall verfiel. Jetzt gilt: Gibt es keinen Weg zum Ziel, nimmt die KI die erreichbare feindliche geschlossene Tür, die dem Ziel am nächsten ist, und greift sie an (vorhandener Tür-Angriff aus kampftrupp_tuer). | v2 (04.12. 02:20): Beim Anlaufen der Tür die per Wegsuche erreichbare Seite nehmen (vorher die Seite in Laufrichtung; Holztür 2480 war nur von der anderen Seite erreichbar → nach 4 min aufgegeben). | v3 (04.12. 03:06): Sammeln vor dem Überfall gilt als fertig, wenn 70 % des Trupps in 6 Feldern stehen oder nach 90 s (Original: alle in 3 Einheiten mit Tiefe → in „lava gleipnir“ nie erreicht, Überfall verfiel endlos).",
+ "mp": "getestet",
+ "beschreibung": "KI-Überfälle mit Türen im Weg: Gibt es keinen Weg zum Ziel, greift der Kampftrupp die erreichbare feindliche geschlossene Tür an, die dem Ziel am nächsten ist – von der Seite, die er erreichen kann. Das Sammeln vor dem Überfall gilt als fertig, wenn 70 % des Trupps beisammen sind oder nach 90 s (vorher verfiel der Überfall manchmal endlos).",
  "braucht": [
   "kampftrupp_tuer"
  ],

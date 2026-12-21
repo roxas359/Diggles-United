@@ -3,8 +3,8 @@
  "version": "2",
  "kategorie": "Fehlerbehebung",
  "herkunft": "Diggles-RE (eigener Code)",
- "mp": "getestet (Koop 15.12. 09:20–09:48, W3015/W3016: beide PCs 0 Fehler)",
- "beschreibung": "Mützenwechsel bei der Arbeit (prod_change_muetze): Der Zwerg holt den Mützennamen direkt mit get_nameofmuetze_proc statt über call_method this get_nameofmuetze. Die Methode macht nichts anderes als diesen Aufruf; der Umweg über call_method kann im Mehrspieler (fremd gesteuerter Zwerg) leer zurückkommen und war die vermutete Quelle der leeren Mützennamen (muetze_leer_v1 fängt sie nur ab). | v2: auch die übrigen Stellen holen den Namen direkt – Kampf-Mütze (z_procs.tcl fight: dort ging ein leerer Name direkt in create_muetze, gleicher Tcl-Fehler „muetze_name“), Freizeit (z_spare_main.tcl) und Leerlauf/Kampf-Prüfung (z_work_states.tcl, sonst ständig unnötige Mützenwechsel-Aufrufe bei fremden Zwergen). Ursache bewiesen 15.12.: call_method an einem vom anderen PC gesteuerten Zwerg liefert leer (W3011).",
+ "mp": "getestet: Koop, beide PCs 0 Fehler",
+ "beschreibung": "Mützenwechsel (Arbeit, Kampf, Freizeit) holen den Mützennamen direkt. Bei Zwergen, die der andere PC steuert, kam er sonst leer zurück – Ursache der leeren Mützennamen und eines Tcl-Fehlers im Kampf.",
  "braucht": [
   "muetze_leer_v1"
  ],

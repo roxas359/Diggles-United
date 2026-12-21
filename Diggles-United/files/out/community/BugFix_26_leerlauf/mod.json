@@ -4,7 +4,7 @@
  "kategorie": "BugFix",
  "herkunft": "BugFix 1.6.1 (DigglesMods, GPL-3), auf den Diggles-RE-Stand angepasst",
  "lizenz": "GPL-3.0",
- "beschreibung": "Das Bordell-„bedjump“ wird gefunden (Prozedurname), der Weg zum Werkstattplatz nutzt die richtige Variable, und die Suche nach Werkstätten in der Nähe hat den richtigen Suchkasten (y/z vertauscht) und lässt eingepackte aus. Aus BugFix 1.6.1 übernommen (Prüfung N-a, decomp/N_A_MODS_0112.md).",
+ "beschreibung": "Das Bordell-„bedjump“ wird gefunden, der Weg zum Werkstattplatz nutzt die richtige Variable, und die Suche nach Werkstätten in der Nähe hat den richtigen Suchkasten und lässt eingepackte aus. Aus BugFix 1.6.1 übernommen.",
  "mp": "ungetestet",
  "aenderungen": [
   {

@@ -5,7 +5,7 @@
  "herkunft": "Diggles-RE (eigener Mod)",
  "mp": "Koop",
  "voraussetzung": "mp_koop (dre_koop.tcl, dre_koop_obj.tcl), DreLager (F1)",
- "beschreibung": "(1) dre_koop_del schickt die Klasse mit; der Gast loescht nur bei gleicher Klasse. (2) Der Host meldet dem Gast die Fertigkeit (gain) der Buecher, damit DreLager auch im Gast-Lager nach Fertigkeit stapelt. v2: Buchwerte in Zeilen zu hoechstens 10 Buechern (die Huelle verwirft Zeilen ab 400 Zeichen, Test 27.11. 03:46). v3: Der Gast uebernimmt den Host-Wert immer, wenn er abweicht (W1790: obj_init setzt gain {atr_Mood 0.5} vor). | v4 (Review 11 Nr. 3/4, 27.11.): Host sendet die Buchwerte alle 10 min erneut; Gast merkt sich jede Host-Zeile als dre_hostwert 1 (fuer DreLager „?“). | v5 (M4, 08.12.): braucht DreLager nicht mehr zwingend – ohne DreLager bleibt die Buchwert-Meldung harmlos (Gast-Kopien bekommen nur den Host-Wert).",
+ "beschreibung": "Koop: Der Mitspieler löscht ein Objekt nur, wenn es wirklich dasselbe ist, und bekommt die Fertigkeit der Bücher vom Host (damit DreLager auch bei ihm nach Fertigkeit stapelt).",
  "aenderungen": [
   {
    "datei": "data/Scripts/misc/dre_koop_obj.tcl",

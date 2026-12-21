@@ -3,7 +3,7 @@
  "version": "1",
  "kategorie": "Fehlerbehebung",
  "herkunft": "Diggles-RE (eigener Mod)",
- "beschreibung": "Drei Tippfehler in den Original-Spieltexten (messages.txt): deutsch erschien der Lava-Hammer als „Hammer in Stein\"=2“, spanisch „Carretill“, niederländisch „onbeken“ (fehlendes Anführungszeichen – die Engine schneidet das letzte Zeichen ab). Englisch fehlten die beiden Sprechblasen der Menü-Szene mit dem Lichtschwert („Luke! … Ich bin dein Vater.“, start_005.tcl) – sie kamen leer. Nur Anzeigetexte.",
+ "beschreibung": "Tippfehler in den Original-Spieltexten berichtigt: deutsch erschien der Lava-Hammer als „Hammer in Stein\"=2“, spanisch „Carretill“, niederländisch „onbeken“. Englisch fehlten die beiden Sprechblasen der Menü-Szene mit dem Lichtschwert – sie kamen leer. Nur Anzeigetexte.",
  "mp": "teilgetestet",
  "aenderungen": [
   {

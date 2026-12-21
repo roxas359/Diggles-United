@@ -1,7 +1,7 @@
 {
  "name": "steine_fix",
  "version": "1+v2",
- "beschreibung": "Funde beim Graben (Stein/Kohle/Erze) landen auf freiem Boden statt auf der Gitterecke im Fels; festsitzende Funde werden vor dem Aufheben frei gelegt, nach 6 Fehlschlaegen 15 min gesperrt; v2 (21.11., Review): eingelagerte oder getragene Funde werden nie umgesetzt",
+ "beschreibung": "Funde beim Graben (Stein, Kohle, Erze) landen auf freiem Boden statt im Fels; festsitzende Funde werden vor dem Aufheben freigelegt. Eingelagerte oder getragene Funde werden nie versetzt.",
  "mp": "ungetestet (Host-Reparatur T5 nur beim Host)",
  "herkunft": "Diggles-RE (eigener Mod)",
  "kategorie": "Fehlerbehebung",

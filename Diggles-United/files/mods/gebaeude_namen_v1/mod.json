@@ -3,8 +3,8 @@
  "version": "1",
  "kategorie": "Bedienung",
  "herkunft": "Diggles-RE (eigener Code)",
- "mp": "getestet 13.12. 06:19 Linux allein + 06:26 Linux-Host/Windows-Gast (W2815/W2816: Namen auf beiden PCs gleich, Produktions-Ansicht, Abgleich 0 abweichend)",
- "beschreibung": "VORSCHLAG (Frage 1, Bericht 1312): Gebäude zeigen statt „Feuerstelle_2“ den übersetzten Namen mit Nummer („Feuerstelle 2“, englisch „Fireplace 2“) – in der Produktions-Ansicht und überall, wo das Spiel den Objektnamen zeigt. Gilt für neu entstehende Gebäude (auch Kartengebäude beim Partiestart); alte Spielstände behalten ihre Namen. Notbremse: Datei diggles_re_ohne_gebaeudenamen im Spielordner.",
+ "mp": "getestet: Linux-Host + Windows-Gast, Namen auf beiden PCs gleich",
+ "beschreibung": "Gebäude zeigen statt „Feuerstelle_2“ den übersetzten Namen mit Nummer („Feuerstelle 2“, englisch „Fireplace 2“) – in der Produktions-Ansicht und überall, wo das Spiel den Objektnamen zeigt. Gilt für neu entstehende Gebäude (auch Kartengebäude beim Partie-Start); alte Spielstände behalten ihre Namen.",
  "braucht": [],
  "aenderungen": [
   {

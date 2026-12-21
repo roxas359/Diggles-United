@@ -2,10 +2,10 @@
  "name": "ki_review7",
  "version": "4",
  "kategorie": "mp",
- "herkunft": "Diggles-RE, eigener Code (Solo 26.11., Review 7)",
+ "herkunft": "Diggles-RE, eigener Code",
  "mp": true,
  "voraussetzung": "mp_ki_nahrung",
- "beschreibung": "Review 7 (26.11., KI): Grosshunger nur mit mindestens einem hungernden Zwerg (vorher sobald kein KI-Zwerg Freizeit hatte -> KI baute/erfand nichts); Recycling-Block brach an dre_rz ab; Suchfenster nicht doppelt vergroessern und ohne Bedarf zuruecksetzen; Grabfeld- und Meide-Zeiten aufraeumen. | v2: Ersatz-Zwerg-Anlegen in catch (bei Fehler loeschen, Eintrag verwerfen). v3: economy_ai prueft obj_valid vor ref_get (ein gestorbener, kurz vorher eingeteilter KI-Zwerg legte sonst die KI-Wirtschaft dauerhaft still). v4: ref_get in catch (Nummer im selben Takt neu vergeben).",
+ "beschreibung": "KI-Korrekturen: „Großhunger“ nur, wenn wirklich ein KI-Zwerg hungert (vorher baute und erfand die KI dann nichts mehr); ein gerade gestorbener KI-Zwerg legt die KI-Wirtschaft nicht mehr still; kleinere Aufräumarbeiten (Suchfenster, Grabfelder, Ersatz-Zwerge).",
  "aenderungen": [
   {
    "datei": "data/Scripts/ai/std_ai.tcl",

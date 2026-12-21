@@ -1,0 +1,21 @@
+{
+ "name": "mp_huelle",
+ "beschreibung": "Die Diggles-United-Hülle (tcl83.dll) – Grundlage für Mehrspieler und viele Mods. Sie bringt u. a.: Mehrspieler-Menü mit Lobby, Koop-Kampagne und Lade-Lobby (Spielstände zusammen weiterspielen); Abgleich von Objekten, Kisten/Fässern, Diplomatie und Eroberung zwischen allen PCs; Chat im Spiel (Taste C, Enter schreiben/senden, Esc schließt); Pause mit P oder der Pause-Taste (im Mehrspieler nach Regel des Hosts: sofort oder per Abstimmung) und Spieltempo; Hinweise in der Laufschrift auf Deutsch, Englisch und Polnisch; Schutz vor Hängern beim Beitreten und am Partie-Ende; Partie-Statistik und Mess-Werkzeuge für Fehlerberichte. Ohne diesen Mod laufen Mehrspieler und die meisten Diggles-United-Mods nicht.",
+ "mp": "ungetestet",
+ "kategorie": "Grundlage",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "aenderungen": [],
+ "dateien": [
+  {
+   "datei": "tcl83.dll",
+   "quelle": "../../huelle/tcl83_nacht142.dll"
+  }
+ ],
+ "kopien": [
+  {
+   "datei": "_tcl83o.dll",
+   "von_original": "tcl83.dll"
+  }
+ ],
+ "version": "304b"
+}

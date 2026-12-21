@@ -3,7 +3,7 @@
  "version": "2",
  "kategorie": "Fehlerbehebung",
  "herkunft": "Diggles-RE (eigener Mod)",
- "beschreibung": "F3-Zwergeliste, Reiter „Inventory“: Mit Schubkarre oder Hamsterkarren hat ein Zwerg mehr als 16 Plätze. Bisher stand dann jeder weitere freie Platz als einzelner Strich in einer eigenen Zeile (z. B. 10 Zeilen untereinander). Jetzt laufen Bilder und freie Plätze in der Zeile weiter und brechen erst am rechten Rand einmal in die nächste Zeile um. Nur Anzeige. | v2 (04.12.): nur noch volle Plaetze; leere Plaetze bricht DwarfStatistics selbst um (alle 15).",
+ "beschreibung": "F3-Zwergeliste, Reiter „Inventory“: Mit Schubkarre oder Hamsterkarren hat ein Zwerg mehr als 16 Plätze. Die Bilder laufen jetzt in der Zeile weiter und brechen erst am rechten Rand um, statt für jeden weiteren Platz eine eigene Zeile zu belegen. Nur Anzeige.",
  "mp": "getestet",
  "aenderungen": [
   {

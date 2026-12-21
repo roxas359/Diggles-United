@@ -4,7 +4,7 @@
  "kategorie": "Mehrspieler",
  "herkunft": "Diggles-RE (eigener Mod)",
  "mp": "Koop-Test 22.11.",
- "beschreibung": "Koop: Pilze bleiben herrenlos. Bisher bekam ein herrenloser Pilz beim Ernten durch einen Host-Zwerg den Besitzer des Hosts, Myzel und Nachwuchs erbten ihn – danach durfte der Planer des Gasts diese Pilze nie wählen (die Engine gibt Gegenständen mit Besitzer nur dessen Partei frei). Folge: Gast-Zwerge liefen weit zu fremden Pilzen oder verhungerten (Nutzertest 21.11. Raymond, W1085: alle Pilze an der Gast-Feuerstelle gehörten dem Host). Im Koop setzt jetzt weder das Ernten noch Myzel oder Nachwuchs einen Besitzer; vorhandene Besitzer verschwinden mit dem nächsten Nachwachsen. Außerhalb des Koop unverändert. Braucht mp_ernte (Anker auf dessen Zeile).",
+ "beschreibung": "Koop: Pilze bleiben herrenlos. Vorher bekamen Pilze, die ein Host-Zwerg erntete, samt Myzel und Nachwuchs den Host als Besitzer – die Zwerge des Mitspielers durften sie dann nie ernten und liefen weit oder verhungerten. Vorhandene Besitzer verschwinden mit dem nächsten Nachwachsen. Außerhalb des Koop unverändert. Braucht mp_ernte.",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/zwerg/z_procs.tcl",

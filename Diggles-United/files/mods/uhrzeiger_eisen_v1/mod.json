@@ -1,0 +1,10 @@
+{
+ "name": "uhrzeiger_eisen",
+ "version": "1",
+ "kategorie": "Grafik",
+ "herkunft": "Diggles-RE (eigener Code, Hülle)",
+ "mp": "alle (nur Anzeige, nur auf diesem PC)",
+ "beschreibung": "Eisen-Uhrzeiger: Die Spieluhr unten rechts zeigt einen schmiedeeisernen Zeiger statt des einfachen Original-Zeigers. Gezeichnet wird er von der Hülle; dieser Eintrag ist nur der Schalter dafür. Wirkt beim nächsten Spielstart.",
+ "aenderungen": [],
+ "dateien": []
+}

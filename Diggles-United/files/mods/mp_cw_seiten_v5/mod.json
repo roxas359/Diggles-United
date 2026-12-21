@@ -1,6 +1,6 @@
 {
  "name": "mp_cw_seiten_v5",
- "beschreibung": "v5 (15.12.): Laufschrift englisch, wenn die Spielsprache nicht deutsch ist. Counter Wiggles: Hat in der Lobby niemand eine Seite gewählt (alle „Counters“), werden die Spieler beim Start abwechselnd auf Counters und Terrors verteilt – sonst endete die Partie sofort mit einem Sieg, weil es keinen Gegner gab. Gleiche Seite = verbündet, andere Seite = Feind. Die Diplomatie wird nach dem Start auf allen PCs nach den Seiten gesetzt (die Engine machte sonst alle zu Verbündeten). Zusätzlich greift die Einzelspieler-Sofortsieg-Prüfung („kein Gegner von Spieler 1 mehr am Leben“) im Mehrspieler nicht mehr.",
+ "beschreibung": "Counter Wiggles: Hat in der Lobby niemand eine Seite gewählt, werden die Spieler beim Start abwechselnd auf Counters und Terrors verteilt – sonst endete die Partie sofort. Gleiche Seite = verbündet, andere Seite = Feind, auf allen PCs gleich. Die Einzelspieler-Sofortsieg-Prüfung greift im Mehrspieler nicht mehr. Meldungen deutsch oder englisch je nach Spielsprache.",
  "braucht": [
   "mp_teams"
  ],
@@ -36,7 +36,7 @@
    "anzahl": 1
   }
  ],
- "mp": "teilgetestet (nur Anzeige-Texte; GOG englisch allein 15.12.: Koop dre_koop_tx → englisch, CW-Start ohne Fehler, Ausdruck in Tcl 8.3 ✔; Koop/CW mit Windows ausstehend)",
+ "mp": "teilgetestet (nur Anzeige-Texte)",
  "herkunft": "Diggles-RE (eigener Mod)",
  "kategorie": "Mehrspieler",
  "version": "5"

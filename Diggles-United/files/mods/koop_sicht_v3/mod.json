@@ -7,7 +7,7 @@
  "braucht": [
   "mp_koop"
  ],
- "beschreibung": "Koop-Kampagne, Befunde 06.12. (Analyse decomp/out/a_sicht/ANALYSE_A.md): (1) Elfenwelt/Walhalla/Abspann: Die Story deckt mit set_fow_begin nur für Spieler 1 auf – jetzt auch für den Gast (zusätzlich spiegelt die Hülle ab nacht101 die Grenze). (2) Vor Walhalla gemeinsames Laden (Gleichstand), damit der Gast im Abspann die richtige Landschaft sieht (Schalter diggles_re_ohne_walhalla_gleichstand). (3) Laufschriften scroller5/6 (Abspann), scroller.bin (Fenris-Ende) und scroller2 (Walhalla) gehen an den Gast. (4) Rückfall-Uhr des Gasts 900 s statt 460 s. (5) Abspann-Ende über dre_partie_ende der Hülle (gegen den Absturz am Abspann-Ende), ohne neue Hülle wie bisher. v2 (06.12., Koop-Test KS-Portal): Nach einer Sequenz, in der die eigenen Zwerge weit gewandert sind (Elfenportal → Endkampf-Arena) oder beim Start im Tor geparkt waren, springt die Kamera des Gasts auf die eigenen Zwerge statt auf die veraltete Stelle (graues Bild). Dazu ein Tcl-Fehler weniger im Protokoll (Sichtweite-Heilung ohne tttfow). v3 (Review 07.12.): dre_koop_zwergpos in catch (ein Fehler dort haette Zuschauen/Kamera der Sequenz verhindert).",
+ "beschreibung": "Koop-Kampagne, Ende der Geschichte: Elfenwelt, Walhalla und Abspann sind auch beim Mitspieler aufgedeckt, vor Walhalla laden beide gemeinsam (richtige Landschaft im Abspann), die Laufschriften des Abspanns erscheinen auch beim Mitspieler, und das Spielende ist abgesichert. Nach weiten Sequenzen (Elfenportal → Endkampf) springt seine Kamera auf die eigenen Zwerge statt auf ein graues Bild.",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/story/story.tcl",

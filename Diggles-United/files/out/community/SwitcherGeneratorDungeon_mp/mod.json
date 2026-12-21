@@ -2,7 +2,7 @@
  "name": "SwitcherGeneratorDungeon_mp",
  "version": "1.2-dre-mp1",
  "beschreibung": "F1 (nur Host bzw. allein): neue Gebiete erzeugen an/aus (aus = auch die Story pausiert), Baustile der Zonen mischen. MP-Fassung: Gast sieht nur einen Hinweis, ohne Umschalten Original-Weg je Zone, alte Spielstände abgesichert.",
- "herkunft": "Community-Mod SwitcherGeneratorDungeon von Abys, cech12 (DigglesMods, GPL-3), umgewandelt mit dre_import.py; DRE-MP-Fassung mit decomp/vorschlaege/v20/sgd_mp_anpassen.py",
+ "herkunft": "Community-Mod SwitcherGeneratorDungeon von Abys, cech12 (DigglesMods, GPL-3), für den Mehrspieler angepasst",
  "lizenz": "GPL-3.0",
  "einstellungen": {},
  "einstellungen_def": [],

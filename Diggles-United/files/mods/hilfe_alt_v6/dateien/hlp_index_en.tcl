@@ -1,5 +1,5 @@
 textwin clear
-textwin print "/(ac)/(fn1)Wiggles Keyboard/p/(fn0)"
+textwin print "/(ac)/(fn1)Diggles - Keyboard/p/(fn0)"
 textwin print "/(al)/p/p"
 textwin print "/(tb30)F1/(tb45)Help/p"
 textwin print "/(tb30)F2/(tb45)Quicksave/p"

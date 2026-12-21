@@ -4,7 +4,7 @@
  "kategorie": "Mehrspieler",
  "herkunft": "Diggles-RE (eigener Mod)",
  "mp": "ungetestet",
- "beschreibung": "K59: Schlüpft das Drachenbaby des Gasts, blieb das schwarze Ei noch ~8 s im Inventar des Gast-Zwergs (der Host darf es nicht löschen und bat erst beim Nachsehen per dre_koop_del). Jetzt entfernt der Gast-PC das Ei sofort, wenn er sein Baby anlegt (ein Ei, nur vom Gast gesteuert, Umkreis 6). v2 (05.12.): Review-Fund behoben – Ei aus dem Inventar nur bei Zwergen entfernen, die dieser PC steuert.",
+ "beschreibung": "Koop: Schlüpft das Drachenbaby des Mitspielers, verschwindet das schwarze Ei sofort aus dem Inventar seines Zwergs (vorher noch ~8 s).",
  "aenderungen": [
   {
    "datei": "data/Scripts/misc/dre_koop.tcl",

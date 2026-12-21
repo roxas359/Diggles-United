@@ -4,7 +4,7 @@
  "kategorie": "Komfort",
  "herkunft": "Diggles-RE (eigener Code)",
  "mp": "ungetestet",
- "beschreibung": "Nutzer 06.12. (F3-Seite): Hinweiszeile „Nur Anzeige: Zwerge deines Mitspielers …“ und die Datenfrische „(vor N s)“ entfernt (de/en; unübersichtlich bei langen Inventarlisten). Alter auf der deutschen Seite genau: aus der Zwerg-Variablen birthtime (die Freizeit verschiebt sie: sauber altert langsamer), wie die englische Seite – vorher aus dem Attribut GnomeAge (Geburtszeit beim Erzeugen, z. B. 70 statt 67). Fremde Zwerge: birthtime per obj_eval, sonst wie bisher. Setzt f3_mitspieler v6 voraus.",
+ "beschreibung": "F3-Zwergeliste: Der Hinweis „Nur Anzeige …“ und die Angabe „(vor N s)“ sind weg (übersichtlicher bei langen Inventarlisten). Das Alter auf der deutschen Seite stimmt jetzt genau (wie auf der englischen; vorher z. B. 70 statt 67), auch bei Zwergen des Mitspielers. Braucht f3_mitspieler.",
  "aenderungen": [
   {
    "datei": "data/Scripts/text/doc/de/info_gnomes.tcl",

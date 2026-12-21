@@ -1,7 +1,7 @@
 {
  "name": "startkamera_v3",
  "version": "3",
- "beschreibung": "Diggles-RE (eigener Code, 07.12./10.12.2026): Startkamera auf den ersten eigenen Zwerg - bei Host und Gast. v1: Gast-Kamera im Kartenursprung 0/0 -> auf den Zwerg. v2: Gast wie Host auf die eigene Feuerstelle. v3 (Nutzertest 10.12. 14:38, 3v3 640, W2632): Die Feuerstelle liegt je nach Startplatz-Vorlage 12-20 Felder neben den Zwergen im Dunkeln - die Kamera zeigte ein schwarzes Bild. Jetzt (Nutzer 14:50) immer auf den ersten eigenen Zwerg der Liste - dort ist sicher Sicht (ohne Zwerge: Feuerstelle), auch in GameObserver SetStartView (Host).",
+ "beschreibung": "Beim Partie-Start zeigt die Kamera bei Host und Mitspieler auf den ersten eigenen Zwerg (vorher beim Mitspieler auf die Kartenecke bzw. ein schwarzes Bild neben der Feuerstelle).",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/zwerg/z_events.tcl",
@@ -15,5 +15,6 @@
    "neu": "\t\tproc SetStartView {} {\r\n\t\t\t;# DRE startkamera v3 (Nutzertest 10.12., W2632): erster eigener Zwerg statt Feuerstelle (liegt je nach Startplatz-Vorlage abseits im Dunkeln)\r\n\t\t\tset l [obj_query 0 -owner [net localid] -class Zwerg -limit 1]\r\n\t\t\tif {$l==0} {\r\n\t\t\t\tset l [obj_query 0 -owner [net localid] -class Feuerstelle]\r\n\t\t\t}\r\n\t\t\tif {$l==0} { return }\r\n\t\t\tset_view [get_posx [lindex $l 0]] [get_posy [lindex $l 0]] 1.5 -0.425 0\r\n\t\t}\r\n",
    "anzahl": 1
   }
- ]
+ ],
+ "herkunft": "Diggles-RE, eigener Code"
 }

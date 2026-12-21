@@ -1,6 +1,6 @@
 {
  "name": "mp_schatzbuch",
- "beschreibung": "Schatzbücher: Client-Zwerge bekommen den Bonus (Host liest das Buch für sie). Fässer und Schatzkisten: geben im Mehrspieler wieder ihren ganzen Inhalt her (Original brach je nach Spielernummer nach dem ersten Gegenstand ab), Inhalt einer Schatzkiste gehört dem Öffner statt immer dem Host. v3 (21.11., Review): Erwachsen-Nachruestung nur, wenn das Baby eine Geburtszeit hat (sonst Tcl-Fehler in state idle bei Babys ohne birthtime). v4 (22.11., Testkampagne K5): Beim Mitspieler (Koop) liessen sich Schatzbücher nicht aufnehmen – die Farbe des Buchs (rot/blau/grün/braun) legt nur der Host in Editor_Set_Info fest, die Kopie beim Gast hat Farbe 0, und beim Aufnehmen brach set_anim „buch_0.schweben“ ab (W1141). Jetzt gilt bei unbekannter Farbe blau (nur das Aussehen des schwebenden Buchs). v5 (22.11., K8): Öffnet ein Mitspieler ein Fass oder eine Schatzkiste, meldet der Host das Herausnehmen jedes Gegenstands samt Lage an den Mitspieler – vorher hing der Inhalt dort weiter im Behälter, versank mit den Fassbrettern und verschwand (auch aus dem Inventar).",
+ "beschreibung": "Mehrspieler: Schatzbücher geben auch den Zwergen des Mitspielers den Bonus und lassen sich bei ihm aufnehmen. Fässer und Schatzkisten geben ihren ganzen Inhalt her (das Original brach je nach Spielernummer nach dem ersten Gegenstand ab), der Inhalt gehört dem, der öffnet, und verschwindet beim Mitspieler nicht mehr mit den Fassbrettern.",
  "mp": "ungetestet",
  "kategorie": "Mehrspieler",
  "herkunft": "Diggles-RE (eigener Mod)",

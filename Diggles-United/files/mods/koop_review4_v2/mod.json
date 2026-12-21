@@ -2,10 +2,10 @@
  "name": "koop_review4",
  "version": "2",
  "kategorie": "mp",
- "herkunft": "Diggles-RE, eigener Code (Solo 26.11., Review 4)",
+ "herkunft": "Diggles-RE, eigener Code",
  "mp": true,
  "voraussetzung": "mp_koop, mp_material, Huelle ab nacht84e (dre_nummer_info)",
- "beschreibung": "Review 4 (26.11.): Material-Abgabe erst 30 s nach dem Laden und nicht mit alter Liste (sonst doppeltes Material beim Host); Merker je Objektnummer (Werte, Muetzenwerte, Muetzenfarbe, Ess-Bitten) bei neuer Nummern-Generation geloescht; nach dem Laden Kartenversatz/Inventar-/Auftrags-Merker zurueckgesetzt (kein falscher Weltwechsel, Meldungen nach aelterem Stand); ungueltiger Haken haelt die Einhaenge-Warteliste nicht mehr auf; Aussehen-Abgleich mit eigenem Zeitmerker; Lorelei: nach Speichern/Laden waehrend der Entfuehrung bekommt der Gast seine Zwerge zurueck. | v2: Gast-Lager-Abgleich fuegt nichts wieder ein, was gerade ein Host-Objekt traegt (doppelt im Spielstand); Partner nicht setzen, wenn der Ziel-Zwerg nachweislich einen anderen Partner hat. myref_heilen: Zuordnung ueber die alte Farm-Nummer nur, wenn diese Nummer keine gueltige Farm mehr ist.",
+ "beschreibung": "Koop-Korrekturen beim Laden: kein doppeltes Material beim Host, keine veralteten Meldungen oder falschen Weltwechsel nach dem Laden, nichts doppelt im Spielstand; bei der Lorelei bekommt der Mitspieler seine Zwerge auch nach Speichern/Laden während der Entführung zurück.",
  "aenderungen": [
   {
    "datei": "data/Scripts/misc/dre_mp_material.tcl",

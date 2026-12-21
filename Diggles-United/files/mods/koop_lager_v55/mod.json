@@ -4,7 +4,7 @@
  "kategorie": "Mehrspieler",
  "herkunft": "Diggles-RE (eigener Mod)",
  "mp": "Koop-Test 22.11.",
- "beschreibung": "Koop-Weltwechsel: Ringe und Drachenei in einem Lager des Gasts oberhalb der Linie werden wie beim Host herausgeworfen und mitgenommen (Nutzerwunsch N6). BetterStorage räumte nur Host-Lager aus; Gast-Lager oberhalb der Linie werden beim Wechsel gelöscht – samt Inhalt. Der Gast-PC wirft die Gegenstände selbst heraus (Fernaufruf über einen Gast-Zwerg), die Host-Kopie ebenso; ihre Lage wird vor dem Gleichstand-Speichern erneut gesetzt. Braucht BetterStorage (Anker auf dessen Zeile) und mp_koop v12.",
+ "beschreibung": "Koop-Weltwechsel: Ringe und Drachenei in einem Lager des Mitspielers oberhalb der Linie werden wie beim Host herausgeworfen und mitgenommen – vorher wurden sie mit dem Lager gelöscht. Braucht BetterStorage.",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/story/story.tcl",

@@ -3,8 +3,8 @@
  "version": "2",
  "kategorie": "Mehrspieler",
  "herkunft": "Diggles-RE (eigener Code)",
- "mp": "ungetestet (v1 getestet W2811; v2 zielt auf die Zwerge, W2826)",
- "beschreibung": "Freie Mehrspieler-Partie: Nach dem Laden eines Spielstands fährt die Kamera des Gasts einmal zur Mitte seiner eigenen Zwerge (ohne Zwerge zur Feuerstelle), statt dort zu stehen, wo der Host beim Speichern war. Notbremse: Datei diggles_re_ohne_gastkamera im Spielordner.",
+ "mp": "teilgetestet (Vorfassung mit zwei PCs getestet)",
+ "beschreibung": "Freie Mehrspieler-Partie: Nach dem Laden eines Spielstands fährt die Kamera des Mitspielers einmal zur Mitte seiner eigenen Zwerge (ohne Zwerge zur Feuerstelle), statt dort zu stehen, wo der Host beim Speichern war.",
  "braucht": [
   "gast_gruppen_v1"
  ],

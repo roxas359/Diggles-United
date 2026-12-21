@@ -1,7 +1,7 @@
 {
  "name": "ki_ueberfall_weg_v3",
  "version": "3",
- "beschreibung": "KI-Überfälle nur bei freiem Weg: Die KI schickt ihren Kampftrupp erst los, wenn ein begehbarer Weg zum Gegner offen ist – Erde und Fels sperren (vorher lief der Trupp los, kam nicht an und kehrte nach Zeitablauf um; mit Friedenswand grub die KI sich einen eigenen Gang). Ist kein Weg frei, prüft sie jede Minute neu. Wird ein Weg frei – du gräbst einen Gang zu ihr oder sie legt beim Ausbau zufällig einen frei –, greift sie sofort an und danach wieder im eingestellten Abstand. Eine erreichbare geschlossene Tür vor dem Ziel zählt als Weg (die KI greift die Tür an). Die KI gräbt keinen eigenen Gang zum Gegner (die Einstellung „Gang zum Gegner“ ist seit v3 entfernt, Nutzer 12.12.). Nur freies Spiel und Mehrspieler, nicht die Kampagne. Löst ki_friedenswand ab. | v2: Solange die Friedenswand steht, plant die KI keine Überfälle – auch mit „Gang zum Gegner: an“ (in v1 fehlte das Wissen um die Friedenszeit, der Trupp lief im Langlauf 11.12. schon 4 min vor Ende los).",
+ "beschreibung": "KI-Überfälle nur bei freiem Weg: Die KI schickt ihren Kampftrupp erst los, wenn ein begehbarer Weg zum Gegner offen ist (eine erreichbare geschlossene Tür zählt, die greift sie an). Sonst prüft sie jede Minute neu; wird ein Weg frei, greift sie sofort an und danach im eingestellten Abstand. Solange die Friedenswand steht, plant sie keine Überfälle. Die KI gräbt keinen eigenen Gang zum Gegner. Nur freies Spiel und Mehrspieler, nicht die Kampagne.",
  "mp": "ungetestet",
  "herkunft": "Diggles-RE (eigener Mod)",
  "kategorie": "KI",

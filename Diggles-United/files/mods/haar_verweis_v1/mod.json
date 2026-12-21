@@ -5,7 +5,7 @@
  "herkunft": "Diggles-RE (eigener Mod)",
  "mp": "egal (lokal)",
  "voraussetzung": "verweis_schutz (dre_vs_fremd, dre_verweise_pruefen in z_procs.tcl) - im Pack danach einreihen",
- "beschreibung": "Beim Tod eines Zwergs loescht das Original seine Voodoo-Haare bzw. die Brille ueber die gespeicherte Nummer, ohne zu pruefen, was diese Nummer inzwischen ist (z_events.tcl evt_zwerg_die_proc). Jetzt nur, wenn das Objekt noch Haare/Brille ist und an keinem anderen Objekt haengt; sonst Meldung 'DRE haar_verweis' und nichts geloescht. Die regelmaessige Verweis-Pruefung (verweis_schutz v2, nach dem Laden und alle 5 min) leert zusaetzlich solche veralteten Haar-/Brillen-Verweise.",
+ "beschreibung": "Beim Tod eines Zwergs löscht das Spiel seine Voodoo-Haare bzw. Brille jetzt nur, wenn das gemerkte Objekt wirklich noch Haare/Brille ist – vorher konnte nach einer neu vergebenen Nummer ein fremdes Objekt verschwinden.",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/zwerg/z_events.tcl",

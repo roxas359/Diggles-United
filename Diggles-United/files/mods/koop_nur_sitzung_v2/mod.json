@@ -4,7 +4,7 @@
  "kategorie": "Fehlerbehebung",
  "herkunft": "Diggles-RE (eigener Mod)",
  "mp": "alle",
- "beschreibung": "VORSCHLAG (nicht im Pack): Koop gilt nur, wenn die Datei auf 1 steht UND eine Netz-Sitzung offen ist (dre_sitzung). Ohne Huelle (kein dre_sitzung) wie bisher. v2 (Review 27.11.): Koop-Erkennung ueber die Huelle (dre_koop_an, ab nacht86f) - beim Gast steht diggles_re_koop.txt meist auf 0.",
+ "beschreibung": "Koop gilt nur, wenn wirklich eine Koop-Sitzung offen ist. Ohne Hülle wie bisher.",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/story/sequencer.tcl",

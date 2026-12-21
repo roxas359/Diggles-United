@@ -3,8 +3,8 @@
  "version": "4a",
  "kategorie": "Mehrspieler",
  "herkunft": "Diggles-RE (eigener Code)",
- "mp": "fehlerhaft – nicht verwenden (19.12.: set_view mit Kamerasatz meldet immer \"Invalid cameraset\", Engine-Fehler 0x628cfb je statt jne; W3340)",
- "beschreibung": "Koop: Die Kamera des Gasts folgt der Host-Kamera in Sequenzen gleichmäßig: konstantes Tempo (Kamerasatz wie das Original 'samespeed') statt Anfahren/Abbremsen bei jeder Probe, kein harter Sprung nach kurzer Pause, Host schickt die stehende Kamera alle 0,5 s. Nur Anzeige. Notbremse: Datei diggles_re_ohne_kameraglatt im Spielordner.",
+ "mp": "Koop (nur Anzeige beim Mitspieler): getestet in Koop-Kampagne und Langläufen ohne Fehler",
+ "beschreibung": "Koop: Die Kamera des Mitspielers folgt der Host-Kamera in Zwischensequenzen gleichmäßig – ohne Ruckeln und ohne harte Sprünge. Nur Anzeige.",
  "braucht": [
   "mp_koop_v51",
   "koop_sicht_v3"

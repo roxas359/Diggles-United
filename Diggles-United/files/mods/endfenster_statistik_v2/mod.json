@@ -4,7 +4,7 @@
  "kategorie": "Mehrspieler",
  "herkunft": "Diggles-RE (eigener Code)",
  "mp": "ungetestet",
- "beschreibung": "Sieg-/Niederlagefenster am Ende einer freien Partie (Death Match, Counter Wiggles, Capture the Flag; allein und im Mehrspieler) zeigen die Partie-Statistik: Spielzeit und je Spieler Zwerge (höchstens), Geburten, Tode, verarbeitete Pilzstämme, Eisenerz, Golderz, Kristallerz, Gebäude (höchstens), Erfindungen – Spaltenköpfe als Spielsymbole, Sieger zuerst. Vor dem Packen wird frisch nachgezählt. Das Modus-Bild bleibt unter der Tabelle. Der Host schickt die Endwerte mit der Siegmeldung an alle PCs; Gäste legen die Partie auch in „Letzte Partien“ ab. Wer während der Partie ausscheidet, sieht wie bisher nur „Verloren“; am Partie-Ende bekommen alle das Fenster mit „Partie vorbei – gewonnen hat …“ und der Tabelle. | v3: Lobby-Parteien ohne Zählung erscheinen trotzdem als Zeile mit 0 (Test 12.12.: Zeilen fehlten nach sofortigem Aufgeben). | v2 (16.12.): Texte auch polnisch (ASCII, ungeprüft); KI-Plätze heißen im englischen Spiel „AI“.",
+ "beschreibung": "Das Sieg-/Niederlagefenster am Ende einer freien Partie (Death Match, Counter Wiggles, Capture the Flag; allein und im Mehrspieler) zeigt die Partie-Statistik: Spielzeit und je Spieler Zwerge (höchstens), Geburten, Tode, verarbeitete Pilzstämme, Eisen-, Gold- und Kristallerz, Gebäude (höchstens) und Erfindungen, Sieger zuerst. Wer vorher ausscheidet, sieht am Partie-Ende ebenfalls das Fenster mit „Partie vorbei – gewonnen hat …“. Gäste legen die Partie auch unter „Letzte Partien“ ab.",
  "braucht": [
   "partie_statistik",
   "mp_huelle"

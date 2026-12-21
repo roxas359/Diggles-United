@@ -4,7 +4,7 @@
  "kategorie": "BugFix",
  "herkunft": "BugFix 1.6.1 (DigglesMods, GPL-3), auf den Diggles-RE-Stand angepasst",
  "lizenz": "GPL-3.0",
- "beschreibung": "Die Liege springt nicht mehr hoch, solange behandelt wird (sie blinkt in Position), der Patient steht beim Warten auf den Arzt nicht auf, Arzt und Patient stoßen nicht zusammen (Platz 19 → 17). Aus BugFix 1.6.1 übernommen (Prüfung N-a, decomp/N_A_MODS_0112.md).",
+ "beschreibung": "Die Liege springt nicht mehr hoch, solange behandelt wird, der Patient steht beim Warten auf den Arzt nicht auf, und Arzt und Patient stoßen nicht zusammen. Aus BugFix 1.6.1 übernommen.",
  "mp": "ungetestet",
  "aenderungen": [
   {

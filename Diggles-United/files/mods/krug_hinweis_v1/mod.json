@@ -4,7 +4,7 @@
  "kategorie": "Komfort",
  "herkunft": "Diggles-RE (eigener Code)",
  "mp": "ungetestet",
- "beschreibung": "Nutzer 06.12.: Fenris' Krug (Lavawelt) heißt beim Darüberfahren „Krug (mit Pilzschnaps vergiften)“ / „mug (poison with mushroom schnapps)“. Klappt das Vergiften nicht, sagt eine Laufschrift warum: kein Pilzschnaps im Inventar, Krug schon vergiftet oder Fenris zu nah (Original: nur Kopfkratzen). Keine neuen Ereignisse oder Attribute.",
+ "beschreibung": "Fenris' Krug (Lavawelt) heißt beim Darüberfahren „Krug (mit Pilzschnaps vergiften)“. Klappt das Vergiften nicht, sagt eine Laufschrift warum: kein Pilzschnaps im Inventar, Krug schon vergiftet oder Fenris zu nah (Original: nur Kopfkratzen).",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/story/Lavawelt.tcl",

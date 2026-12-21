@@ -9,7 +9,7 @@
   "Weitere Felder: gruppe (id aus gruppen), titel (Anzeigename, sonst Mod-Name), info (kurze Erklärung), mp_pflicht (ohne ihn laufen Mehrspieler/Koop fehlerhaft – nur Anzeige).",
   "Mods des Basis-Packs ohne Eintrag erscheinen im Kasten „Neu, noch nicht eingeordnet“ mit Haken. Prüfen: python3 decomp/tools/einfach_pruefen.py"
  ],
- "basis_pack": "test_v303t.json",
+ "basis_pack": "test_v304b.json",
  "gruppen": [
   {
    "id": "fehler",
@@ -35,6 +35,11 @@
    "id": "extras",
    "name": "Extras",
    "text": "Neue Gegenstände, Bauteile und Spielregeln."
+  },
+  {
+   "id": "grafik",
+   "name": "Grafiken",
+   "text": "Reine Anzeige auf diesem PC: ändert nichts am Spiel und nichts an der Prüfsumme – du und dein Mitspieler könnt das unterschiedlich eingestellt haben."
   },
   {
    "id": "waffenkammer",
@@ -304,13 +309,13 @@
    "art": "fest",
    "einst_verbergen": true,
    "titel": "Alter, Bevölkerung, Gehirn (ChangeGameSettings)",
-   "info": "immer an, Werte fest: Alter 24, Bevölkerung 22 und Gehirn 100/200 wie das Original (09.12.). Gehirn je Platz: Parteien; die Zivilisationsstufe rechnet fest wie bisher (hirn_original)."
+   "info": "immer an, Werte fest: Alter 24, Bevölkerung 22 und Gehirn 100/200 wie das Original. Gehirn je Platz: Parteien; die Zivilisationsstufe rechnet wie im Original."
   },
   "recycling_mp": {
    "gruppe": "komfort",
    "art": "schalter_einst",
    "titel": "Recyceln mit Alt-Klick (Recycling)",
-   "info": "Recyceln mit Alt-Klick (3 Einst.); abwählbar seit 08.12. (M4), „Recyceln im Mehrspieler“ geht mit"
+   "info": "Recyceln mit Alt-Klick (3 Einst.); „Recyceln im Mehrspieler“ geht mit"
   },
   "productionstatistics_mp": {
    "gruppe": "komfort",
@@ -334,7 +339,7 @@
    "gruppe": "komfort",
    "art": "fest_einst",
    "titel": "Größeres Lager (BetterStorage)",
-   "info": "größeres Lager (2 Einst.); bleibt fest an: 8 andere Mods (Lager, Koop-Lager, Kiepen, Recycling, DreLager …) bauen auf seinen Zeilen auf (M4, 08.12.)"
+   "info": "größeres Lager (2 Einst.); bleibt fest an: 8 andere Mods (Lager, Koop-Lager, Kiepen, Recycling, DreLager …) bauen darauf auf"
   },
   "barrow": {
    "gruppe": "extras",
@@ -457,7 +462,7 @@
   "schild_fix": {
    "gruppe": "fehler",
    "art": "fest",
-   "info": "Schilde wirken wieder (verändert Kampfbalance → Frage 2)"
+   "info": "Schilde wirken wieder (verändert die Kampfbalance)"
   },
   "farm_eltern": {
    "gruppe": "fehler",
@@ -597,7 +602,7 @@
   "erfindung_log": {
    "gruppe": "fehler",
    "art": "fest",
-   "info": "nur Diagnose-Zeile im Log (→ Frage 6)"
+   "info": "nur eine Diagnose-Zeile im Log (für Fehlerberichte)"
   },
   "lorelei_gast": {
    "gruppe": "mp",
@@ -698,7 +703,7 @@
   "fernschuss_abwehr": {
    "gruppe": "fehler",
    "art": "fest",
-   "info": "Spinnen wehren sich (verändert Kampf leicht → Frage 2)"
+   "info": "Spinnen und Brut greifen Fernschützen an, statt sich abschießen zu lassen (verändert den Kampf leicht)"
   },
   "lorelei_fix": {
    "gruppe": "fehler",
@@ -709,7 +714,7 @@
    "gruppe": "komfort",
    "art": "schalter_einst",
    "titel": "Bücher nach Fertigkeit (DreLager)",
-   "info": "Bücher nach Fertigkeit stapeln (1 Haken); abwählbar seit 08.12. (M4)"
+   "info": "Bücher nach Fertigkeit stapeln (1 Haken)"
   },
   "dimensionstor_fix": {
    "gruppe": "mp",
@@ -733,7 +738,7 @@
    "gruppe": "mp",
    "art": "fest",
    "mp_pflicht": true,
-   "info": "Koop nur mit Sitzung (Beschreibung sagt noch „VORSCHLAG, nicht im Pack“)"
+   "info": "Koop-Modus nur bei offener Netz-Sitzung – im Einzelspiel bleibt alles wie im Original"
   },
   "volk_fix": {
    "gruppe": "mp",
@@ -761,14 +766,14 @@
    "gruppe": "mp",
    "art": "fest",
    "titel": "Aus verbündeten Lagern essen",
-   "info": "Aus verbündeten Lagern essen (Nutzer 08.12.: immer an; abschaltbar nur im Entwickler-Modus)",
+   "info": "Aus verbündeten Lagern essen (immer an)",
    "einst_verbergen": true
   },
   "mp_verbuendete": {
    "gruppe": "mp",
    "art": "fest",
    "titel": "Koop-Hilfen auch im freien Mehrspieler",
-   "info": "Koop-Hilfen auch im freien Mehrspieler (Nutzer 08.12.: immer an; abschaltbar nur im Entwickler-Modus)",
+   "info": "Koop-Hilfen auch im freien Mehrspieler (immer an)",
    "einst_verbergen": true
   },
   "koop_stufe": {
@@ -902,7 +907,7 @@
   "notessen": {
    "gruppe": "fehler",
    "art": "fest",
-   "info": "Notessen (vom Nutzer gewollt)"
+   "info": "Notessen: hungrige Zwerge suchen auch weiter entfernt nach Essen, statt zu verhungern"
   },
   "koop_inv_host": {
    "gruppe": "mp",
@@ -985,7 +990,7 @@
   "ki_besiegt": {
    "gruppe": "werte",
    "art": "fest",
-   "info": "Spielregel KI-Volk besiegt; tuer_modus braucht ihn (→ Frage 3)"
+   "info": "Spielregel „KI-Volk besiegt“ (nötig für die Tür-Einstellung)"
   },
   "f3_mitspieler": {
    "gruppe": "mp",
@@ -1093,7 +1098,7 @@
   "marken_alle": {
    "gruppe": "komfort",
    "art": "schalter",
-   "info": "ALT + „Löschen“ entfernt alle eigenen Grabmarkierungen; abwählbar seit 08.12. (M4, Hülle ab nacht108)",
+   "info": "ALT + „Löschen“ entfernt alle eigenen Grabmarkierungen",
    "titel": "Alle Grabmarken löschen (ALT + Löschen)"
   },
   "f3_genau": {
@@ -1271,13 +1276,13 @@
    "gruppe": "komfort",
    "art": "fest",
    "titel": "Partie-Statistik („Letzte Partien“)",
-   "info": "zählt je Partei Zwerge, Geburten, Tote, Pilze, Erz, Kristalle, Gebäude und Erfindungen; Anzeige im Modmanager unter „Letzte Partien“ – fest, weil Endfenster-Statistik und Stein-Aufräumer ihn brauchen (14.12.)"
+   "info": "zählt je Partei Zwerge, Geburten, Tote, Pilze, Erz, Kristalle, Gebäude und Erfindungen; Anzeige im Modmanager unter „Letzte Partien“ – fest, weil Endfenster-Statistik und Stein-Aufräumer ihn brauchen"
   },
   "drekampfpuppe": {
    "gruppe": "extras",
    "art": "schalter_einst",
    "titel": "Kampfpuppe (DreKampfpuppe)",
-   "info": "neues Gebäude zum Kampftraining (6 Einst.); Release-Zustand: aus"
+   "info": "neues Gebäude zum Kampftraining (6 Einst.); Standard: aus"
   },
   "gespraech_partner_weg": {
    "gruppe": "fehler",
@@ -1595,6 +1600,21 @@
    "gruppe": "fehler",
    "art": "fest",
    "info": "Mehrfach eingebaute Bausteine bekommen eigene Namen je Einbau – Troll-Wachen, Schalter und Wegpunkte jeder Kopie bleiben getrennt (vorher starben Trolle in Troll Raid)"
+  },
+  "uhr_glatt": {
+   "gruppe": "grafik",
+   "art": "schalter",
+   "titel": "Schönere Spieluhr",
+   "info": "Spieluhr unten rechts ohne dunkle Flecken an den Ziffern, mit gleichmäßigem Ring um die Mitte. Wird auf deinem PC aus der Original-Uhr erzeugt."
+  },
+  "uhrzeiger_eisen": {
+   "gruppe": "grafik",
+   "art": "lokal",
+   "schalter_datei": "diggles_re_uhrzeiger.txt",
+   "standard_an": true,
+   "alt_aus_datei": "diggles_re_ohne_uhrzeiger",
+   "titel": "Eisen-Uhrzeiger",
+   "info": "Schmiedeeiserner Zeiger statt des einfachen Original-Zeigers. Wirkt beim nächsten Spielstart. Nur auf diesem PC."
   }
  }
 }

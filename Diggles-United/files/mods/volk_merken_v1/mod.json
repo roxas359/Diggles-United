@@ -4,7 +4,7 @@
  "kategorie": "Mehrspieler",
  "herkunft": "Diggles-RE (eigener Code)",
  "mp": "ungetestet",
- "beschreibung": "Koop (Langlauf 07.12.): dre_koop_volk_merken schrieb die gemerkten Völker mit \"set dre_koop_voelker 1 0\" (Liste ohne Klammern) in den StoryMgr – das ist ein Tcl-Fehler (5× je Laden im Log), gemerkt wurde nie etwas. Jetzt richtig als Liste. Der Rückfall über das Volk der Zwerge (volk_fix) bleibt.",
+ "beschreibung": "Koop: Die gemerkten Völker der Spieler werden jetzt richtig im Spielstand abgelegt (vorher ein Tcl-Fehler bei jedem Laden, gemerkt wurde nie etwas).",
  "aenderungen": [
   {
    "datei": "data/Scripts/misc/dre_koop.tcl",

@@ -4,7 +4,7 @@
  "kategorie": "Fehlerbehebung",
  "herkunft": "Diggles-RE (eigener Mod)",
  "mp": "ungetestet",
- "beschreibung": "Neue Gebiete (Nachladen beim Graben) werden nur dort erzeugt, wo noch niemand gegraben hat. Mit SwitcherGeneratorDungeon kann man die Erzeugung ausschalten; gräbt man dann Höhlen und schaltet sie wieder an, setzte das Spiel neue Bausteine (Gänge mit Erde) mitten in die fertigen Höhlen (Nutzer 24.11. 21:07). Jetzt: (1) vor jeder Erzeugung werden freie Raster-Blöcke mit gegrabenen Zellen als erzeugt markiert, (2) ein Baustein, dessen Rechteck gegrabene Zellen enthält, wird ausgelassen. Story-Bausteine (Name mit _unq_) werden nie ausgelassen (sonst fehlt ein Teil der Geschichte); das Protokoll meldet sie. v2: Meldungen zusätzlich per dre_log ins Hüllen-Log (Hülle ab nacht84b), weil Tcl-log dort nicht ankommt. v3 (K64): Story-Bausteine (*_unq_*), die schon in der Warteschlange stehen (z. B. Fenris-Verstecke nach der alten Sandburg), werden auch bei ausgeschalteter Erzeugung sofort geladen – vorher warteten sie und fielen beim Wiedereinschalten auf inzwischen gegrabene Höhlen.",
+ "beschreibung": "Neue Gebiete (Nachladen beim Graben) entstehen nur dort, wo noch niemand gegraben hat. Wer mit SwitcherGeneratorDungeon die Erzeugung aus- und später wieder einschaltet, bekommt keine neuen Gänge mitten in seine fertigen Höhlen mehr. Story-Bausteine werden nie ausgelassen (sonst fehlt ein Teil der Geschichte) und auch bei ausgeschalteter Erzeugung gleich geladen.",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/story/story.tcl",

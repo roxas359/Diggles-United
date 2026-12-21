@@ -1,6 +1,6 @@
 {
  "name": "mp_karten",
- "beschreibung": "Zufallskarten („Map: generiert“): jeder Spieler bekommt seinen Startplatz, Kartenliste wird in Stücken verschickt (große Karten hängten den Mitspieler auf), Startabstand im Modmanager wählbar. Startplätze werden den tatsächlichen Spielern zugeordnet (eigene Karten: Spieler je Startplatz frei wählbar; feste Karten: unbesetzte Startplätze gehen an Spieler ohne Startplatz). v6 (Nutzer 12.11.): Start-Feuerstellen kommen als Kiste (wie in der Kampagne) und werden aufgebaut – die aus der Karte gesetzten wackelten (Animations-Ruck). v7 (14.11., Plan 90): Lade-Lobby lädt statt der Karte nur eine leere Mini-Karte, danach gleich den Spielstand – ein Ladebildschirm, keine frischen Karten-Objekte (abschaltbar: Datei diggles_re_ohne_leerkarte im Spielordner). v11 (14.12.): bis zu 60 statt 20 Generator-Versuche (Kristall mittel mit 8 Parteien blieb sonst gelegentlich ohne Karte).",
+ "beschreibung": "Karten im Mehrspieler: Bei Zufallskarten bekommt jeder Spieler seinen Startplatz, die Karte wird in Stücken verschickt (große Karten hängten den Mitspieler sonst auf), der Startabstand ist im Modmanager wählbar. Startplätze gehen an die tatsächlichen Spieler (eigene Karten: Spieler je Startplatz frei wählbar). Start-Feuerstellen kommen als Kiste und werden aufgebaut. Die Lade-Lobby lädt gleich den Spielstand (ein Ladebildschirm).",
  "aenderungen": [
   {
    "datei": "data/GameScripts/multiplayer.tcl",

@@ -1,6 +1,6 @@
 {
  "name": "cw_bombe_v2",
- "beschreibung": "v2 (15.12.): Laufschrift englisch, wenn die Spielsprache nicht deutsch ist. Counter Wiggles (Bombenmission): Eine scharfe Bombe, die explodiert, bringt den Terrors jetzt wirklich den Sieg (und eine entschärfte den Counters) – auch wenn ein Mitspieler-Zwerg sie gelegt hat. Sieg- und Verlierer-Meldungen erscheinen je PC nur einmal. Laufschrift „Die Bombe wurde gelegt!“ / „… entschärft!“ jetzt auf allen PCs. Eine scharfe Bombe lässt sich jetzt per Alt-Klick entschärfen (Original bot das nie an); Menütext deutsch („scharf machen“/„entschärfen“). Die englischen Original-Laufschriften „Bomb has been planted/defused“ entfallen (sonst doppelt).",
+ "beschreibung": "Counter Wiggles (Bombenmission): Explodiert eine scharfe Bombe, gewinnen die Terrors wirklich (eine entschärfte Bombe bringt den Counters den Sieg) – auch wenn ein Mitspieler-Zwerg sie gelegt hat. Sieg- und Niederlage-Meldung erscheinen je PC nur einmal, „Die Bombe wurde gelegt!“ / „… entschärft!“ auf allen PCs. Eine scharfe Bombe lässt sich per Alt+Klick entschärfen. Meldungen deutsch oder englisch je nach Spielsprache.",
  "braucht": [
   "mp_cw_cf_meldung"
  ],
@@ -84,7 +84,7 @@
    "anzahl": 1
   }
  ],
- "mp": "teilgetestet (nur Anzeige-Texte; GOG englisch allein 15.12.: Koop dre_koop_tx → englisch, CW-Start ohne Fehler, Ausdruck in Tcl 8.3 ✔; Koop/CW mit Windows ausstehend)",
+ "mp": "teilgetestet (nur Anzeige-Texte)",
  "herkunft": "Diggles-RE (eigener Mod)",
  "kategorie": "Mehrspieler",
  "version": "2"

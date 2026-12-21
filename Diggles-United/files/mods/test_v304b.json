@@ -1,9 +1,9 @@
 {
- "name": "test_v303t",
- "version": "303t",
- "beschreibung": "test_v303s + Hülle nacht140u (Chat-Abstand) + erob_abgleich v2 (Fahnen-Abgleich auch beim Ziehen)",
+ "name": "test_v304b",
+ "version": "304b",
+ "beschreibung": "TEST: test_v304a + Hülle nacht142 (Uhrzeiger-Schalter, #menue karte)",
  "mods": [
-  "mp_huelle_v303t",
+  "mp_huelle_v304b",
   "tuerfix_an_v2",
   "mp_playerlost",
   "mp_pflanzen",
@@ -19,7 +19,7 @@
   "mp_karten",
   "mp_allein_start_v1",
   "mp_ctf",
-  "mp_koop_v52",
+  "mp_koop_v53",
   "mp_material_v52",
   "../out/community/BugFix_01_alter",
   "../out/community/BugFixText_en",
@@ -205,7 +205,7 @@
   "koop_fx_v4",
   "volk_merken_v1",
   "startkamera_v3",
-  "hilfe_alt_v5",
+  "hilfe_alt_v6",
   "koenig_ragnar_v2",
   "mp_sieg_ohne_weiter_v2",
   "mp_fenster_en_v1",
@@ -284,6 +284,8 @@
   "team_regel_v1",
   "ki_voelker_gleich_v1",
   "fanim_fix_v1",
-  "erob_abgleich_v2"
+  "erob_abgleich_v2",
+  "uhr_glatt_v1",
+  "uhrzeiger_eisen_v1"
  ]
 }

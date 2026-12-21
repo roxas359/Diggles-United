@@ -4,7 +4,7 @@
  "kategorie": "Fehlerbehebung",
  "herkunft": "Diggles-RE (eigener Mod)",
  "mp": "Koop-Test 22.11.",
- "beschreibung": "Aufzug-Antriebe (Holz, Dampf, Kristall) werden beim Aufbau an die Decke gesetzt: x auf Feldmitte, y in die oberste hohle Zeile unter fester Decke, z nicht hinter der Deckenkante. Nutzertest 21.11.: Die per Maus gebauten Aufzüge des Gasts hingen zu tief und zu weit hinten (Bauplatz aus dem Geisterbild y 29,24/33,91/33,38, z 12). v2: Korrektur schon im Aufbau-Ereignis (evt_task_buildup), damit auch der Zwerg-Zustand die richtige Lage trägt – der Host spielte den Aufbau sonst mit dem rohen Bauplatz nach (W1081). Greift nur, wenn die Decke höchstens 1,6 entfernt ist; richtige Bauplätze bleiben unverändert.",
+ "beschreibung": "Aufzug-Antriebe (Holz, Dampf, Kristall) werden beim Aufbau sauber an die Decke gesetzt. Im Mehrspieler hingen Aufzüge des Mitspielers sonst zu tief und zu weit hinten. Richtige Bauplätze bleiben unverändert.",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/zwerg/z_work_common.tcl",

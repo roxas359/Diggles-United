@@ -4,7 +4,7 @@
  "kategorie": "BugFix",
  "herkunft": "BugFix 1.6.1 (DigglesMods, GPL-3), auf den Diggles-RE-Stand angepasst",
  "lizenz": "GPL-3.0",
- "beschreibung": "Die Listensuche beim Verlassen nutzte den Listennamen statt der Liste, dadurch stimmte der Animationszustand nicht. Aus BugFix 1.6.1 übernommen (Prüfung N-a, decomp/N_A_MODS_0112.md).",
+ "beschreibung": "Beim Verlassen des Fitnessstudios stimmte der Animationszustand nicht (falsche Listensuche). Aus BugFix 1.6.1 übernommen.",
  "mp": "ungetestet",
  "aenderungen": [
   {

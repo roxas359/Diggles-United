@@ -4,7 +4,7 @@
  "kategorie": "Mehrspieler",
  "herkunft": "Diggles-RE (eigener Code)",
  "mp": "getestet",
- "beschreibung": "Counter Wiggles startet mit der Zwergenzahl aus der Lobby (Standard 5) plus dem Partei-Zuschlag „Zwerge“ aus dem Modmanager, statt fest höchstens 3 je Spieler. Hat die Karte zu wenige Startpunkte für eine Seite, werden sie gleichmäßig verteilt (Meldung im Log). Schalter: diggles_re_ohne_cw_startzwerge.",
+ "beschreibung": "Counter Wiggles startet mit der Zwergenzahl aus der Lobby (Standard 5) plus dem Partei-Zuschlag „Zwerge“ aus dem Modmanager, statt fest höchstens 3 je Spieler. Hat die Karte zu wenige Startpunkte für eine Seite, werden die Zwerge gleichmäßig verteilt.",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/story/GameObserver.tcl",

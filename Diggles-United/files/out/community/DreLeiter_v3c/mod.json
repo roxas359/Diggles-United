@@ -1,7 +1,7 @@
 {
  "name": "DreLeiter",
  "version": "0.3c",
- "beschreibung": "Kristallleitern können länger werden als das längste Original-Modell (37 Felder), bis 8× (300 Felder). Oben setzen sich ein bis sieben Aufsätze an, geklettert wird in einem Stück. Die Bau-Vorschau zeigt die echte Länge. Braucht die Diggles-RE-Hülle (ab nacht95 für mehr als 2× und die Vorschau, ab nacht98e für mehr als 4×); ohne Hülle bleibt alles wie im Original. Leitern aus Kartenvorlagen (Kampagne) bleiben unverändert. Im Mehrspieler müssen beide denselben Wert haben (gleiches Pack).",
+ "beschreibung": "Kristallleitern können länger werden als das längste Original-Modell (37 Felder), bis 8× (300 Felder). Oben setzen sich ein bis sieben Aufsätze an, geklettert wird in einem Stück, die Bau-Vorschau zeigt die echte Länge. Leitern aus Kartenvorlagen (Kampagne) bleiben unverändert. Im Mehrspieler müssen alle denselben Wert haben (gleiches Pack).",
  "herkunft": "Diggles-RE (eigener Mod, Einstellungen wählbar)",
  "lizenz": "",
  "einstellungen": {
@@ -15,7 +15,7 @@
    "min": null,
    "max": null,
    "name": "Größte Länge der Kristallleiter",
-   "text": "Wird nur erreicht, wenn der Schacht so hoch ist; sonst rastet die Leiter auf die nächstkürzere Länge ein. Ab 2,5× braucht es Hülle nacht95. Ab 4,5× braucht es Hülle nacht98e.",
+   "text": "Wird nur erreicht, wenn der Schacht so hoch ist; sonst rastet die Leiter auf die nächstkürzere Länge ein.",
    "optionen": [
     {
      "wert": 0,

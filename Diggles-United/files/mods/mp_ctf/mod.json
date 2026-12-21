@@ -1,7 +1,7 @@
 {
  "name": "mp_ctf",
  "version": "5",
- "beschreibung": "Capture the Flag im Mehrspieler spielbar: Flaggen reagieren auf Zwerge (Abstand in der Ebene statt 3D), Sieg beim Heimbringen erkennt der Host selbst. v5 (Plan 1819): Teams – die Flagge eines Verbündeten zählt nicht (aufnehmen nur Gegner, zurückbringen auch Verbündete), Sieg für das ganze Team des Trägers.",
+ "beschreibung": "Capture the Flag im Mehrspieler spielbar: Flaggen reagieren auf Zwerge, den Sieg beim Heimbringen erkennt der Host. Mit Teams: Die Flagge eines Verbündeten zählt nicht (aufnehmen nur Gegner, zurückbringen auch Verbündete), der Sieg gilt für das ganze Team des Trägers.",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/story/GameObserver.tcl",

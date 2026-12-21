@@ -1,7 +1,7 @@
 {
  "name": "DreMonster",
  "version": "1.53",
- "beschreibung": "Monster (Trolle, Wuker, Spinnen …) teilen mehr Schaden aus und halten mehr aus – für Kampagne und Mehrspieler. Bossgegner (Drachen, Krake, Odin) haben eigene Regler. Kämpfe Zwerg gegen Zwerg bleiben unverändert. Getrennte Werte für die Kampagne (erkennt sie über den Mod „Kampagne schwerer“, sonst über den Story-Verwalter). Seit 1.50 wirken die Werte auf den ganzen Kampfschaden der Engine (Nah- und Fernkampf) – vorher nur auf einen kleinen Teil (das Treffer-Ereignis). Braucht die Hülle ab nacht82r (mp_huelle_v90). Ab 1.51: wirkt nur auf feindliche Kreaturen (Troll, Brut, Wuker, Spinne, Drachenbaby, Riesenhamster, Fress-/Alienpflanze, Elfenfluegel); Bosse (Drache, Krake, Odin, Hand Gottes, Fenris) mit eigenem Regler; Tueren, Gebaeude, Uebungspuppen und Tiere bleiben unveraendert. 1.53 (07.12.): Vorgaben für Kampagne/Bosse = Stufe „Schwer“ (125 %).",
+ "beschreibung": "Feindliche Kreaturen (Troll, Brut, Wuker, Spinne, Drachenbaby, Riesenhamster, Fress- und Alienpflanze, Elfenflügel) teilen mehr Schaden aus und halten mehr aus – im Nah- und Fernkampf, mit getrennten Werten für Kampagne und Mehrspieler. Bosse (Drache, Krake, Odin, Hand Gottes, Fenris) haben einen eigenen Regler. Kämpfe Zwerg gegen Zwerg, Türen, Gebäude, Übungspuppen und Tiere bleiben unverändert. Vorgabe für Kampagne und Bosse: Stufe „Schwer“ (125 %).",
  "herkunft": "Diggles-RE (eigener Mod, Einstellungen wählbar)",
  "lizenz": "",
  "einstellungen": {

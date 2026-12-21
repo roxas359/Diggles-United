@@ -4,7 +4,7 @@
  "kategorie": "Fehlerbehebung",
  "herkunft": "Diggles-RE (eigener Mod)",
  "mp": "ungetestet",
- "beschreibung": "K61: Eine eingelagerte Kiepe/Schubkarre ist im Lager nur ein Schauobjekt (Holzkiepe_/Grosse_Holzkiepe_/Schubkarren_), das die Nummer der echten, unsichtbar neben dem Lager geparkten Kiepe merkt. Nach einem Weltwechsel ist die echte gelöscht und die Nummer neu vergeben; get_related_pannier prüfte nur obj_valid und gab z. B. eine Kamera-Marke (Info_Pos_Troll), einen Goldbarren oder ein Höhlen-Bauteil heraus. Jetzt mit Klassenprüfung, sonst entsteht eine neue Kiepe.",
+ "beschreibung": "Eingelagerte Kiepen und Schubkarren: Nach einem Weltwechsel holte das Lager manchmal ein falsches Objekt heraus (z. B. einen Goldbarren oder ein Höhlen-Bauteil). Jetzt wird geprüft, ob es wirklich die Kiepe ist, sonst entsteht eine neue.",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/items/transport.tcl",

@@ -3,8 +3,8 @@
  "version": "5",
  "kategorie": "Technik",
  "herkunft": "Diggles-RE (eigener Code)",
- "mp": "ungetestet (v3: Schluessel per format %.6f passten unter Windows nicht, W2839; v4 rundet auf Mikrosekunden)",
- "beschreibung": "VORSCHLAG (Frage 8): Sprachausgabe der Sequenzen ohne die kurzen Hänger. Ein Mantel um seq_audiostream öffnet je Marke ein vorher geschnittenes Stück der Sprachdatei. Die Stücke erzeugt der Modmanager beim Anwenden auf diesem PC (Erzeuger mp3_stuecke.py, dre_erzeuger.py), nie verteilt; sie zählen nicht zur Pack-Prüfsumme (sprachabhängig) und werden beim Abschalten wie alle neuen Dateien entfernt. Ohne Stücke bleibt alles wie im Original. | v5 (14.12., Einfach-Prüfung): Anker in dre_koop.tcl unabhängig von koenig_ragnar (vorher baute das Pack ohne den König-Schalter nicht).",
+ "mp": "teilgetestet (unter Windows und Linux)",
+ "beschreibung": "Sprachausgabe der Zwischensequenzen ohne die kurzen Hänger: Der Modmanager schneidet die Sprachdatei beim Anwenden auf deinem PC in Stücke, das Spiel spielt je Stelle das passende Stück. Ohne Stücke bleibt alles wie im Original.",
  "braucht": [],
  "dateien": [
   {

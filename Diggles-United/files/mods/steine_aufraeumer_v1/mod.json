@@ -4,7 +4,7 @@
  "kategorie": "Fehlerbehebung",
  "herkunft": "Diggles-RE (eigener Code)",
  "mp": "ungetestet",
- "beschreibung": "VORSCHLAG (Frage 10, Nutzer entscheidet): In freien Mehrspieler-Partien räumt der Host lose herumliegende Steine auf, sobald mehr als 300 auf der Karte liegen – die am weitesten von Lagern, Steinmetzen und Feuerstellen entfernten verschwinden, bis 250 übrig sind. Jeder Stein kostet ~166 KB Speicher; in langen 6er-Partien sammeln sich durch das Graben der KIs ~1000 Steine an (Windows ohne LAA kann knapp werden). Nicht im Koop und nicht allein. Abschalten: Datei diggles_re_ohne_steineaufraeumer.",
+ "beschreibung": "Freie Mehrspieler-Partien: Liegen mehr als 300 lose Steine auf der Karte, räumt der Host die am weitesten von Lagern, Steinmetzen und Feuerstellen entfernten auf, bis 250 übrig sind. Das spart Speicher in langen Partien mit vielen grabenden KIs. Nicht im Koop und nicht allein.",
  "braucht": [
   "mp_huelle",
   "partie_statistik"

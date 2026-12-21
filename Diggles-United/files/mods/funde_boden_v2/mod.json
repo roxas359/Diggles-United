@@ -3,7 +3,7 @@
  "version": "2b",
  "kategorie": "Fehlerbehebung",
  "herkunft": "Diggles-RE (eigener Mod)",
- "beschreibung": "v2b (Pruefung 29.11. 11:20): nur Gegenstaende mit Physik an (get_physic 1) - Story-Objekte (Tuer_LavaK, Schalter_knopf_lava_*, Weichensignal, Brainmaschine …) haben set_physic 0 und bleiben, wo sie sind. v2 (29.11. 09:10/09:31): alle lagerbaren Gegenstaende der Typen material/tool/transport (obj_query -flagpos storable; Test: ohne Typpruefung wurde eine Aufzugkabine (Typ dummy) versetzt, Tueren sind protection), nicht nur Stein/Kohle/Erze - deckt auch per F9 an der Vorderkante abgelegte Dinge ab. Funde (Stein, Kohle, Eisen-, Gold-, Kristallerz), die ganz vorn an der Vorderkante (Tiefe z > 14) ein Stück in den Boden gerutscht sind, werden auf den Boden und etwas nach hinten (z 13) gesetzt, wo der Boden trägt. Jeder Zwerg prüft dafür alle 30 s die Funde im Umkreis 30 (im Rundgang von brocken_frei); höchstens 2 Versuche je Fund, nur Funde, die dieser PC steuert. Unebener Boden weiter hinten bleibt unberührt. Braucht brocken_frei v2.",
+ "beschreibung": "Funde und abgelegte Gegenstände, die ganz vorn an der Vorderkante ein Stück in den Boden gerutscht sind, werden etwas nach hinten auf festen Boden gesetzt. Story-Objekte bleiben, wo sie sind. Braucht brocken_frei.",
  "mp": "Test 29.11. S1: erste Fassung setzte bei z 14,5 um und die Funde sanken sofort wieder ein; Stein auf echtem tieferem Boden wurde fälschlich angefasst -> Vorderkanten-Regel + z 13 + 2 Versuche",
  "aenderungen": [
   {

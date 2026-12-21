@@ -4,7 +4,7 @@
  "kategorie": "Fehlerbehebung",
  "herkunft": "Diggles-RE (eigener Code)",
  "mp": "ungetestet (rechnet beim steuernden PC des sterbenden Zwergs)",
- "beschreibung": "Original-Fehler beim Tod eines Zwergs (classes/zwerg/z_procs.tcl, proc destroy): Der Zwerg meldet sich ungeprüft bei seinem Partner ab (call_method $reprod_partner reprod_removepartner). Zeigt der Verweis auf ein gelöschtes Objekt (Partner schon tot, Nummer neu vergeben), bricht destroy mit Tcl-Fehler ab – nachdem die Mütze schon abgelegt wurde. Der Tod beginnt jede Runde neu: Der Zwerg stirbt nicht, und jedes Mal fällt eine neue Zipfelmütze. Jetzt wird nur ein gültiger Zwerg benachrichtigt, Fehler werden abgefangen, der Verweis gelöscht. Keine neuen Ereignisse oder Attribute.",
+ "beschreibung": "Original-Fehler beim Tod eines Zwergs: War sein Partner schon tot, starb der Zwerg nicht richtig – der Tod begann immer wieder neu, und jedes Mal fiel eine neue Zipfelmütze. Behoben.",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/zwerg/z_procs.tcl",

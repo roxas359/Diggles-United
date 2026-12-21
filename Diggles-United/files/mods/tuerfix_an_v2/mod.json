@@ -1,13 +1,13 @@
 {
  "name": "tuerfix_an",
  "version": "2",
- "beschreibung": "Schaltet den Tür-Warteliste-Fix der Hülle ein (ab nacht98b): legt die Schalterdatei diggles_re_tuerfix an. Im Original trägt die Tür-Warteliste nur den ersten wartenden Zwerg ein (0x60d3b6 liest [ebp-0xc] statt des Suchindex), die Tür schließt dann vor dem zweiten Zwerg und klappert. Mit dem Fix bleibt die Tür offen, bis alle Wartenden durch sind. | v2 (02.12.): Schalterdatei leer (vorher \"an\" mit Zeilenende, das git unter Windows zu CRLF machte -> andere Pack-Prüfsumme).",
+ "beschreibung": "Schaltet den Tür-Fix der Hülle ein (Original-Fehler): Warten mehrere Zwerge an einer Tür, merkte sich die Tür nur den ersten und schloss vor dem zweiten – sie klapperte. Jetzt bleibt sie offen, bis alle durch sind.",
  "herkunft": "Diggles-RE (eigener Code)",
  "kategorie": "Fehlerbehebung",
  "braucht": [
   "mp_huelle"
  ],
- "mp": "Test (01.12.)",
+ "mp": "getestet",
  "aenderungen": [],
  "dateien": [
   {

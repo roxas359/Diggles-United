@@ -1,7 +1,7 @@
 {
  "name": "RareResources",
  "version": "1.3",
- "beschreibung": "Diese Mod erm�glicht Rohstoffe herzustellen (z.B. Steinmetz aus 9 Steinen > 1 Eisenerz).",
+ "beschreibung": "Diese Mod ermöglicht Rohstoffe herzustellen (z.B. Steinmetz aus 9 Steinen > 1 Eisenerz).",
  "herkunft": "Community-Mod RareResources von Chris1231 (DigglesMods, GPL-3), umgewandelt mit dre_import.py",
  "lizenz": "GPL-3.0",
  "einstellungen": {},

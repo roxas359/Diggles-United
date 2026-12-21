@@ -4,7 +4,7 @@
  "kategorie": "Fehlerbehebung",
  "herkunft": "Diggles-RE (eigener Code)",
  "mp": "Koop",
- "beschreibung": "Koop-Spielende beim Gast (Sieg nach dem Abspann oder alle Zwerge verloren): Der Gast beendet die Partie jetzt wie der Host seit Hülle nacht101 über dre_partie_ende. Die Hülle stellt zuerst ihre Spiel-Funktionen ab (Abgleich, Leiter-Takt, Behälter-Karte, Tcl-Warteschlange) und führt gui_new_game 1 erst danach auf äußerster Ebene aus. Vorher rief der Gast gui_new_game direkt aus der Koop-Zeile auf, während die Hülle die alte Partie weiter bediente – vermutlich die Ursache der „Wiggles Exception“ 0x004cb47c beim Gast am Abspann-Ende (07.12. 11:36). Ohne passende Hülle wie bisher.",
+ "beschreibung": "Koop-Spielende beim Mitspieler (Sieg nach dem Abspann oder alle Zwerge verloren): Die Partie wird sauber beendet wie beim Host. Vorher konnte der Mitspieler am Ende des Abspanns abstürzen.",
  "aenderungen": [
   {
    "datei": "data/Scripts/misc/dre_koop.tcl",

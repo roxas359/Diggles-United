@@ -123,6 +123,10 @@
  "muster": {
   "en": [
    [
+    "^(\\d+) von (\\d+) Dateien noch nicht eingebaut · Prüfsumme$",
+    "$1 of $2 files not installed yet · checksum"
+   ],
+   [
     "Waffenkammer: (\\d+) zusätzliche Gegenstände – höchstens (\\d+) möglich \\(512 Spielstand-Werte je Objekt, 459 belegt, 5 für die Kampfpuppe frei\\)\\.",
     "Armoury: $1 additional items – at most $2 possible (512 save values per object, 459 used, 5 kept free for the training dummy)."
    ],
@@ -248,7 +252,7 @@
    ],
    [
     "^Parteien gespeichert \\((.+)\\)$",
-    "Parties saved ($1)"
+    "Factions saved ($1)"
    ],
    [
     "^Pack „(.+)“ gespeichert: (\\d+) Mods$",
@@ -297,6 +301,14 @@
    [
     "^(\\d+) immer an$",
     "$1 always on"
+   ],
+   [
+    "^Was ist alles drin\\? 1 Mod immer an \\(1 davon MP-Pflicht\\)$",
+    "What is inside? 1 mod always on (required for MP)"
+   ],
+   [
+    "^Was ist alles drin\\? 1 Mod immer an$",
+    "What is inside? 1 mod always on"
    ],
    [
     "^Was ist alles drin\\? (\\d+) Mods immer an \\((\\d+) davon MP-Pflicht\\)$",
@@ -527,6 +539,10 @@
     "$1 changes · community mod $2 by $3 (DigglesMods, GPL-3), converted with dre_import.py · GPL-3.0"
    ],
    [
+    "^(\\d+) Änderungen, (\\d+) Dateien · Community-Mod (.+?) von (.+?) \\(DigglesMods, GPL-3\\), umgewandelt mit dre_import\\.py(.*)$",
+    "$1 changes, $2 files · community mod $3 by $4 (DigglesMods, GPL-3), converted with dre_import.py$5"
+   ],
+   [
     "^(\\d+) Änderungen, (\\d+) Dateien · (.+)$",
     "$1 changes, $2 files · $3"
    ],
@@ -540,7 +556,7 @@
    ],
    [
     "Werte\\ fest\\ \\(M5,\\ Nutzer\\ 08\\.12\\.\\)\\ –\\ nicht\\ einstellbar:\\ Alter\\ (\\S+),\\ Bevölkerung\\ (\\S+),\\ Gehirn\\ (\\S+)\\.\\ Das\\ Gehirn\\ stellst\\ du\\ je\\ Platz\\ unter\\ Parteien\\ ein;\\ die\\ Grundwerte\\ bleiben,\\ weil\\ die\\ Zivilisationsstufe\\ \\(Laune,\\ Kinderwunsch\\)\\ davon\\ abhängt\\.",
-    "Fixed values (M5, user 08.12.) – not adjustable: age $1, population $2, brain $3. You set the brain per slot under Parties; the base values stay because the civilisation level (mood, wish for children) depends on them."
+    "Fixed values (M5, user 08.12.) – not adjustable: age $1, population $2, brain $3. You set the brain per slot under Factions; the base values stay because the civilisation level (mood, wish for children) depends on them."
    ],
    [
     "Jeder\\ zusätzlich\\ eingeschaltete\\ Gegenstand\\ bekommt\\ zwei\\ Spielstand\\-Werte\\ \\(Bauplan\\ und\\ Erfindungsfortschritt\\),\\ nummeriert\\ in\\ der\\ Reihenfolge\\ der\\ eingeschalteten\\ Gegenstände\\.\\ Schaltest\\ du\\ mitten\\ in\\ einer\\ Kampagne\\ etwas\\ ein\\ oder\\ aus,\\ verrutschen\\ diese\\ Nummern:\\ Erfindungsfortschritte\\ werden\\ vertauscht\\ oder\\ gehen\\ verloren\\.\\ Original\\-Gegenstände\\ betrifft\\ das\\ nicht\\.\\ Höchstens\\ (\\d+)\\ zusätzliche\\ Gegenstände\\ \\(512\\ Werte\\ je\\ Objekt,\\ das\\ Spiel\\ belegt\\ schon\\ 459,\\ 5\\ bleiben\\ für\\ die\\ Kampfpuppe\\ frei\\)\\.",
@@ -849,12 +865,176 @@
    [
     "^(\\d+) Änderungen, (\\d+) passen nicht auf Steam \\(übersprungen\\) · Community-Mod (.+?) von (.+?) \\(DigglesMods, GPL-3\\), umgewandelt mit dre_import\\.py(.*)$",
     "$1 changes, $2 do not fit the Steam version (skipped) · community mod $3 by $4 (DigglesMods, GPL-3), converted with dre_import.py$5"
+   ],
+   [
+    "^Stelle (.+) auf die Originalwerte …$",
+    "Resetting $1 to the original values …"
+   ],
+   [
+    "^Wandle (.+) mit neuen Einstellungen um …$",
+    "Converting $1 with the new settings …"
+   ],
+   [
+    "^Übernommen: Auswahl ist jetzt „(.+)“$",
+    "Taken over: the selection is now “$1”"
+   ],
+   [
+    "^\\((\\d+) Mods mit neuen Einstellungen umgewandelt\\)$",
+    "($1 mods converted with new settings)"
+   ],
+   [
+    "^Originalzustand: (\\d+) Dateien zurückgesetzt, (\\d+) hinzugefügte gelöscht, (\\d+) Schalter-/Protokolldateien gesichert – Prüfung ok( \\(.*\\))?\\. Spielstände sind unverändert\\.$",
+    "Original state: $1 files restored, $2 added files deleted, $3 switch/log files backed up – check ok$4. Savegames are unchanged."
+   ],
+   [
+    "^Originalzustand: (\\d+) Dateien zurückgesetzt, (\\d+) hinzugefügte gelöscht, (\\d+) Schalter-/Protokolldateien gesichert –$",
+    "Original state: $1 files restored, $2 added files deleted, $3 switch/log files backed up –"
+   ],
+   [
+    "^Originalzustand: (\\d+) Dateien zurückgesetzt, (\\d+) hinzugefügte gelöscht, (\\d+) Schalter-/Protokolldateien gesichert(.*)$",
+    "Original state: $1 files restored, $2 added files deleted, $3 switch/log files backed up$4"
+   ],
+   [
+    "^(\\d+) Änderungen, (\\d+) Dateien( · .*)?$",
+    "$1 changes, $2 files$3"
+   ],
+   [
+    "^(\\d+) Änderungen( · .*)?$",
+    "$1 changes$2"
+   ],
+   [
+    "^Achtung: (\\d+) Dateien nicht zurückgesetzt$",
+    "Warning: $1 files not restored"
+   ],
+   [
+    "^(\\(.*\\))?\\. Spielstände sind unverändert\\.$",
+    "$1. Savegames are unchanged."
+   ],
+   [
+    "^Alles eingebaut \\((\\d+) Dateien\\)$",
+    "All installed ($1 files)"
+   ],
+   [
+    "^Auswahl auf das Basis-Pack (.+) umgestellt$",
+    "Selection switched to the base pack $1"
+   ],
+   [
+    "^\\(ohne (\\d+) Schalter, wie angezeigt\\) – zum Einbauen „Anwenden“$",
+    "(without $1 switches, as shown) – to install: “Apply”"
+   ],
+   [
+    "^\\(alle Schalter an\\) – zum Einbauen „Anwenden“$",
+    "(all switches on) – to install: “Apply”"
+   ],
+   [
+    "^– neue Auswahl \\((\\d+) Mods, Reihenfolge wie (.+)\\)\\. Zum Einbauen „Anwenden“; die Prüfsumme ändert sich, der Mitspieler braucht dieselbe Auswahl \\(Pack-Code\\)\\.$",
+    "– new selection ($1 mods, order as in $2). To install: “Apply”; the checksum changes, the other player needs the same selection (pack code)."
+   ],
+   [
+    "^Geöffnet: (.+)$",
+    "Opened: $1"
+   ],
+   [
+    "^Keine Antwort vom Modmanager \\(läuft er noch\\?\\): (.*)$",
+    "No answer from the mod manager (is it still running?): $1"
+   ],
+   [
+    "^Pack „(.+)“, Prüfsumme$",
+    "Pack “$1”, checksum"
+   ],
+   [
+    "^Fehlt hier: (.+)$",
+    "Missing here: $1"
+   ],
+   [
+    "^Notiz: (.+)$",
+    "Note: $1"
+   ],
+   [
+    "^Spielername gespeichert – in der Lobby: „(.+)“ – wirkt beim nächsten Start von Diggles$",
+    "Player name saved – in the lobby: “$1” – takes effect the next time Diggles starts"
+   ],
+   [
+    "^Spielername gespeichert – wirkt beim nächsten Start von Diggles$",
+    "Player name saved – takes effect the next time Diggles starts"
+   ],
+   [
+    "^Keine Verbindung zu GitHub \\((.*)\\)\\.$",
+    "No connection to GitHub ($1)."
+   ],
+   [
+    "^Download fehlgeschlagen \\((.*)\\)\\.$",
+    "Download failed ($1)."
+   ],
+   [
+    "^Karte nicht lesbar: (.*)$",
+    "Map not readable: $1"
+   ],
+   [
+    "^Verknüpfung nicht angelegt(?: \\(PowerShell\\))?: ?(.*)$",
+    "Shortcut not created: $1"
+   ],
+   [
+    "^LAA-Kopie nicht möglich: (.*)$",
+    "LAA copy not possible: $1"
+   ],
+   [
+    "^einfach\\.json ist fehlerhaft: (.*)$",
+    "einfach.json is faulty: $1"
+   ],
+   [
+    "^„Bericht senden“ drücken – oder schick diese ZIP-Datei selbst per Discord(.*)$",
+    "Press “Send report” – or send this ZIP file yourself via Discord$1"
+   ],
+   [
+    "^Lese (.+) …$",
+    "Reading $1 …"
+   ],
+   [
+    "^Bericht vom (.+) eingelesen\\.$",
+    "Report from $1 imported."
+   ],
+   [
+    "^Pack-Code für „(.+)“ kopiert$",
+    "Pack code for “$1” copied"
+   ],
+   [
+    "^\\((\\d+) Zeichen, aktuelle Auswahl \\+ Einstellungen\\) · mit Einstellungen \\(Parteien, Kampagne zu zweit, Autosave, Startabstand, volle Sicht, Turbo\\)$",
+    "($1 characters, current selection + settings) · with settings (factions, two-player campaign, autosave, start distance, full view, turbo)"
+   ],
+   [
+    "^\\((\\d+) Zeichen, aktuelle Auswahl \\+ Einstellungen\\)$",
+    "($1 characters, current selection + settings)"
+   ],
+   [
+    "^Pack-Code steht im Feld unter den Knöpfen – markieren und kopieren \\(Strg\\+C\\)\\. · mit Einstellungen \\(Parteien, Kampagne zu zweit, Autosave, Startabstand, volle Sicht, Turbo\\)$",
+    "The pack code is in the field below the buttons – select it and copy (Ctrl+C). · with settings (factions, two-player campaign, autosave, start distance, full view, turbo)"
+   ],
+   [
+    "^(.+): Einstellungen übernommen\\.$",
+    "$1: settings applied."
+   ],
+   [
+    "^(.+): Originalwerte übernommen\\.$",
+    "$1: original values applied."
+   ],
+   [
+    "^(.+): Erfahrung, Gehirngröße \\(100/200\\) und Volk-Werte auf Originalspiel zurückgesetzt$",
+    "$1: experience, brain size (100/200) and people values reset to the original game"
+   ],
+   [
+    "^Zufallshöhlen: (.*)$",
+    "Random caves: $1"
    ]
   ],
   "pl": [
    [
+    "^(\\d+) von (\\d+) Dateien noch nicht eingebaut · Prüfsumme$",
+    "jeszcze niezainstalowane pliki: $1 z $2 · suma kontrolna"
+   ],
+   [
     "Waffenkammer: (\\d+) zusätzliche Gegenstände – höchstens (\\d+) möglich \\(512 Spielstand-Werte je Objekt, 459 belegt, 5 für die Kampfpuppe frei\\)\\.",
-    "Zbrojownia: $1 dodatkowych przedmiotów – możliwe najwyżej $2 (512 wartości zapisu na obiekt, 459 zajętych, 5 wolnych dla manekina treningowego)."
+    "Zbrojownia: $1 {$1|dodatkowy przedmiot|dodatkowe przedmioty|dodatkowych przedmiotów} – możliwe najwyżej $2 (512 wartości zapisu na obiekt, 459 zajętych, 5 wolnych dla manekina treningowego)."
    ],
    [
     "(\\d+) von (\\d+) Feldern noch offen \\(bei (.*)\\)",
@@ -962,7 +1142,7 @@
    ],
    [
     "Waffenkammer: (\\d+) zusätzliche Gegenstände – höchstens (\\d+) möglich \\(512 Spielstand-Werte je Objekt, 459 belegt\\)\\.",
-    "Zbrojownia: $1 dodatkowych przedmiotów – możliwe najwyżej $2 (512 wartości zapisu na obiekt, 459 zajętych)."
+    "Zbrojownia: $1 {$1|dodatkowy przedmiot|dodatkowe przedmioty|dodatkowych przedmiotów} – możliwe najwyżej $2 (512 wartości zapisu na obiekt, 459 zajętych)."
    ],
    [
     "^Höchstwert (\\d+)$",
@@ -982,15 +1162,15 @@
    ],
    [
     "^Pack „(.+)“ gespeichert: (\\d+) Mods$",
-    "Pakiet „$1” zapisany: $2 modów"
+    "Pakiet „$1” zapisany: $2 {$2|mod|mody|modów}"
    ],
    [
     "^Pack „(.+)“ gespeichert: (\\d+) Mods \\(Version (.+)\\)$",
-    "Pakiet „$1” zapisany: $2 modów (wersja $3)"
+    "Pakiet „$1” zapisany: $2 {$2|mod|mody|modów} (wersja $3)"
    ],
    [
     "^Pack „(.+)“ geladen: (\\d+) Mods in der Auswahl$",
-    "Pakiet „$1” wczytany: $2 modów w wyborze"
+    "Pakiet „$1” wczytany: $2 {$2|mod|mody|modów} w wyborze"
    ],
    [
     "^einfach\\.json – Basis-Pack (\\S+)$",
@@ -998,23 +1178,23 @@
    ],
    [
     "^Entwickler-Auswahl \\((\\d+) Mods\\) – siehe links\\.$",
-    "Wybór dewelopera ($1 modów) – zobacz po lewej."
+    "Wybór dewelopera ($1 {$1|mod|mody|modów}) – zobacz po lewej."
    ],
    [
     "^\\((\\d+) Mods, anderer Pack, andere Fassungen oder Reihenfolge\\)\\. Die Haken unten zeigen nur an\\.$",
-    "($1 modów, inny pakiet, inne wersje lub kolejność). Zaznaczenia poniżej są tylko do podglądu."
+    "($1 {$1|mod|mody|modów}, inny pakiet, inne wersje lub kolejność). Zaznaczenia poniżej są tylko do podglądu."
    ],
    [
     "^(\\d+(?:,\\d)?)× – (\\d+) Felder \\(Maximum\\)$",
-    "$1× – $2 pól (maksimum)"
+    "$1× – $2 {$2|pole|pola|pól} (maksimum)"
    ],
    [
     "^(\\d+(?:,\\d)?)× – (\\d+) Felder$",
-    "$1× – $2 pól"
+    "$1× – $2 {$2|pole|pola|pól}"
    ],
    [
     "^(\\d+) Felder$",
-    "$1 pól"
+    "$1 {$1|pole|pola|pól}"
    ],
    [
     "^(\\d+) von (\\d+) an · (\\d+) immer an$",
@@ -1029,6 +1209,22 @@
     "$1 zawsze wł."
    ],
    [
+    "^Was ist alles drin\\? 1 Mod immer an \\(1 davon MP-Pflicht\\)$",
+    "Co jest w środku? 1 mod zawsze włączony (wymagany w MP)"
+   ],
+   [
+    "^Was ist alles drin\\? 1 Mod immer an$",
+    "Co jest w środku? 1 mod zawsze włączony"
+   ],
+   [
+    "^Was ist alles drin\\? ((?:\\d*[02-9])?[234]) Mods immer an \\((\\d+) davon MP-Pflicht\\)$",
+    "Co jest w środku? $1 mody zawsze włączone (w tym $2 wymaganych w MP)"
+   ],
+   [
+    "^Was ist alles drin\\? ((?:\\d*[02-9])?[234]) Mods immer an$",
+    "Co jest w środku? $1 mody zawsze włączone"
+   ],
+   [
     "^Was ist alles drin\\? (\\d+) Mods immer an \\((\\d+) davon MP-Pflicht\\)$",
     "Co jest w środku? $1 modów zawsze włączonych (w tym $2 wymaganych w MP)"
    ],
@@ -1038,15 +1234,15 @@
    ],
    [
     "^Auswahl: genau das Basis-Pack \\(alle Schalter an\\) – (\\d+) Mods\\.$",
-    "Wybór: dokładnie pakiet bazowy (wszystkie przełączniki wł.) – $1 modów."
+    "Wybór: dokładnie pakiet bazowy (wszystkie przełączniki wł.) – $1 {$1|mod|mody|modów}."
    ],
    [
     "^Auswahl: (.+) \\((\\d+) Mods, Reihenfolge fest\\)\\. „Prüfen“ zeigt die Prüfsumme, „Anwenden“ baut ein\\.$",
-    "Wybór: $1 ($2 modów, stała kolejność). „Sprawdź” pokazuje sumę kontrolną, „Zastosuj” instaluje."
+    "Wybór: $1 ($2 {$2|mod|mody|modów}, stała kolejność). „Sprawdź” pokazuje sumę kontrolną, „Zastosuj” instaluje."
    ],
    [
     "^(.+) \\((\\d+) Mods, davon (\\d+) zum Ein-/Ausschalten\\) · Zuordnung$",
-    "$1 ($2 modów, w tym $3 do włączania/wyłączania) · przypisanie"
+    "$1 ($2 {$2|mod|mody|modów}, w tym $3 do włączania/wyłączania) · przypisanie"
    ],
    [
     "^(.+) · Prüfsumme$",
@@ -1098,23 +1294,23 @@
    ],
    [
     "^Die Laune der (Brains|Knockers|Vampyre|Voodoos|Wiggles|[A-Za-z]+)-Zwerge fällt nie unter diesen Wert\\. Unter etwa 25–30 % streiken Zwerge \\(eigene Laune minus ein Zehntel des Volks-Durchschnitts unter 0,2\\) – ab 30 streiken sie praktisch nie\\.$",
-    "Nastrój krasnoludów $1 nigdy nie spada poniżej tej wartości. Poniżej ok. 25–30 % krasnoludy strajkują (własny nastrój minus jedna dziesiąta średniej plemienia poniżej 0,2) – od 30 praktycznie nigdy nie strajkują."
+    "Nastrój krasnali $1 nigdy nie spada poniżej tej wartości. Poniżej ok. 25–30 % krasnale strajkują (własny nastrój minus jedna dziesiąta średniej plemienia poniżej 0,2) – od 30 praktycznie nigdy nie strajkują."
    ],
    [
     "^Die Nahrung \\(Sättigung\\) der (Brains|Knockers|Vampyre|Voodoos|Wiggles|[A-Za-z]+)-Zwerge fällt nie unter diesen Wert\\. Unter 40 % verlieren Zwerge Laune und gehen bevorzugt essen, unter 20 % Lebenspunkte \\(Verhungern\\) – ab 40 hungern sie nie\\.$",
-    "Najedzenie (sytość) krasnoludów $1 nigdy nie spada poniżej tej wartości. Poniżej 40 % krasnoludy tracą nastrój i chętniej idą jeść, poniżej 20 % tracą punkty życia (głód) – od 40 nigdy nie głodują."
+    "Najedzenie (sytość) krasnali $1 nigdy nie spada poniżej tej wartości. Poniżej 40 % krasnale tracą nastrój i chętniej idą jeść, poniżej 20 % tracą punkty życia (głód) – od 40 nigdy nie głodują."
    ],
    [
     "^Die Wachheit \\(Gegenteil von Müdigkeit\\) der (Brains|Knockers|Vampyre|Voodoos|Wiggles|[A-Za-z]+)-Zwerge fällt nie unter diesen Wert\\. Unter 40 % gehen Zwerge schlafen, arbeiten langsamer und verlieren Laune, unter 10 % Lebenspunkte – ab 40 schlafen sie nur noch freiwillig\\.$",
-    "Czujność (przeciwieństwo zmęczenia) krasnoludów $1 nigdy nie spada poniżej tej wartości. Poniżej 40 % krasnoludy idą spać, pracują wolniej i tracą nastrój, poniżej 10 % tracą punkty życia – od 40 śpią już tylko dobrowolnie."
+    "Czujność (przeciwieństwo zmęczenia) krasnali $1 nigdy nie spada poniżej tej wartości. Poniżej 40 % krasnale idą spać, pracują wolniej i tracą nastrój, poniżej 10 % tracą punkty życia – od 40 śpią już tylko dobrowolnie."
    ],
    [
     "^Gehirngröße der (Brains|Knockers|Vampyre|Voodoos|Wiggles|[A-Za-z]+)-Zwerge höchstens so groß \\(in %\\)\\. Sie wächst über Generationen \\(Kind = größeres Elterngehirn \\+ 20\\) und durch Bücher \\(\\+30\\)\\. Über 200 nur mit ChangeGameSettings „Maximale Erfahrung“ \\(das Spiel kappt dort ohnehin\\)\\.$",
-    "Maksymalny rozmiar mózgu krasnoludów $1 (w %). Rośnie z pokolenia na pokolenie (dziecko = większy mózg rodzica + 20) i dzięki książkom (+30). Powyżej 200 tylko z ChangeGameSettings „Maksymalne doświadczenie” (gra i tak tam obcina)."
+    "Maksymalny rozmiar mózgu krasnali $1 (w %). Rośnie z pokolenia na pokolenie (dziecko = większy mózg rodzica + 20) i dzięki książkom (+30). Powyżej 200 tylko z ChangeGameSettings „Maksymalne doświadczenie” (gra i tak tam obcina)."
    ],
    [
     "^(\\d+) Zwerge$",
-    "$1 krasnoludów"
+    "$1 {$1|krasnal|krasnale|krasnali}"
    ],
    [
     "^alle (\\d+) min$",
@@ -1122,7 +1318,7 @@
    ],
    [
     "^(\\d+)% · (\\d+) T\\.$",
-    "$1% · $2 dni"
+    "$1% · $2 {$2|dzień|dni|dni}"
    ],
    [
     "^(\\d+) je Std\\.$",
@@ -1146,7 +1342,7 @@
    ],
    [
     "^(\\d+) custom$",
-    "$1 własnych"
+    "$1 {$1|własny|własne|własnych}"
    ],
    [
     "^\\(Spielstand (.+)\\)(:?)$",
@@ -1170,11 +1366,11 @@
    ],
    [
     "^\\((\\d+) Dateien; alte Fassung in (.+)\\)\\. Der Modmanager startet neu …$",
-    "($1 plików; stara wersja w $2). Menedżer modów uruchamia się ponownie …"
+    "($1 {$1|plik|pliki|plików}; stara wersja w $2). Menedżer modów uruchamia się ponownie …"
    ],
    [
     "^\\((\\d+) Dateien; alte Fassung in (.+)\\)\\.$",
-    "($1 plików; stara wersja w $2)."
+    "($1 {$1|plik|pliki|plików}; stara wersja w $2)."
    ],
    [
     "^Danach bitte „Empfohlen“ bzw\\. dein Pack wieder$",
@@ -1255,6 +1451,10 @@
    [
     "^(\\d+) Änderungen · Community-Mod (.+) von (.+) \\(DigglesMods, GPL-3\\), umgewandelt mit dre_import\\.py · GPL-3\\.0$",
     "Zmiany: $1 · mod społeczności $2 autorstwa $3 (DigglesMods, GPL-3), przekonwertowany przez dre_import.py · GPL-3.0"
+   ],
+   [
+    "^(\\d+) Änderungen, (\\d+) Dateien · Community-Mod (.+?) von (.+?) \\(DigglesMods, GPL-3\\), umgewandelt mit dre_import\\.py(.*)$",
+    "Zmiany: $1, pliki: $2 · mod społeczności $3 autorstwa $4 (DigglesMods, GPL-3), przekonwertowany przez dre_import.py$5"
    ],
    [
     "^(\\d+) Änderungen, (\\d+) Dateien · (.+)$",
@@ -1570,15 +1770,175 @@
    ],
    [
     "^Spielstände \\(([\\d.,]+) MB\\) · Archiv: (\\d+) Ordner, zuletzt (.+)$",
-    "Zapisy gry ($1 MB) · archiwum: $2 folderów, ostatni $3"
+    "Zapisy gry ($1 MB) · archiwum: $2 {$2|folder|foldery|folderów}, ostatni $3"
    ],
    [
     "^(\\d+) Änderungen, (\\d+) Dateien, (\\d+) passen nicht auf Steam \\(übersprungen\\) · Community-Mod (.+?) von (.+?) \\(DigglesMods, GPL-3\\), umgewandelt mit dre_import\\.py(.*)$",
-    "$1 zmian, $2 plików, $3 nie pasuje do wersji Steam (pominięto) · mod społeczności $4 autorstwa $5 (DigglesMods, GPL-3), przekonwertowany przez dre_import.py$6"
+    "$1 {$1|zmiana|zmiany|zmian}, $2 {$2|plik|pliki|plików}, $3 nie pasuje do wersji Steam (pominięto) · mod społeczności $4 autorstwa $5 (DigglesMods, GPL-3), przekonwertowany przez dre_import.py$6"
    ],
    [
     "^(\\d+) Änderungen, (\\d+) passen nicht auf Steam \\(übersprungen\\) · Community-Mod (.+?) von (.+?) \\(DigglesMods, GPL-3\\), umgewandelt mit dre_import\\.py(.*)$",
-    "$1 zmian, $2 nie pasuje do wersji Steam (pominięto) · mod społeczności $3 autorstwa $4 (DigglesMods, GPL-3), przekonwertowany przez dre_import.py$5"
+    "$1 {$1|zmiana|zmiany|zmian}, $2 nie pasuje do wersji Steam (pominięto) · mod społeczności $3 autorstwa $4 (DigglesMods, GPL-3), przekonwertowany przez dre_import.py$5"
+   ],
+   [
+    "^Stelle (.+) auf die Originalwerte …$",
+    "Przywracanie wartości oryginalnych: $1 …"
+   ],
+   [
+    "^Wandle (.+) mit neuen Einstellungen um …$",
+    "Przekształcanie z nowymi ustawieniami: $1 …"
+   ],
+   [
+    "^Übernommen: Auswahl ist jetzt „(.+)“$",
+    "Przejęto: wybór to teraz „$1”"
+   ],
+   [
+    "^\\((\\d+) Mods mit neuen Einstellungen umgewandelt\\)$",
+    "(modów przekształconych z nowymi ustawieniami: $1)"
+   ],
+   [
+    "^Originalzustand: (\\d+) Dateien zurückgesetzt, (\\d+) hinzugefügte gelöscht, (\\d+) Schalter-/Protokolldateien gesichert – Prüfung ok( \\(.*\\))?\\. Spielstände sind unverändert\\.$",
+    "Stan oryginalny: przywrócone pliki: $1, usunięte dodane pliki: $2, zabezpieczone pliki przełączników/protokołów: $3 – sprawdzenie ok$4. Zapisy gry bez zmian."
+   ],
+   [
+    "^Originalzustand: (\\d+) Dateien zurückgesetzt, (\\d+) hinzugefügte gelöscht, (\\d+) Schalter-/Protokolldateien gesichert –$",
+    "Stan oryginalny: przywrócone pliki: $1, usunięte dodane pliki: $2, zabezpieczone pliki przełączników/protokołów: $3 –"
+   ],
+   [
+    "^Originalzustand: (\\d+) Dateien zurückgesetzt, (\\d+) hinzugefügte gelöscht, (\\d+) Schalter-/Protokolldateien gesichert(.*)$",
+    "Stan oryginalny: przywrócone pliki: $1, usunięte dodane pliki: $2, zabezpieczone pliki przełączników/protokołów: $3$4"
+   ],
+   [
+    "^(\\d+) Änderungen, (\\d+) Dateien( · .*)?$",
+    "zmiany: $1, pliki: $2$3"
+   ],
+   [
+    "^(\\d+) Änderungen( · .*)?$",
+    "zmiany: $1$2"
+   ],
+   [
+    "^Achtung: (\\d+) Dateien nicht zurückgesetzt$",
+    "Uwaga: nie przywrócono plików: $1"
+   ],
+   [
+    "^(\\(.*\\))?\\. Spielstände sind unverändert\\.$",
+    "$1. Zapisy gry bez zmian."
+   ],
+   [
+    "^Alles eingebaut \\((\\d+) Dateien\\)$",
+    "Wszystko zainstalowane (pliki: $1)"
+   ],
+   [
+    "^Auswahl auf das Basis-Pack (.+) umgestellt$",
+    "Wybór przełączony na pakiet bazowy $1"
+   ],
+   [
+    "^\\(ohne (\\d+) Schalter, wie angezeigt\\) – zum Einbauen „Anwenden“$",
+    "(bez przełączników: $1, jak pokazano) – instalacja: „Zastosuj”"
+   ],
+   [
+    "^\\(alle Schalter an\\) – zum Einbauen „Anwenden“$",
+    "(wszystkie przełączniki włączone) – instalacja: „Zastosuj”"
+   ],
+   [
+    "^– neue Auswahl \\((\\d+) Mods, Reihenfolge wie (.+)\\)\\. Zum Einbauen „Anwenden“; die Prüfsumme ändert sich, der Mitspieler braucht dieselbe Auswahl \\(Pack-Code\\)\\.$",
+    "– nowy wybór (mody: $1, kolejność jak w $2). Instalacja: „Zastosuj”; suma kontrolna się zmienia, drugi gracz potrzebuje tego samego wyboru (kod pakietu)."
+   ],
+   [
+    "^Geöffnet: (.+)$",
+    "Otwarto: $1"
+   ],
+   [
+    "^Keine Antwort vom Modmanager \\(läuft er noch\\?\\): (.*)$",
+    "Brak odpowiedzi od menedżera modów (czy nadal działa?): $1"
+   ],
+   [
+    "^Pack „(.+)“, Prüfsumme$",
+    "Pakiet „$1”, suma kontrolna"
+   ],
+   [
+    "^Fehlt hier: (.+)$",
+    "Brakuje tutaj: $1"
+   ],
+   [
+    "^Notiz: (.+)$",
+    "Notatka: $1"
+   ],
+   [
+    "^Spielername gespeichert – in der Lobby: „(.+)“ – wirkt beim nächsten Start von Diggles$",
+    "Nazwa gracza zapisana – w lobby: „$1” – działa od następnego uruchomienia Diggles"
+   ],
+   [
+    "^Spielername gespeichert – wirkt beim nächsten Start von Diggles$",
+    "Nazwa gracza zapisana – działa od następnego uruchomienia Diggles"
+   ],
+   [
+    "^Keine Verbindung zu GitHub \\((.*)\\)\\.$",
+    "Brak połączenia z GitHubem ($1)."
+   ],
+   [
+    "^Download fehlgeschlagen \\((.*)\\)\\.$",
+    "Pobieranie nie powiodło się ($1)."
+   ],
+   [
+    "^Karte nicht lesbar: (.*)$",
+    "Nie można odczytać mapy: $1"
+   ],
+   [
+    "^Verknüpfung nicht angelegt(?: \\(PowerShell\\))?: ?(.*)$",
+    "Nie utworzono skrótu: $1"
+   ],
+   [
+    "^LAA-Kopie nicht möglich: (.*)$",
+    "Kopia LAA niemożliwa: $1"
+   ],
+   [
+    "^einfach\\.json ist fehlerhaft: (.*)$",
+    "einfach.json jest uszkodzony: $1"
+   ],
+   [
+    "^„Bericht senden“ drücken – oder schick diese ZIP-Datei selbst per Discord(.*)$",
+    "Naciśnij „Wyślij raport” – albo wyślij ten plik ZIP samodzielnie przez Discord$1"
+   ],
+   [
+    "^Lese (.+) …$",
+    "Wczytywanie $1 …"
+   ],
+   [
+    "^Bericht vom (.+) eingelesen\\.$",
+    "Wczytano raport z $1."
+   ],
+   [
+    "^Pack-Code für „(.+)“ kopiert$",
+    "Skopiowano kod pakietu dla „$1”"
+   ],
+   [
+    "^\\((\\d+) Zeichen, aktuelle Auswahl \\+ Einstellungen\\) · mit Einstellungen \\(Parteien, Kampagne zu zweit, Autosave, Startabstand, volle Sicht, Turbo\\)$",
+    "(znaki: $1, bieżący wybór + ustawienia) · z ustawieniami (frakcje, kampania we dwóch, autozapis, odstęp startowy, pełny widok, turbo)"
+   ],
+   [
+    "^\\((\\d+) Zeichen, aktuelle Auswahl \\+ Einstellungen\\)$",
+    "(znaki: $1, bieżący wybór + ustawienia)"
+   ],
+   [
+    "^Pack-Code steht im Feld unter den Knöpfen – markieren und kopieren \\(Strg\\+C\\)\\. · mit Einstellungen \\(Parteien, Kampagne zu zweit, Autosave, Startabstand, volle Sicht, Turbo\\)$",
+    "Kod pakietu jest w polu pod przyciskami – zaznacz i skopiuj (Ctrl+C). · z ustawieniami (frakcje, kampania we dwóch, autozapis, odstęp startowy, pełny widok, turbo)"
+   ],
+   [
+    "^(.+): Einstellungen übernommen\\.$",
+    "$1: ustawienia przejęte."
+   ],
+   [
+    "^(.+): Originalwerte übernommen\\.$",
+    "$1: przejęto wartości oryginalne."
+   ],
+   [
+    "^(.+): Erfahrung, Gehirngröße \\(100/200\\) und Volk-Werte auf Originalspiel zurückgesetzt$",
+    "$1: doświadczenie, rozmiar mózgu (100/200) i wartości ludu przywrócone do oryginalnej gry"
+   ],
+   [
+    "^Zufallshöhlen: (.*)$",
+    "Losowe jaskinie: $1"
    ]
   ]
  }

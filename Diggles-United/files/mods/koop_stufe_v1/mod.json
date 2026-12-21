@@ -4,7 +4,7 @@
  "kategorie": "Fehlerbehebung",
  "herkunft": "Diggles-RE (eigener Code)",
  "mp": "Koop",
- "beschreibung": "Koop-Kampagne: Die Schwierigkeitsstufe des Hosts (Laufzeit-Stufe aus DreKampagne 1.14, Datei diggles_re_stufe.txt) geht an den Gast, damit beide PCs mit denselben Werten rechnen. Ohne Stufen-Datei aendert sich nichts.",
+ "beschreibung": "Koop-Kampagne: Die Schwierigkeitsstufe des Hosts gilt auch beim Mitspieler, damit beide PCs mit denselben Werten rechnen.",
  "aenderungen": [
   {
    "datei": "data/Scripts/misc/dre_koop.tcl",

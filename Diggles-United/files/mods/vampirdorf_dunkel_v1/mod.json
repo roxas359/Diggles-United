@@ -3,7 +3,7 @@
  "version": "1",
  "kategorie": "Spielregel",
  "herkunft": "Diggles-RE (eigener Mod)",
- "beschreibung": "Lavawelt: Am Ende der Sequenz mit der Elfe (lav_177, „Hey, bleib!“) deckt das Original zwei große Bereiche um das Vampirdorf auf (zwei Nebel-Entferner mit Weite 10 und 15, Trigger_Lava.tcl elfenarbeit1/2). Mit diesem Mod bleibt das Dorf dunkel und muss selbst erkundet werden. Die Kamera zeigt das Dorf in der Sequenz ohnehin nicht. Wirkt nur auf Sequenzen, die nach dem Einschalten ablaufen. Koop: auf beiden PCs gleich (gleiches Pack).",
+ "beschreibung": "Lavawelt: Am Ende der Sequenz mit der Elfe („Hey, bleib!“) deckt das Original große Bereiche um das Vampirdorf auf. Mit diesem Mod bleibt das Dorf dunkel und muss selbst erkundet werden (die Kamera zeigt es in der Sequenz ohnehin nicht). Wirkt nur auf Sequenzen, die nach dem Einschalten ablaufen.",
  "mp": "ungetestet",
  "aenderungen": [
   {

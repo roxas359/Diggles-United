@@ -3,8 +3,8 @@
  "version": "1",
  "kategorie": "Mehrspieler",
  "herkunft": "Diggles-RE (eigener Code)",
- "mp": "Test (02.12.)",
- "beschreibung": "Koop-Test 02.12. (W2162): Stellt ein PC eine Tür im Menü auf Offen/Verschlossen/Automatisch, setzt das Spiel den Modus (set_doorproperties) nur auf diesem PC. Die Kopie beim Mitspieler behielt den alten Modus, z. B. blieb ein Gast-Zwerg vor einer „automatischen“ Host-Tür stehen, weil sie bei ihm noch „verschlossen“ war. Jetzt geht der neue Modus als Koop-Zeile dre_koop_tuermodus an den Mitspieler, der ihn bei sich setzt (auch beim Öffnen zum Abbauen). Nur im Koop.",
+ "mp": "getestet",
+ "beschreibung": "Koop: Stellt ein Spieler eine Tür auf Offen/Verschlossen/Automatisch, gilt das jetzt auch beim Mitspieler (vorher blieben seine Zwerge z. B. vor einer „automatischen“ Host-Tür stehen).",
  "braucht": [
   "mp_koop",
   "ki_besiegt"

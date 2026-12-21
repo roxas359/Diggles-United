@@ -5,7 +5,7 @@
  "herkunft": "Diggles-RE (eigener Mod)",
  "mp": "Koop/Mehrspieler (beide PCs)",
  "voraussetzung": "mp_material (dre_mp_material.tcl), familie_sync v1 (Takt-Zeile), Huelle (dre_steuerung)",
- "beschreibung": "Mehrspieler: Alte Doppel-Muetzen der Zwerge des anderen PCs (aus dem Spielstand) werden nach dem Laden entfernt. Damit verschwinden Muetzen-Klone und der Ticker 'Objektnummern doppelt vergeben' durch alte Muetzen. | v4 (Review 26.11.): 90-s-Frist je Steuerung und Nummern-Generation (startet bei Wechsel neu); nie loeschen, wenn der Traeger anders gesteuert wird als die Muetze (Verleih an Szenen, gast_darsteller); Zeilen < 400 wie die Huelle. | v5 (Dauertest 26.11. 06:59): Muetzen mit gesetztem Loesch-Merker (+0x404, z. B. gerade per Netz geloescht) ueberspringen - sonst Fehlmeldung \"entfernt\" und ein ueberfluessiges weg.",
+ "beschreibung": "Mehrspieler: Alte doppelte Mützen der Zwerge des anderen PCs (aus dem Spielstand) werden nach dem Laden entfernt. Damit verschwinden Mützen-Klone und der Hinweis „Objektnummern doppelt vergeben“.",
  "aenderungen": [
   {
    "datei": "data/Scripts/misc/dre_mp_material.tcl",

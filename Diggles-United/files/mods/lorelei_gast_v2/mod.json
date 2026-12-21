@@ -5,7 +5,7 @@
  "herkunft": "Diggles-RE (eigener Mod)",
  "mp": "Koop (Host entführt, Gast führt aus)",
  "voraussetzung": "lorelei_inventar_v1 (K70), mp_koop (dre_koop.tcl)",
- "beschreibung": "Im Koop entführen Lorelei und Pseudo-Lorelei auch die Männer des Gastes. Der Host bestimmt Platz und Eis, der Gast führt die Entführung an seinen Zwergen selbst aus (gleiche Schritte wie das Original, Inventar-Regel aus K70). Bei der Befreiung bekommt der Gast seine Männer zurück (Besitzer 5 statt 0). v2: Meldungen beim Gast über dre_log (im Hüllen-Log sichtbar).",
+ "beschreibung": "Koop: Lorelei und Pseudo-Lorelei entführen auch die Männer des Mitspielers. Bei der Befreiung bekommt er seine Männer zurück.",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/story/Lorelei.tcl",

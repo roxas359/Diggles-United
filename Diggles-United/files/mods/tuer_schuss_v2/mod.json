@@ -4,7 +4,7 @@
  "kategorie": "Fehlerbehebung",
  "herkunft": "Diggles-RE (eigener Mod)",
  "mp": "ungetestet",
- "beschreibung": "Fernkämpfer zittern nicht mehr vor geschlossenen Türen (Originalfehler, Nutzer 24.11.): Flieht das Ziel aus der Reichweite hinter eine geschlossene Tür, lief der Schütze ihm nach (fight_doapproach_bal), der Lauf scheiterte sofort (WS_NOPASSAGE), und der nächste Kampfdurchgang setzte sofort neu an – Zittern auf der Stelle, jede Runde Erfahrung für die Fernkampf-Fertigkeit. Jetzt bricht der Schütze den Kampf nach dem zweiten so gescheiterten Nachlauf innerhalb von 10 s ab. Schießen durch die Tür auf Ziele in Reichweite bleibt wie bisher. | v2 (Review 26.11.): nur zaehlen, wenn das Ziel ausser Reichweite ist - in Reichweite (Fehlschuss durch die Tuer) wird weiter geschossen, wie gewuenscht (K55: Durchschiessen erlauben).",
+ "beschreibung": "Fernkämpfer zittern nicht mehr vor geschlossenen Türen (Original-Fehler): Flieht das Ziel außer Reichweite hinter eine Tür, bricht der Schütze den Kampf ab, statt auf der Stelle zu zappeln und dabei Erfahrung zu sammeln. Ziele in Reichweite beschießt er weiter durch die Tür.",
  "aenderungen": [
   {
    "datei": "data/Scripts/misc/genericfight.tcl",

@@ -2,10 +2,10 @@
  "name": "story_review5",
  "version": "1",
  "kategorie": "mp",
- "herkunft": "Diggles-RE, eigener Code (Solo 26.11., Review 5)",
+ "herkunft": "Diggles-RE, eigener Code",
  "mp": true,
  "voraussetzung": "mp_koop, gast_darsteller",
- "beschreibung": "Review 5 (26.11., kommende Story): Lorelei-Szene kri_140 ohne Gast-Darsteller (sonst Gast-Zwerg mit Besitzer -1 im Niemandsland); Gleipnir-Pruefung vor der Fenris-Hoehle prueft alle Zwerge und versetzt Gast-Zwerge beim Gast (sonst Warnszenen in Schleife); Gleipnir-Loeschen in Trigger_Lava_400a/b mit catch.",
+ "beschreibung": "Koop-Kampagne, späte Story: Lorelei-Szene ohne Mitspieler-Darsteller (sonst landete sein Zwerg im Niemandsland); die Gleipnir-Prüfung vor der Fenris-Höhle berücksichtigt alle Zwerge (sonst Warnszenen in Schleife).",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/story/sequencer.tcl",

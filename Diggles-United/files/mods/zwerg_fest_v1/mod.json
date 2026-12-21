@@ -3,8 +3,8 @@
  "version": "1",
  "kategorie": "Komfort",
  "herkunft": "Diggles-RE (eigener Code; Idee aus RevisedPlanner 0.3.0, nur gelesen)",
- "mp": "Test (02.12.)",
- "beschreibung": "Plan Punkt 7 (Nutzer 01.12.): Findet ein Zwerg dreimal innerhalb von 300 Spielsekunden keinen Weg, prüft der Mod, ob er andere eigene Zwerge in der Nähe erreicht. Erreicht er keinen, erscheint die Laufschrift „<Name> ist abgeschnitten (Tür zu oder Fels?)“, ein Klick zeigt die Stelle. Gelingt danach ein Lauf, verschwindet sie. Keine Meldung, wenn nur das Ziel unerreichbar ist (ziel_sperre) oder der Zwerg gerade versetzt wurde; höchstens eine Meldung je Zwerg in 10 min. Nur beim Besitzer. Schalter: Datei diggles_re_ohne_zwerg_fest.",
+ "mp": "getestet",
+ "beschreibung": "Findet ein Zwerg mehrmals keinen Weg und erreicht auch keinen anderen eigenen Zwerg, erscheint die Laufschrift „<Name> ist abgeschnitten (Tür zu oder Fels?)“ – ein Klick zeigt die Stelle. Gelingt danach ein Lauf, verschwindet sie. Höchstens eine Meldung je Zwerg in 10 Minuten.",
  "braucht": [
   "ziel_sperre"
  ],

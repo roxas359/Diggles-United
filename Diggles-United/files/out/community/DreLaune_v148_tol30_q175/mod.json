@@ -138,7 +138,7 @@
    "min": 2,
    "max": 99,
    "name": "Höchster Fun-Bedarf (Original unbegrenzt = 99)",
-   "text": "Der Bedarf an verschiedenen Vergnügungs-ARTEN ist int(Stufe × 10). Das Spiel kennt genau 5 Arten (z_spare_fun.tcl, Merker spt_fun_stations): 1) Gespräch, 2) Lokal – dazu zählen ALLE Freizeitstätten: Bar, Disco, Bowlingbahn, Fitnessstudio, Theater (zusammen nur EINE Art; welches Lokal, beeinflusst nur die Wahl: zuletzt besuchte werden etwas unattraktiver, Lieblingslokale attraktiver), 3) Wohnzimmer (Mittelalter/Industrie/Luxus), 4) Bordell, 5) Partner besuchen. Ab Stufe 0,6 verlangt das Original 6 und mehr Arten – nie erfüllbar, Dauer-Launeverlust. 5 = alle Arten nötig, 4 = eine darf fehlen. Nicht dazu zählen: Essen, Schlafen, Bad (eigene Bedürfnisse) sowie Tempel/Grabstein.",
+   "text": "Der Bedarf an verschiedenen Vergnügungs-ARTEN ist int(Stufe × 10). Das Spiel kennt genau 5 Arten: 1) Gespräch, 2) Lokal – dazu zählen ALLE Freizeitstätten: Bar, Disco, Bowlingbahn, Fitnessstudio, Theater (zusammen nur EINE Art; welches Lokal, beeinflusst nur die Wahl: zuletzt besuchte werden etwas unattraktiver, Lieblingslokale attraktiver), 3) Wohnzimmer (Mittelalter/Industrie/Luxus), 4) Bordell, 5) Partner besuchen. Ab Stufe 0,6 verlangt das Original 6 und mehr Arten – nie erfüllbar, Dauer-Launeverlust. 5 = alle Arten nötig, 4 = eine darf fehlen. Nicht dazu zählen: Essen, Schlafen, Bad (eigene Bedürfnisse) sowie Tempel/Grabstein.",
    "optionen": []
   },
   {

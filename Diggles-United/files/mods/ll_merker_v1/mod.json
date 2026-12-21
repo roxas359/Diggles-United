@@ -4,7 +4,7 @@
  "kategorie": "Mehrspieler",
  "herkunft": "Diggles-RE (eigener Code)",
  "mp": "ungetestet",
- "beschreibung": "Mehrspieler (06.12., Ladebild-Hänger): Nach einer Lade-Lobby blieb im selben Programmlauf der Merker ::dre_ll stehen – die nächste normale Partie zeigte dann nur das Ladebild (Spiel lief dahinter). Der Host löscht den Merker beim Start einer normalen Partie und schickt „dre_ll_aus“ an die Mitspieler.",
+ "beschreibung": "Mehrspieler: Nach einer Lade-Lobby zeigte die nächste normale Partie im selben Programmlauf nur das Ladebild (das Spiel lief dahinter). Behoben.",
  "aenderungen": [
   {
    "datei": "data/GameScripts/multiplayer.tcl",

@@ -3,7 +3,7 @@
  "version": "1",
  "kategorie": "Fehlerbehebung",
  "herkunft": "Diggles-RE (eigener Mod)",
- "beschreibung": "Koop-Kampagne: Beim Volk-Wechsel in der Lade-Lobby (z. B. Wiggles → Voodoo) bekommen die Zwerge neben Kleidung und Haaren jetzt auch die Freizeitmütze des neuen Volks. Arbeitsmützen sind für alle Völker gleich und bleiben. Braucht mp_koop (dre_koop_volk_umziehen).",
+ "beschreibung": "Koop-Kampagne: Beim Volk-Wechsel in der Lade-Lobby (z. B. Wiggles → Voodoo) bekommen die Zwerge neben Kleidung und Haaren auch die Freizeitmütze des neuen Volks. Braucht mp_koop.",
  "mp": "Test 29.11.",
  "aenderungen": [
   {

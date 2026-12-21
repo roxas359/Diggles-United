@@ -4,7 +4,7 @@
  "kategorie": "Fehlerbehebung",
  "herkunft": "Diggles-RE (eigener Mod)",
  "mp": "ungetestet",
- "beschreibung": "Rohstoff-Brocken (Stein, Kohle, Eisen-, Gold-, Kristallerz) versperren keine Gänge mehr (Nutzer 24.11.: Kohlebrocken im Gang, Gast-Zwerge blieben stehen; \"das darf nicht passieren\"). Ohne Kollision planen die Zwerge im Wegstück Boden an ihnen vorbei bzw. hindurch; Abbauen, Fallen (Physik) und Aufheben bleiben wie im Original. v2: Brocken aus Spielständen behalten die gespeicherte Kollision (die Merkmale kommen nach obj_init zurück, Test K122: get_collision 1) – darum setzt jeder Zwerg alle 30 s die Brocken im Umkreis 40 auf dem PC, der ihn steuert, auf keine Kollision.",
+ "beschreibung": "Rohstoff-Brocken (Stein, Kohle, Eisen-, Gold-, Kristallerz) versperren keine Gänge mehr – Zwerge laufen an ihnen vorbei. Abbauen, Herunterfallen und Aufheben bleiben wie im Original. Gilt auch für Brocken aus alten Spielständen.",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/items/calls/brocken.tcl",

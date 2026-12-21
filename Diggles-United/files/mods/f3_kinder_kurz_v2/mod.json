@@ -4,7 +4,7 @@
  "kategorie": "Komfort",
  "herkunft": "Diggles-RE (eigener Code)",
  "mp": "alle (nur Anzeige)",
- "beschreibung": "F3-Liste, Reiter Familie: Lange Kinderlisten brachen in der schmalen Spalte um, der Rest lag dann über dem nächsten Namen (Original-Anzeige, Koop-Runde 5). Jetzt stehen nur so viele Namen da, wie in die Spalte passen, dahinter „+N“ für die übrigen. v2: auch die englische Seite (Mac-Tester). v2b (Koop-Runde 6 W2201: bei Windows still ausgelassen, Zeilenenden): Anker ist jetzt nur die eine Zeile „layout print …$children“, die Kürzung steht davor in derselben Zeile - passt bei LF und CRLF.",
+ "beschreibung": "F3-Liste, Reiter Familie: Lange Kinderlisten liefen in der schmalen Spalte über den nächsten Namen. Jetzt stehen nur so viele Namen da, wie hineinpassen, dahinter „+N“ für die übrigen. Deutsch und Englisch. Nur Anzeige.",
  "braucht": [
   "f3_mitspieler"
  ],

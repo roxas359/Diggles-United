@@ -4,7 +4,7 @@
  "kategorie": "Fehlerbehebung",
  "herkunft": "Diggles-RE (eigener Mod)",
  "mp": "ungetestet",
- "beschreibung": "A4/N8: Verwaiste Sperren auf Hamstern und Raupen lösen. Eine Sperre (set_lock) ohne Halter blockierte z. B. die Zucht (Hamster 6944) und Werkstätten (genericprod lehnt gesperrte Gegenstände ab). Einmal je Minute prüft der erste Zwerg des eigenen Volks alle Hamster/Raupen, die dieser PC steuert: gesperrt, kein Zwerg hält sie (current_lock_obj), keine Farm führt sie als Eltern/Zucht-Raupe, sichtbar, keine Planer-Sperre (Story-Sperren setzen sie; get_hoverable ist für Gegenstände GUI-abhängig und taugt nicht). Ist das bei zwei Prüfungen in Folge so, wird die Sperre gelöst und protokolliert. v2: Meldungen zusätzlich per dre_log ins Hüllen-Log (Hülle ab nacht84b), weil Tcl-log dort nicht ankommt. v3: auch Hamster/Raupen mit Planer-Sperre (die setzt bei ihnen nur farm_planer, Story-Sperren betreffen andere Klassen); beim Lösen auch die Planer-Sperre aufheben (z. B. Zucht-Tier von Hand aus der Farm genommen und woanders abgelegt). | v4 (Review 26.11.): fester Ausfuehrender (kleinste Nummer), Kandidaten verfallen nach 150 s - sonst konnte ein neuer Ausfuehrender mit alter Liste ohne zweite Pruefung entsperren.",
+ "beschreibung": "Löst verwaiste Sperren auf Hamstern und Raupen, die niemand mehr hält (sie blockierten z. B. die Zucht oder Werkstätten). Geprüft wird einmal je Minute, gelöst erst nach zwei Prüfungen in Folge.",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/zwerg/z_events.tcl",

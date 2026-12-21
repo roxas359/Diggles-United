@@ -10,7 +10,7 @@ Playing over the internet needs a free virtual network such as <b>Tailscale</b> 
 </p>
 
 <p align="center">
-<a href="https://github.com/roxas359/Diggles-United/releases/download/v1.1.4/Diggles-United-v1.1.4.zip"><img src="https://img.shields.io/badge/Download-v1.1.4-2ea44f?style=for-the-badge" alt="Download v1.1.4"></a>
+<a href="https://github.com/roxas359/Diggles-United/releases/download/v1.1.5/Diggles-United-v1.1.5.zip"><img src="https://img.shields.io/badge/Download-v1.1.5-2ea44f?style=for-the-badge" alt="Download v1.1.5"></a>
 &nbsp; <a href="https://github.com/roxas359/Diggles-United/releases">all releases</a>
 </p>
 
@@ -45,6 +45,11 @@ Playing over the internet needs a free virtual network such as <b>Tailscale</b> 
 More: `GETTING_STARTED.txt` · online play: `PLAY_WITH_FRIENDS.txt` · map editor: `MAP_EDITOR.md`
 (German versions are included as well).
 
+**Windows warning on first start?** The start file is not signed, so Windows SmartScreen may show "Windows protected your PC" –
+click "More info" → "Run anyway". Some antivirus programs check the included Python first; that can take a moment.
+
+**Community:** the official Diggles Discord – link in the mod manager (left menu "Discord").
+
 The mod manager changes game files only when you press "Apply" and restores the original game at any time
 ("Original state"). Savegames are never touched.
 
@@ -52,20 +57,23 @@ The mod manager changes game files only when you press "Apply" and restores the 
 
 **Multiplayer**
 - Playable online games: Deathmatch, Capture the Flag, Counter Wiggles (incl. hostage mode); AI tribes as opponents
-- **Campaign in co-op** for two players (whole story, all worlds, cut-scenes for both)
-- **Improved AI:** not perfect, but clearly better than the original – it no longer starves, develops its settlement and equips its dwarves
-- Random maps in several sizes and fillings, eight starter maps (1v1 to 3v3, among them „1v1 Troll“ and the 2v2 map „Troll Raid“;
+- **Campaign in co-op** for two players (whole story, all worlds, cut-scenes for both); **difficulty selectable** (Standard, Brutal or
+  your own values: monster strength, lifespan, starting equipment …)
+- **Improved AI:** not perfect, but clearly better than the original – it survives, develops its settlement, equips its dwarves
+  and **attacks** (sends raiding squads); style, attitude and expansion can be set per AI slot
+- Random maps in several sizes and fillings, eight starter maps (1v1 to 3v3, among them “1v1 Troll” and the 2v2 map “Troll Raid”;
   every map with a flag point at each start place also works as Capture the Flag), peace wall, start-place swapping
 - **How you connect:** in your home network, or over the internet through a free virtual network such as
   **Tailscale** or **Radmin VPN** – no port forwarding on the router needed (see `PLAY_WITH_FRIENDS.txt`)
 - **Friends list** in the mod manager (like Steam/Discord): see which friends are online, in a lobby or in a game,
   their open lobbies are listed, "Test connection" explains in plain words what is wrong
 - Mods are compared automatically when joining – the lobby warns on differences, a friend takes over the host's mods with one click
-- **Party settings** for every player and AI slot: extra start dwarves, tool and weapon packages, experience, brain size,
+- **Faction settings** for every player and AI slot: extra start dwarves, tool and weapon packages, experience, brain size,
   lifespan, population target, minimum mood; AI style, attitude and expansion
 - Many synchronisation fixes (objects, buildings, storage, farms, doors, fights) and crash fixes for long games
 - Save and load multiplayer games together (load lobby)
 - **In-game chat:** key C shows a small chat box, Enter to type and send; P pauses the game for everyone
+- **All keys at a glance:** in the game press **F1** → "Key assignment"
 
 **Bug fixes**
 - All community BugFix mods (DigglesMods, version 1.6.1) plus more than 70 own fixes of the original game: stuck dwarves,
@@ -80,6 +88,7 @@ The mod manager changes game files only when you press "Apply" and restores the 
 - **Delete all dig markers at once:** Alt + click on the "Delete" button of the dig menu
 - Dwarf and production overviews, larger storage, recycling with Alt-click, game statistics ("Recent matches"),
   translated building names, leisure symbols, and more
+- **Nicer game clock** with an iron hand (group "Graphics", display only) – generated on your PC from your own game files
 
 **Game rules, values and extras** (each can be switched on/off in the mod manager)
 - **Trolls drop their weapons:** when a troll dies, its weapon and shield stay on the ground and can be picked up
@@ -105,22 +114,26 @@ this is an unofficial fan project.
 ## Known issues
 
 - **Co-op campaign:** for the second player (guest), cutscenes are sometimes not smooth.
+- **Co-op campaign:** water (e.g. the water puzzle in the jungle) is calculated by each PC itself; for the guest it can stand still or look
+  different from the host's (or be missing).
 - So far only a few full rounds have been played – further bugs cannot be ruled out. Please report them
-  (mod manager → "Bug report" → "Send report", or on Discord).
+  (mod manager → "Bug report" → "Send report").
 
 <details><summary>Deutsch / Polski</summary>
 
 **Was drin ist:** Mehrspieler (Deathmatch, Capture the Flag, Counter Wiggles, Koop-Kampagne), acht Starter-Karten (u. a. „Troll Raid“; jede Karte mit Abgabepunkten taugt auch für CTF),
-**verbesserte KI** (nicht perfekt, aber deutlich besser: verhungert nicht mehr, entwickelt sich und rüstet ihre Zwerge aus), über 70 eigene Fehlerbehebungen,
+**verbesserte KI** (nicht perfekt, aber deutlich besser: überlebt, entwickelt sich, rüstet ihre Zwerge aus und greift mit Kampftrupps an; Stil, Haltung und Ausbau je Platz wählbar),
+Schwierigkeit der Kampagne wählbar, alle Tasten im Spiel unter F1, über 70 eigene Fehlerbehebungen,
 Komfort-Funktionen, Modmanager (Deutsch/Englisch/Polnisch) und Karteneditor.
 
 **Co w środku:** multiplayer (Deathmatch, Capture the Flag, Counter Wiggles, kampania kooperacyjna), osiem map startowych (m.in. „Troll Raid”; każda mapa z punktami zwrotu flagi nadaje się też do CTF),
-**ulepszona SI** (nie idealna, ale wyraźnie lepsza: nie głoduje, rozwija się i wyposaża krasnali), ponad 70 własnych poprawek błędów,
+**ulepszona SI** (nie idealna, ale wyraźnie lepsza: przeżywa, rozwija się, wyposaża krasnali i atakuje oddziałami; styl, postawa i rozbudowa do wyboru dla każdego miejsca),
+wybór poziomu trudności kampanii, wszystkie klawisze w grze pod F1, ponad 70 własnych poprawek błędów,
 funkcje wygody, menedżer modów (niemiecki/angielski/polski) i edytor map.
 
-**Bekannte Probleme:** In der Koop-Kampagne laufen die Zwischensequenzen beim zweiten Spieler (Gast) teilweise nicht flüssig.
-Bisher wurden erst wenige ganze Runden gespielt – weitere Fehler sind nicht ausgeschlossen. Bitte melden (Modmanager → „Fehlerbericht“ oder Discord).
+**Bekannte Probleme:** In der Koop-Kampagne laufen die Zwischensequenzen beim zweiten Spieler (Gast) teilweise nicht flüssig. Wasser (z. B. das Wasserrätsel im Urwald) rechnet jeder PC selbst – beim Gast kann es stillstehen, fehlen oder anders aussehen als beim Host.
+Bisher wurden erst wenige ganze Runden gespielt – weitere Fehler sind nicht ausgeschlossen. Bitte melden (Modmanager → „Fehlerbericht“ → „Bericht senden“).
 
-**Znane problemy:** W kampanii kooperacyjnej przerywniki filmowe u drugiego gracza (gościa) czasem nie są płynne.
-Do tej pory rozegrano tylko kilka pełnych rund – dalsze błędy nie są wykluczone. Prosimy je zgłaszać (menedżer → „Raport błędu” albo Discord).
+**Znane problemy:** W kampanii kooperacyjnej przerywniki filmowe u drugiego gracza (gościa) czasem nie są płynne. Wodę (np. zagadkę wodną w puszczy) każdy komputer liczy sam – u gościa może stać w miejscu, nie być widoczna lub wyglądać inaczej niż u hosta.
+Do tej pory rozegrano tylko kilka pełnych rund – dalsze błędy nie są wykluczone. Prosimy je zgłaszać (menedżer → „Raport błędu” → „Wyślij raport”).
 </details>

@@ -4,7 +4,7 @@
  "kategorie": "mp",
  "herkunft": "Diggles-RE (eigener Code)",
  "mp": true,
- "beschreibung": "Recyceln-Teil von Review 8 (26.11.), abgetrennt am 08.12. (M4): Recyceln eines Gegenstands, den der andere PC steuert, nur nach angenommenem Aufnehmen; recycle_intern prüft die Steuerung vorab und lässt den Gegenstand bei gescheitertem Löschen sichtbar (kein Material aus dem Nichts). Gehört zu Recycling (MP).",
+ "beschreibung": "Gehört zu Recycling (MP): Ein Gegenstand, den der andere PC steuert, wird nur recycelt, wenn das Aufnehmen geklappt hat – kein Material aus dem Nichts, und bei einem Fehlschlag bleibt der Gegenstand sichtbar.",
  "braucht": [
   "recycling"
  ],

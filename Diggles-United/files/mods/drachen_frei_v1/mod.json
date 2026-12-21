@@ -4,7 +4,7 @@
  "kategorie": "Fehlerbehebung",
  "herkunft": "Diggles-RE (eigener Mod)",
  "mp": "ungetestet",
- "beschreibung": "Drachenbabys blockieren keine Gebäude mehr (Nutzer 24.11.: „sollen sich wie Zwerge verhalten – wenn einer im Weg steht, soll das dem Gebäude egal sein“). Drachenbabys sind Art monster mit Kollision; der Bauplatz-Test check_ghost_coll objects zählt sie als festes Hindernis (Zwerge werden dagegen aus dem Bauplatz geschickt). Jetzt ohne Kollision – auch Drachenbabys aus Spielständen: jeder Zwerg setzt alle 30 s die Drachenbabys im Umkreis 40 auf dem PC, der ihn steuert, auf Kollision 0.",
+ "beschreibung": "Drachenbabys blockieren keine Bauplätze mehr – wie Zwerge, die im Weg stehen. Gilt auch für Drachenbabys aus alten Spielständen.",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/characters/drachenb.tcl",

@@ -1,7 +1,7 @@
 {
  "name": "notessen_v1",
  "version": "1",
- "beschreibung": "Notessen (Nutzer 30.11. 12:12 zugestimmt, Frage 10). Zwerge ohne Autoplanung suchen in der Freizeit Essen nur im Umkreis 5 % (z_spare_procs.tcl sparetime_searchrange, Original). In „drachenmama fertig“ verhungerten so in jedem Langlauf die 9 Zwerge unten (K117). Mit dem Mod suchen hungrige Zwerge (Ernaehrung unter 0,4) ohne Autoplanung Essen im vollen Freizeit-Umkreis wie mit Autoplanung; alle anderen Freizeit-Ziele bleiben beim kleinen Umkreis.",
+ "beschreibung": "Notessen: Hungrige Zwerge (Ernährung unter 40 %) ohne Autoplanung suchen in der Freizeit Essen im vollen Umkreis wie mit Autoplanung – vorher nur ganz in der Nähe, und sie verhungerten zum Teil neben vollen Lagern. Alle anderen Freizeit-Ziele bleiben beim kleinen Umkreis.",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/zwerg/z_spare_procs.tcl",

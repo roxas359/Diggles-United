@@ -2,10 +2,10 @@
  "name": "review8",
  "version": "4",
  "kategorie": "mp",
- "herkunft": "Diggles-RE, eigener Code (Solo 26.11., Review 8)",
+ "herkunft": "Diggles-RE, eigener Code",
  "mp": true,
  "voraussetzung": "Recycling_mp, grab_weiter, steine_fix",
- "beschreibung": "Review 8 (26.11.): Recyceln eines fremd gesteuerten Gegenstands nur nach angenommenem Aufnehmen; recycle_intern laesst ihn bei gescheitertem del sichtbar und erzeugt kein Material; grab_weiter: gescheiterter Lauf zum neuen Ansatz ohne Laune-Abzug/Zwangspause. v2: steine_fix setzt einen Fund, den der andere PC steuert, nicht mehr lokal um. v3: walkfail_tasks setzt sich selbst zurueck (wie Original z_dignwalk.tcl:982); recycle_intern prueft die Steuerung vorab, Wiederherstellung in catch. | v4 (M4, 08.12.): Recyceln-Teil ausgelagert in review8_recycling (gehört zu Recycling, im einfachen Modus mit ihm abwählbar).",
+ "beschreibung": "Kleine Mehrspieler-Korrekturen: Graben setzt nach einem gescheiterten Lauf ohne Laune-Abzug und Zwangspause neu an; Funde, die der andere PC steuert, werden nicht lokal versetzt.",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/zwerg/z_dignwalk.tcl",

@@ -3,8 +3,8 @@
  "version": "2",
  "kategorie": "Mehrspieler",
  "herkunft": "Diggles-RE (eigener Mod)",
- "mp": "Koop-Test 25.11. (W1460–W1462)",
- "beschreibung": "Koop/Mehrspieler: Legt ein Zwerg einen Gegenstand oder eine Kiste ab (gezielt, als Kiste oder über das Inventar vor sich), schickt die Hülle dessen Lage in 1,5 s und 5 s noch einmal an den anderen PC (dre_lage_neusenden, Hülle ab nacht81w). Vorher blieb die Kopie beim anderen PC an der Lage des Trägers liegen (Kisten ~1 Feld versetzt). Im Einzelspiel wirkungslos.",
+ "mp": "Koop-Test (zwei PCs)",
+ "beschreibung": "Koop/Mehrspieler: Legt ein Zwerg einen Gegenstand oder eine Kiste ab, liegt die Kopie beim anderen PC jetzt an derselben Stelle (vorher oft ~1 Feld versetzt an der Stelle des Trägers). Im Einzelspiel wirkungslos.",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/zwerg/z_procs.tcl",

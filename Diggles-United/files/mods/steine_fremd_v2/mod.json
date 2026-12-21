@@ -3,9 +3,9 @@
  "version": "2",
  "kategorie": "Fehlerbehebung",
  "herkunft": "Diggles-RE (eigener Mod)",
- "mp": "alle MP (dre_mp_*)",
+ "mp": "alle Mehrspieler-Arten",
  "voraussetzung": "steine_fix, review8 v2/v3 (Zeile in dre_fund_befreien), mp_material (dre_mp_material.tcl)",
- "beschreibung": "Steckt ein Fund fest, den der andere PC steuert, bittet der Zwerg diesen PC per Netzzeile, ihn freizulegen (hoechstens einmal je Minute). Nur der steuernde PC setzt ihn um. | v2 (Review 11 Nr. 8): Sperre auch bei zurueckspringender Spielzeit lösen",
+ "beschreibung": "Mehrspieler: Steckt ein Fund fest, den der andere PC steuert, bittet der Zwerg diesen PC, ihn freizulegen (höchstens einmal je Minute).",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/zwerg/z_dignwalk.tcl",

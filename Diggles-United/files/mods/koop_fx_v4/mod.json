@@ -7,7 +7,7 @@
  "braucht": [
   "mp_koop"
  ],
- "beschreibung": "Koop-Kampagne (Plan 0612 A2): In Zwischensequenzen, die nur beim Host laufen, sah der zuschauende Gast keine Funken, Partikel und Blitze (z. B. Amboss lav_200, Blitze der Riesenelfe 460a). Der Host schickt diese Effekte jetzt mit (höchstens 150 je Sequenz, nur in einer Koop-Sitzung), der Gast spielt sie nur beim Zuschauen nach und nimmt dabei nur Zahlen an. Fee in lav_253: Der Gast schreibt eine Messzeile ins Protokoll und zeigt die Elfe vor dem Hinflug zuerst an (abschaltbar mit der Datei diggles_re_ohne_elf_rueckfall). Die Laufschrift scroller.bin (lav_450) schickt schon koop_sicht v2. | v2 (07.12. 02:15, Test W2300: Fee beim Gast an falscher Stelle, weil movescreen die Kamera des Gasts nutzt): Host schickt während Sequenzen die Weltlage seiner Elfe (elf set_pos), sobald sie sich bewegt; Schalter diggles_re_ohne_elf_lage. | v3 (07.12. 02:35, W2303: Fee kurz sichtbar, sank dann aus dem Bild – das eigene movescreen-Ziel des Gasts zog sie weg): Gast führt movescreen nicht mehr aus, nur „standard“ + die Host-Lage (set_pos). | v4 (07.12. 02:45, W2308): Elfen-Lage um 0/0 (Elfe nicht platziert, z. B. 460a) wird nicht mehr gesendet.",
+ "beschreibung": "Koop-Kampagne: In Zwischensequenzen, die beim Host laufen, sieht der zuschauende Mitspieler jetzt auch Funken, Partikel und Blitze (z. B. Amboss, Blitze der Riesenelfe), und die Fee steht bei ihm an der richtigen Stelle.",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/story/sequencer.tcl",

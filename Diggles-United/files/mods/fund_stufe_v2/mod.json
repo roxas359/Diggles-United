@@ -4,7 +4,7 @@
  "kategorie": "Spielregel",
  "herkunft": "Diggles-RE (eigener Mod)",
  "mp": "ungetestet",
- "beschreibung": "Funde beim Graben (4 % je gegrabener Zelle, DroppingResources): Die Sorte richtet sich nach einer Stufe 0-3. Neu je Volk im Modmanager (Kampagne/Parteien) „Funde beim Graben“: Zivilisationsstufe (Standard) = Stufe aus get_civ_state wie im Original, ohne die Laune-Halbierung von DreLaune (Nutzer 24.11.: die war nur für die Laune gedacht); Welt = Original-Kampagne (Stufe nach Story-Fortschritt: Urwald 0, nach Übergang Urwald→Metall 1, nach Titanic-Pumpe 2, nach Übergang Metall→Kristall 3), nur in der Kampagne, mit einstellbarem Kristallerz-Anteil in Stufe 3 („Kristallerz bei Welt“, Standard 20 %, die anderen Sorten anteilig). Schlüssel funde/fund_kristall auch in dre_partei_zwergwert (Kampagne) und in den Koop-Schlüsseln (Gast bekommt die Werte des Hosts). v2: Kampagne auch beim Gast erkannt (is_storymgr; im_in_campaign ist dort 0, W1427).",
+ "beschreibung": "Funde beim Graben (4 % je gegrabenem Feld): Welche Sorte man findet, hängt von einer Stufe ab. Neu je Volk im Modmanager „Funde beim Graben“: Zivilisationsstufe (Standard, wie im Original) oder Welt (nur Kampagne: Stufe nach Story-Fortschritt, mit einstellbarem Kristallerz-Anteil in der Kristallwelt, Standard 20 %). Im Koop gelten die Werte des Hosts.",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/zwerg/z_dignwalk.tcl",

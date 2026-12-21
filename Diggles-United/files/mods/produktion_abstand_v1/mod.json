@@ -3,7 +3,7 @@
  "version": "1",
  "kategorie": "Bedienung",
  "herkunft": "Diggles-RE (eigener Code; ändert eine Zeile der Community-Mod ProductionStatistics, GPL-3.0)",
- "mp": "nur Anzeige (lokal); Linux getestet 13.12. 06:41 (Foto post/anhang/2026-12-13_l_produktion_abstand_neu.png)",
+ "mp": "nur Anzeige (lokal)",
  "beschreibung": "Produktions-Ansicht: Unter jedem Gebäudenamen ragten die Symbole (Schloss, Kiste, Energie) in die Unterstreichung des Namens. Die Namenszeile bekommt wieder den normalen Abstand (ls0 statt ls-5).",
  "braucht": [],
  "aenderungen": [

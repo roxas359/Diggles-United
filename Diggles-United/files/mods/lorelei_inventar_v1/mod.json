@@ -4,7 +4,7 @@
  "kategorie": "Fehlerbehebung",
  "herkunft": "Diggles-RE (eigener Mod)",
  "mp": "ungetestet",
- "beschreibung": "K70: Am Ende der Kristallwelt entführt die Lorelei (vorher die PseudoLorelei aus Sequenz kri_140) die Männer. Im Original warfen sie dabei ihr ganzes Inventar ab (inv_rem_all an ihrer Stelle, 1 Feld darüber) – nach der Befreiung (kri_144 / Trigger_Crystal free_males) hatten sie nichts mehr, die Sachen lagen verstreut oder in der Wand. Jetzt behalten die Männer Waffen, Werkzeuge und Kiepen. Nur Story-Gegenstände (Kristall, Kristallerz, alle Ringe, Drachen-Ei/-Baby) werden wie bisher abgeworfen – auch aus Kiepen –, damit das Laser-Rätsel lösbar bleibt.",
+ "beschreibung": "Am Ende der Kristallwelt entführt die Lorelei die Männer. Im Original warfen sie dabei ihr ganzes Inventar ab, nach der Befreiung lagen die Sachen verstreut oder in der Wand. Jetzt behalten sie Waffen, Werkzeuge und Kiepen; nur Story-Gegenstände (Kristall, Kristallerz, Ringe, Drachen-Ei/-Baby) werden wie bisher abgeworfen, damit das Laser-Rätsel lösbar bleibt.",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/story/Lorelei.tcl",

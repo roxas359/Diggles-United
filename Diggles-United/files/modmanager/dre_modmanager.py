@@ -10,7 +10,7 @@ import re, json, os, shutil, subprocess, sys, threading, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 HIER = os.path.dirname(os.path.abspath(__file__))
-MM_VERSION = "1.1.4"   # B8/B10 (09.12.): Version des Modmanagers (Anzeige oben, 5 Klicks = Entwicklermodus; Update-Knopf vergleicht damit)
+MM_VERSION = "1.1.5"   # B8/B10 (09.12.): Version des Modmanagers (Anzeige oben, 5 Klicks = Entwicklermodus; Update-Knopf vergleicht damit)
 # 17.12. (Plan 13): Im Paket liegt alles ausser Startdateien/README/LICENSE in files/ (OBEN = Paketordner), und testmods heisst dort mods.
 WURZEL = os.path.normpath(os.path.join(HIER, ".."))
 OBEN = os.path.dirname(WURZEL) if os.path.basename(WURZEL).lower() == "files" else WURZEL   # 17.12. (Review): auch „Files“
@@ -218,10 +218,28 @@ def originalzustand(sp):
             "verschoben": len(verschoben), "sicherung": ziel if verschoben else "", "rest": rest, "fremd": len(fremdreste(sp, True))}
 
 
+def mp_stufe(m, im_basis):
+    """21.12. (Plan 2112N V11, Nutzer): Das Feld „mp“ wurde beim Anlegen gesetzt und kaum nachgetragen (135× „ungetestet“, obwohl alle Mods
+    des Release-Packs in Koop-Kampagne und Langläufen ohne Fehler mitliefen). Etikett jetzt in drei Stufen (Original-Text als Tooltip):
+    gezielt = gezielt mit zwei PCs getestet · mitgelaufen = im Release-Pack mitgelaufen · lokal = wirkt nur lokal / nur Anzeige / nur allein;
+    problem = als fehlerhaft markiert; ungetestet = nicht im Release-Pack und ohne Test."""
+    t = str(m.get("mp", "ungetestet")).strip(); tl = t.lower(); bel = str(m.get("mp_beleg", ""))
+    if tl.startswith(("fehlerhaft", "problem")): return "problem"
+    if re.match(r"(egal|nur anzeige|kein einfluss|nur gefecht allein)\b", tl) or "(lokal" in tl or tl.startswith("alle (nur anzeige"): return "lokal"
+    if (re.match(r"(getestet|teilgetestet|test\b|koop-test|foto-test|linux-probelauf|v\d+[a-z]*: test)", tl) or re.search(r"\bgetestet\b", tl)
+            or re.search(r"\bTests? \d", bel) or re.search(r"\bW\d{3,4}\b", t + " " + bel)):
+        return "gezielt"
+    return "mitgelaufen" if im_basis else "ungetestet"
+
+
 def katalog():
     """Alle Mod-Ordner (mit mod.json) aus den eingestellten Ordnern. id = Pfad relativ zum Pack-Ordner."""
     e = einstellungen(); pk = pfad(e["packordner"]); out = []
     ordner = []
+    try:   # 21.12. (Plan 2112N V11): Mods des Basis-Packs (Release) liefen in Koop-Kampagne und Langläufen mit
+        basis = {str(x).replace("\\", "/") for x in json.load(open(os.path.join(pk, str(json.load(open(EINFACH_DATEI, encoding="utf-8")).get("basis_pack", ""))),
+                                                              encoding="utf-8")).get("mods", [])}
+    except Exception: basis = set()
     for mo in e["modordner"]:
         mo = pfad(mo)
         if not os.path.isdir(mo): continue
@@ -236,7 +254,8 @@ def katalog():
             out.append({"id": os.path.relpath(os.path.join(mo, n), pk).replace("\\", "/"), "name": m.get("name", n),
                         "version": m.get("version", ""), "beschreibung": m.get("beschreibung", ""),
                         "herkunft": m.get("herkunft", ""), "lizenz": m.get("lizenz", ""),
-                        "mp": m.get("mp", "ungetestet"), "mp_beleg": m.get("mp_beleg", ""),
+                        "mp": mp_stufe(m, os.path.relpath(os.path.join(mo, n), pk).replace("\\", "/") in basis),
+                        "mp_beleg": " · ".join(x for x in (str(m.get("mp", "ungetestet")), str(m.get("mp_beleg", ""))) if x),
                         "kategorie": m.get("kategorie", "Community" if m.get("lizenz") else "Sonstige"),
                         "aenderungen": len(m.get("aenderungen", [])), "dateien": len(m.get("dateien", [])),
                         "uebersprungen": len(m.get("uebersprungen", [])),
@@ -423,8 +442,35 @@ def pack_anzeigename(e, sp, mods, einst_roh=None):
     cs = e.get("custom_stand") or {}
     if cs.get("sig") != sig or not cs.get("datum"):
         cs = {"sig": sig, "datum": time.strftime("%d.%m.%Y")}
-        e2 = einstellungen(); e2["custom_stand"] = cs; speichere_einstellungen(e2)
-    return "Custom_" + cs["datum"]
+        e2 = einstellungen()
+        hn = _host_name_fuer_stand(sp, e2.get("custom_name_naechst"))   # 21.12. (Plan 2112N V1): nach Übernahme vom Host „<Host>_TT.MM.JJ“
+        if hn: cs["name"] = hn; e2.pop("custom_name_naechst", None)
+        e2["custom_stand"] = cs; speichere_einstellungen(e2)
+    return cs.get("name") or "Custom_" + cs["datum"]
+
+
+def _host_name_fuer_stand(sp, m):
+    """21.12. (Plan 2112N V1, Nutzer): Wurde gerade vom Host übernommen (Merker aus /api/zustand_sicherung) und ist der Stand seitdem neu
+    angewendet bzw. sind die Parteien neu geschrieben, heißt der neue Stand „<Spielername des Hosts>_TT.MM.JJ“ statt „Custom_<Datum>“.
+    Merker höchstens 3 h alt; ohne bekannten Namen (nur Adresse) bleibt es bei Custom_…"""
+    import time
+    if not isinstance(m, dict) or not m.get("name") or time.time() - float(m.get("zeit") or 0) > 3 * 3600: return ""
+    neuer = False
+    for f in (dre_pack.stand_datei(sp), os.path.join(sp, "diggles_re_parteien.txt")):
+        try: neuer = neuer or os.path.getmtime(f) >= float(m["zeit"]) - 1
+        except OSError: pass
+    return m["name"] if neuer else ""
+
+
+def host_name_merken(wer):
+    """wer = „Name (IP)“, nur IP oder leer (_host_name). Merkt „Name_TT.MM.JJ“ für den Stand nach der Übernahme."""
+    import time
+    nm = str(wer or "").split(" (")[0].strip()
+    nm = re.sub(r"[^A-Za-z0-9_\-]", "", nm)[:24]   # nur ASCII (Name reist im Pack-Code und im Stand mit)
+    e = einstellungen()
+    if not nm or re.fullmatch(r"[\d.]+", str(wer or "").strip()): e.pop("custom_name_naechst", None)
+    else: e["custom_name_naechst"] = {"name": f"{nm}_{time.strftime('%d.%m.%y')}", "zeit": time.time()}
+    speichere_einstellungen(e)
 
 
 def release_zustand(e, sp):
@@ -1018,8 +1064,21 @@ def _host_name(sp, zeit):
     p = os.path.join(sp, "diggles_re_beitreten.txt")
     try:
         if abs(os.path.getmtime(p) - zeit) > 1800: return ""
-        m = re.search(r"\bHost (\d{1,3}(?:\.\d{1,3}){3})\b", open(p, encoding="utf-8", errors="replace").read())
+        bt = open(p, encoding="utf-8", errors="replace").read()
+        m = re.search(r"\bHost (\d{1,3}(?:\.\d{1,3}){3})\b", bt)
     except OSError: return ""
+    titel = ""
+    if not m and re.search(r"\bUNGLEICH\b", bt):
+        # 21.12. (Plan 2112N V1, Test mit Windows): Bei anderen Mods schreibt die Hülle nur „UNGLEICH …“ ohne Host-Adresse – gerade dann wird
+        # übernommen. Adresse und Lobby-Titel (= Spielername des Hosts) stehen in der letzten Zeile „Beitreten: LOBBY beigetreten: '<Titel>' <IP>“.
+        try:
+            with open(os.path.join(sp, "diggles_re_net.log"), "rb") as f:
+                f.seek(0, 2); f.seek(max(0, f.tell() - 400000))
+                treffer = re.findall(rb"Beitreten: LOBBY beigetreten: '([^'\r\n]{0,80})' (\d{1,3}(?:\.\d{1,3}){3}),", f.read())
+            if treffer:
+                titel = treffer[-1][0].decode("latin-1").split(" (")[0].strip()
+                m = re.match(r"(.*)", treffer[-1][1].decode("ascii"))
+        except OSError: pass
     if not m: return ""
     ip, nm = m.group(1), ""
     try: nm = str((json.load(open(os.path.join(HIER, "freunde_gesehen.json"), encoding="utf-8")).get(ip) or {}).get("name", ""))
@@ -1030,8 +1089,83 @@ def _host_name(sp, zeit):
                 a, _, n = z.partition("#")
                 if n.strip() and ip in a.replace("=", " ").split(): nm = n.strip(); break
         except OSError: pass
+    if not nm: nm = titel
     return f"{nm[:24]} ({ip})" if nm else ip
 
+
+_ORDNER_PS = r"""
+Add-Type -AssemblyName System.Windows.Forms
+Add-Type -Namespace DreU -Name W -MemberDefinition @'
+[DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
+[DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, IntPtr p);
+[DllImport("kernel32.dll")] public static extern uint GetCurrentThreadId();
+[DllImport("user32.dll")] public static extern bool AttachThreadInput(uint a, uint b, bool f);
+[DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
+[DllImport("user32.dll")] public static extern bool BringWindowToTop(IntPtr h);
+[DllImport("user32.dll")] public static extern void keybd_event(byte k, byte s, uint f, UIntPtr e);
+'@
+[Console]::OutputEncoding = [Text.Encoding]::UTF8
+$o = New-Object System.Windows.Forms.Form
+$o.Text = $env:DRE_TITEL; $o.ShowInTaskbar = $true; $o.TopMost = $true; $o.FormBorderStyle = 'None'; $o.Opacity = 0
+$o.StartPosition = 'Manual'; $o.Location = New-Object System.Drawing.Point(-3000, -3000); $o.Size = New-Object System.Drawing.Size(1, 1)
+$o.Show(); [System.Windows.Forms.Application]::DoEvents()
+$fg = [DreU.W]::GetForegroundWindow()
+if ($fg -ne $o.Handle) {
+  $ft = [DreU.W]::GetWindowThreadProcessId($fg, [IntPtr]::Zero); $mt = [DreU.W]::GetCurrentThreadId()
+  if ($ft -and $ft -ne $mt) { [void][DreU.W]::AttachThreadInput($ft, $mt, $true) }
+  [void][DreU.W]::BringWindowToTop($o.Handle); [void][DreU.W]::SetForegroundWindow($o.Handle); $o.Activate()
+  if ($ft -and $ft -ne $mt) { [void][DreU.W]::AttachThreadInput($ft, $mt, $false) }
+  if ([DreU.W]::GetForegroundWindow() -ne $o.Handle) {
+    [DreU.W]::keybd_event(0x12, 0, 0, [UIntPtr]::Zero); [DreU.W]::keybd_event(0x12, 0, 2, [UIntPtr]::Zero)
+    [void][DreU.W]::SetForegroundWindow($o.Handle); $o.Activate()
+  }
+}
+[System.Windows.Forms.Application]::DoEvents()
+$d = New-Object System.Windows.Forms.FolderBrowserDialog
+$d.Description = $env:DRE_TITEL; $d.SelectedPath = $env:DRE_START; $d.ShowNewFolderButton = $false
+if ($d.ShowDialog($o) -eq [System.Windows.Forms.DialogResult]::OK) { [Console]::Out.Write($d.SelectedPath) }
+$o.Close(); $o.Dispose()
+"""
+
+
+_DIALOG_SPERRE = threading.Lock()
+
+
+def ordner_dialog(start="", titel="Diggles-Spielordner wählen"):
+    """21.12. (Plan 2112N V6, Nutzer): „Durchsuchen …“ öffnet das normale Ordner-Fenster des Betriebssystems (Windows: FolderBrowserDialog
+    über PowerShell, immer im Vordergrund; Linux: zenity/kdialog; macOS: osascript). Ersetzt die Ordnerliste in der Seite (zeigte die
+    eigene Ordnerstruktur im Programm, wirkte fremd). Der Server liest nichts selbst aus, er gibt nur den gewählten Pfad zurück.
+    Ergebnis: {"ok": True, "pfad": ...} | {"ok": True, "pfad": ""} (abgebrochen) | {"ok": False, "fehler": ...} (kein Fenster verfügbar)."""
+    import shutil as _sh
+    start = str(start or "").strip().strip('"')
+    if not os.path.isdir(start): start = os.path.dirname(start) if start and os.path.isdir(os.path.dirname(start)) else os.path.expanduser("~")
+    if not _DIALOG_SPERRE.acquire(blocking=False): return {"ok": False, "offen": True, "fehler": "Das Ordner-Fenster ist schon offen."}
+    try:
+        env = dict(os.environ, DRE_START=start, DRE_TITEL=titel); kw = {}
+        if os.name == "nt":
+            # 21.12. (W3512): Das Fenster lag 1x hinter dem aktiven Fenster und ohne Taskleisten-Eintrag (Vordergrund-Sperre von Windows:
+            # der Browser ist vorn, nicht unser Prozess). Jetzt: sichtbares, unsichtbar kleines Besitzer-Formular MIT Taskleisten-Eintrag
+            # (Titel = Fenstertitel), per AttachThreadInput an den Vordergrund-Faden nach vorn geholt; reicht das nicht, kurzer Alt-Trick.
+            ps = _ORDNER_PS
+            cmd = ["powershell", "-NoProfile", "-NonInteractive", "-STA", "-ExecutionPolicy", "Bypass",
+                   "-EncodedCommand", __import__("base64").b64encode(ps.encode("utf-16-le")).decode("ascii")]
+            kw["creationflags"] = 0x08000000   # CREATE_NO_WINDOW: kein schwarzes Konsolenfenster
+        elif sys.platform == "darwin":
+            cmd = ["osascript", "-e", 'POSIX path of (choose folder with prompt (system attribute "DRE_TITEL") '
+                   'default location (POSIX file (system attribute "DRE_START")))']
+        elif _sh.which("zenity"):
+            cmd = ["zenity", "--file-selection", "--directory", "--title=" + titel, "--filename=" + start.rstrip("/") + "/"]
+        elif _sh.which("kdialog"):
+            cmd = ["kdialog", "--title", titel, "--getexistingdirectory", start]
+        else:
+            return {"ok": False, "fehler": "Kein Ordner-Fenster verfügbar – bitte den Pfad einfügen."}
+        try: r = subprocess.run(cmd, capture_output=True, env=env, timeout=900, **kw)
+        except (OSError, subprocess.TimeoutExpired) as ex: return {"ok": False, "fehler": "Ordner-Fenster ließ sich nicht öffnen: " + str(ex)[:120]}
+        p = r.stdout.decode("utf-8", "replace").strip()
+        if sys.platform == "darwin" and p.endswith("/") and len(p) > 1: p = p[:-1]
+        return {"ok": True, "pfad": p if r.returncode == 0 and p and os.path.isdir(p) else ""}
+    finally:
+        _DIALOG_SPERRE.release()
 
 # C5 (Nutzer 10.12.): Einrichtungs-Assistent beim ersten Start - Spielordner suchen (Steam-Bibliotheken, GOG-Standardorte; nur lokal).
 def spielordner_ok(p):
@@ -1190,7 +1324,7 @@ def verbindung_pruefen(ziele):
             c = socket.create_connection((ip, 12345), timeout=3); c.close()
             t.update(ok=True, text="erreichbar – Diggles antwortet auf Port 12345 (Lobby offen? Dann in der Spieleliste „Join“)")
         except ConnectionRefusedError:
-            t.update(ok=False, text="PC antwortet, aber kein Diggles-Host offen: beim Host Lobby öffnen (Mehrspieler → Host game)")
+            t.update(ok=False, text="PC antwortet, aber kein Diggles-Host offen: beim Host eine Lobby öffnen (Mehrspieler → Freies Spiel oder Koop-Kampagne)")
         except socket.timeout:
             t.update(ok=False, text="keine Antwort – PC aus, falsche Adresse, Tailscale nicht verbunden oder Firewall blockt Port 12345")
         except OSError as ex:
@@ -2760,10 +2894,16 @@ def lokal_dateien():
 
 
 def lokal_schalter_lesen(sp):
+    """21.12. (uhrzeiger_eisen): fehlt die Datei, gilt „standard_an“ aus einfach.json (die Hülle zeigt dann ebenfalls die neue Fassung),
+    außer die alte Aus-Datei („alt_aus_datei“) liegt im Spielordner."""
     out = {}
+    try: cfg = {e.get("schalter_datei"): e for e in (json.load(open(EINFACH_DATEI, encoding="utf-8")).get("mods") or {}).values() if isinstance(e, dict)}
+    except Exception: cfg = {}
     for n in lokal_dateien():
         try: out[n] = open(os.path.join(sp, n)).read().strip() == "1"
-        except Exception: out[n] = False
+        except Exception:
+            e = cfg.get(n) or {}; a = e.get("alt_aus_datei", "")
+            out[n] = bool(e.get("standard_an")) and not (sp and a and os.path.exists(os.path.join(sp, a)))
     return out
 
 
@@ -3199,6 +3339,7 @@ class H(BaseHTTPRequestHandler):
             if self.path == "/api/sprache":   # A7 (08.12.): gewählte Sprache merken (de/en/pl)
                 if d.get("sprache") in ("de", "en", "pl"): e["sprache"] = d["sprache"]; speichere_einstellungen(e)
                 return self.antwort({"ok": True})
+            if self.path == "/api/ordner_dialog": return self.antwort(ordner_dialog(d.get("start", ""), d.get("titel") or "Diggles-Spielordner wählen"))   # 21.12. (Plan 2112N V6, Nutzer): System-Ordnerfenster statt Ordnerliste
             if self.path == "/api/assistent":   # C5: erster Start? (noch nie eingerichtet und kein gueltiger Spielordner) + gefundene Ordner
                 gef = spielordner_suchen()
                 for x in gef:   # 11.12. abends: gleicher Ordner ueber Verknuepfung (z. B. Steam-Ordner ueber Verknuepfung) = aktueller Ordner
@@ -3334,6 +3475,8 @@ class H(BaseHTTPRequestHandler):
                             time.sleep(1.5); laeuft = False
                     except urllib.error.HTTPError as ex: alt_ed = ex.code == 404   # alter Editor ohne /api/hier (bis v1.0.15): laesst sich nicht beenden -> Hinweis (Plan 1817 P10)
                     except Exception: pass   # Zeitueberschreitung o. ae.: nichts tun
+                if not laeuft and not spielordner_ok(sp):   # 21.12. (W3493): ohne Spielordner fragte der Editor per Browser-Eingabefeld nach dem Pfad (wirkt eingefroren) -> Hinweis statt Editor
+                    return self.antwort({"ok": True, "url": "", "hinweis": "Kein Spielordner eingestellt. Bitte zuerst im Reiter „Einstellungen“ den Diggles-Spielordner wählen (mit Unterordner data und Diggles.exe), dann den Karteneditor öffnen."})
                 if not laeuft:
                     ke = os.path.join(HIER, "..", "karteneditor", "dre_karteneditor.py")
                     subprocess.Popen([sys.executable, ke, "--spiel", sp, "--ohne-browser"], cwd=os.path.dirname(ke))
@@ -3462,6 +3605,8 @@ class H(BaseHTTPRequestHandler):
                 return self.antwort(zustand_speichern(sp, d.get("mods") or [], d.get("name", ""), bool(d.get("parteien")), pack=d.get("pack", ""),
                                                       ueberschreiben=bool(d.get("ueberschreiben"))))
             if self.path == "/api/zustand_sicherung":   # automatisch vor einer Übernahme vom Host (auto, mit Parteien, höchstens 5)
+                try: host_name_merken(d.get("host", ""))   # 21.12. (Plan 2112N V1): Name des neuen Stands nach der Übernahme
+                except Exception as ex: mm_fehler(f"host_name_merken: {type(ex).__name__}: {ex}")
                 return self.antwort(zustand_sicherung(sp, d.get("titel", ""), d.get("mods") or [], d.get("pack", "")))
             if self.path == "/api/zustand_loeschen":
                 return self.antwort(zustand_loeschen(str(d.get("name", ""))))
@@ -3614,7 +3759,8 @@ h2{font-size:14px;margin:0 0 10px;color:var(--grau);text-transform:uppercase;let
 .mod.buendel .name{font-weight:600}.mitglieder{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px}.mitglieder label{display:flex;gap:4px;align-items:center}
 .mod:first-of-type{border-top:0}.name{font-weight:600}.klein{color:var(--grau);font-size:13px}
 .ampel{font-size:12px;padding:2px 8px;border-radius:10px;white-space:nowrap;border:1px solid}
-.getestet{color:var(--gut);border-color:var(--gut)}.ungetestet{color:var(--warn);border-color:var(--warn)}.problem{color:var(--schlecht);border-color:var(--schlecht)}
+.obrowser{border:1px solid var(--rand);border-radius:6px;padding:8px;margin:6px 0}.oliste{max-height:260px;overflow:auto;display:flex;flex-direction:column;align-items:flex-start;gap:2px}.oliste button{text-align:left}
+.getestet,.ampel.gezielt{color:var(--gut);border-color:var(--gut)}.ampel.mitgelaufen{color:#8fbf8f;border-color:#8fbf8f}.ampel.lokal{color:var(--grau);border-color:var(--grau)}.ungetestet{color:var(--warn);border-color:var(--warn)}.problem{color:var(--schlecht);border-color:var(--schlecht)}
 button,select,input{background:#2a2e36;color:var(--text);border:1px solid var(--rand);border-radius:6px;padding:7px 12px;font:inherit}
 button{cursor:pointer}button:hover{border-color:var(--akzent)}button.haupt{background:var(--akzent);color:#1b1b1b;border-color:var(--akzent);font-weight:600}
 input[type=checkbox]{width:18px;height:18px;accent-color:var(--akzent);margin-top:2px}
@@ -3715,7 +3861,8 @@ button.haupt[onclick^="anwenden"]::before,button.haupt[onclick^="packCodeEin"]::
 .zsliste{max-height:230px;overflow:auto;margin-top:8px}.zs{display:flex;gap:6px;align-items:center;padding:6px 0;border-top:1px solid var(--rand)}.zs .zsk{flex:1;min-width:0}.zs .zsn{overflow-wrap:anywhere;font-weight:600}.zs.auto .zsn{font-weight:500;color:var(--grau)}.zsauto{font-size:11px;padding:0 6px;border-radius:6px;background:var(--feld2);color:var(--grau);font-weight:600}.zs button{padding:2px 9px;font-size:12.5px}
 #mods_rechts{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow-y:auto}#mods_rechts #auswahl{max-height:42vh;overflow:auto;padding-right:6px}
 
-.os-schalterreihe{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px}.os-schalter{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rand2);border-radius:8px;background:transparent;color:var(--grau);padding:6px 12px;margin:0;font-weight:600}.os-schalter.an{color:var(--text);border-color:var(--akzent)}.os-sw{display:inline-block;width:30px;height:16px;border-radius:8px;background:var(--rand2);position:relative;flex:none}.os-sw::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--grau);transition:left .15s}.os-schalter.an .os-sw{background:var(--akzent)}.os-schalter.an .os-sw::after{left:16px;background:var(--akzent-t)}.os-schalter .zahl{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:var(--rand2);color:var(--text);font-size:12px;text-align:center}.segment{display:inline-flex;border:1px solid var(--rand2);border-radius:8px;overflow:hidden;margin:6px 0 10px}.segment button{border:0;border-radius:0;background:transparent;color:var(--grau);padding:7px 14px;margin:0;font-weight:600}.segment button+button{border-left:1px solid var(--rand2)}.segment button.an{background:var(--akzent-weich);color:var(--akzent)}.segment .zahl{display:inline-block;min-width:18px;padding:0 5px;margin-left:6px;border-radius:9px;background:var(--rand2);color:var(--text);font-size:12px;text-align:center}.segment button.an .zahl{background:var(--akzent);color:var(--akzent-t)}
+section.panel[data-p="start"]{--akzent:#d9b46e;--akzent-weich:rgba(217,180,110,.10)}   /* 21.12. (Nutzer B2): Gelb im Reiter Mehrspieler sanfter (vorher #f0b44c) */
+.os-schalterreihe{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px}.os-schalter{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rand2);border-radius:8px;background:transparent;color:var(--grau);padding:6px 12px;margin:0;font-weight:600}.os-schalter{border-width:1.5px;padding:7px 14px;transition:border-color .15s,color .15s}.os-schalter.an{color:var(--text);border-color:var(--akzent)}.os-schalter:not(.an){border-color:#4a4f59;color:var(--grau)}.os-schalter:not(.an):hover{border-color:#6b7180;color:var(--text)}.os-schalter.an:hover{color:var(--text)}.os-schalter:not(.an) .zahl{opacity:.6}   /* 21.12. (Nutzer B1): kein An-Aus-Schalter mehr - gelber Rahmen = an, grauer Rahmen = aus */.os-sw{display:inline-block;width:30px;height:16px;border-radius:8px;background:var(--rand2);position:relative;flex:none}.os-sw::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--grau);transition:left .15s}.os-schalter.an .os-sw{background:var(--akzent)}.os-schalter.an .os-sw::after{left:16px;background:var(--akzent-t)}.os-schalter .zahl{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:var(--rand2);color:var(--text);font-size:12px;text-align:center}.segment{display:inline-flex;border:1px solid var(--rand2);border-radius:8px;overflow:hidden;margin:6px 0 10px}.segment button{border:0;border-radius:0;background:transparent;color:var(--grau);padding:7px 14px;margin:0;font-weight:600}.segment button+button{border-left:1px solid var(--rand2)}.segment button.an{background:var(--akzent-weich);color:var(--akzent)}.segment .zahl{display:inline-block;min-width:18px;padding:0 5px;margin-left:6px;border-radius:9px;background:var(--rand2);color:var(--text);font-size:12px;text-align:center}.segment button.an .zahl{background:var(--akzent);color:var(--akzent-t)}
 .oskarte{border:1px solid var(--rand);border-radius:10px;padding:12px 14px;margin:10px 0;background:var(--feld2)}.oskarte.offen{border-color:rgba(95,196,138,.55)}.oskarte .kopf{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.oskarte .host{font-size:17px;font-weight:700;color:var(--text)}.abz{font-size:12px;padding:2px 8px;border-radius:6px;background:var(--rand);color:var(--grau)}.plak{margin-left:auto;font-size:12px;font-weight:600;padding:3px 10px;border-radius:12px}.plak.offen{background:var(--gut-weich);color:var(--gut)}.plak.laeuft{background:var(--akzent-weich);color:var(--akzent)}.plak::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:1px}.oskarte .modus{margin:6px 0;color:var(--text)}.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{font-size:12px;padding:3px 8px;border-radius:6px;background:var(--rand);color:var(--grau)}.oskarte .fuss{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--rand);margin-top:10px;padding-top:8px;font-size:12.5px}.oskarte .fuss .rechts{margin-left:auto;color:var(--grau)}
 .freund{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--rand)}
 /* 12.12. (Nutzer, Entwurf F1): Freundesliste wie bei Steam/Discord */
@@ -3726,7 +3873,7 @@ button.haupt[onclick^="anwenden"]::before,button.haupt[onclick^="packCodeEin"]::
 .av i{position:absolute;right:-1px;bottom:-1px;width:13px;height:13px;border-radius:50%;border:3px solid var(--flaeche,#1b1e24);background:#666}
 .av i.on{background:var(--gut)}.av i.lob{background:var(--akzent)}.av i.spiel{background:#5b8cff}
 .fl .nm{font-weight:650;color:var(--text);font-size:15px}.fl .nm small{font-weight:400;color:var(--grau2);font-size:12px;margin-left:6px}
-.fl .zs{font-size:12.5px;color:var(--grau)}.fl .zs.lob{color:var(--akzent)}.fl .zs.ok{color:var(--gut)}.fl .zs .warn{color:#ff8a5c}.fl .zs .gl{color:var(--gut)}
+.fl .zs{display:block;font-size:12.5px;color:var(--grau)}.fl .zs.lob{color:var(--akzent)}.fl .zs.ok{color:var(--gut)}.fl .zs .warn{color:#ff8a5c}.fl .zs .gl{color:var(--gut)}
 .fl .rechts{margin-left:auto;display:flex;gap:6px;align-items:center;position:relative}.fl .rechts button{white-space:nowrap}.fl .mehr{padding:3px 9px;font-size:16px;line-height:1}
 .fl.off{opacity:.6}.fl.vor{border:1px dashed var(--akzent);margin-top:4px}
 .flmenue{position:absolute;right:0;top:34px;z-index:20;background:#22262e;border:1px solid var(--rand);border-radius:10px;padding:6px;min-width:210px;display:flex;flex-direction:column;gap:2px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
@@ -3734,7 +3881,7 @@ button.haupt[onclick^="anwenden"]::before,button.haupt[onclick^="packCodeEin"]::
 .flfuss{display:flex;gap:10px;align-items:center;border-top:1px solid var(--rand);margin-top:12px;padding-top:10px;font-size:12.5px;color:var(--grau)}
 .flform{flex-direction:column;gap:8px;margin-top:10px;padding:10px;border:1px dashed var(--rand);border-radius:12px}.freund:first-child{border-top:0}.freund .fp{width:8px;height:8px;border-radius:50%;background:var(--grau2);flex:none}.freund .fp.an{background:var(--gut)}.freund .fn{font-weight:600;color:var(--text)}.freund .fa{color:var(--grau);font-size:12.5px}.freund .fz{margin-left:auto;display:flex;gap:4px}.freund button{padding:3px 9px;font-size:12.5px}
 .anl{padding-left:20px;line-height:1.5}.anl li{margin:8px 0;color:var(--text)}
-.ampel{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;margin:0 3px}.ampel.gruen{background:#4caf50}.ampel.gelb{background:#e0b030}.ampel.rot{background:#e05040}
+.ampel:empty{display:inline-block;width:11px;height:11px;padding:0;border-radius:50%;vertical-align:-1px;margin:0 3px}.ampel.gruen:empty{background:#4caf50}.ampel.gelb:empty{background:#e0b030}.ampel.rot:empty{background:#e05040}
 .eigzeile{border:1px solid var(--rand);border-radius:6px;padding:7px 9px;margin:7px 0}.eigzeile ul{margin:4px 0 0 0;padding-left:18px}
 </style></head><body class="reiterseite"><script>/* 11.12.: Ansicht sofort setzen (sonst blitzt beim Laden kurz die Entwickler-Ansicht auf) */try{const a=localStorage.getItem('dre_ansicht')||'einfach';if(!(a=='entwickler'&&localStorage.getItem('dre_entw_frei')=='1'))document.body.classList.add('einfach')}catch(e){document.body.classList.add('einfach')}</script><div id="busy"></div><div id="toast" role="status"></div>
 <div id="partienfenster" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:70;align-items:center;justify-content:center"><div class="karte" style="width:min(1000px,96vw);max-height:92vh;overflow:auto">
@@ -3749,7 +3896,7 @@ button.haupt[onclick^="anwenden"]::before,button.haupt[onclick^="packCodeEin"]::
 <button class="reiter" data-p="mods" onclick="reiterZeigen('mods')"><svg class="sym" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h3.5a2 2 0 1 1 4 0H16v3.5a2 2 0 1 1 0 4V19H12.5a2 2 0 1 0-4 0H5v-3.5a2 2 0 1 0 0-4z"/></svg><span>Mods</span><span class="zahl" id="n_mods" style="display:none"></span></button>
 <button class="reiter nur-entwickler" data-p="eigene" onclick="reiterZeigen('eigene')" title="Eigene Mods – Mods, die du selbst mitbringst, prüfen und auf eigenes Risiko zusätzlich einbauen (nur im Entwicklermodus)"><svg class="sym" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h3.5a2 2 0 1 1 4 0H16v3.5a2 2 0 1 1 0 4V19H12.5a2 2 0 1 0-4 0H5v-3.5a2 2 0 1 0 0-4z"/><path d="M18 3v4M16 5h4"/></svg><span>Eigene Mods</span><span class="zahl" id="n_eigene" style="display:none"></span></button>
 <button class="reiter" data-p="parteien" onclick="reiterZeigen('parteien')"><svg class="sym" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4.5h11l-2 3.5 2 3.5H5"/></svg><span>Parteien</span></button>
-<button class="reiter" title="Eigene Mehrspieler-Karten aus Bausteinen zusammenstellen (öffnet sich in einem neuen Tab)" onclick="api('/api/karteneditor',{}).then(r=>{if(r.ok){if(r.hinweis){alert(r.hinweis);return}window.open(r.url+(SPR?'?l='+SPR:''),'_blank')}})"><svg class="sym" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6.5l5.5-2 6 2 5.5-2v13l-5.5 2-6-2-5.5 2z"/><path d="M9 4.5v13M15 6.5v13"/></svg><span>Karteneditor</span><span class="extern">↗</span></button>
+<button class="reiter" title="Eigene Mehrspieler-Karten aus Bausteinen zusammenstellen (öffnet sich in einem neuen Tab)" onclick="api('/api/karteneditor',{}).then(r=>{if(r.ok){if(r.hinweis){alert(txt(r.hinweis));return}window.open(r.url+(SPR?'?l='+SPR:''),'_blank')}})"><svg class="sym" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6.5l5.5-2 6 2 5.5-2v13l-5.5 2-6-2-5.5 2z"/><path d="M9 4.5v13M15 6.5v13"/></svg><span>Karteneditor</span><span class="extern">↗</span></button>
 <button class="reiter" data-p="einst" onclick="reiterZeigen('einst')"><svg class="sym" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.8l1.5 2.4 2.7-.9.5 2.8 2.8.5-.9 2.7 2.4 1.5-2.4 1.5.9 2.7-2.8.5-.5 2.8-2.7-.9-1.5 2.4-1.5-2.4-2.7.9-.5-2.8-2.8-.5.9-2.7L2.8 12l2.4-1.5-.9-2.7 2.8-.5.5-2.8 2.7.9z"/></svg><span>Einstellungen</span></button>
 <button class="reiter" data-p="bericht" onclick="reiterZeigen('bericht')"><svg class="sym" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7.5" y="8" width="9" height="11.5" rx="4.5"/><path d="M12 8v11.5M9.5 5.5l1.2 2.3M14.5 5.5l-1.2 2.3M3.5 12h4M16.5 12h4M4 17.5l3.6-1.5M20 17.5l-3.6-1.5M4.5 7.5l3.3 2M19.5 7.5l-3.3 2"/></svg><span>Fehlerbericht</span></button>
 <button class="reiter discord" onclick="discordOeffnen()" title="Diggles-Community auf Discord (öffnet sich im Browser)"><svg class="sym" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span>Discord</span><span style="margin-left:auto;font-size:11px;opacity:.7">↗</span></button>
@@ -3765,7 +3912,7 @@ button.haupt[onclick^="anwenden"]::before,button.haupt[onclick^="packCodeEin"]::
 <div class="raster r2"><div class="spalte">
 <div class="karte"><h2>Offene Spiele</h2>
 <p class="klein">Lobbys und laufende Partien im Heimnetz und deiner Freunde, alle 10 s neu. Beitreten im Spiel (Spieleliste → „Join“).</p>
-<div class="os-schalterreihe"><button class="os-schalter" id="oslobby" role="switch" aria-checked="true" onclick="osUmschalten('l')" title="Offene Lobbys zeigen/ausblenden"><span class="os-sw"></span>Offene Lobbys <span class="zahl" id="osn_l">0</span></button><button class="os-schalter" id="oslauf" role="switch" aria-checked="true" onclick="osUmschalten('r')" title="Laufende Spiele zeigen/ausblenden"><span class="os-sw"></span>Laufende Spiele <span class="zahl" id="osn_r">0</span></button></div>
+<div class="os-schalterreihe"><button class="os-schalter" id="oslobby" role="switch" aria-checked="true" onclick="osUmschalten('l')" title="Offene Lobbys zeigen/ausblenden">Offene Lobbys <span class="zahl" id="osn_l">0</span></button><button class="os-schalter" id="oslauf" role="switch" aria-checked="true" onclick="osUmschalten('r')" title="Laufende Spiele zeigen/ausblenden">Laufende Spiele <span class="zahl" id="osn_r">0</span></button></div>
 <div id="osliste" class="klein">…</div></div>
 </div><div class="spalte">
 <div class="karte" id="frkarte"><div class="fl-kopf"><h2>Freunde</h2><span class="fl-zahl" id="fr_zahl"></span><button class="haupt" style="margin-left:auto" id="fr_neu_knopf" onclick="frFormular()">＋ Freund hinzufügen</button></div>
@@ -3789,7 +3936,7 @@ button.haupt[onclick^="anwenden"]::before,button.haupt[onclick^="packCodeEin"]::
 <div class="karte" style="max-width:640px;max-height:86vh;overflow:auto;margin:16px"><div style="display:flex;align-items:center"><h2 style="margin:0">Mehrspieler – Anleitung</h2><button style="margin-left:auto" onclick="$('anleitung').style.display='none'">Schließen</button></div>
 <ol class="anl">
 <li><b>Gleicher Stand:</b> Alle brauchen dieselben Mods. Der Host wählt sie, die anderen übernehmen sie in „Offene Spiele“ mit „Übernehmen und anwenden“ (Wiggles vorher beenden).</li>
-<li><b>Im Heimnetz</b> (gleicher Router): Der Host klickt im Spiel „Spiel erstellen“. Die anderen öffnen die Spieleliste – der Host erscheint von selbst. Wenn nicht: seine Heimnetz-Adresse (192.168.…) bei „Freunde“ eintragen.</li>
+<li><b>Im Heimnetz</b> (gleicher Router): Der Host klickt im Spiel „Mehrspieler“ → „Freies Spiel“ (oder „Koop-Kampagne“). Die anderen öffnen „Mehrspieler“ – der Host erscheint in der Liste von selbst („Join …“). Wenn nicht: seine Heimnetz-Adresse (192.168.…) bei „Freunde“ eintragen.</li>
 <li><b>Übers Internet mit Tailscale</b> (kostenlos, empfohlen): Beide installieren das Tailscale-Programm (tailscale.com/download) und melden sich darin an – nur auf der Webseite anmelden reicht nicht. Der Host gibt seinen PC frei („Share“ in Tailscale), der Mitspieler nimmt die Einladung an. Dann die Tailscale-Adresse des Hosts (100.…) bei „Freunde“ eintragen – oder „Tailscale-Geräte übernehmen“.</li><li><b>Tailscale: verschiedene Konten</b> – Melden sich beide mit verschiedenen Konten an (z. B. einer über Google, einer über GitHub), sind das zwei getrennte Tailscale-Netze. Darum braucht es das „Share“. Beim Gast steht danach „Shared in“ unter dem PC des Hosts: Das ist nur ein Hinweis, kein Fehler. Der Host sieht den Gast erst nach dem ersten Kontakt in seiner Liste.</li>
 <li><b>Andere VPN-Programme</b> wie Radmin VPN oder Hamachi: Einer legt im VPN-Programm ein Netz an (Name und Passwort), die anderen treten ihm bei. Anders als bei Tailscale findet die Spieleliste den Host dort meist von selbst; sonst seine Adresse aus dem VPN-Programm (26.… bei Radmin, 25.… bei Hamachi) bei „Freunde“ eintragen. Fragt Windows beim ersten Spiel nach der Firewall: „Zugriff zulassen“ – stuft Windows das VPN-Netz als „öffentlich“ ein, auch dort anhaken. Radmin VPN gibt es nur für Windows (Linux/Steam Deck: Tailscale).</li>
 <li><b>Ohne VPN (Router):</b> Der Host leitet im Router <b>TCP 12345</b> und <b>UDP 12346</b> an seinen PC weiter; die anderen tragen seine öffentliche Adresse ein.</li>
@@ -3923,8 +4070,12 @@ let S={},wahl=[];
    (z. B. Mod-Beschreibungen in der Entwickler-Ansicht). Polnisch ist ungeprüft. */
 let SPR='',TX={};
 function sprNorm(t){return t.replace(/\s+/g,' ').trim()}
+function spLoc(){return SPR=='pl'?'pl-PL':SPR=='en'?'en-GB':'de-DE'}
+function mpTxt(k){return txt({gezielt:'gezielt getestet',mitgelaufen:'im Pack mitgelaufen',lokal:'wirkt nur lokal',problem:'fehlerhaft',ungetestet:'ungetestet'}[k]||k)}   /* 21.12. (Plan 2112N V11) */
+function modWort(n){if(SPR=='pl'){const e=n%10,z=n%100;return n==1?'Mod':(e>=2&&e<=4&&!(z>=12&&z<=14))?'Mody':'Modów'}return n==1?'Mod':txt('Mods')}   /* 21.12. (Review): polnische Mehrzahl (1 Mod, 2–4 Mody, sonst Modów) */   /* 21.12. (Review): Datum/Zahlen nach DU-Sprache, nicht nach Browser-Sprache */
 let TXM=null;function txt(t){if(SPR=='de'||!SPR||!t)return t;const n=sprNorm(t);let u=TX[n];
- if(!u&&TX.__muster){if(!TXM)TXM=TX.__muster.map(([r,e])=>[new RegExp(r),e]);for(const [r,e] of TXM)if(r.test(n)){u=n.replace(r,e);break}}
+ if(!u&&TX.__muster){if(!TXM)TXM=TX.__muster.map(([r,e])=>[new RegExp(r),e]);for(const [r,e] of TXM)if(r.test(n)){u=n.replace(r,e);break}
+  if(u&&u.indexOf('{')>=0)u=u.replace(/\{(\d+)\|([^|{}]*)\|([^|{}]*)\|([^|{}]*)\}/g,(m,k,a,b,c)=>{k=+k;const e=k%10,z=k%100;return k==1?a:(e>=2&&e<=4&&!(z>=12&&z<=14))?b:c})}   /* 21.12. (Plan 2112N V5): Mehrzahl in Mustern {Zahl|1|2–4|5+} */
  if(!u){const m=n.match(/^([^:]{1,60}): (.{1,60})$/);if(m&&TX[m[1]]&&TX[m[2]])u=TX[m[1]]+': '+TX[m[2]]}   /* C6 (14.12.): zusammengesetzte Namen „Waffe: Feld“ (DreWaffenkammer) */
  if(!u)return t;return t.match(/^\s*/)[0]+u+t.match(/\s*$/)[0]}
 function uebersetzen(root){if(SPR=='de'||!SPR||!root)return;
@@ -4001,7 +4152,7 @@ async function berichtPacken(){$('erg').innerHTML='Packe Fehlerbericht …';cons
  if(!r.ok){$('erg').innerHTML='<span class="fehler">'+esc(r.fehler)+'</span>';return}const K=S.kontakt||{};
  $('erg').innerHTML='<span class="ok">Fehlerbericht gepackt</span>'+(r.spielstand?' (Spielstand '+esc(r.spielstand)+')':' (ohne Spielstand)')+':<br><span class="summe">'+esc(r.datei)+'</span>'
   +'<br><button class="haupt" style="margin:6px 6px 6px 0" title="Schickt diese ZIP-Datei an den Fehler-Kanal der Entwickler (Discord). Höchstens ein Bericht je 5 Minuten." onclick="berichtSenden(this)" data-datei="'+esc(r.datei)+'">Bericht senden</button><button style="margin:6px 0" onclick="ordner(\'fehlerberichte\')">Ordner öffnen</button><span id="bsend" class="klein"></span>'
-  +'<br><b>So geht es weiter:</b> „Bericht senden“ drücken – oder schick diese ZIP-Datei selbst '+(K.discord?'in unseren <a href="'+esc(K.discord)+'" target="_blank" rel="noopener">Discord</a> (Kanal für Fehler)':'per Discord '+esc(K.text||''))+'.'
+  +'<br><b>So geht es weiter:</b> '+esc(txt('„Bericht senden“ drücken. Klappt das Senden nicht (z. B. ohne Internet), gib diese ZIP-Datei selbst weiter – etwa per Mail oder Chat an den Spielleiter.'))   /* 21.12. (Plan 2112N Q7, Nutzer): Fehlerberichte gehen an den eigenen Server, nicht an den offiziellen Discord – nicht vermischen */
   +'<br>Drin sind: dein Spielstand, Pack-Name und Prüfsumme, deine Parteien-Einstellungen, das Hüllen-Protokoll (IP-Adressen, PC- und Benutzernamen unkenntlich), Tcl-Fehlermeldungen, dein Spielername und deine Notiz. Keine Passwörter, keine Konten.'}
 async function berichtSenden(b){b.disabled=true;$('bsend').textContent=' Sende …';const r=await api('/api/bericht_senden',{datei:b.dataset.datei});
  if(r.ok)$('bsend').innerHTML=' <span class="ok">Bericht gesendet – danke!</span>';else{$('bsend').innerHTML=' <span class="fehler">'+esc(r.fehler)+'</span>';b.disabled=false}}
@@ -4027,7 +4178,7 @@ async function packCodeEin(opt){const c=$('pceinfeld').value.trim();const r=awai
  $('pcinfo').innerHTML+='<br>Übernehme …';const u=await api('/api/pack_code_uebernehmen',{code:c,parteien:r.parteien&&mitP,spiel:r.parteien&&mitS});
  if(!u.ok){$('pcinfo').innerHTML+='<br><span class="fehler">'+esc(u.fehler)+'</span>';return false}
  S=u;wahl=u.wahl.slice();$('packname').value=u.name;packSel=u.name;zeichne();
- $('pcinfo').innerHTML='<span class="ok">Übernommen: Auswahl ist jetzt „'+esc(u.name)+'“</span>'+(u.umgewandelt.length?' ('+u.umgewandelt.length+' Mods mit neuen Einstellungen umgewandelt)':'')+(u.spiel_geschrieben?', Einstellungen übernommen (wirken sofort)':u.parteien_geschrieben?', '+esc(txt('Parteien des Hosts übernommen')):'')+'. Jetzt „Anwenden“ (Reiter „Mods“) – danach muss die Prüfsumme <span class="summe">'+esc(u.summe||'?')+'</span> lauten.';
+ $('pcinfo').innerHTML='<span class="ok">Übernommen: Auswahl ist jetzt „'+esc(u.name)+'“</span>'+(u.umgewandelt.length?'<span> ('+u.umgewandelt.length+' Mods mit neuen Einstellungen umgewandelt)</span>':'')+(u.spiel_geschrieben?'<span>, Einstellungen übernommen (wirken sofort)</span>':u.parteien_geschrieben?'<span>, '+esc(txt('Parteien des Hosts übernommen'))+'</span>':'')+'<span>. Jetzt „Anwenden“ (Reiter „Mods“) – danach muss die Prüfsumme so lauten:</span> <span class="summe">'+esc(u.summe||'?')+'</span>';   /* 21.12.: Teile je eigener Textknoten, sonst bleibt die Zeile in en/pl deutsch */
  $('erg').innerHTML=$('pcinfo').innerHTML;return true}
 /* 11.11.: Arbeitsleiste oben (mind. 0,7 s sichtbar) + kurze Meldung unten für jede Aktion (alles, was in „Ergebnis“ landet) */
 let busyN=0,toastT=0,packSel=null;
@@ -4105,7 +4256,7 @@ $('tsliste').innerHTML=g.map((x,i)=>'<label style="display:block"><input type="c
 function tsUebernehmen(){const g=NETZ.tailscale.geraete;const z=$('hosts').value.split('\n').map(x=>x.trim()).filter(x=>x);g.forEach((x,i)=>{if($('tsg'+i).checked&&!z.some(l=>l.split(/[ #]/)[0]===x.ip))z.push(x.ip+' # '+x.name)});$('hosts').value=z.join('\n');$('tsliste').innerHTML='Übernommen.';freundeSpeichern()}
 async function verbindungPruefen(){const z=$('hosts').value.split('\n').map(x=>x.trim()).filter(x=>x&&!x.startsWith('#'));if(!z.length){$('vbstand').textContent='Liste ist leer.';return}$('vbstand').textContent='Prüfe '+z.length+' Adresse(n) …';const r=await api('/api/verbindung',{ziele:z});$('vbstand').innerHTML=r.erg.map(x=>'<div class="'+(x.ok?'ok':'fehler')+'">'+esc(x.ziel)+': '+esc(x.text)+'</div>').join('')}
 async function speicherInfo(){const r=await api('/api/speicher_info',{});if(!r.ok){$('spinfo').textContent='–';return}
- $('spinfo').innerHTML=txt('Im Spiel')+': <b>'+r.anzahl+'</b> '+txt('Spielstände')+' ('+r.mb.toLocaleString()+' MB)'+(r.archive.length?' · '+txt('Archiv')+': '+r.archive.length+' '+txt('Ordner')+', '+txt('zuletzt')+' '+esc(r.archive[0]):'')+(r.umgezogen?' · <span class="ok">'+r.umgezogen+' '+txt('alte Archiv-Ordner aus data/Gamesave nach Gamesave-Archiv umgezogen')+'</span>':'')+(r.alt_offen?' · <span class="fehler">'+txt('Altes Archiv in data/Gamesave – wird umgezogen, sobald Wiggles beendet ist')+'</span>':'')}
+ $('spinfo').innerHTML=txt('Im Spiel')+': <b>'+r.anzahl+'</b> '+txt('Spielstände')+' ('+r.mb.toLocaleString(spLoc())+' MB)'+(r.archive.length?' · '+txt('Archiv')+': '+r.archive.length+' '+txt('Ordner')+', '+txt('zuletzt')+' '+esc(r.archive[0]):'')+(r.umgezogen?' · <span class="ok">'+r.umgezogen+' '+txt('alte Archiv-Ordner aus data/Gamesave nach Gamesave-Archiv umgezogen')+'</span>':'')+(r.alt_offen?' · <span class="fehler">'+txt('Altes Archiv in data/Gamesave – wird umgezogen, sobald Wiggles beendet ist')+'</span>':'')}
 async function speicherArchiv(){const bh=$('spbehalten').checked;const r0=await api('/api/speicher_info',{});if(!r0.ok||!r0.anzahl||(bh&&r0.anzahl<=20)){$('erg').innerHTML='<span class="fehler">'+txt('Keine Spielstände zum Archivieren.')+'</span>';return}
  if(!confirm((bh?txt('Alle Spielstände außer den 20 neuesten ins Archiv verschieben?')+' ('+(r0.anzahl-20)+')':txt('Alle Spielstände ins Archiv verschieben?')+' ('+r0.anzahl+')')+'\n\n'+txt('Sie verschwinden aus der Lade-Liste im Spiel, gelöscht wird nichts. Zurückholen: Dateien aus dem Ordner Gamesave-Archiv zurück nach data/Gamesave schieben.')))return;
  const r=await api('/api/speicher_archiv',{behalten:bh});$('erg').innerHTML=r.ok?'<span class="ok">'+r.anzahl+' '+txt('Spielstände archiviert')+':</span><br><span class="summe">'+esc(r.pfad)+'</span>':'<span class="fehler">'+esc(txt(r.fehler))+'</span>';speicherInfo()}
@@ -4122,7 +4273,7 @@ async function hoehlen(an){S=await api('/api/hoehlen',{an:an});zeichne();$('erg'
 const HZ_NAMEN=['Urwald','Schwefel/Metall','Kristall','Lava'],HZ_STUFEN=['keine','Original','Original','Original','Original','wenig'],HZ_WAHL=[[0,'keine'],[5,'wenig'],[2,'Original']];
 function hzZeichnen(){const st=S.hoehlen_stufen||[2,2,2,2];const el=$('hzst');if(!el||document.activeElement&&document.activeElement.className==='hzsel')return;
  el.innerHTML=HZ_NAMEN.map((n,i)=>n+' <select class="hzsel" onchange="hzSetzen()">'+HZ_WAHL.map(([v,t])=>'<option value="'+v+'"'+(((st[i]>=1&&st[i]<=4)?2:st[i])==v?' selected':'')+'>'+t+'</option>').join('')+'</select>').join(' &nbsp; ')}
-async function hzSetzen(){const st=[...document.querySelectorAll('.hzsel')].map(e=>+e.value);S=await api('/api/hoehlen_stufen',{stufen:st});zeichne();$('erg').innerHTML='<span class="ok">Zufallshöhlen: '+st.map((v,i)=>HZ_NAMEN[i]+' '+HZ_STUFEN[v]).join(', ')+'</span>'}
+async function hzSetzen(){const st=[...document.querySelectorAll('.hzsel')].map(e=>+e.value);S=await api('/api/hoehlen_stufen',{stufen:st});zeichne();$('erg').innerHTML='<span class="ok">Zufallshöhlen: '+st.map((v,i)=>txt(HZ_NAMEN[i])+' '+txt(HZ_STUFEN[v])).join(', ')+'</span>'}
 async function glaetten(an){S=await api('/api/glaetten',{an:an});zeichne();$('erg').innerHTML='<span class="ok">Glättung '+(an?'an':'aus')+'</span>'}
 async function laaSchalten(an){const r=await api('/api/laa',{an:an});if(r.ok===false){$('erg').innerHTML='<span class="fehler">'+esc(r.fehler||'')+'</span>';$('laa').checked=!an;return}S=r;zeichne();$('erg').innerHTML='<span class="ok">'+esc(txt(an?'Großer Speicher an – „Spiel starten“ startet Diggles_laa.exe':'Großer Speicher aus'))+'</span>'}
 async function mpRegeln(){S=await api('/api/mp_regeln',{pause:+$('mpause').value,turbo:$('mturbo').checked?1:0});zeichne();$('erg').innerHTML='<span class="ok">'+esc(txt('Pause/Turbo im Mehrspieler gespeichert'))+'</span>'}
@@ -4207,7 +4358,7 @@ function parteiTabelle(KEYS,LAB,kamp,spieler){const P=S.parteien||{};const F=Obj
  return h+'</table>'}
 function parteienZeichnen(){$('parteien').innerHTML=parteiTabelle([0,1,2,3,4,5,6,7],[1,2,3,4,5,6,7,8],false,true);if($('kiparteien'))$('kiparteien').innerHTML=parteiTabelle(['ki0','ki1','ki2','ki3','ki4','ki5','ki6','ki7'],[1,2,3,4,5,6,7,8]);if($('kparteien'))$('kparteien').innerHTML=parteiTabelle(['k0','k5'],['Host','Gast'],true);if($('kkiparteien'))$('kkiparteien').innerHTML=kiVoelkerTabelle()}
 async function parteiStandard(i){const P=JSON.parse(JSON.stringify(S.parteien||{}));const e=Object.assign({},P[i]||{});PZ.flatMap(g=>g[1]).forEach(([k])=>delete e[k]);VOLK.forEach(k=>delete e[k]);delete e.erfahrung;e.gehirn='100';e.gehirn_max='200';P[i]=e;   /* 08.12. (Nutzer): Originalspiel = Gehirn 100/200 */
- S=await api('/api/parteien',{parteien:P});zeichne();$('erg').innerHTML='<span class="ok">'+pl(i)+': Erfahrung, Gehirngröße (100/200) und Volk-Werte auf Originalspiel zurückgesetzt</span>'}
+ S=await api('/api/parteien',{parteien:P});zeichne();$('erg').innerHTML='<span class="ok">'+esc(txt(pl(i)))+': Erfahrung, Gehirngröße (100/200) und Volk-Werte auf Originalspiel zurückgesetzt</span>'}
 async function parteiSetzen(i,k,v){const P=JSON.parse(JSON.stringify(S.parteien||{}));P[i]=Object.assign({},P[i]||{},{[k]:v});S=await api('/api/parteien',{parteien:P});zeichne();$('erg').innerHTML='<span class="ok">Parteien gespeichert ('+pl(i)+': '+PN[k]+' = '+esc(v)+')</span>'}
 /* 04.12. (Plan VORSCHLAG_MODMANAGER_EINFACH.md §4): Einfach-Ansicht. Nur eine zweite Art, dieselbe Auswahl „wahl“ zu zeichnen; Mods, Fassungen
    und Reihenfolge immer aus dem Basis-Pack (S.einfach, aus einfach.json). Ein Haken nimmt einen Mod heraus bzw. setzt ihn an seinen festen
@@ -4254,7 +4405,7 @@ function einfachPasst(){const E=S.einfach;return einfachWahl(E,einfachAus(E,wahl
 function einfachPackName(aus){const E=S.einfach;return aus.length?E.basis_name+' – Einfach ohne '+aus.map(i=>{const m=E.mods.find(x=>x.id==i);return m?m.schluessel:i}).join(', '):E.basis_name}
 function einfachSetze(id,an){if(!einfachOK()||!einfachPasst())return;const E=S.einfach;const aus=new Set(einfachAus(E,wahl));if(an)aus.delete(id);else aus.add(id);
  wahl=einfachWahl(E,[...aus]);$('packname').value=einfachPackName([...aus]);zeichne();
- const m=E.mods.find(x=>x.id==id);$('erg').innerHTML='<span class="ok">'+esc(m?m.titel:id)+' '+(an?'an':'aus')+'</span> – neue Auswahl ('+wahl.length+' Mods, Reihenfolge wie '+esc(E.basis_name)+'). Zum Einbauen „Anwenden“; die Prüfsumme ändert sich, der Mitspieler braucht dieselbe Auswahl (Pack-Code).'}
+ const m=E.mods.find(x=>x.id==id);$('erg').innerHTML='<span class="ok">'+esc(txt(m?m.titel:id))+' '+esc(txt(an?'an':'aus'))+'</span> – neue Auswahl ('+wahl.length+' Mods, Reihenfolge wie '+esc(E.basis_name)+'). Zum Einbauen „Anwenden“; die Prüfsumme ändert sich, der Mitspieler braucht dieselbe Auswahl (Pack-Code).'}
 function einfachUebernehmen(){if(!einfachOK())return;const E=S.einfach;const aus=einfachAus(E,wahl);wahl=einfachWahl(E,aus);$('packname').value=einfachPackName(aus);packSel=E.basis_name;zeichne();
  $('erg').innerHTML='<span class="ok">Auswahl auf das Basis-Pack '+esc(E.basis_name)+' umgestellt</span>'+(aus.length?' (ohne '+aus.length+' Schalter, wie angezeigt)':' (alle Schalter an)')+' – zum Einbauen „Anwenden“'}
 function einfachEinstGeaendert(m){return (m.einstellungen_def||[]).filter(e=>e.standard!==undefined&&e.standard!==null&&e.standard!==''&&String((m.einstellungen||{})[e.id])!=String(e.standard)).length}
@@ -4311,7 +4462,7 @@ function zeichne(){autoFuellen();try{fremdZeichnen()}catch(e){}try{const ak=(S.a
    return `<div class="mod${auf?' auf':''}"><input type="checkbox" ${wahl.includes(m.id)?'checked':''} ${altW?'data-teil="1" title="Gewählt ist die ältere Fassung '+esc(altW.version)+' (siehe Auswahl rechts). Klick wählt die neueste Fassung."':''} onchange="setze('${esc(m.id)}',this.checked)">
     <div><div class="modkopf" onclick="modToggle('${esc(m.id)}')" title="${auf?'Beschreibung einklappen':'Beschreibung zeigen'}"><span class="pfeil">▸</span><span class="name">${esc(m.name)}</span> <span class="klein">${esc(m.version)}</span>${altW?' <span class="klein" style="color:#d9822b" title="'+esc(altW.id)+'">gewählt: ältere Fassung '+esc(altW.version)+'</span>':''}${(m.anhaengsel||[]).length?' <span class="klein" title="Wird automatisch mit eingebaut">+ '+esc(m.anhaengsel.join(', '))+'</span>':''}${(m.einstellungen_def||[]).length?' <span class="klein" title="Hat Einstellungen">⚙</span>':''}</div>
     ${auf?`<div>${esc(m.beschreibung)}</div>${einstHtml(m)}<div class="klein">${m.aenderungen} Änderungen${m.dateien?', '+m.dateien+' Dateien':''}${m.uebersprungen?', '+m.uebersprungen+' passen nicht auf Steam (übersprungen)':''} · ${esc(m.herkunft)}${m.lizenz?' · '+esc(m.lizenz):''}</div>`:''}</div>
-    <span class="ampel ${esc(m.mp)}" title="${esc(m.mp_beleg)}">MP: ${esc(m.mp)}</span></div>`}).join('')+'</details>'}).join('');
+    <span class="ampel ${esc(m.mp)}" title="${esc(m.mp_beleg)}">MP: ${esc(mpTxt(m.mp))}</span></div>`}).join('')+'</details>'}).join('');
   document.querySelectorAll('input[data-teil]').forEach(c=>{c.indeterminate=true});
   const dop=doppelte(),alt=wahl.filter(id=>{const m=S.mods.find(x=>x.id==id);return m&&m.veraltet});
   const vf=vorausFehler();   /* 01.12. (MM) */
@@ -4329,7 +4480,7 @@ function buendelHtml(x){const id='b:'+x.b.name,auf=MOD_AUF.has(id),n=x.ms.filter
  return `<div class="mod buendel${auf?' auf':''}"><input type="checkbox" ${alle?'checked':''} ${teil?'data-teil="1"':''} title="${teil?n+' '+txt('von')+' '+x.ms.length+' '+txt('gewählt – Klick wählt alle'):'alle '+x.ms.length+' an/aus'}" onchange="buendelSetze('${esc(x.b.name)}',this.checked)">
   <div><div class="modkopf" onclick="buendelToggle('${esc(x.b.name)}')" title="${auf?'einklappen':'einzelne Mods zeigen'}"><span class="pfeil">▸</span><span class="name">${esc(x.b.name)}</span> <span class="klein">${x.ms.length} Mods${teil?' · '+n+' gewählt':''}</span></div>
   <div class="klein">${esc(x.b.text)}</div>${auf?'<div class="mitglieder">'+x.ms.map(m=>`<label class="klein" title="${esc(m.beschreibung)}"><input type="checkbox" ${wahl.includes(m.id)?'checked':''} onchange="setze('${esc(m.id)}',this.checked)"> ${esc(m.name)} <span class="klein">${esc(m.version)}</span></label>`).join('')+'</div>':''}</div>
-  <span class="ampel ${esc(mp.length==1?mp[0]:'gemischt')}" title="${esc(mp.join(', '))}">MP: ${esc(mp.length==1?mp[0]:'gemischt')}</span></div>`}
+  <span class="ampel ${esc(mp.length==1?mp[0]:'gemischt')}" title="${esc(mp.map(mpTxt).join(', '))}">MP: ${esc(mp.length==1?mpTxt(mp[0]):txt('gemischt'))}</span></div>`}
 /* M8 (08.12.): Wieder-Anhaken sortiert die Mitglieder an ihren alten Platz (Reihenfolge des gewählten/aktiven Packs, sonst Katalog) statt ans Ende */
 function wahlEinfuegen(id){if(wahl.includes(id))return;const pk=(S.packs||[]).find(x=>x.name==packSel);const R=(pk&&pk.mods&&pk.mods.includes(id))?pk.mods:S.mods.map(m=>m.id);const r=R.indexOf(id);if(r<0){wahl.push(id);return}const i=wahl.findIndex(x=>{const k=R.indexOf(x);return k>r});if(i<0)wahl.push(id);else wahl.splice(i,0,id)}
 function buendelSetze(name,an){const b=(S.buendel||[]).find(x=>x.name==name);if(!b)return;S.mods.filter(m=>b.mitglieder.includes(m.name)&&!m.veraltet&&!(m.einstellungen_def||[]).length).forEach(m=>{wahl=wahl.filter(x=>x!=m.id);if(an){ohneGeschwister(m);wahlEinfuegen(m.id)}});zeichne()}
@@ -4425,7 +4576,7 @@ const OS_MODUS={DM:'Gefecht',CW:'Counter Wiggles',CTF:'Capture the Flag',Koop:'K
 /* Schicht 11.12. (Plan 1312 Punkt 5, Entwurf A): Spielkarten, Filter als zwei Schaltflaechen (beide gleichzeitig moeglich, mit Anzahl),
    „Version übernehmen“ -> „Jetzt anwenden“ in derselben Karte; Freundesliste rechts (Online-Punkt = Huelle antwortet auf DRE?status). */
 let OS_W={l:true,r:true},OS_GEHOLT={},OS_LETZT=null;try{OS_W=Object.assign(OS_W,JSON.parse(localStorage.getItem('dre_os')||'{}'))}catch(e){}
-function osKnoepfe(){for(const[k,id]of[['l','oslobby'],['r','oslauf']]){const e=$(id);if(!e)continue;e.classList.toggle('an',!!OS_W[k]);e.setAttribute('aria-checked',OS_W[k]?'true':'false')}} /* 16.12. (Nutzer): deutlicher An/Aus-Schalter statt Segment-Knopf */
+function osKnoepfe(){for(const[k,id]of[['l','oslobby'],['r','oslauf']]){const e=$(id);if(!e)continue;e.classList.toggle('an',!!OS_W[k]);e.setAttribute('aria-checked',OS_W[k]?'true':'false')}} /* 16.12. (Nutzer): An/Aus-Flaeche; 21.12. (B1): nur noch Rahmenfarbe */
 function osUmschalten(k){OS_W[k]=!OS_W[k];localStorage.setItem('dre_os',JSON.stringify(OS_W));osKnoepfe();if(OS_LETZT)osZeichnen(OS_LETZT)}
 osKnoepfe();
 function osKarte(k,n){k=String(k||'');if(!k||k=='?'||k=='none')return txt('Karte noch nicht gewählt');if(n&&k!='generiert')return String(n);   /* 16.12.: Name aus der Kartendatei (W3074) */   /* W2739: Hülle meldet ? solange keine Karte gewählt ist */
@@ -4458,10 +4609,10 @@ function frEintraege(){return frZeilen().map((z,i)=>{const roh=z.split('#')[0].t
 /* 12.12. (Nutzer, Entwurf F1): Freundesliste - Spielername kommt von der Hülle des Freundes (ab nacht127g auch im Hauptmenü), wird gemerkt */
 function frFarbe(t){let h=0;for(const c of String(t))h=(h*31+c.charCodeAt(0))>>>0;return 'hsl('+(h%360)+',62%,68%)'}
 function frAv(n,kl){n=String(n||'?');return '<span class="av" style="background:'+frFarbe(n)+'">'+esc((n.match(/[A-Za-z0-9ÄÖÜäöü]/)||['?'])[0].toUpperCase())+'<i class="'+kl+'"></i></span>'}
-function frZeit(t){if(!t)return txt('noch nie gesehen');const d=new Date(t*1000),h=new Date(),g=new Date(h-864e5),u=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
- return txt('zuletzt gesehen')+' '+(d.toDateString()==h.toDateString()?txt('heute')+' '+u:d.toDateString()==g.toDateString()?txt('gestern')+' '+u:d.toLocaleDateString()+' '+u)}
+function frZeit(t){if(!t)return txt('noch nie gesehen');const d=new Date(t*1000),h=new Date(),g=new Date(h-864e5),u=d.toLocaleTimeString(spLoc(),{hour:'2-digit',minute:'2-digit'});
+ return txt('zuletzt gesehen')+' '+(d.toDateString()==h.toDateString()?txt('heute')+' '+u:d.toDateString()==g.toDateString()?txt('gestern')+' '+u:d.toLocaleDateString(spLoc())+' '+u)}
 function frStatus(a){if(!a)return {kl:'',t:'',on:0};const st=a.summe?(a.gleich?' · <span class="gl">✔ '+esc(txt('gleicher Stand'))+'</span>':' · <span class="warn">⚠ '+esc(txt('anderer Stand'))+(a.pack?' ('+esc(a.pack)+')':'')+'</span>'):'';
- if(a.zustand=='lobby')return {kl:'lob',zs:'lob',t:esc(txt('hostet eine Lobby'))+(a.karte?' · '+esc(osKarte(a.karte,a.karte_name)):'')+(a.plaetze?' · <span style="white-space:nowrap">'+(a.belegt|0)+'/'+(a.plaetze|0)+' '+esc(txt('Spieler'))+'</span>':'')+st,on:2};
+ if(a.zustand=='lobby')return {kl:'lob',zs:'lob',t:esc(txt('hostet eine Lobby'))+(a.karte?' · '+esc(osKarte(a.karte,a.karte_name)):'')+(a.plaetze?' · <span style="white-space:nowrap">'+(a.belegt|0)+'/'+(a.plaetze|0)+' '+esc(SPR=='en'?'players':SPR=='pl'?'graczy':'Spieler')+'</span>':'')+st,on:2};
  if(a.zustand=='laeuft')return {kl:'spiel',t:esc(txt('spielt als Host'))+(a.seit?' · '+esc(txt('seit'))+' '+Math.round(a.seit/60)+' min':'')+st,on:1};
  if(a.gast==2)return {kl:'spiel',t:esc(txt('spielt als Mitspieler'))+st,on:1};if(a.gast==1)return {kl:'spiel',t:esc(txt('in einer Lobby (Mitspieler)'))+st,on:1};
  return {kl:'on',t:esc(txt('Wiggles läuft · im Menü'))+st,on:1}}
@@ -4586,7 +4737,7 @@ async function zustandLoeschen(i){const z=ZS[i];if(!z)return;if(!confirm(txt('Di
  if(!r.ok){$('erg').innerHTML='<span class="fehler">'+esc(zsFehler(r.fehler))+'</span>';return}
  ZS=r.liste||[];zustaendeZeichnen();$('erg').innerHTML='<span class="ok">'+esc(txt('Zustand gelöscht'))+': '+esc(zq(z.name))+'</span>'}
 /* vor jeder Übernahme vom Host: eigenen Stand sichern (Server nimmt die zuletzt angewendeten Mods, sonst die Auswahl hier). false = abbrechen */
-async function zustandSicherung(wer){let r=null;try{r=await api('/api/zustand_sicherung',{titel:wer?txt('vor Übernahme von')+' '+wer:txt('vor Übernahme vom Host'),mods:wahl,pack:aktuellerPackName()})}catch(e){}
+async function zustandSicherung(wer){let r=null;try{r=await api('/api/zustand_sicherung',{titel:wer?txt('vor Übernahme von')+' '+wer:txt('vor Übernahme vom Host'),mods:wahl,pack:aktuellerPackName(),host:wer||''})}catch(e){}
  if(r&&r.ok){ZS=r.liste||[];zustaendeZeichnen();return true}
  return confirm(txt('Der eigene Stand konnte nicht gesichert werden. Trotzdem übernehmen?')+(r&&r.fehler?'\n'+zsFehler(r.fehler):''))}
 /* C5 (Nutzer 10.12.): Einrichtungs-Assistent beim ersten Start – Sprache, Spielordner, Spielername, Release-Zustand + Anwenden, Spiel starten.
@@ -4596,7 +4747,7 @@ function assiZeigen(n){localStorage.setItem('dre_assi',String(n));const b=$('ass
  if(n==1){$('assititel').textContent=txt('Willkommen bei Diggles United');b.innerHTML='<p>Sprache / Language / Język:</p><div class="reihe"><button class="haupt" onclick="assiSprache(\'de\')">Deutsch</button><button class="haupt" onclick="assiSprache(\'en\')">English</button><button class="haupt" onclick="assiSprache(\'pl\')">Polski</button></div>'}
  else if(n==2){$('assititel').textContent=txt('Spielordner');const g=(ASSI&&ASSI.gefunden)||[];
   b.innerHTML='<p>'+esc(txt('Wo ist Diggles installiert? (Ordner mit Diggles.exe und dem Unterordner data)'))+'</p>'+(g.length?g.map((x,i)=>'<label class="reihe"><input type="radio" name="assisp" value="'+esc(x.pfad)+'"'+(i?'':' checked')+'> '+esc(x.art)+': <span class="klein">'+esc(x.pfad)+'</span></label>').join(''):'<p class="klein">'+esc(txt('Nichts gefunden – bitte den Pfad eintragen.'))+'</p>')+
-  '<label class="reihe"><input type="radio" name="assisp" value=""'+(g.length?'':' checked')+'> '+esc(txt('anderer Ordner:'))+' <input id="assipfad" style="flex:1" placeholder="C:\\...\\Diggles"></label><div class="reihe"><button class="haupt" onclick="assiOrdner()">'+esc(txt('Weiter'))+'</button></div><div id="assimeld" class="klein"></div>'}
+  '<label class="reihe"><input type="radio" name="assisp" value=""'+(g.length?'':' checked')+'> '+esc(txt('anderer Ordner:'))+' <input id="assipfad" style="flex:1" placeholder="C:\\...\\Diggles"> <button type="button" class="klein" onclick="ordnerDialog(\'assipfad\',this)">'+esc(txt('Durchsuchen …'))+'</button></label><div id="assipfad_meld" class="klein"></div><p class="klein">'+esc(txt('Tipp: In Steam Rechtsklick auf das Spiel → Verwalten → „Lokale Dateien durchsuchen“, dann den Pfad aus der Adresszeile kopieren und hier einfügen. GOG Galaxy: beim Spiel Einstellungen (Zahnrad) → Installation verwalten → Ordner anzeigen.'))+'</p><div class="reihe"><button class="haupt" onclick="assiOrdner()">'+esc(txt('Weiter'))+'</button></div><div id="assimeld" class="klein"></div>'}
  else if(n==3){$('assititel').textContent=txt('Spielername');b.innerHTML='<p>'+esc(txt('So heißt du in der Mehrspieler-Lobby:'))+'</p><div class="reihe"><input id="assiname" style="flex:1" maxlength="20" value="'+esc((S&&S.spielername)||'')+'"><button class="haupt" onclick="assiName()">'+esc(txt('Weiter'))+'</button></div>'}
  else if(n==4){$('assititel').textContent=txt('Mods einbauen');b.innerHTML='<p>'+esc(txt('Diggles United baut jetzt den empfohlenen Stand (Release-Zustand) ins Spiel ein. Wiggles muss dafür beendet sein.'))+'</p><p class="klein">'+esc(txt('Wichtig: Wurden in diesem Spiel schon andere Mods oder ein anderer Modmanager (z. B. DigglesModManager) benutzt, das Spiel vorher in den Originalzustand setzen: in Steam Rechtsklick auf Wiggles → Eigenschaften → Installierte Dateien → „Spieldateien auf Fehler überprüfen“ (GOG Galaxy: Einstellungen → Installation verwalten → Überprüfen/Reparieren) – oder das Spiel neu installieren.'))+'</p><div class="fremdwarn">'+fremdWarnHtml(S&&S.fremdreste)+'</div><div class="reihe"><button class="haupt" id="assiein" onclick="assiEinbauen()">'+esc(txt('Einbauen'))+'</button></div><div id="assimeld" class="klein"></div>'}
  else{$('assititel').textContent=txt('Fertig');b.innerHTML='<p>'+esc(txt('Alles eingerichtet. Viel Spaß!'))+'</p><p class="klein">'+esc(txt('Tipp: Verknüpfung mit Symbol auf dem Desktop und im Startmenü – von dort auch an die Taskleiste heftbar.'))+'</p><div class="reihe"><button onclick="this.disabled=true;verknuepfung(\'assivk\')">'+esc(txt('Verknüpfung auf dem Desktop anlegen'))+'</button></div><div id="assivk" class="klein" style="margin-bottom:8px"></div><div class="reihe"><button class="haupt" onclick="assiFertig();spielStarten()">'+esc(txt('Spiel starten'))+'</button><button onclick="assiFertig()">'+esc(txt('Schließen'))+'</button></div>'}}
@@ -4615,14 +4766,14 @@ let PA=[],PAsel=0,PAi=0,PAjetzt=0;
 const PTSP=[['zw','Zwerge'],['zwmax','Höchststand'],['geb','Geburten'],['tod','Tode'],['pst','Pilzstämme'],['eis','Eisenerz'],['gold','Golderz'],['kri','Kristallerz'],['baumax','Gebäude'],['erf','Erfindungen']];
 function ptZeit(s){s=Math.round(s||0);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h?h+' h ':'')+m+' min'}
 function ptName(x,p){const n=x.namen&&x.namen[String(p.partei)];if(n)return n+(p.partei==x.ich?' ('+txt('du')+')':'');return p.partei==x.ich?txt('Du'):txt('Spieler')+' '+(p.partei+1)}
-function ptKopf(x){const d=new Date(x.id*1000);return d.toLocaleDateString()+' '+d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+' · '+txt(x.mp?'Mehrspieler':'Allein')+' · '+txt('Spielzeit')+' '+ptZeit(x.spielzeit)+(PAjetzt-x.stand<30?' · '+txt('läuft'):'')}
+function ptKopf(x){const d=new Date(x.id*1000);return d.toLocaleDateString(spLoc())+' '+d.toLocaleTimeString(spLoc(), {hour:'2-digit',minute:'2-digit'})+' · '+txt(x.mp?'Mehrspieler':'Allein')+' · '+txt('Spielzeit')+' '+ptZeit(x.spielzeit)+(PAjetzt-x.stand<30?' · '+txt('läuft'):'')}
 async function partienAuf(){$('partienfenster').style.display='flex';sgLaden();await partienZeigen();clearInterval(PAi);PAi=setInterval(()=>{if(!document.hidden)partienZeigen()},10000)}
 function partienZu(){$('partienfenster').style.display='none';clearInterval(PAi)}
 /* 11.12. abends (Nutzer, Entwurf A): die letzten 3 Partien als Karten im Reiter Mehrspieler, ab der ersten Partie, alle 10 s neu */
 async function partienKarten(){const b=$('pkarten');if(!b||document.hidden)return;let r;try{r=await (await fetch('/api/partien')).json()}catch(e){return}
  PA=r.partien||[];PAjetzt=r.jetzt||0;if(!PA.length){b.style.display='block';b.innerHTML=esc(txt('Noch keine Partie gezählt – nach deiner ersten Partie stehen hier die letzten drei.'));return}
  b.style.display='';b.innerHTML=PA.slice(0,3).map((x,i)=>{const d=new Date(x.id*1000);
-  return '<div class="pkarte"><div class="pkopf"><b>'+esc(d.toLocaleDateString()+' '+d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}))+'</b>'+(PAjetzt-x.stand<30?'<span class="ok">'+esc(txt('läuft'))+'</span>':'')+'</div>'+
+  return '<div class="pkarte"><div class="pkopf"><b>'+esc(d.toLocaleDateString(spLoc())+' '+d.toLocaleTimeString(spLoc(),{hour:'2-digit',minute:'2-digit'}))+'</b>'+(PAjetzt-x.stand<30?'<span class="ok">'+esc(txt('läuft'))+'</span>':'')+'</div>'+
   '<div>'+esc(txt(x.mp?'Mehrspieler':'Allein'))+' · '+esc(txt('Spielzeit'))+' '+esc(ptZeit(x.spielzeit))+'</div>'+
   '<table><tr><th>'+esc(txt('Spieler'))+'</th><th>'+esc(txt('Zwerge'))+'</th><th>'+esc(txt('Tode'))+'</th><th>'+esc(txt('Gebäude'))+'</th><th>'+esc(txt('Erfindungen'))+'</th></tr>'+
   (x.spieler||[]).map(p=>'<tr><td>'+esc(ptName(x,p))+'</td><td>'+(p.zw|0)+'</td><td>'+(p.tod|0)+'</td><td>'+(p.baumax|0)+'</td><td>'+(p.erf|0)+'</td></tr>').join('')+'</table>'+
@@ -4632,8 +4783,16 @@ async function ordnerWahl(){const w=$('ordnerwahl');if(w.style.display!='none'){
  const g=(a.gefunden||[]),akt=S.einstellungen&&S.einstellungen.spielordner||'';
  const gl=x=>x.gleich||x.pfad==akt,ga=g.some(gl);
  w.innerHTML=g.map(x=>'<label class="reihe" style="flex-wrap:nowrap;align-items:center"><input type="radio" name="owahl" value="'+esc(gl(x)?akt:x.pfad)+'"'+(gl(x)?' checked':'')+'><span style="flex:1;min-width:0;overflow-wrap:anywhere">'+esc(x.art)+': '+esc(gl(x)?akt:x.pfad)+'</span></label>').join('')+
-  '<label class="reihe"><input type="radio" name="owahl" value=""'+(ga?'':' checked')+'> '+esc(txt('anderer Ordner:'))+' <input id="owahlpfad" style="flex:1" value="'+esc(ga?'':akt)+'"></label>'+
+  '<label class="reihe"><input type="radio" name="owahl" value=""'+(ga?'':' checked')+'> '+esc(txt('anderer Ordner:'))+' <input id="owahlpfad" style="flex:1" value="'+esc(ga?'':akt)+'"> <button type="button" class="klein" onclick="ordnerDialog(\'owahlpfad\',this)">'+esc(txt('Durchsuchen …'))+'</button></label><div id="owahlpfad_meld" class="klein"></div><p class="klein">'+esc(txt('Tipp: In Steam Rechtsklick auf das Spiel → Verwalten → „Lokale Dateien durchsuchen“, dann den Pfad aus der Adresszeile kopieren und hier einfügen. GOG Galaxy: beim Spiel Einstellungen (Zahnrad) → Installation verwalten → Ordner anzeigen.'))+'</p>'+
   '<div class="reihe"><button class="haupt" onclick="ordnerSetzen()">'+esc(txt('Übernehmen'))+'</button><span id="owahlmeld"></span></div><p>'+esc(txt('Jeder Spielordner hat seinen eigenen eingebauten Stand, seine Freunde-Liste und Schalter. Wiggles vorher beenden.'))+'</p>';w.style.display='block'}
+/* 21.12. (Plan 2112N V6, Nutzer): „Durchsuchen …“ öffnet das Ordner-Fenster des Betriebssystems (Server /api/ordner_dialog) –
+   die frühere Ordnerliste in der Seite zeigte die eigene Ordnerstruktur im Programm (wirkte fremd) und ließ sich nicht einklappen. */
+async function ordnerDialog(inp,knopf){const f=$(inp);if(!f)return;const m=$(inp+'_meld'),t0=knopf&&knopf.textContent;if(knopf){knopf.disabled=true;knopf.textContent=txt('Ordner-Fenster ist offen …')}
+ let r=null;try{const st=f.value.trim()||(S&&S.einstellungen&&S.einstellungen.spielordner)||(typeof ASSI!='undefined'&&ASSI&&ASSI.gefunden&&ASSI.gefunden[0]&&(ASSI.gefunden[0].pfad||ASSI.gefunden[0]))||'';   /* W3515: leeres Feld -> im eingetragenen Spielordner starten */
+ r=await api('/api/ordner_dialog',{start:typeof st=='string'?st:'',titel:txt('Diggles-Spielordner wählen')},{still:1})}catch(e){}
+ if(knopf){knopf.disabled=false;knopf.textContent=t0}
+ if(!r||!r.ok){if(m&&!(r&&r.offen)){m.className='fehler';m.textContent=txt('Kein Ordner-Fenster verfügbar – bitte den Pfad einfügen.')}return}
+ if(!r.pfad)return;f.value=r.pfad;const l=f.closest('label'),rad=l&&l.querySelector('input[type=radio]');if(rad)rad.checked=true;if(m){m.className='klein';m.textContent=''}}
 async function ordnerSetzen(){const r=document.querySelector('input[name=owahl]:checked');const p=(r&&r.value)||$('owahlpfad').value.trim();if(!p)return;
  const alt=S.einstellungen&&S.einstellungen.spielordner;S=await api('/api/einstellungen',{spielordner:p});
  if(!S.spiel_ok){$('owahlmeld').innerHTML='<span class="fehler">'+esc(txt('Dort ist kein Diggles (Unterordner data fehlt).'))+'</span>';if(alt)S=await api('/api/einstellungen',{spielordner:alt});return}
@@ -4717,7 +4876,7 @@ hostPackPruefen();hostKartePruefen();setInterval(()=>{if(!document.hidden){hostP
   wahl=[];S.aktiv.mods.forEach(n=>{const kand=S.mods.filter(m=>m.name==n&&!m.fehler);if(!kand.length)return;
    const m=(pkW&&kand.find(x=>pkW.mods.includes(x.id)))||kand.find(x=>!x.veraltet)||kand[kand.length-1];if(!wahl.includes(m.id))wahl.push(m.id)});
   if(pk){$('packname').value=(pk===pkE&&S.aktiv.pack!=pk.name)?S.aktiv.pack:pk.name;packSel=pk.name}else if(S.packs.some(p=>p.name==S.aktiv.pack))$('packname').value=S.aktiv.pack}
-  if(!S.spiel_ok&&S.einstellungen&&S.einstellungen.eingerichtet){const p=prompt(txt('Spielordner (mit Unterordner data):'),'');if(p){S=await api('/api/einstellungen',{spielordner:p})}}zeichne();})();
+  if(!S.spiel_ok&&S.einstellungen&&S.einstellungen.eingerichtet){zeichne();reiterZeigen('einst');await ordnerWahl();return}zeichne();})();   /* 21.12. (Plan 2112N V6): Spielordner-Auswahl mit „Durchsuchen …“ statt Eingabefenster */
 
 /* 13.12. (Nutzer): Eigene Mods (nur Entwicklermodus). Prüfstand = aktuelle Auswahl (wahl). Server: /api/eigene*, Kern dre_eigene.py */
 let EIG={an:false,mods:[]},EIGP={};
@@ -4765,7 +4924,7 @@ async function stAnzeige(){const ak=S.aktiv||{};if(!ak.pack){return}if(ST_ANZ.na
  try{const r=await api('/api/pack_anzeige',{});if(r&&r.ok&&r.name){const em=String(ak.pack).match(/ \+ \d+ eigene Mod\(s\)$/);ST_ANZ.name=r.name+(em?em[0]:'');$('st_pack').textContent=ST_ANZ.name}}catch(e){}ST_ANZ.an=0}
 function startZeichnen(){try{const ak=S.aktiv||{};$('st_pack').textContent=ak.pack||'–';
  $('st_summe').style.display='none';stAnzeige();   // 16.12. (Plan 15): Prüfsumme nur im Mods-Reiter
- const n=(ak.mods||[]).length,mm=$('st_mods');if(n){mm.textContent=n+' '+txt('Mods');mm.style.display=''}else mm.style.display='none';nZahl('n_mods',n);
+ const n=(ak.mods||[]).length,mm=$('st_mods');if(n){mm.textContent=n+' '+modWort(n);mm.style.display=''}else mm.style.display='none';nZahl('n_mods',n);
  $('st_ordner').textContent=S.spiel_ok?S.einstellungen.spielordner:txt('Spielordner nicht gesetzt');$('st_punkt').classList.toggle('aus',!S.spiel_ok);$('st_spielkurz').textContent=S.spiel_ok?txt('Spiel gefunden'):txt('Spielordner nicht gesetzt');
  const ae=$('aktiv');if(ae)ae.parentNode.title=ae.textContent}catch(e){}}
 {const _zeichne=zeichne;zeichne=function(){const r=_zeichne.apply(this,arguments);startZeichnen();return r}}
@@ -4788,7 +4947,7 @@ h2{font-size:14px;margin:0 0 10px;color:var(--grau);text-transform:uppercase;let
 .mod.buendel .name{font-weight:600}.mitglieder{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px}.mitglieder label{display:flex;gap:4px;align-items:center}
 .mod:first-of-type{border-top:0}.name{font-weight:600}.klein{color:var(--grau);font-size:13px}
 .ampel{font-size:12px;padding:2px 8px;border-radius:10px;white-space:nowrap;border:1px solid}
-.getestet{color:var(--gut);border-color:var(--gut)}.ungetestet{color:var(--warn);border-color:var(--warn)}.problem{color:var(--schlecht);border-color:var(--schlecht)}
+.getestet,.ampel.gezielt{color:var(--gut);border-color:var(--gut)}.ampel.mitgelaufen{color:#8fbf8f;border-color:#8fbf8f}.ampel.lokal{color:var(--grau);border-color:var(--grau)}.ungetestet{color:var(--warn);border-color:var(--warn)}.problem{color:var(--schlecht);border-color:var(--schlecht)}
 button,select,input{background:#2a2e36;color:var(--text);border:1px solid var(--rand);border-radius:6px;padding:7px 12px;font:inherit}
 button{cursor:pointer}button:hover{border-color:var(--akzent)}button.haupt{background:var(--akzent);color:#1b1b1b;border-color:var(--akzent);font-weight:600}
 input[type=checkbox]{width:18px;height:18px;accent-color:var(--akzent);margin-top:2px}
@@ -4815,7 +4974,7 @@ details.einst{margin-top:4px}details.einst>summary{cursor:pointer;color:var(--gr
 </style></head><body><div id="busy"></div><div id="toast" role="status"></div>
 <header><h1>Diggles Modmanager</h1><span class="ansicht" id="ansichtwahl" style="display:none" title="Einfach = Mods nach Gruppen, nur Ein/Aus-Schalter, Reihenfolge fest aus dem Basis-Pack. Entwickler = alle Mods einzeln, Reihenfolge, Packs, Testhilfen."><button id="ans_einfach" onclick="ansicht('einfach')">Einfach</button><button id="ans_entw" onclick="ansicht('entwickler')">Entwickler</button></span><span class="klein" id="mmversion" style="cursor:default;user-select:none;margin-left:8px;opacity:.7" title="Version des Modmanagers" onclick="versionKlick()">v@@MM_VERSION@@</span><button class="klein" id="updknopf" style="margin-left:6px;padding:2px 8px" title="Fragt bei GitHub nach einer neuen Version von Diggles United (schickt nichts von dir)" onclick="updatePruefen()">Nach Update suchen</button><span class="klein" id="spiel"></span>
 <span class="klein">Aktiv: <span id="aktiv">–</span></span>
-<span style="margin-left:auto"></span><select id="sprwahl" title="Sprache / Language / Język" onchange="spracheSetzen(this.value)" style="padding:2px 4px"><option value="de">Deutsch</option><option value="en">English</option><option value="pl">Polski (niesprawdzone)</option></select><button class="nur-entwickler" onclick="window.open('/inspektor','_blank')" title="Werte und Inventar aller Zwerge aller Völker ansehen (Testhilfe, nur lesend)">Zwerg-Inspektor</button><button title="Eigene Mehrspieler-Karten aus Bausteinen zusammenstellen (öffnet sich in einem neuen Tab)" onclick="api('/api/karteneditor',{}).then(r=>{if(r.ok){if(r.hinweis){alert(r.hinweis);return}window.open(r.url+(SPR?'?l='+SPR:''),'_blank')}})">Karteneditor</button><button title="Statistik der letzten Partien (allein und Mehrspieler), auch während einer Partie" onclick="partienAuf()">Letzte Partien</button></header>
+<span style="margin-left:auto"></span><select id="sprwahl" title="Sprache / Language / Język" onchange="spracheSetzen(this.value)" style="padding:2px 4px"><option value="de">Deutsch</option><option value="en">English</option><option value="pl">Polski (niesprawdzone)</option></select><button class="nur-entwickler" onclick="window.open('/inspektor','_blank')" title="Werte und Inventar aller Zwerge aller Völker ansehen (Testhilfe, nur lesend)">Zwerg-Inspektor</button><button title="Eigene Mehrspieler-Karten aus Bausteinen zusammenstellen (öffnet sich in einem neuen Tab)" onclick="api('/api/karteneditor',{}).then(r=>{if(r.ok){if(r.hinweis){alert(txt(r.hinweis));return}window.open(r.url+(SPR?'?l='+SPR:''),'_blank')}})">Karteneditor</button><button title="Statistik der letzten Partien (allein und Mehrspieler), auch während einer Partie" onclick="partienAuf()">Letzte Partien</button></header>
 <div id="partienfenster" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:70;align-items:center;justify-content:center"><div class="karte" style="width:min(1000px,96vw);max-height:92vh;overflow:auto">
 <div class="reihe"><h2 style="margin:0">Letzte Partien</h2><span style="margin-left:auto"></span><button class="haupt" onclick="partieBild()">Als Bild kopieren</button><button onclick="partienZu()">Schließen</button></div>
 <div id="partieninhalt" class="klein">…</div></div></div>
@@ -4927,8 +5086,12 @@ let S={},wahl=[];
    (z. B. Mod-Beschreibungen in der Entwickler-Ansicht). Polnisch ist ungeprüft. */
 let SPR='',TX={};
 function sprNorm(t){return t.replace(/\s+/g,' ').trim()}
+function spLoc(){return SPR=='pl'?'pl-PL':SPR=='en'?'en-GB':'de-DE'}
+function mpTxt(k){return txt({gezielt:'gezielt getestet',mitgelaufen:'im Pack mitgelaufen',lokal:'wirkt nur lokal',problem:'fehlerhaft',ungetestet:'ungetestet'}[k]||k)}   /* 21.12. (Plan 2112N V11) */
+function modWort(n){if(SPR=='pl'){const e=n%10,z=n%100;return n==1?'Mod':(e>=2&&e<=4&&!(z>=12&&z<=14))?'Mody':'Modów'}return n==1?'Mod':txt('Mods')}   /* 21.12. (Review): polnische Mehrzahl (1 Mod, 2–4 Mody, sonst Modów) */   /* 21.12. (Review): Datum/Zahlen nach DU-Sprache, nicht nach Browser-Sprache */
 let TXM=null;function txt(t){if(SPR=='de'||!SPR||!t)return t;const n=sprNorm(t);let u=TX[n];
- if(!u&&TX.__muster){if(!TXM)TXM=TX.__muster.map(([r,e])=>[new RegExp(r),e]);for(const [r,e] of TXM)if(r.test(n)){u=n.replace(r,e);break}}
+ if(!u&&TX.__muster){if(!TXM)TXM=TX.__muster.map(([r,e])=>[new RegExp(r),e]);for(const [r,e] of TXM)if(r.test(n)){u=n.replace(r,e);break}
+  if(u&&u.indexOf('{')>=0)u=u.replace(/\{(\d+)\|([^|{}]*)\|([^|{}]*)\|([^|{}]*)\}/g,(m,k,a,b,c)=>{k=+k;const e=k%10,z=k%100;return k==1?a:(e>=2&&e<=4&&!(z>=12&&z<=14))?b:c})}   /* 21.12. (Plan 2112N V5): Mehrzahl in Mustern {Zahl|1|2–4|5+} */
  if(!u){const m=n.match(/^([^:]{1,60}): (.{1,60})$/);if(m&&TX[m[1]]&&TX[m[2]])u=TX[m[1]]+': '+TX[m[2]]}   /* C6 (14.12.): zusammengesetzte Namen „Waffe: Feld“ (DreWaffenkammer) */
  if(!u)return t;return t.match(/^\s*/)[0]+u+t.match(/\s*$/)[0]}
 function uebersetzen(root){if(SPR=='de'||!SPR||!root)return;
@@ -5005,7 +5168,7 @@ async function berichtPacken(){$('erg').innerHTML='Packe Fehlerbericht …';cons
  if(!r.ok){$('erg').innerHTML='<span class="fehler">'+esc(r.fehler)+'</span>';return}const K=S.kontakt||{};
  $('erg').innerHTML='<span class="ok">Fehlerbericht gepackt</span>'+(r.spielstand?' (Spielstand '+esc(r.spielstand)+')':' (ohne Spielstand)')+':<br><span class="summe">'+esc(r.datei)+'</span>'
   +'<br><button class="haupt" style="margin:6px 6px 6px 0" title="Schickt diese ZIP-Datei an den Fehler-Kanal der Entwickler (Discord). Höchstens ein Bericht je 5 Minuten." onclick="berichtSenden(this)" data-datei="'+esc(r.datei)+'">Bericht senden</button><button style="margin:6px 0" onclick="ordner(\'fehlerberichte\')">Ordner öffnen</button><span id="bsend" class="klein"></span>'
-  +'<br><b>So geht es weiter:</b> „Bericht senden“ drücken – oder schick diese ZIP-Datei selbst '+(K.discord?'in unseren <a href="'+esc(K.discord)+'" target="_blank" rel="noopener">Discord</a> (Kanal für Fehler)':'per Discord '+esc(K.text||''))+'.'
+  +'<br><b>So geht es weiter:</b> '+esc(txt('„Bericht senden“ drücken. Klappt das Senden nicht (z. B. ohne Internet), gib diese ZIP-Datei selbst weiter – etwa per Mail oder Chat an den Spielleiter.'))   /* 21.12. (Plan 2112N Q7, Nutzer): Fehlerberichte gehen an den eigenen Server, nicht an den offiziellen Discord – nicht vermischen */
   +'<br>Drin sind: dein Spielstand, Pack-Name und Prüfsumme, deine Parteien-Einstellungen, das Hüllen-Protokoll (IP-Adressen, PC- und Benutzernamen unkenntlich), Tcl-Fehlermeldungen, dein Spielername und deine Notiz. Keine Passwörter, keine Konten.'}
 async function berichtSenden(b){b.disabled=true;$('bsend').textContent=' Sende …';const r=await api('/api/bericht_senden',{datei:b.dataset.datei});
  if(r.ok)$('bsend').innerHTML=' <span class="ok">Bericht gesendet – danke!</span>';else{$('bsend').innerHTML=' <span class="fehler">'+esc(r.fehler)+'</span>';b.disabled=false}}
@@ -5090,7 +5253,7 @@ $('tsliste').innerHTML=g.map((x,i)=>'<label style="display:block"><input type="c
 function tsUebernehmen(){const g=NETZ.tailscale.geraete;const z=$('hosts').value.split('\n').map(x=>x.trim()).filter(x=>x);g.forEach((x,i)=>{if($('tsg'+i).checked&&!z.some(l=>l.split(/[ #]/)[0]===x.ip))z.push(x.ip+' # '+x.name)});$('hosts').value=z.join('\n');$('tsliste').innerHTML='Übernommen – jetzt „Liste speichern“.'}
 async function verbindungPruefen(){const z=$('hosts').value.split('\n').map(x=>x.trim()).filter(x=>x&&!x.startsWith('#'));if(!z.length){$('vbstand').textContent='Liste ist leer.';return}$('vbstand').textContent='Prüfe '+z.length+' Adresse(n) …';const r=await api('/api/verbindung',{ziele:z});$('vbstand').innerHTML=r.erg.map(x=>'<div class="'+(x.ok?'ok':'fehler')+'">'+esc(x.ziel)+': '+esc(x.text)+'</div>').join('')}
 async function speicherInfo(){const r=await api('/api/speicher_info',{});if(!r.ok){$('spinfo').textContent='–';return}
- $('spinfo').innerHTML=txt('Im Spiel')+': <b>'+r.anzahl+'</b> '+txt('Spielstände')+' ('+r.mb.toLocaleString()+' MB)'+(r.archive.length?' · '+txt('Archiv')+': '+r.archive.length+' '+txt('Ordner')+', '+txt('zuletzt')+' '+esc(r.archive[0]):'')+(r.umgezogen?' · <span class="ok">'+r.umgezogen+' '+txt('alte Archiv-Ordner aus data/Gamesave nach Gamesave-Archiv umgezogen')+'</span>':'')+(r.alt_offen?' · <span class="fehler">'+txt('Altes Archiv in data/Gamesave – wird umgezogen, sobald Wiggles beendet ist')+'</span>':'')}
+ $('spinfo').innerHTML=txt('Im Spiel')+': <b>'+r.anzahl+'</b> '+txt('Spielstände')+' ('+r.mb.toLocaleString(spLoc())+' MB)'+(r.archive.length?' · '+txt('Archiv')+': '+r.archive.length+' '+txt('Ordner')+', '+txt('zuletzt')+' '+esc(r.archive[0]):'')+(r.umgezogen?' · <span class="ok">'+r.umgezogen+' '+txt('alte Archiv-Ordner aus data/Gamesave nach Gamesave-Archiv umgezogen')+'</span>':'')+(r.alt_offen?' · <span class="fehler">'+txt('Altes Archiv in data/Gamesave – wird umgezogen, sobald Wiggles beendet ist')+'</span>':'')}
 async function speicherArchiv(){const bh=$('spbehalten').checked;const r0=await api('/api/speicher_info',{});if(!r0.ok||!r0.anzahl||(bh&&r0.anzahl<=20)){$('erg').innerHTML='<span class="fehler">'+txt('Keine Spielstände zum Archivieren.')+'</span>';return}
  if(!confirm((bh?txt('Alle Spielstände außer den 20 neuesten ins Archiv verschieben?')+' ('+(r0.anzahl-20)+')':txt('Alle Spielstände ins Archiv verschieben?')+' ('+r0.anzahl+')')+'\n\n'+txt('Sie verschwinden aus der Lade-Liste im Spiel, gelöscht wird nichts. Zurückholen: Dateien aus dem Ordner Gamesave-Archiv zurück nach data/Gamesave schieben.')))return;
  const r=await api('/api/speicher_archiv',{behalten:bh});$('erg').innerHTML=r.ok?'<span class="ok">'+r.anzahl+' '+txt('Spielstände archiviert')+':</span><br><span class="summe">'+esc(r.pfad)+'</span>':'<span class="fehler">'+esc(txt(r.fehler))+'</span>';speicherInfo()}
@@ -5226,7 +5389,7 @@ function einfachPasst(){const E=S.einfach;return einfachWahl(E,einfachAus(E,wahl
 function einfachPackName(aus){const E=S.einfach;return aus.length?E.basis_name+' – Einfach ohne '+aus.map(i=>{const m=E.mods.find(x=>x.id==i);return m?m.schluessel:i}).join(', '):E.basis_name}
 function einfachSetze(id,an){if(!einfachOK()||!einfachPasst())return;const E=S.einfach;const aus=new Set(einfachAus(E,wahl));if(an)aus.delete(id);else aus.add(id);
  wahl=einfachWahl(E,[...aus]);$('packname').value=einfachPackName([...aus]);zeichne();
- const m=E.mods.find(x=>x.id==id);$('erg').innerHTML='<span class="ok">'+esc(m?m.titel:id)+' '+(an?'an':'aus')+'</span> – neue Auswahl ('+wahl.length+' Mods, Reihenfolge wie '+esc(E.basis_name)+'). Zum Einbauen „Anwenden“; die Prüfsumme ändert sich, der Mitspieler braucht dieselbe Auswahl (Pack-Code).'}
+ const m=E.mods.find(x=>x.id==id);$('erg').innerHTML='<span class="ok">'+esc(txt(m?m.titel:id))+' '+esc(txt(an?'an':'aus'))+'</span> – neue Auswahl ('+wahl.length+' Mods, Reihenfolge wie '+esc(E.basis_name)+'). Zum Einbauen „Anwenden“; die Prüfsumme ändert sich, der Mitspieler braucht dieselbe Auswahl (Pack-Code).'}
 function einfachUebernehmen(){if(!einfachOK())return;const E=S.einfach;const aus=einfachAus(E,wahl);wahl=einfachWahl(E,aus);$('packname').value=einfachPackName(aus);packSel=E.basis_name;zeichne();
  $('erg').innerHTML='<span class="ok">Auswahl auf das Basis-Pack '+esc(E.basis_name)+' umgestellt</span>'+(aus.length?' (ohne '+aus.length+' Schalter, wie angezeigt)':' (alle Schalter an)')+' – zum Einbauen „Anwenden“'}
 function einfachEinstGeaendert(m){return (m.einstellungen_def||[]).filter(e=>e.standard!==undefined&&e.standard!==null&&e.standard!==''&&String((m.einstellungen||{})[e.id])!=String(e.standard)).length}
@@ -5277,7 +5440,7 @@ function zeichne(){autoFuellen();try{const ak=(S.aktiv&&S.aktiv.mods)||[];/* W26
    return `<div class="mod${auf?' auf':''}"><input type="checkbox" ${wahl.includes(m.id)?'checked':''} ${altW?'data-teil="1" title="Gewählt ist die ältere Fassung '+esc(altW.version)+' (siehe Auswahl rechts). Klick wählt die neueste Fassung."':''} onchange="setze('${esc(m.id)}',this.checked)">
     <div><div class="modkopf" onclick="modToggle('${esc(m.id)}')" title="${auf?'Beschreibung einklappen':'Beschreibung zeigen'}"><span class="pfeil">▸</span><span class="name">${esc(m.name)}</span> <span class="klein">${esc(m.version)}</span>${altW?' <span class="klein" style="color:#d9822b" title="'+esc(altW.id)+'">gewählt: ältere Fassung '+esc(altW.version)+'</span>':''}${(m.anhaengsel||[]).length?' <span class="klein" title="Wird automatisch mit eingebaut">+ '+esc(m.anhaengsel.join(', '))+'</span>':''}${(m.einstellungen_def||[]).length?' <span class="klein" title="Hat Einstellungen">⚙</span>':''}</div>
     ${auf?`<div>${esc(m.beschreibung)}</div>${einstHtml(m)}<div class="klein">${m.aenderungen} Änderungen${m.dateien?', '+m.dateien+' Dateien':''}${m.uebersprungen?', '+m.uebersprungen+' passen nicht auf Steam (übersprungen)':''} · ${esc(m.herkunft)}${m.lizenz?' · '+esc(m.lizenz):''}</div>`:''}</div>
-    <span class="ampel ${esc(m.mp)}" title="${esc(m.mp_beleg)}">MP: ${esc(m.mp)}</span></div>`}).join('')+'</details>'}).join('');
+    <span class="ampel ${esc(m.mp)}" title="${esc(m.mp_beleg)}">MP: ${esc(mpTxt(m.mp))}</span></div>`}).join('')+'</details>'}).join('');
   document.querySelectorAll('input[data-teil]').forEach(c=>{c.indeterminate=true});
   const dop=doppelte(),alt=wahl.filter(id=>{const m=S.mods.find(x=>x.id==id);return m&&m.veraltet});
   const vf=vorausFehler();   /* 01.12. (MM) */
@@ -5295,7 +5458,7 @@ function buendelHtml(x){const id='b:'+x.b.name,auf=MOD_AUF.has(id),n=x.ms.filter
  return `<div class="mod buendel${auf?' auf':''}"><input type="checkbox" ${alle?'checked':''} ${teil?'data-teil="1"':''} title="${teil?n+' '+txt('von')+' '+x.ms.length+' '+txt('gewählt – Klick wählt alle'):'alle '+x.ms.length+' an/aus'}" onchange="buendelSetze('${esc(x.b.name)}',this.checked)">
   <div><div class="modkopf" onclick="buendelToggle('${esc(x.b.name)}')" title="${auf?'einklappen':'einzelne Mods zeigen'}"><span class="pfeil">▸</span><span class="name">${esc(x.b.name)}</span> <span class="klein">${x.ms.length} Mods${teil?' · '+n+' gewählt':''}</span></div>
   <div class="klein">${esc(x.b.text)}</div>${auf?'<div class="mitglieder">'+x.ms.map(m=>`<label class="klein" title="${esc(m.beschreibung)}"><input type="checkbox" ${wahl.includes(m.id)?'checked':''} onchange="setze('${esc(m.id)}',this.checked)"> ${esc(m.name)} <span class="klein">${esc(m.version)}</span></label>`).join('')+'</div>':''}</div>
-  <span class="ampel ${esc(mp.length==1?mp[0]:'gemischt')}" title="${esc(mp.join(', '))}">MP: ${esc(mp.length==1?mp[0]:'gemischt')}</span></div>`}
+  <span class="ampel ${esc(mp.length==1?mp[0]:'gemischt')}" title="${esc(mp.map(mpTxt).join(', '))}">MP: ${esc(mp.length==1?mpTxt(mp[0]):txt('gemischt'))}</span></div>`}
 /* M8 (08.12.): Wieder-Anhaken sortiert die Mitglieder an ihren alten Platz (Reihenfolge des gewählten/aktiven Packs, sonst Katalog) statt ans Ende */
 function wahlEinfuegen(id){if(wahl.includes(id))return;const pk=(S.packs||[]).find(x=>x.name==packSel);const R=(pk&&pk.mods&&pk.mods.includes(id))?pk.mods:S.mods.map(m=>m.id);const r=R.indexOf(id);if(r<0){wahl.push(id);return}const i=wahl.findIndex(x=>{const k=R.indexOf(x);return k>r});if(i<0)wahl.push(id);else wahl.splice(i,0,id)}
 function buendelSetze(name,an){const b=(S.buendel||[]).find(x=>x.name==name);if(!b)return;S.mods.filter(m=>b.mitglieder.includes(m.name)&&!m.veraltet&&!(m.einstellungen_def||[]).length).forEach(m=>{wahl=wahl.filter(x=>x!=m.id);if(an){ohneGeschwister(m);wahlEinfuegen(m.id)}});zeichne()}
@@ -5432,7 +5595,7 @@ let PA=[],PAsel=0,PAi=0,PAjetzt=0;
 const PTSP=[['zw','Zwerge'],['zwmax','Höchststand'],['geb','Geburten'],['tod','Tode'],['pst','Pilzstämme'],['eis','Eisenerz'],['gold','Golderz'],['kri','Kristallerz'],['baumax','Gebäude'],['erf','Erfindungen']];
 function ptZeit(s){s=Math.round(s||0);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h?h+' h ':'')+m+' min'}
 function ptName(x,p){const n=x.namen&&x.namen[String(p.partei)];if(n)return n+(p.partei==x.ich?' ('+txt('du')+')':'');return p.partei==x.ich?txt('Du'):txt('Spieler')+' '+(p.partei+1)}
-function ptKopf(x){const d=new Date(x.id*1000);return d.toLocaleDateString()+' '+d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+' · '+txt(x.mp?'Mehrspieler':'Allein')+' · '+txt('Spielzeit')+' '+ptZeit(x.spielzeit)+(PAjetzt-x.stand<30?' · '+txt('läuft'):'')}
+function ptKopf(x){const d=new Date(x.id*1000);return d.toLocaleDateString(spLoc())+' '+d.toLocaleTimeString(spLoc(), {hour:'2-digit',minute:'2-digit'})+' · '+txt(x.mp?'Mehrspieler':'Allein')+' · '+txt('Spielzeit')+' '+ptZeit(x.spielzeit)+(PAjetzt-x.stand<30?' · '+txt('läuft'):'')}
 async function partienAuf(){$('partienfenster').style.display='flex';sgLaden();await partienZeigen();clearInterval(PAi);PAi=setInterval(()=>{if(!document.hidden)partienZeigen()},10000)}
 function partienZu(){$('partienfenster').style.display='none';clearInterval(PAi)}
 async function partienZeigen(){let r;try{r=await (await fetch('/api/partien')).json()}catch(e){return}PA=r.partien||[];PAjetzt=r.jetzt||0;const b=$('partieninhalt');

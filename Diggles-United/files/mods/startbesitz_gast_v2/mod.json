@@ -4,7 +4,7 @@
  "kategorie": "Mehrspieler",
  "herkunft": "Diggles-RE (eigener Code)",
  "mp": "ungetestet",
- "beschreibung": "Freies Mehrspiel: Stellt der Host Startplaetze auf einen anderen Spieler um (Startplaetze frei, Teams auf eine Seite, Starter-Karten mit gleicher Startvorlage auf beiden Seiten), macht der Mitspieler jetzt dieselbe Umstellung. Vorher gehoerten die Startpunkte beim Mitspieler weiter dem alten Spieler - er bekam keine Zwerge und sah eine schwarze Karte. v2 (W2624): Beim Mitspieler aendert set_owner nur den Besitzer, nicht den steuernden Spieler - die Startpunkte blieben vom Host gesteuert und StartGame baute keine Zwerge. Jetzt wird auch die Steuerung umgestellt (Huellenbefehl dre_steuerung).",
+ "beschreibung": "Freies Mehrspiel: Stellt der Host Startplätze auf einen anderen Spieler um (Startplätze frei, Teams auf einer Seite), macht der PC des Mitspielers dieselbe Umstellung. Vorher bekam der Mitspieler dann keine Zwerge und sah eine schwarze Karte.",
  "braucht": [
   "mp_karten"
  ],

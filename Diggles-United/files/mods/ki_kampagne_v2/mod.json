@@ -4,7 +4,7 @@
  "kategorie": "Fehlerbehebung",
  "herkunft": "Diggles-RE (eigener Code)",
  "mp": "alle",
- "beschreibung": "KI der anderen Voelker in der Kampagne (allein und Koop): Original-Fehler, die die KI nach jedem Laden ~2 min stillstehen liessen oder an unbaubaren Kisten festhielten, sind jetzt immer behoben. Der Angriffs-Fix (eigene Schuetzen auswaehlen, keine angeschlagenen Verteidiger) gilt in der Kampagne nur mit DreKampagne 'KI: Angriffs-Fehler beheben' (Standard aus, Schwer/Brutal an). v2: Kommentar aus der einzeiligen Aufraeum-Schleife genommen (v1 leerte die Liste \"Kiste ohne Platz\" bei jedem Takt, Review 27.11.).",
+ "beschreibung": "KI der anderen Völker in der Kampagne (allein und Koop): Original-Fehler behoben, durch die die KI nach jedem Laden ~2 Minuten stillstand oder an unbaubaren Kisten festhielt. Der Angriffs-Fix (eigene Schützen auswählen, keine angeschlagenen Verteidiger) gilt in der Kampagne nur mit DreKampagne „KI: Angriffs-Fehler beheben“ (Standard aus, bei Schwer/Brutal an).",
  "aenderungen": [
   {
    "datei": "data/Scripts/ai/std_ai.tcl",

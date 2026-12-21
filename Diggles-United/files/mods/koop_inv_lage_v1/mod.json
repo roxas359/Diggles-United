@@ -4,7 +4,7 @@
  "kategorie": "Mehrspieler",
  "herkunft": "Diggles-RE (eigener Mod)",
  "mp": "Koop-Test 25.11.",
- "beschreibung": "Koop (Host): Wenn der Host sein Abbild eines Gast-Inventars angleicht (dre_koop_inv) und einen abgelegten Gegenstand herausnimmt, bleibt dessen schon empfangene Lage erhalten (vorher sprang er auf die Lage des Gast-Zwergs). Ursache von K71.",
+ "beschreibung": "Koop: Legt ein Zwerg des Mitspielers einen Gegenstand ab, springt die Kopie beim Host nicht mehr an die Stelle des Zwergs zurück.",
  "aenderungen": [
   {
    "datei": "data/Scripts/misc/dre_koop.tcl",

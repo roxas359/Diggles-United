@@ -4,7 +4,7 @@
  "kategorie": "Mehrspieler",
  "herkunft": "Diggles-RE (eigener Code)",
  "mp": "ungetestet",
- "beschreibung": "Counter Wiggles, Geiselmodus: Rundenzeit (Standard 60 Minuten Spielzeit, im Modmanager beim Host einstellbar, 0 = aus). Sind bis dahin nicht alle Geiseln gerettet, gewinnen die Terrors. Laufschrift beim Start und bei 10, 5 und 1 Minute Rest. v2 (09.12.): Standard 60 statt 30 Minuten; das Regelfenster zu Spielbeginn nennt die beim Host eingestellte Rundenzeit.",
+ "beschreibung": "Counter Wiggles, Geiselmodus: Rundenzeit (Standard 60 Minuten Spielzeit, beim Host im Modmanager einstellbar, 0 = aus). Sind bis dahin nicht alle Geiseln gerettet, gewinnen die Terrors. Laufschrift beim Start und bei 10, 5 und 1 Minute Rest; das Regelfenster zu Spielbeginn nennt die Rundenzeit.",
  "braucht": [
   "mp_cw_cf_meldung"
  ],

@@ -4,7 +4,7 @@
  "kategorie": "Fehlerbehebung",
  "herkunft": "Diggles-RE (eigener Mod)",
  "mp": "ungetestet",
- "beschreibung": "K66: Eine Farm sperrt ihre Elterntiere (Hamster) bzw. ihre Zucht-Raupe mit set_lock, damit niemand sie wegträgt. Der Engine-Planer prüft set_lock aber nicht und wählte sie als Material (z. B. Grillhamster für eine Feuerstelle daneben); die Werkstatt lehnt gesperrte Gegenstände ab (genericprod.tcl evt_prodplace_transferprod) → die Werkstatt hing endlos. Jetzt setzt die Farm zu jeder Sperre/Freigabe der Eltern bzw. der Zucht-Raupe auch die Planer-Sperre (set_prodalloclock, Verteiler-Bit 1, von der Materialsuche geprüft). Wirkt auch für alte Spielstände (actualize_parents/actualize_worm laufen regelmäßig; der Verteiler wird beim Laden geleert). v2: Verlässt die Zucht-Raupe den Farmbereich, gibt die Farm sie frei (Original ließ sie gesperrt). | v3 (Review 26.11.): nur entsperren, wenn die Nummer noch eine Raupe ist (wiederverwendete Nummer).",
+ "beschreibung": "Die Elterntiere (Hamster) und die Zucht-Raupe einer Farm werden nicht mehr als Material für andere Werkstätten eingeplant (z. B. als Grillhamster für eine Feuerstelle daneben) – die Werkstatt hing sonst endlos. Verlässt die Zucht-Raupe den Farmbereich, gibt die Farm sie frei. Wirkt auch in alten Spielständen.",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/work/farm.tcl",

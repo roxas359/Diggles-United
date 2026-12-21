@@ -2,7 +2,7 @@
  "name": "team_regel",
  "version": "1",
  "beschreibung": "Teams aus der Lobby gelten im Mehrspieler und im Freien Spiel (Einzelspieler): gleiches Team = verbündet, verschiedene Teams = Feinde. Ohne Team („-“) sind zwei KIs zueinander neutral; ist ein Mensch beteiligt, sind sie Feinde. Die KI-Haltung „defensiv“ (neutral zum Menschen) wirkt nur ohne Team. Die Partie endet, wenn kein Mensch mehr lebt.",
- "mp": "wirkt auf allen PCs gleich (multiplayer.tcl laeuft ueberall); Spielende-Pruefung beim Host (CheckPlayersLiving)",
+ "mp": "wirkt auf allen PCs gleich; Spielende-Prüfung beim Host",
  "herkunft": "Diggles-RE (eigener Mod)",
  "kategorie": "Mehrspieler",
  "braucht": [

@@ -4,7 +4,7 @@
  "kategorie": "Fehlerbehebung",
  "herkunft": "Diggles-RE (eigener Mod)",
  "mp": "ungetestet",
- "beschreibung": "K69: Eine Tür-Kiste aus einem Spielstand ließ sich im normalen 2-Zellen-Gang nicht aufbauen – die Bau-Vorschau war überall rot und zeigte die Tür von der Seite. Ursache (Original-Fehler): Die Engine-Tür-Logik (create_doorlogic) entsteht nur im Einrichtungs-Zeitgeber einer neuen Tür (calls/tueren.tcl evt_timer0) und wird nach dem Laden für eingepackte Türen nicht wieder angelegt. Ohne sie ist der Vorschau-Kasten der Tür gedreht und zu tief (Prüfung 0x5e76a0). Jetzt legt jeder Zwerg die fehlende Logik für Tür-Kisten in seinem Inventar an (alle 3 s, nur mit Hüllen-Befehl dre_logik). v2: Meldungen zusätzlich per dre_log ins Hüllen-Log (Hülle ab nacht84b), weil Tcl-log dort nicht ankommt.",
+ "beschreibung": "Eine eingepackte Tür aus einem Spielstand ließ sich im normalen Gang nicht aufbauen (Vorschau überall rot, Tür von der Seite). Original-Fehler: Nach dem Laden fehlte ihr die Tür-Logik. Jetzt wird sie für Tür-Kisten im Inventar nachgeholt.",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/zwerg/z_events.tcl",

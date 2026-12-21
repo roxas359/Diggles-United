@@ -4,7 +4,7 @@
  "kategorie": "Fehlerbehebung",
  "herkunft": "Diggles-RE (eigener Mod)",
  "mp": "ungetestet",
- "beschreibung": "Gebäude, die beim Auspacken im Fels landen (z. B. Klick an der Vorderkante einer Höhle), werden auf den Boden darüber gesetzt. Koop-Test 15.11.: Feuerstelle des Gasts stand 1,9 Felder unter dem Laufweg. v2 (20.11.): Leitern und Aufzüge werden nie verschoben (Nutzertest: Aufzug-Antrieb landete im Gang darüber). v3 (21.11., Review): auch Abfluss, Plattmachfalle (Decke) und SteinfalleMedusa (Wand) nie verschieben.",
+ "beschreibung": "Gebäude, die beim Auspacken im Fels landen (z. B. Klick an der Vorderkante einer Höhle), werden auf den Boden darüber gesetzt. Leitern, Aufzüge, Abfluss und Fallen an Decke oder Wand werden nie verschoben.",
  "aenderungen": [
   {
    "datei": "data/Scripts/misc/genericprod.tcl",

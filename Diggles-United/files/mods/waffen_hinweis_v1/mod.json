@@ -4,7 +4,7 @@
  "kategorie": "Bugfix",
  "herkunft": "Diggles-RE (eigener Code)",
  "mp": "ungetestet",
- "beschreibung": "Nutzer 06.12. (Vampirkampf: Zwerge kämpften teils mit bloßen Händen): W1 – kämpft ein Zwerg ohne Waffe, obwohl er eine trägt, die er noch nicht führen kann (zu wenig Übung), meldet die Nachrichtenleiste das einmal je Zwerg und 5 min. W3 – Original-Fehler: ein Angriffsklick auf einen nahen Gegner, während der Zwerg schon kämpft, wurde immer verworfen (Vergleich mit dem schon überschriebenen Ziel); jetzt wechselt er das Ziel richtig, und ein Klick auf dasselbe Ziel prüft die Waffe neu.",
+ "beschreibung": "Kämpft ein Zwerg mit bloßen Händen, obwohl er eine Waffe trägt, die er noch nicht führen kann (zu wenig Übung), sagt die Nachrichtenleiste das (einmal je Zwerg und 5 Minuten). Außerdem (Original-Fehler): Ein Angriffsklick auf einen anderen nahen Gegner während des Kampfs wechselt jetzt wirklich das Ziel.",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/zwerg/z_events.tcl",

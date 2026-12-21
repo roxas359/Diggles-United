@@ -8,16 +8,17 @@ Diggles United – mods and multiplayer for Diggles / Wiggles (Steam / GOG)
    On the first start the mod manager looks for the game folder (Steam or GOG; the folder that contains "data").
    Language: tab "Settings" (English / Deutsch / Polski).
    Tip: tab "Settings" -> "Create desktop shortcut" (with icon, also in the Start menu; right-click there -> "Pin to taskbar").
+   Windows shows "Windows protected your PC"? The start file is not signed: "More info" -> "Run anyway".
 3. Tab "Mods": click "Release state", then "Apply". If you play with a host, take over the host's mods instead:
-   tab "Multiplayer" -> the host's game card -> "Take over and apply" (or "Paste pack code from host" -> Check -> Take over ->
+   tab "Multiplayer" -> the host's game card -> "Take over and apply" (or "Paste pack code from host" -> Check -> Import ->
    Apply). All players need exactly the same mods: the lobby tells you whether they are equal or lists the differences, and the
    host can only start when everybody is equal.
-4. Start the game: New game -> Multiplayer. One player hosts ("Host game"), the others join.
+4. Start the game: Multiplayer. One player hosts ("Free game" or "Co-op campaign"), the others click "Join <name>" in the game list.
    How this works at home and over the internet: PLAY_WITH_FRIENDS.txt or the "Guide" button in the "Multiplayer" tab.
 5. Undo everything: tab "Mods" -> "Original state" (restores all original files; savegames stay).
 
-Extras: map editor (button at the top, see MAP_EDITOR.md), autosave / start distance / full view / turbo in the tab "Settings"
-(multiplayer settings), tab "Parties" (start conditions for players and AI per slot, the host's settings count), tab "Bug report"
+Extras: map editor (button in the menu on the left, see MAP_EDITOR.md), autosave / start distance / full view / turbo in the tab "Settings"
+(multiplayer settings), tab "Factions" (start conditions for players and AI per slot, the host's settings count), tab "Bug report"
 (ZIP with savegame, pack and log without IP addresses – to send to whoever looks after the mods).
 
 Licences: the community mods in out/community come from github.com/DigglesMods (GPL-3, licence and description next to each mod

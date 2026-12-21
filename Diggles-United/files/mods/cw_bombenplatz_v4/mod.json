@@ -1,6 +1,6 @@
 {
  "name": "cw_bombenplatz_v4",
- "beschreibung": "v4 (15.12.): Laufschrift englisch, wenn die Spielsprache nicht deutsch ist. Counter Wiggles (Bombenmission): Die markierten Bombenplätze sind auf allen PCs zu sehen, dauerhaft im Blick (kleiner aufgedeckter Bereich um jeden Platz, für beide Seiten). Will ein Zwerg die Bombe an einer falschen Stelle scharf machen, erscheint ein Hinweis (vorher weigerte er sich stumm). v3: auch auf der Minikarte aufgedeckt.",
+ "beschreibung": "Counter Wiggles (Bombenmission): Die Bombenplätze sind auf allen PCs und auf der Minikarte dauerhaft aufgedeckt. Will ein Zwerg die Bombe an einer falschen Stelle scharf machen, erscheint ein Hinweis (vorher weigerte er sich stumm). Meldungen deutsch oder englisch je nach Spielsprache.",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/items/mpinfoobjs.tcl",
@@ -21,7 +21,7 @@
    "anzahl": 1
   }
  ],
- "mp": "teilgetestet (nur Anzeige-Texte; GOG englisch allein 15.12.: Koop dre_koop_tx → englisch, CW-Start ohne Fehler, Ausdruck in Tcl 8.3 ✔; Koop/CW mit Windows ausstehend)",
+ "mp": "teilgetestet (nur Anzeige-Texte)",
  "herkunft": "Diggles-RE (eigener Mod)",
  "kategorie": "Mehrspieler",
  "version": "4"

@@ -2,10 +2,10 @@
  "name": "hilfsobjekt_besitz",
  "version": "2",
  "kategorie": "mp",
- "herkunft": "Diggles-RE, eigener Code (Solo 26.11., Review 8)",
+ "herkunft": "Diggles-RE, eigener Code",
  "mp": true,
  "voraussetzung": "mp_material (v19), mp_koop",
- "beschreibung": "Laufradhamster und Kollisionskaesten der Waffenfabrik bekommen den Besitzer des Gebaeudes (vorher -1 -> nach dem MP-Laden Host-gesteuert, Gast-Laufrad legte nach jedem Laden einen weiteren Hamster an). Klassenpruefung gespeicherter Nummern; Host loescht nach dem Laden einmal alte, nicht mehr uebernehmbare Reste. v2 (Review 26.11.): Besitzer nur in einer Netz-Sitzung (Einzelspieler wie Original); alte Reste nur loeschen, wenn ein Ersatz mit dem Gebaeude-Besitzer an der Stelle steht, sonst Besitzer setzen; Steuerung -1 nicht als fremd.",
+ "beschreibung": "Mehrspieler: Laufradhamster und die Kollisionskästen der Waffenfabrik gehören dem Besitzer des Gebäudes. Vorher legte das Laufrad des Mitspielers nach jedem Laden einen weiteren Hamster an; alte Reste werden aufgeräumt. Einzelspieler wie im Original.",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/work/laufrad.tcl",

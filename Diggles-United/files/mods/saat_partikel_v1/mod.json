@@ -4,7 +4,7 @@
  "kategorie": "Fehlerbehebung",
  "herkunft": "Diggles-RE (eigener Mod)",
  "mp": "ungetestet",
- "beschreibung": "Farm-Saat-Partikel bleiben nicht mehr haengen (Nutzer 24.11.: an der Farm-Einfahrt erschienen alle ~15 s orange-weisse Splitter, auf beiden PCs). prod_sowparticles schaltet die Partikelquelle 1 des arbeitenden Zwergs ein und erst am Ende der Farmarbeit aus; wird die Arbeit unterbrochen (stop_prod schaltet sie nicht aus), spruehte der Zwerg weiter. Jetzt merkt sich der Zwerg das Einschalten und schaltet die Quelle nach 40 s selbst aus, wenn er nicht schlaeft (die Schlaf-Partikel nutzen dieselbe Quelle 1). Ausserdem nach dem Laden einmal je Zwerg (nicht im Schlaf) Quelle 1 aus.",
+ "beschreibung": "Farm: Die orange-weißen Saat-Splitter hören jetzt auf, wenn die Farmarbeit unterbrochen wird – vorher sprühte der Zwerg an der Farm-Einfahrt endlos weiter (auf allen PCs).",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/zwerg/z_work_prod.tcl",

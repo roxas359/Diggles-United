@@ -4,7 +4,7 @@
  "kategorie": "Fehlerbehebung",
  "herkunft": "Diggles-RE (eigener Code)",
  "mp": "Koop (Host meldet, Gast setzt; allein ohne Wirkung)",
- "beschreibung": "Fenris-Kampf: Springt ein Zwerg auf einen der 6 Fenris-Haken, macht das Original den Haken nur beim Host unanklickbar (add_guest laeuft beim Host). Beim Gast blieb ein belegter Haken anklickbar: sein Zwerg sprang hin, verlor die Muetze und blieb stehen. Jetzt meldet der Host 'dre_koop_haken <nr> 0', der Gast setzt den Haken ebenfalls auf nicht anklickbar (nur Klasse Fenris_greifen).",
+ "beschreibung": "Koop, Fenris-Kampf: Ein belegter Fenris-Haken ist jetzt auch beim Mitspieler nicht mehr anklickbar. Vorher sprang sein Zwerg auf den besetzten Haken, verlor die Mütze und blieb stehen.",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/characters/fenris.tcl",

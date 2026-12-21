@@ -869,7 +869,10 @@ proc dre_koop_sicht {x y z xr yr} {
 }
 proc dre_gb_zwerg {ich x y z} {
 	set o [new Zwerg]
-	set_pos $o [list $x $y [dre_gb_z $x $y $z]]
+	;# v53 (Nutzer 21.12.): y kommt aus dre_gb_boden = letztes hohles Feld (z. B. 29.5); stehende Zwerge haben y des Bodenfelds
+	;# (Original-Baustein splt_urw_unq_start_tBB.tcl:7-31: 30.44/30.5) -> 1 Feld tiefer setzen, sonst haengen sie in der Luft
+	;# und klettern erst herunter. z wie bisher vor der Rueckwand des hohlen Felds.
+	set_pos $o [list $x [expr {$y + 1.0}] [dre_gb_z $x $y $z]]
 	set_autolight $o 1
 	set_owner $o $ich
 	call_method $o init

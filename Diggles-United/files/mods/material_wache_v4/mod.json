@@ -4,7 +4,7 @@
  "kategorie": "Fehlerbehebung",
  "herkunft": "Diggles-RE (eigener Mod)",
  "mp": "egal (lokal, je PC für die selbst gesteuerten Objekte)",
- "beschreibung": "Alle 60 s: (1) Freie Gegenstände (Material inkl. Hamster/Raupe, Werkzeug, Transport), die in unmöglicher Tiefe im Fels stecken (z < −2 oder > 17), werden an derselben Stelle auf den nächsten freien Platz gesetzt. (2) Hängt ein Zwerg 3 min ohne Fortschritt an einem Abhol-Auftrag, wird dieser abgebrochen und der Gegenstand 15 min nicht mehr eingeplant. Meldungen „DRE material_wache“ im Hüllen-Log. v2: Ausgeführt immer vom Zwerg mit der kleinsten Nummer des eigenen Volks (v1: erster der Abfrage, der wechselte). | v3 (Review 26.11.): dre_aw nach dem Laden wieder als Feld anlegen - vorher fiel der Abhol-Waechter nach jedem Laden still aus (\"variable isn't array\").",
+ "beschreibung": "Alle 60 s: Freie Gegenstände, die unmöglich tief im Fels stecken, werden auf den nächsten freien Platz gesetzt. Hängt ein Zwerg 3 Minuten ohne Fortschritt an einem Abhol-Auftrag, wird dieser abgebrochen und der Gegenstand 15 Minuten nicht mehr eingeplant. Wirkt auch nach dem Laden.",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/zwerg/z_procs.tcl",

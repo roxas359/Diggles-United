@@ -1,0 +1,42 @@
+{
+ "name": "hilfe_alt_v3",
+ "version": "6",
+ "kategorie": "Komfort",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "ungetestet",
+ "beschreibung": "Hilfe (F1 → Tastaturbelegung): zeigt unten alle Alt+Klick-Funktionen aus Original und Mods (Erdblock, Recyceln, Zwerg zuweisen, Kiste aufnehmen, Lesen, Bombe, Angreifen/Erobern, Baby mitnehmen, nur hinlaufen, Alt+Löschen = alle Grabmarkierungen), Alt+1/2/4/8 = Spieltempo (im Mehrspieler nur Host), P = Pause und den Chat im Mehrspieler. Deutsch, Englisch und Polnisch; im englischen und polnischen Tagebuch fehlte der Link zur Tastenseite ganz. Nur Anzeige.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/text/doc/de/hlp_index.tcl",
+   "alt": "Arbeitszeit eine Stunde vor/p\"\r\ntextwin print \"/p\"\r\n",
+   "neu": "Arbeitszeit eine Stunde vor/p\"\r\ntextwin print \"/p\"\r\ncatch {call /scripts/misc/dre_hilfe_alt.tcl} ;# DRE hilfe_alt v1 (Nutzer 07.12.)\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/diary_1.tcl",
+   "alt": "linkline \"diary_10.tcl\" \"Day 10 - The Great Move\"\r\n",
+   "neu": "linkline \"diary_10.tcl\" \"Day 10 - The Great Move\"\r\nlinkline \"hlp_index.tcl\" \"Key assignment\" ;# DRE hilfe_alt v6\r\n",
+   "anzahl": 1
+  },
+  {
+   "datei": "data/Scripts/text/doc/pl/diary_1.tcl",
+   "alt": "linkline \"diary_10.tcl\" \"Dzieñ 10 - Wielka przeprowadzka\"\r\n",
+   "neu": "linkline \"diary_10.tcl\" \"Dzieñ 10 - Wielka przeprowadzka\"\r\nlinkline \"hlp_index.tcl\" \"Klawiatura\" ;# DRE hilfe_alt v6\r\n",
+   "anzahl": 1
+  }
+ ],
+ "dateien": [
+  {
+   "datei": "data/Scripts/misc/dre_hilfe_alt.tcl",
+   "quelle": "dateien/dre_hilfe_alt.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/en/hlp_index.tcl",
+   "quelle": "dateien/hlp_index_en.tcl"
+  },
+  {
+   "datei": "data/Scripts/text/doc/pl/hlp_index.tcl",
+   "quelle": "dateien/hlp_index_pl.tcl"
+  }
+ ]
+}

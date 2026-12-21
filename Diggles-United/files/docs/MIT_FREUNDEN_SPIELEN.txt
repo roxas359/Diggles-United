@@ -1,9 +1,9 @@
 So spielst du mit Freunden
 ==========================
 
-Vorher (alle): gleiche Mods. Der Host wendet sein Pack an und eröffnet im Spiel: New game -> Multiplayer -> Host game.
+Vorher (alle): gleiche Mods. Der Host wendet sein Pack an und eröffnet im Spiel: Mehrspieler -> Freies Spiel (oder Koop-Kampagne).
 Die anderen: Modmanager, Reiter "Mehrspieler" -> Spielkarte des Hosts -> "Übernehmen und anwenden"
-(Wiggles dafür beenden), dann Spiel starten -> New game -> Multiplayer -> Spiel suchen -> Host wählen -> Join.
+(Wiggles dafür beenden), dann Spiel starten -> Mehrspieler -> in der Spieleliste "Join <Name des Hosts>".
 Der Knopf "Anleitung" im Reiter "Mehrspieler" erklärt alles auch im Modmanager.
 
 Weg 1 – Heimnetz (alle im selben WLAN/Router)

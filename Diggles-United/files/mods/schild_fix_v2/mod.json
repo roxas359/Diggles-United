@@ -4,7 +4,7 @@
  "kategorie": "Fehlerbehebung",
  "herkunft": "Diggles-RE (eigener Mod)",
  "mp": "ungetestet",
- "beschreibung": "Schilde zaehlen im Kampf (Nutzer 23.11.: zusaetzlich zur Waffe). Das Original fragt die Schild-Klasse mit get_weapon_id ... true ab, das liefert fuer Schilde immer 0 - Schilde wirkten nie. v2 fragt mit false (Zwerge in genericfight.tcl, Monster mit Editor-Schild in t_procs.tcl). Braucht die Huelle ab nacht82r: Sie rechnet den Schildwert zum Abwehrwert der Waffe dazu (Schaden sinkt je nach Waffe um etwa 5-37 %). Ohne nacht82r wuerde das Schild die Waffe als Abwehr ERSETZEN (bewaffnete Zwerge naehmen mehr Schaden) - darum nur zusammen mit mp_huelle_v90 oder neuer.",
+ "beschreibung": "Schilde zählen im Kampf zusätzlich zur Waffe (im Original wirkten Schilde nie). Je nach Waffe sinkt der erlittene Schaden um etwa 5–37 %. Gilt für Zwerge und Monster mit Schild.",
  "aenderungen": [
   {
    "datei": "data/Scripts/misc/genericfight.tcl",

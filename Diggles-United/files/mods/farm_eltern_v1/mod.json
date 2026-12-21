@@ -4,7 +4,7 @@
  "kategorie": "Fehlerbehebung",
  "herkunft": "Diggles-RE (eigener Mod)",
  "mp": "ungetestet",
- "beschreibung": "Farm-Hamsterzucht blieb haengen (Nutzer 24.11., Nastjenka: \"macht Hamster @farm\", nichts passiert): Zwei Hamster lagen im Inventar der Farm, einer davon mit einer alten Sperre (get_lock 1) ohne Zwerg dazu. actualize_parents (farm.tcl) zaehlte nur ungesperrte Hamster als Eltern -> 1 Elternteil -> die Tiere blieben im Inventar, die Farm forderte immer wieder Material an. Jetzt zaehlen Hamster im eigenen Farm-Inventar auch mit Sperre als Eltern.",
+ "beschreibung": "Hamsterzucht in der Farm blieb hängen, wenn ein Elterntier eine alte Sperre hatte: Die Farm zählte nur einen Elternteil und forderte immer wieder Material an. Jetzt zählen alle Hamster im Farm-Inventar als Eltern.",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/work/farm.tcl",

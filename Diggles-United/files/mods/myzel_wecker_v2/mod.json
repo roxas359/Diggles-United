@@ -5,7 +5,7 @@
  "herkunft": "Diggles-RE (eigener Mod)",
  "mp": "egal (je PC für die eigenen Myzele)",
  "voraussetzung": "material_wache_v2, werkstatt_wechsel_v1 (Auslöser), Hülle mit dre_zeitgeber (ab nacht82j)",
- "beschreibung": "Natur-Pilz-Myzele, die auf Nachwuchs warten, aber keinen Zeitgeber mehr haben, werden alle 60 s einmal angestoßen. Danach laufen sie wieder im Original-Takt. Zusammen mit pilz_frei wachsen Natur-Pilze wieder nach. | v2 (Review 26.11.): Ist der Zeitgeber unlesbar (\"-\"), nicht wecken.",
+ "beschreibung": "Natur-Pilz-Myzele, die auf Nachwuchs warten, aber stehen geblieben sind, werden einmal angestoßen und laufen danach im Original-Takt weiter. Zusammen mit pilz_frei wachsen Natur-Pilze wieder nach.",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/zwerg/z_procs.tcl",

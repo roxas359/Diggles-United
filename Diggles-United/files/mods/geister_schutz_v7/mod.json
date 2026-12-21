@@ -5,7 +5,7 @@
  "herkunft": "Diggles-RE (eigener Mod)",
  "mp": "Koop (Gast beim Baustein-Nachbau)",
  "voraussetzung": "mp_koop (dre_koop.tcl, dre_koop_nur_gelaende), Huelle nacht84r (dre_klasse_echt; ohne sie wie v5)",
- "beschreibung": "Koop: Baut der Gast das Gelaende eines neuen Bausteins nach, entstehen keine doppelten Deko-Objekte (Moebel, Waende, Zinnen) mehr. Wird beim Gast aus Deko ein echtes Objekt statt fester Grafik, entfernt er es sofort; das echte Objekt kommt vom Host. Ausserdem baut nach dem Laden eines Spielstands, der mitten im Aufbau eines Bausteins gespeichert wurde, nur noch der Host den Rest; vorher baute der Gast denselben Rest mit eigenen Objekten nach (doppelte Faesser, Leitern, Moebel). v3: zusammen mit Huelle nacht84n (Gast leert nach dem MP-Laden die Lade-Warteschlangen des Objektverwalters, die im Spielstand stehen); Nachbau-Deko wird erst nach dem verzoegerten Anlegen geprueft. | v7 (Review 26.11.): Klassen-Lernen (v5) entfernt - 342 Deko-Klassen werden je nach Baustein mal echtes Objekt (set_physic true), mal feste Grafik; nach einem echten Doppel fehlten sonst beim Gast alle spaeteren Grafiken der Klasse. Echte Doppel entfernt weiter dre_koop_nb_pruefen nach 2 s.",
+ "beschreibung": "Koop: Baut der Mitspieler das Gelände eines neuen Bausteins nach, entstehen keine doppelten Deko-Objekte (Möbel, Wände, Zinnen) mehr – das echte Objekt kommt vom Host. Wurde mitten im Aufbau eines Bausteins gespeichert, baut nach dem Laden nur noch der Host den Rest (vorher doppelte Fässer, Leitern, Möbel).",
  "aenderungen": [
   {
    "datei": "data/Scripts/misc/dre_koop.tcl",

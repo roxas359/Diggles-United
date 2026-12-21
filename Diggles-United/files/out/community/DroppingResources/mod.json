@@ -1,7 +1,7 @@
 {
  "name": "DroppingResources",
  "version": "1.1",
- "beschreibung": "Ver�ndere die Wahrscheinlichkeit vom Erzabbau und lass bessere Erze in Abh�ngikeit des Zivilisationslevels erscheinen.",
+ "beschreibung": "Verändere die Wahrscheinlichkeit vom Erzabbau und lass bessere Erze in Abhängigkeit des Zivilisationslevels erscheinen.",
  "herkunft": "Community-Mod DroppingResources von cech12 (idea: iGilga) (DigglesMods, GPL-3), umgewandelt mit dre_import.py",
  "lizenz": "GPL-3.0",
  "einstellungen": {
@@ -16,7 +16,7 @@
    "min": null,
    "max": null,
    "name": "Zivilisations-Drop",
-   "text": "Finde beim Graben bessere Erze in Abh�ngikeit zum Zivilisationslevel.",
+   "text": "Finde beim Graben bessere Erze in Abhängigkeit zum Zivilisationslevel.",
    "optionen": []
   },
   {

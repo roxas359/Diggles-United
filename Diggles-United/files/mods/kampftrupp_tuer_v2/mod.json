@@ -4,7 +4,7 @@
  "kategorie": "KI",
  "herkunft": "Diggles-RE (eigener Mod)",
  "mp": "ungetestet",
- "beschreibung": "K56: KI-Angreifer standen vor einer geschlossenen Tür und schossen höchstens hindurch, statt die Tür anzugreifen. Die Tür-Suche des Kampftrupps (dre_t3_weg_pruefen) sprang nur an, wenn das Ziel mehr als 8 Felder entfernt war und kein Fortschritt kam – Treffer durch die Tür zählten aber als Fortschritt. Jetzt genügt zweimal in Folge Laufergebnis 3 (WS_NOPASSAGE) beim Anführer. | v2 (Review 26.11.): Zaehler \"kein Durchgang\" beim Zielwechsel zuruecksetzen.",
+ "beschreibung": "KI-Angreifer, die vor einer geschlossenen Tür stehen, greifen jetzt die Tür an, statt höchstens hindurchzuschießen.",
  "aenderungen": [
   {
    "datei": "data/Scripts/ai/std_ai.tcl",

@@ -4,7 +4,7 @@
  "kategorie": "Karten",
  "herkunft": "Diggles-RE (eigener Code)",
  "mp": "ungetestet",
- "beschreibung": "Wie v2, aber Vorlage starter_karten_v6 (Höhlen neben den Basen auf Ausgangshöhe, 19.12.). Wie v1 (rechte Kartenhälfte der 6 Starterkarten echt gespiegelt, Dateien erzeugt der Modmanager beim Anwenden), aber die gespiegelten Bausteine liegen 1 Zelle weiter links (Spiegelachse Kartenbreite-1): so liegen die senkrechten Ausgänge der rechten Basen auf dem Grabraster (Nutzer 13.12.: dort ½ Block nach rechts versetzt). Formen/BlockDB unverändert.",
+ "beschreibung": "Erzeugt die rechte Hälfte der Starterkarten als echte Spiegelung der linken (beim Anwenden auf deinem PC). Die senkrechten Ausgänge der rechten Basen liegen dabei genau auf dem Grabraster.",
  "braucht": [
   "mp_huelle",
   "mp_karten"

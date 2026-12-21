@@ -5,7 +5,7 @@
  "herkunft": "Diggles-RE (eigener Mod)",
  "mp": "Koop/Mehrspieler (beide PCs)",
  "voraussetzung": "mp_material (dre_mp_material.tcl: dre_mp_mat_takt, dre_mpm_senden, dre_mpm_ich), Huelle (dre_steuerung)",
- "beschreibung": "Mehrspieler: Eltern und Kinder im Stammbaum gehen bei Geburten auf dem anderen PC nicht mehr verloren. Jeder PC meldet Vater und Mutter seiner Zwerge und Babys an den anderen; der traegt sie ein und ergaenzt die Kinderliste. Bereits verlorene Angaben aelterer Geburten lassen sich nicht wiederherstellen. | v2 (Review 26.11.): alle 10 min vollstaendiger Abgleich (verlorene Zeilen, Laden).",
+ "beschreibung": "Mehrspieler: Eltern und Kinder im Stammbaum gehen bei Geburten auf dem anderen PC nicht mehr verloren. Jeder PC meldet Vater und Mutter seiner Zwerge und Babys an den anderen, alle 10 Minuten wird vollständig abgeglichen. Schon verlorene Angaben älterer Geburten lassen sich nicht wiederherstellen.",
  "aenderungen": [
   {
    "datei": "data/Scripts/misc/dre_mp_material.tcl",

@@ -4,7 +4,7 @@
  "kategorie": "Mehrspieler",
  "herkunft": "Diggles-RE (eigener Code)",
  "mp": "ungetestet",
- "beschreibung": "Freie Mehrspieler-Partie (Gefecht/CW/CTF): Die Auswahlgruppen (Strg+1..9) des Gasts bleiben nach dem Laden eines Spielstands erhalten (wie koop_gruppen in der Koop-Kampagne). Notbremse: Datei diggles_re_ohne_gastgruppen_merken im Spielordner.",
+ "beschreibung": "Freie Mehrspieler-Partie (Gefecht, Counter Wiggles, Capture the Flag): Die Auswahlgruppen (Strg+1..9) des Mitspielers bleiben nach dem Laden eines Spielstands erhalten (wie in der Koop-Kampagne).",
  "braucht": [
   "mp_material_v52"
  ],

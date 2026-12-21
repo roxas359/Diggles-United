@@ -1,0 +1,22 @@
+{
+ "name": "uhr_glatt",
+ "version": "1",
+ "kategorie": "Grafik",
+ "herkunft": "Diggles-RE (eigener Code; Nutzer-Wahl „Uhr V3“ 21.12.2026)",
+ "mp": "alle (nur Anzeige, ändert die Prüfsumme nicht)",
+ "beschreibung": "Schönere Spieluhr unten rechts: Die dunklen Flecken an den Ziffern XII, XI, X, IX und VIII sind weg, der Ring um die Mittelscheibe ist gleichmäßig und der Rand der Scheibe etwas heller. Die Bilder entstehen beim Anwenden auf deinem PC aus der Original-Uhr des Spiels (es wird keine Spielgrafik mitgeliefert).",
+ "aenderungen": [],
+ "dateien": [],
+ "erzeuger": {
+  "skript": "../../scripts/uhr_textur.py",
+  "args": [
+   "{data}",
+   "{aus}"
+  ],
+  "eingaben": [
+   "data/GUI/buttons/Uhr_normal.tga",
+   "data/GUI/buttons/Uhr_gehov.tga"
+  ],
+  "pruefsumme": false
+ }
+}

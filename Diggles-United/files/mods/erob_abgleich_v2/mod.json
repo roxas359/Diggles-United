@@ -4,7 +4,7 @@
  "kategorie": "Fehlerbehebung",
  "herkunft": "Diggles-RE (eigener Code)",
  "mp": "ungetestet",
- "beschreibung": "v2 (20.12.): Der Eroberungsstand wird mit der Objektnummer gesetzt, damit die Hülle (ab nacht140t) ihn an alle PCs schickt – die Fahne sinkt und steigt dann überall gleich. | Mehrspieler: Erobert ein Zwerg ein Gebäude, das ein anderer PC steuert, sinkt der Eroberungsbalken jetzt auch beim Besitzer, und die Eroberung passiert dort (vorher nur beim Angreifer sichtbar, Verteidigen wirkungslos). Einzelspieler unverändert.",
+ "beschreibung": "Mehrspieler: Erobert ein Zwerg ein Gebäude, das ein anderer PC steuert, sinkt der Eroberungsbalken auch beim Besitzer, und die Fahne sinkt und steigt auf allen PCs gleich – der Besitzer kann also verteidigen. Einzelspieler unverändert.",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/zwerg/z_work_common.tcl",

@@ -4,7 +4,7 @@
  "kategorie": "Funktion",
  "herkunft": "Diggles-RE (eigener Code)",
  "mp": "alle",
- "beschreibung": "Gemeinsame Lager (nur nehmen): Zwerge essen auch aus den Lagern verbuendeter Spieler (im Koop: Host und Mitspieler). Hineinlegen bleibt wie bisher beim eigenen Lager. Mod aus = wie im Original. v2: Herausnehmen aus einem Lager, das der andere PC steuert (Fach lokal suchen). v3: erst nimmt der steuernde PC heraus, nach 1,5 s nimmt der Zwerg den freien Gegenstand (kein toter Inventarplatz). v4: Entnahme aus fremd gesteuerten Lagern nur bei eigenem oder verbuendetem Besitzer. v5 (Review): nur freie Gegenstaende beim Lager nehmen. Im Koop nur zwischen Host und Gast (0/5). v6 (29.11.): Gegenstaende in Lagern anderer Parteien nur mit Kartenweg (path >= 0) - sonst liefen Gast-Zwerge endlos zum unerreichbaren Host-Lager. v6b (L11 29.11.): eigene/herrenlose Lager wie im Original zuerst; nur wenn dort nichts ist, Lager Verbuendeter (mit Wegpruefung) - so kann fremdes Essen innerhalb der 10 Treffer das eigene nie verdraengen.",
+ "beschreibung": "Gemeinsame Lager (nur nehmen): Zwerge essen auch aus den Lagern verbündeter Spieler (im Koop: Host und Mitspieler), aber erst, wenn im eigenen nichts ist, und nur mit erreichbarem Weg. Hineinlegen bleibt beim eigenen Lager. Mod aus = wie im Original.",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/zwerg/z_spare_procs.tcl",

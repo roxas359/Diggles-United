@@ -4,7 +4,7 @@
  "kategorie": "Mehrspieler",
  "herkunft": "Diggles-RE (eigener Mod)",
  "mp": "ungetestet",
- "beschreibung": "K67/K58: Nach Umbauten mit Kisten in Lagern stimmten die Behälter-Inhalte zwischen Host und Gast nicht mehr (Lager in Kiste statt umgekehrt), Gebäude lagen beim anderen PC unsichtbar bei −100. Ursache: Fremde Inventarlisten werden nicht gespiegelt; der Abgleich Typ 6 setzt nur das Merkmal 'enthalten'. Jetzt prüft jeder PC alle 10 s (Material-Takt): Gegenstände in Lager-Listen ohne Merkmal 'enthalten' werden lokal herausgenommen; fremd gesteuerte, freie Objekte bei −100 werden beim steuernden PC zur Lage-Neusendung angefragt (dre_mp_lage_bitte → dre_lage_neusenden). v2: höchstens 3 Lage-Bitten je Objekt; Zähler ::dre_mpb_stat {herausgenommen gebeten {Zeit Beispiele}} (Tcl-log erscheint nicht im Hüllen-Log). v3: Meldungen zusätzlich per dre_log ins Hüllen-Log (Hülle ab nacht84b), weil Tcl-log dort nicht ankommt. | v4 (Review 26.11.): Beim Herausnehmen aus fremden Lager-Listen die Lage behalten (inv_rem setzte auf die Lager-Lage, K71); Bitten-Zaehler verfaellt nach 10 min.",
+ "beschreibung": "Mehrspieler: Lager-Inhalte zwischen Host und Mitspieler bleiben nach Umbauten mit Kisten gleich, und Gebäude verschwinden beim anderen PC nicht mehr unsichtbar. Jeder PC prüft alle 10 s und bereinigt Abweichungen.",
  "aenderungen": [
   {
    "datei": "data/Scripts/misc/dre_mp_material.tcl",

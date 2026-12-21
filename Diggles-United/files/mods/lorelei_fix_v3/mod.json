@@ -5,7 +5,7 @@
  "herkunft": "Diggles-RE (eigener Mod)",
  "mp": "alle (Host und Gast)",
  "voraussetzung": "lorelei_inventar v1, lorelei_gast v2, verweis_schutz v3, koop_review4 v2 (Texte darauf abgestimmt)",
- "beschreibung": "Lorelei: (1) Beim Entfuehren werden sichtbare Inventar-Teile (Kiepe, Schubkarren) mit ausgeblendet und beim Einfrieren bzw. bei der Befreiung wieder eingeblendet (seit lorelei_inventar behalten die Maenner ihr Inventar). (2) Ein Mann in der Freizeit (z. B. im Zelt) beendet sie vor dem Entfuehren sauber (Platz frei, Arbeitszustand), sonst blieb er am Zelt und stand nach der Befreiung still. (3) Gast-Seite: switch -- $anim (anim -1 brach die Prozedur ab). v2: Kommentar aus dem switch-Rumpf genommen (W1770: brach die Gast-Seite ab); Muetze bei der Befreiung gleich wieder aufsetzen. | v3 (Review 11 Nr. 1): keine Muetze bei Taucherglocke/Counterwiggle (wie das Original)",
+ "beschreibung": "Lorelei: Beim Entführen verschwinden auch sichtbare Kiepen und Schubkarren mit und tauchen bei der Befreiung wieder auf; ein Mann in der Freizeit (z. B. im Zelt) beendet sie vorher sauber und steht nach der Befreiung nicht mehr still; die Mütze sitzt danach gleich wieder.",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/story/Lorelei.tcl",

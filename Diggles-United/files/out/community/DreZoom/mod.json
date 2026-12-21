@@ -1,7 +1,7 @@
 {
  "name": "DreZoom",
  "version": "2",
- "beschreibung": "Extra 6: Die Kamera kann weiter herauszoomen (Original höchstens 2,5). Braucht die Diggles-RE-Hülle ab nacht78c. Mehr Sichtbereich kostet etwas Bildrate; bei sehr großen Basen und 6,0 können einzelne Objekte flackern. Wirkt nur auf die Kamera, nicht aufs Spiel (MP-tauglich).",
+ "beschreibung": "Die Kamera kann weiter herauszoomen (Original höchstens 2,5). Mehr Sichtbereich kostet etwas Bildrate; bei sehr großen Basen und 6,0 können einzelne Objekte flackern. Wirkt nur auf die Kamera, nicht aufs Spiel (mehrspielertauglich).",
  "herkunft": "Diggles-RE (eigener Mod, Einstellungen wählbar)",
  "lizenz": "",
  "einstellungen": {

@@ -1,13 +1,13 @@
 {
  "name": "ProductionStatistics (MP)",
  "version": "0.7-dre-mp1",
- "beschreibung": "F�gt neue Features hinzu, die �ber das Men� Produktion erreichbar sind: Austausch von Waffen/Werkzeugen, Erteilen von mehreren Aufhebe-befehlen auf einmal, Erweiterte Statistik DRE-MP-Fassung: Infofenster sieht nur den eigenen ProductionManager (Test P 19.11.2026).",
+ "beschreibung": "Fügt neue Features hinzu, die über das Menü Produktion erreichbar sind: Austausch von Waffen/Werkzeugen, Erteilen von mehreren Aufhebe-befehlen auf einmal, Erweiterte Statistik DRE-MP-Fassung: Infofenster sieht nur den eigenen ProductionManager (Test P 19.11.2026).",
  "herkunft": "Community-Mod ProductionStatistics von zed2000 (DigglesMods, GPL-3), umgewandelt mit dre_import.py",
  "lizenz": "GPL-3.0",
  "einstellungen": {},
  "einstellungen_def": [],
  "kategorie": "Community",
- "mp": "ungetestet (Vorschlag v13)",
+ "mp": "ungetestet",
  "aenderungen": [],
  "dateien": [
   {

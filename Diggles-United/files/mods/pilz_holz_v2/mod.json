@@ -1,6 +1,6 @@
 {
  "name": "pilz_holz_v2",
- "beschreibung": "Pilze: Kein Tcl-Fehler „woodcnt“ mehr, wenn ein Pilz mit ungewöhnlicher Altersstufe umfällt (z. B. beim Mitspieler direkt nach dem Laden). | v2 (16.12.): Auch „dieanim“ hat jetzt einen Vorgabewert (pilz.umfallen). Bei Altersstufe außerhalb 1–3 brach die Sterbe-Methode sonst mit „can’t read dieanim“ ab, und der Pilz wurde nie gelöscht.",
+ "beschreibung": "Pilze: Kein Tcl-Fehler mehr, wenn ein Pilz mit ungewöhnlicher Altersstufe umfällt (z. B. beim Mitspieler direkt nach dem Laden) – der Pilz wird jetzt auch richtig gelöscht.",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/items/pilz.tcl",

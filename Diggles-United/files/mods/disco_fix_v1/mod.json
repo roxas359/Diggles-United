@@ -4,7 +4,7 @@
  "kategorie": "Fehlerbehebung",
  "herkunft": "Diggles-RE (eigener Code; Fund aus soutrain MoraleOverhaul, nur gelesen)",
  "mp": "ungetestet",
- "beschreibung": "Zwei Original-Fehler in der Disco (classes/sparetime/disco.tcl, decide_dance): 1) Wechselt ein Gast vom Sitzen zum Tanzen, wurde der Tanzplatz mit der Anzahl der freien LEHN-Plätze ausgelost statt mit der Anzahl der freien TANZ-Plätze. Gab es mehr freie Lehnplätze als freie Tanzplätze, bekam der Tänzer keinen Platz (leerer Dummy, walk_dummy ins Leere); sonst kamen nur die ersten Tanzplätze in Frage. Jetzt wird aus den freien Tanzplätzen gelost. 2) Mit DJ blieb ein Gast bei 40 % der Entscheidungen einfach sitzen (Tanzen und Lehnen gesperrt, Gewinn 0,002 statt 0,2 je Tanzfigur). Der Zweig entfällt; es gelten die Musik-Werte wie ohne DJ. Keine neuen Ereignisse oder Attribute, keine Spieler-Abfrage. Die Disco rechnet beim Besitzer, beide PCs mit gleichem Pack verhalten sich gleich.",
+ "beschreibung": "Zwei Original-Fehler in der Disco: Wechselt ein Gast vom Sitzen zum Tanzen, wurde sein Tanzplatz falsch ausgelost (manchmal bekam er gar keinen). Und mit DJ blieben Gäste oft einfach sitzen und hatten kaum Spaß. Jetzt wird aus den freien Tanzplätzen gelost, mit DJ gelten dieselben Musik-Werte wie ohne.",
  "aenderungen": [
   {
    "datei": "data/Scripts/classes/sparetime/disco.tcl",

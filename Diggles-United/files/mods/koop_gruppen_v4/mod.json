@@ -4,7 +4,7 @@
  "kategorie": "Fehlerbehebung",
  "herkunft": "Diggles-RE (eigener Code)",
  "mp": "koop",
- "beschreibung": "Koop-Kampagne: Die Auswahlgruppen (Strg+1..9) des Mitspielers bleiben ueber das Speichern und Laden erhalten (beim Host war das schon so). v2 (Review): Gruppe Strg+1 (Wert 0) wird mitgenommen; hoechstens 20 Eintraege je Zeile. v3 (Nutzertest 10.12.): Der Spielstand enthaelt die Gruppen des Hosts - der Gast nimmt nach dem Laden zuerst alle fremden Objekte aus seinen Gruppen (sonst waehlte Taste 1 auch die Host-Zwerge aus); ausser Zwergen werden auch Gebaeude u. a. eigene Objekte gemerkt. v4 (Nutzertest 10.12. 16:28): Nach dem Laden hatte der Gast 5-20 s lang die Gruppen des Hosts und konnte mit 1..9 dessen Zwerge steuern - jetzt werden gleich nach dem Laden alle Gruppen geleert und die eigenen nach ~5 s zurueckgesetzt (vorher erst nach bis zu 20 s).",
+ "beschreibung": "Koop-Kampagne: Die Auswahlgruppen (Strg+1..9) des Mitspielers bleiben über Speichern und Laden erhalten. Nach dem Laden hat der Mitspieler nur seine eigenen Gruppen – nicht mehr kurz die des Hosts.",
  "aenderungen": [
   {
    "datei": "data/Scripts/misc/dre_koop.tcl",

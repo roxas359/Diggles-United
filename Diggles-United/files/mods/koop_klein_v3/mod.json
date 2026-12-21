@@ -4,7 +4,7 @@
  "kategorie": "Fehlerbehebung",
  "herkunft": "Diggles-RE (eigener Code)",
  "mp": "Koop",
- "beschreibung": "Kleine Haertungen aus der Pruefung 27.11.: Ein Ess-Requisit, das ein Zwerg gerade benutzt, wird auf Bitte des Mitspielers nicht geloescht. v2 (Pruefung 28.11. G2/G3): Die alte Tcl-Prozedur dre_koop_an in dre_koop.tcl wird nur noch angelegt, wenn die Huelle den Befehl nicht hat (sonst ueberdeckte sie im Haupt-Interpreter die Huellen-Abfrage mit Sitzungspruefung). dre_seq_koop fragt zuerst die Huelle und erst dann die Koop-Datei. v3 (Pruefung 28.11. R3/R4): Nach einer Geburt setzt der steuernde PC dre_geburt_t auf -1 statt es zu loeschen - so erfaehrt der Host es ueber den Werte-Abgleich (vorher behielt er den alten Termin, ein Spielstand in den ~90 s nach einer neuen Empfaengnis erzwang die Geburt nach dem Laden zu frueh). Die Werte-Sicherung des Gasts vor einem Laden merkt sich die Spielzeit und wird nur eingesetzt, wenn der geladene Stand hoechstens 60 Spielsekunden davon abweicht (Gleichstand, frisch gespeichert) - nicht mehr auf einem aelteren Stand. Nach dem Koop-Game-Over hebt der Gast vor gui_new_game 1 die Schwarzblende auf (Vermutung: das Startmenue oeffnet sich, lag aber unter der Blende; Test noetig).",
+ "beschreibung": "Kleine Koop-Korrekturen: Ein Essen, das ein Zwerg gerade benutzt, wird nicht mehr auf Bitte des Mitspielers gelöscht; nach einer Geburt und dem Laden stimmen die Geburtstermine auf beiden PCs; nach einer Koop-Niederlage erscheint das Startmenü beim Mitspieler sichtbar.",
  "aenderungen": [
   {
    "datei": "data/Scripts/misc/dre_koop.tcl",
