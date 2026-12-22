@@ -7,10 +7,20 @@ Häkchen + Reihenfolge, Modpack speichern/laden, „Prüfen“ (nur rechnen) und
 immer von der Original-Basis). Kern: decomp/testmods/dre_pack.py.
 Einstellungen: einstellungen.json neben diesem Skript (Spielordner, Mod-Ordner, Pack-Ordner)."""
 import re, json, os, shutil, subprocess, sys, threading, webbrowser
+# v1.1.6 (Plan 7e, Nutzer 21.12.): unter Windows startet "Diggles-United starten.bat" pythonw.exe (kein Konsolenfenster, das Unerfahrene
+# schliessen). Dort sind sys.stdout/sys.stderr None -> Ausgaben und unerwartete Fehler in eine Datei neben dem Skript (beim Start gekuerzt).
+if sys.stdout is None or sys.stderr is None:
+    try:
+        _ausg = os.path.join(os.path.dirname(os.path.abspath(__file__)), "modmanager_ausgabe.log")
+        if os.path.exists(_ausg) and os.path.getsize(_ausg) > 1000000: os.remove(_ausg)
+        _ausg_f = open(_ausg, "a", encoding="utf-8", buffering=1)
+        if sys.stdout is None: sys.stdout = _ausg_f
+        if sys.stderr is None: sys.stderr = _ausg_f
+    except Exception: pass
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 HIER = os.path.dirname(os.path.abspath(__file__))
-MM_VERSION = "1.1.5"   # B8/B10 (09.12.): Version des Modmanagers (Anzeige oben, 5 Klicks = Entwicklermodus; Update-Knopf vergleicht damit)
+MM_VERSION = "1.1.6"   # B8/B10 (09.12.): Version des Modmanagers (Anzeige oben, 5 Klicks = Entwicklermodus; Update-Knopf vergleicht damit)
 # 17.12. (Plan 13): Im Paket liegt alles ausser Startdateien/README/LICENSE in files/ (OBEN = Paketordner), und testmods heisst dort mods.
 WURZEL = os.path.normpath(os.path.join(HIER, ".."))
 OBEN = os.path.dirname(WURZEL) if os.path.basename(WURZEL).lower() == "files" else WURZEL   # 17.12. (Review): auch „Files“
@@ -716,7 +726,7 @@ def verknuepfung_anlegen():
               "foreach($o in @([Environment]::GetFolderPath('Desktop'),[Environment]::GetFolderPath('Programs'))){ if(-not $o){continue}; "
               "$p=Join-Path $o ($env:DU_NAME+'.lnk'); $l=$s.CreateShortcut($p); $l.TargetPath=$env:DU_ZIEL; "
               "$l.Arguments=$env:DU_ARG; $l.WorkingDirectory=$env:DU_DIR; $l.IconLocation=$env:DU_ICO+',0'; "
-              "$l.Description=$env:DU_NAME; $l.Save(); Write-Output $p }")
+              "$l.Description=$env:DU_NAME; $l.WindowStyle=7; $l.Save(); Write-Output $p }")   # v1.1.6: cmd-Fenster der .bat nur minimiert (pythonw laeuft ohne Fenster)
         env = dict(os.environ, DU_NAME=VK_NAME, DU_ZIEL=ziel, DU_ARG=arg, DU_DIR=ordner, DU_ICO=os.path.join(HIER, "diggles_united.ico"))
         try:
             r = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-EncodedCommand",
@@ -1718,7 +1728,7 @@ def stand():
     try: abstand = open(os.path.join(sp, "diggles_re_karte.txt")).read().split()[0]
     except Exception: pass
     sicht = False
-    turbo = [0, 4]
+    turbo = [1, 4]   # v1.1.6 (Nutzer 21.12.): ohne Datei Scrollen im Turbo an (Hülle ab nacht144 ebenso)
     try: turbo = [int(x) for x in open(os.path.join(sp, "diggles_re_turbo.txt")).read().split()[:2]]
     except Exception: pass
     try: sicht = open(os.path.join(sp, "diggles_re_volle_sicht.txt")).read().strip() == "1"
@@ -1739,7 +1749,23 @@ def stand():
     return {"koop": koop, "hosts": hosts, "spielername": spname, "spielername_lobby": spielername_lobby(spname) if spname else "", "einstellungen": e, "spiel_ok": bool(sp) and os.path.isdir(os.path.join(sp, "data")),
             "einfach": einfach, "laufzeitstufe": lauf_stufe(sp), "mods": kat, "buendel": [{"kategorie": k, "name": n, "text": t, "mitglieder": g} for k, n, t, g in BUENDEL], "kontakt": kontakt(), "sprache": einstellungen().get("sprache", ""), "packs": packs(), "aktiv": aktiv, "autosave": auto, "abstand": abstand, "volle_sicht": sicht, "turbo": turbo, "mp_regeln": mpr, "laa": laa_stand(sp) if sp else {}, "glaetten": stand_klein()["glaetten"], "hoehlen": stand_klein()["hoehlen"], "hoehlen_stufen": stand_klein()["hoehlen_stufen"],
             "cw_zeit": stand_klein()["cw_zeit"], "marken": stand_klein()["marken"], "seqkamera": stand_klein()["seqkamera"], "seqton": stand_klein()["seqton"],
-            "lokal": lokal_schalter_lesen(sp), "parteien": parteien_lesen(sp) if sp else {}, "fremdreste": fremd_kurz(sp)}
+            "lokal": lokal_schalter_lesen(sp), "parteien": parteien_lesen(sp) if sp else {}, "fremdreste": fremd_kurz(sp), "reste": reste_kurz(sp)}
+
+
+_RESTE = {"zeit": 0.0, "sp": None, "wert": None}
+
+
+def reste_kurz(sp):
+    """Plan v1.1.6 Punkt 3 (Mitspieler-Test 21.12.): harmlose Hilfsdateien in data/Scripts (z. B. *.tcl_copy des alten Community-Modmanagers),
+    die das Spiel nicht laedt; Anzeige + Knopf „Aufräumen“ (nach dre_altlasten verschieben). Zwischenspeicher 10 s (stand() kommt oft)."""
+    import time
+    if not sp or not os.path.isdir(os.path.join(sp, "data")): return {"anzahl": 0, "beispiele": []}
+    if _RESTE["sp"] == sp and _RESTE["wert"] is not None and time.time() - _RESTE["zeit"] < 10: return _RESTE["wert"]
+    try: l = dre_pack.fremde_reste(sp)
+    except Exception as ex: mm_fehler(f"reste: {type(ex).__name__}: {ex}"); l = []
+    w = {"anzahl": len(l), "beispiele": l[:3]}
+    _RESTE.update(zeit=time.time(), sp=sp, wert=w)
+    return w
 
 
 def fremd_kurz(sp):
@@ -2785,7 +2811,10 @@ def _py_mitgeliefert():
 def neu_starten():
     """Neuen Modmanager starten; der beendet diesen über /api/beenden (wie beim normalen Doppelstart)."""
     arg = [sys.executable, os.path.join(HIER, "dre_modmanager.py"), "--ohne-browser"] + [a for a in sys.argv[1:] if a != "--ohne-browser"]
-    if os.name == "nt": subprocess.Popen(arg, cwd=HIER, creationflags=0x10)   # CREATE_NEW_CONSOLE: eigenes Fenster
+    if os.name == "nt":   # v1.1.6 (Plan 7e): mit pythonw.exe ohne Konsolenfenster (Ausgaben -> modmanager_ausgabe.log); ohne pythonw wie bisher eigenes Fenster
+        pw = os.path.join(os.path.dirname(sys.executable), "pythonw.exe")
+        if os.path.isfile(pw): arg[0] = pw; subprocess.Popen(arg, cwd=HIER, creationflags=0x00000008)   # DETACHED_PROCESS
+        else: subprocess.Popen(arg, cwd=HIER, creationflags=0x10)   # CREATE_NEW_CONSOLE: eigenes Fenster
     else: subprocess.Popen(arg, cwd=HIER, start_new_session=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
@@ -2880,7 +2909,7 @@ def stand_klein():
             "marken": lies("diggles_re_mitspieler_marken.txt", lambda t: max(0, min(2, int(t.split()[0]))), 1),
             "seqkamera": not os.path.exists(os.path.join(sp, "diggles_re_ohne_seqkamera")),
             "seqton": not os.path.exists(os.path.join(sp, "diggles_re_ohne_seqton")),
-            "turbo": lies("diggles_re_turbo.txt", lambda t: [int(x) for x in t.split()[:2]], [0, 4]),
+            "turbo": lies("diggles_re_turbo.txt", lambda t: [int(x) for x in t.split()[:2]], [1, 4]),
             "mp_regeln": mp_regeln_lesen(sp)}
 
 
@@ -3334,6 +3363,12 @@ class H(BaseHTTPRequestHandler):
         n = int(self.headers.get("Content-Length", 0)); d = json.loads(self.rfile.read(n) or b"{}")
         e = einstellungen(); sp = e["spielordner"]
         try:
+            if self.path == "/api/mm_beenden":     # v1.1.6 (Plan 7e): Knopf „Modmanager beenden“ (läuft unter Windows ohne Fenster) - auch den Karteneditor
+                try:
+                    import urllib.request
+                    urllib.request.urlopen(urllib.request.Request("http://127.0.0.1:8766/api/beenden", data=b"{}", method="POST"), timeout=2)
+                except Exception: pass
+                self.antwort({"ok": True}); threading.Thread(target=self.server.shutdown, daemon=True).start(); return
             if self.path == "/api/beenden":        # ein neu gestarteter Modmanager beendet so die ältere laufende Fassung
                 self.antwort({"ok": True}); threading.Thread(target=self.server.shutdown, daemon=True).start(); return
             if self.path == "/api/sprache":   # A7 (08.12.): gewählte Sprache merken (de/en/pl)
@@ -3369,6 +3404,10 @@ class H(BaseHTTPRequestHandler):
                         except Exception as ex: mm_fehler(f"Werte zurueck: {type(ex).__name__}: {ex}")
                     threading.Thread(target=_wz_spaeter, daemon=True).start()
                 return self.antwort(stand())
+            if self.path == "/api/reste_aufraeumen":   # Plan v1.1.6 Punkt 3: harmlose Hilfsdateien nach dre_altlasten verschieben (nie loeschen)
+                ok, fehler = dre_pack.reste_wegraeumen(sp); _RESTE["wert"] = None
+                for f in fehler: mm_fehler(f"Reste aufraeumen: {f}")
+                return self.antwort({**stand(), "ok": not fehler, "verschoben": len(ok), "fehler": fehler[:5]})
             if self.path == "/api/originalzustand":   # N15 (08.12.): alle Mods + Hülle raus, Spielstände bleiben (Spiel vorher beenden)
                 return self.antwort({**stand(), "ok": True, **originalzustand(sp)})
             if self.path == "/api/spielername":    # N5 (08.12.): Name in der Lobby statt „Spieler“ (Hülle prüft/kürzt selbst; wirkt nach Neustart)
@@ -3901,7 +3940,7 @@ section.panel[data-p="start"]{--akzent:#d9b46e;--akzent-weich:rgba(217,180,110,.
 <button class="reiter" data-p="bericht" onclick="reiterZeigen('bericht')"><svg class="sym" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7.5" y="8" width="9" height="11.5" rx="4.5"/><path d="M12 8v11.5M9.5 5.5l1.2 2.3M14.5 5.5l-1.2 2.3M3.5 12h4M16.5 12h4M4 17.5l3.6-1.5M20 17.5l-3.6-1.5M4.5 7.5l3.3 2M19.5 7.5l-3.3 2"/></svg><span>Fehlerbericht</span></button>
 <button class="reiter discord" onclick="discordOeffnen()" title="Diggles-Community auf Discord (öffnet sich im Browser)"><svg class="sym" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span>Discord</span><span style="margin-left:auto;font-size:11px;opacity:.7">↗</span></button>
 <span class="nleer"></span>
-<div class="nstatus"><div><span class="punkt" id="st_punkt"></span><span id="st_spielkurz">lädt …</span><span class="versteckt"><span class="klein" id="spiel"></span></span></div><div class="klein einzeilig">Aktiv: <span id="aktiv">lädt …</span></div></div></nav>
+<div class="nstatus"><div><span class="punkt" id="st_punkt"></span><span id="st_spielkurz">lädt …</span><span class="versteckt"><span class="klein" id="spiel"></span></span></div><div class="klein einzeilig">Aktiv: <span id="aktiv">lädt …</span></div><button class="klein" style="margin-top:6px;padding:3px 10px" title="Der Modmanager läuft im Hintergrund weiter, auch wenn der Browser-Tab geschlossen ist. Hier beendest du ihn (und den Karteneditor). Neu starten: „Diggles-United starten“ doppelklicken." onclick="mmBeenden()">Modmanager beenden</button></div></nav>
 <div class="inhalt">
 <div id="einbauwarn" style="display:none;margin:10px 16px 0;padding:10px 14px;border:1px solid var(--akzent,#d9a441);border-radius:8px;background:#3a3220"></div>
 <div id="hostpack" style="display:none;margin:10px 16px 0;padding:10px 14px;border:1px solid var(--akzent,#d9a441);border-radius:8px;background:#20303a"></div>
@@ -4061,6 +4100,7 @@ Pakete je Startzwerg – <b>Werkzeug</b>: <i>einfach</i> = Holzkiepe + Reithamst
 <button class="nur-entwickler" title="Fehlerbericht eines Mitspielers einlesen: Spielstand erscheint im Lade-Menü als „Bericht-…“; zeigt Pack, Prüfsumme und fehlende Mods" onclick="$('bdatei').click()">Fehlerbericht laden</button>
 <input type="file" id="bdatei" accept=".zip" style="display:none" onchange="berichtLaden(this.files[0])">
 <label class="klein nur-entwickler" title="Beim Laden auch die Parteien-Einstellungen des Berichts übernehmen (überschreibt deine)"><input type="checkbox" id="bpart"> mit Parteien</label></div>
+<div id="berg" class="klein" style="margin-top:8px"></div>
 <p class="klein">Bericht liegt danach im Ordner modmanager/fehlerberichte. Er enthält keine Passwörter oder Konten, aber deinen Spielstand.</p></div></div></div></section>
 </div>
 <script>
@@ -4088,7 +4128,7 @@ function spracheAn(){if($('sprwahl'))$('sprwahl').value=SPR;document.documentEle
  uebersetzen(document.body);new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)uebersetzen(n)}).observe(document.body,{childList:true,subtree:true})}
 async function spracheStart(){if(SPR){spracheAn();return}   /* noch nie gewählt: Systemsprache des Browsers */
  const n=(navigator.language||'de').toLowerCase();SPR=n.startsWith('de')?'de':n.startsWith('pl')?'pl':'en';
- if(SPR!='de'){try{TX=await (await fetch('/api/texte?l='+SPR)).json()}catch(e){TX={}}}spracheAn()}
+ if(SPR!='de'){try{TX=await (await fetch('/api/texte?l='+SPR)).json()}catch(e){TX={}}}spracheAn();try{absturzPruefen()}catch(e){}}
 async function spracheSetzen(l){await api('/api/sprache',{sprache:l});location.href='/'}
 const $=id=>document.getElementById(id);
 // Hinweise zu Community-Einstellungen, die der Bereich „Parteien“ (Mehrspieler) je Platz übersteuert
@@ -4148,18 +4188,18 @@ const ORIG_MODS=/MushroomSettings|ChangeGameSettings|PowerPotion/;
 async function modEinst(id,k,v){const m=S.mods.find(x=>x.id==id);if(!m)return;const w=Object.assign({},m.einstellungen,{[k]:v});$('erg').innerHTML='Wandle '+esc(m.name)+' mit neuen Einstellungen um …';
  const r=await api('/api/mod_einstellung',{id:id,werte:w,k:k,v:v});   /* 17.12. (Review): k/v - der Server nimmt die aktuellen Werte von der Platte */if(r.ok){S=r;zeichne();$('erg').innerHTML='<span class="ok">'+esc(m.name)+': Einstellungen übernommen.</span> Zum Einbauen „Anwenden“ (alle Mitspieler brauchen dieselben Werte – die Prüfsumme zeigt es).'}else $('erg').innerHTML='<span class="fehler">'+esc(r.fehler)+'</span>'}
 async function spielstaendeLaden(){const r=await api('/api/spielstaende',{});const s=$('bsave');const a=s.value;s.innerHTML='<option value="">neuester</option>'+(r.liste||[]).map(x=>'<option value="'+esc(x.datei)+'">'+esc(x.name)+' ('+esc(x.zeit)+')'+(x.formen_fehlen?' – '+esc(txt('braucht Mod formen_gespiegelt')):'')+'</option>').join('');s.value=a}
-async function berichtPacken(){$('erg').innerHTML='Packe Fehlerbericht …';const r=await api('/api/bericht_packen',{spielstand:$('bsave').value,notiz:$('bnotiz').value});
- if(!r.ok){$('erg').innerHTML='<span class="fehler">'+esc(r.fehler)+'</span>';return}const K=S.kontakt||{};
- $('erg').innerHTML='<span class="ok">Fehlerbericht gepackt</span>'+(r.spielstand?' (Spielstand '+esc(r.spielstand)+')':' (ohne Spielstand)')+':<br><span class="summe">'+esc(r.datei)+'</span>'
+async function berichtPacken(){$('berg').innerHTML='Packe Fehlerbericht …';const r=await api('/api/bericht_packen',{spielstand:$('bsave').value,notiz:$('bnotiz').value});
+ if(!r.ok){$('berg').innerHTML='<span class="fehler">'+esc(r.fehler)+'</span>';return}const K=S.kontakt||{};
+ $('berg').innerHTML='<span class="ok">Fehlerbericht gepackt</span>'+(r.spielstand?' (Spielstand '+esc(r.spielstand)+')':' (ohne Spielstand)')+':<br><span class="summe">'+esc(r.datei)+'</span>'
   +'<br><button class="haupt" style="margin:6px 6px 6px 0" title="Schickt diese ZIP-Datei an den Fehler-Kanal der Entwickler (Discord). Höchstens ein Bericht je 5 Minuten." onclick="berichtSenden(this)" data-datei="'+esc(r.datei)+'">Bericht senden</button><button style="margin:6px 0" onclick="ordner(\'fehlerberichte\')">Ordner öffnen</button><span id="bsend" class="klein"></span>'
   +'<br><b>So geht es weiter:</b> '+esc(txt('„Bericht senden“ drücken. Klappt das Senden nicht (z. B. ohne Internet), gib diese ZIP-Datei selbst weiter – etwa per Mail oder Chat an den Spielleiter.'))   /* 21.12. (Plan 2112N Q7, Nutzer): Fehlerberichte gehen an den eigenen Server, nicht an den offiziellen Discord – nicht vermischen */
   +'<br>Drin sind: dein Spielstand, Pack-Name und Prüfsumme, deine Parteien-Einstellungen, das Hüllen-Protokoll (IP-Adressen, PC- und Benutzernamen unkenntlich), Tcl-Fehlermeldungen, dein Spielername und deine Notiz. Keine Passwörter, keine Konten.'}
 async function berichtSenden(b){b.disabled=true;$('bsend').textContent=' Sende …';const r=await api('/api/bericht_senden',{datei:b.dataset.datei});
  if(r.ok)$('bsend').innerHTML=' <span class="ok">Bericht gesendet – danke!</span>';else{$('bsend').innerHTML=' <span class="fehler">'+esc(r.fehler)+'</span>';b.disabled=false}}
-async function berichtLaden(f){if(!f)return;$('erg').innerHTML='Lese '+esc(f.name)+' …';const b=new Uint8Array(await f.arrayBuffer());let t='';for(let i=0;i<b.length;i+=0x8000)t+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));
+async function berichtLaden(f){if(!f)return;$('berg').innerHTML='Lese '+esc(f.name)+' …';const b=new Uint8Array(await f.arrayBuffer());let t='';for(let i=0;i<b.length;i+=0x8000)t+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));
  const r=await api('/api/bericht_laden',{daten:btoa(t),parteien:$('bpart').checked});$('bdatei').value='';
- if(!r.ok){$('erg').innerHTML='<span class="fehler">'+esc(r.fehler)+'</span>';return}
- $('erg').innerHTML='<span class="ok">Bericht vom '+esc(r.zeit)+' eingelesen.</span>'+(r.spielstand?' Spielstand im Lade-Menü: <b>'+esc(r.spielstand)+'</b>.':'')+(r.pack?'<br>Pack „'+esc(r.pack)+'“, Prüfsumme <span class="summe">'+esc(r.pruefsumme)+'</span> – vor dem Laden denselben Pack anwenden.':'')+((r.fehlt||[]).length?'<br><span class="fehler">Fehlt hier: '+esc(r.fehlt.join(', '))+'</span>':'')+(r.parteien?'<br>Parteien übernommen.':'')+(r.notiz?'<br>Notiz: '+esc(r.notiz):'')}
+ if(!r.ok){$('berg').innerHTML='<span class="fehler">'+esc(r.fehler)+'</span>';return}
+ $('berg').innerHTML='<span class="ok">Bericht vom '+esc(r.zeit)+' eingelesen.</span>'+(r.spielstand?' Spielstand im Lade-Menü: <b>'+esc(r.spielstand)+'</b>.':'')+(r.pack?'<br>Pack „'+esc(r.pack)+'“, Prüfsumme <span class="summe">'+esc(r.pruefsumme)+'</span> – vor dem Laden denselben Pack anwenden.':'')+((r.fehlt||[]).length?'<br><span class="fehler">Fehlt hier: '+esc(r.fehlt.join(', '))+'</span>':'')+(r.parteien?'<br>Parteien übernommen.':'')+(r.notiz?'<br>Notiz: '+esc(r.notiz):'')}
 async function packCode(){const r=await api('/api/pack_code',{mods:wahl,name:$('packname').value||(S.aktiv&&S.aktiv.pack)||'Pack',parteien:$('pcpart').checked});if(!r.ok){$('erg').innerHTML='<span class="fehler">'+esc(r.fehler)+'</span>';return}
  const t=$('pctext');t.style.display='block';t.value=r.code;t.select();let ok=false;try{await navigator.clipboard.writeText(r.code);ok=true}catch(e){try{ok=document.execCommand('copy')}catch(e2){}}
  $('erg').innerHTML=(ok?'<span class="ok">Pack-Code für „'+esc($('packname').value||(S.aktiv&&S.aktiv.pack)||'Pack')+'“ kopiert</span> ('+r.code.length+' Zeichen, aktuelle Auswahl + Einstellungen)':'Pack-Code steht im Feld unter den Knöpfen – markieren und kopieren (Strg+C).')+(($('pcpart').checked)?' · mit Einstellungen (Parteien, Kampagne zu zweit, Autosave, Startabstand, volle Sicht, Turbo)':'')}
@@ -4446,7 +4486,10 @@ function zeichneEinfach(){const el=$('einfach');if(!el)return;
 const FREMD_TEXT='Vermutlich sind Mods eingebaut, die nicht von Diggles United stammen (z. B. vom alten DigglesModManager). So geht es: 1. „Originalzustand“ drücken (nur nötig, wenn Diggles United schon etwas eingebaut hat), 2. in Steam Rechtsklick auf Wiggles → Eigenschaften → Installierte Dateien → „Spieldateien auf Fehler überprüfen“ (GOG Galaxy: Einstellungen → Installation verwalten → Überprüfen/Reparieren) – oder das Spiel neu installieren, 3. noch einmal einbauen. Eigene Mods gehören in den Entwicklermodus („Eigene Mods“).';
 function fremdWarnHtml(f){if(!f||!f.anzahl)return '';return '<div class="fehler" style="margin:6px 0;padding:6px 8px;border:1px solid currentColor;border-radius:6px"><b>'+esc(txt('Achtung: Reste eines anderen Modmanagers gefunden'))+'</b> ('+f.anzahl+' '+esc(txt('Dateien, z. B.'))+' '+esc((f.beispiele||[])[0]||'')+'). '+esc(txt(FREMD_TEXT))+'</div>'}
 function fremdFehler(r,lang){if(!r||!r.fremd_hinweis)return '';return '<br><span class="fehler"><b>'+esc(txt('Hinweis:'))+'</b> '+esc(txt(!lang&&r.fremdreste&&r.fremdreste.anzahl?'Siehe den roten Hinweis oben (Reste eines anderen Modmanagers).':FREMD_TEXT))+'</span>'}
-function fremdZeichnen(){document.querySelectorAll('.fremdwarn').forEach(el=>{el.innerHTML=fremdWarnHtml(S&&S.fremdreste)})}
+function resteHtml(r){if(!r||!r.anzahl)return '';return '<div class="klein" style="margin:6px 0;padding:6px 8px;border:1px solid var(--rand);border-radius:6px"><b>'+esc(txt('Alte Hilfsdateien im Spielordner'))+'</b> ('+r.anzahl+' '+esc(txt('Dateien, z. B.'))+' '+esc((r.beispiele||[])[0]||'')+'). '+esc(txt('Sie stammen z. B. von einem anderen Modmanager, werden vom Spiel nicht geladen und stören nicht. „Aufräumen“ verschiebt sie in den Ordner dre_altlasten im Spielordner (nichts wird gelöscht).'))+' <button style="margin-left:6px" onclick="resteAufraeumen(this)">'+esc(txt('Aufräumen'))+'</button></div>'}
+async function mmBeenden(){if(!confirm(txt('Modmanager beenden?\n\nDas Spiel und deine Einstellungen bleiben, wie sie sind. Neu starten: „Diggles-United starten“ doppelklicken.')))return;try{await fetch('/api/mm_beenden',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})}catch(e){}document.body.innerHTML='<div style="position:fixed;inset:0;box-sizing:border-box;padding:40px;font:16px sans-serif;color:#ddd;background:#111;max-width:none"><h2>'+esc(txt('Modmanager beendet'))+'</h2><p>'+esc(txt('Du kannst dieses Browserfenster schließen. Neu starten: „Diggles-United starten“ doppelklicken.'))+'</p></div>'}
+async function resteAufraeumen(b){b.disabled=true;let r;try{r=await api('/api/reste_aufraeumen',{})}catch(e){r={ok:false,fehler:[String(e)]}}if(r&&r.koop!==undefined){S=r;zeichne()}const t=r&&r.ok?txt('Aufgeräumt:')+' '+(r.verschoben||0)+' '+txt('Dateien nach dre_altlasten verschoben.'):txt('Aufräumen nicht ganz geklappt:')+' '+((r&&r.fehler)||[]).join('; ');alert(t)}
+function fremdZeichnen(){document.querySelectorAll('.fremdwarn').forEach(el=>{const f=S&&S.fremdreste;el.innerHTML=fremdWarnHtml(f)+resteHtml(S&&S.reste)})}   /* v1.1.6 (W3552): Reste-Kasten auch neben der Fremd-Warnung - Aufraeumen behebt beides */
 function zeichne(){autoFuellen();try{fremdZeichnen()}catch(e){}try{const ak=(S.aktiv&&S.aktiv.mods)||[];/* W2638 (10.12.): Sprachfassungen ohne Ordner (BugFixText_en auf einem deutschen PC) laesst dre_pack beim Anwenden aus -> beim Vergleich ebenso */const wn=wahl.filter(id=>!(/(^|\/)BugFixText_/.test(id)&&!(S.mods||[]).some(x=>x.id==id))).map(id=>{const m=(S.mods||[]).find(x=>x.id==id);return m?m.name:id});if($('ungespeichert'))$('ungespeichert').style.display=(ak.length&&wn.join('|')!=ak.join('|'))?'':'none'}catch(e){}/* M8 */if($('spname')&&document.activeElement!==$('spname'))$('spname').value=S.spielername||'';if($('lstufe')&&document.activeElement!==$('lstufe'))$('lstufe').value=S.laufzeitstufe||'';parteienZeichnen();$('koop').checked=!!S.koop;if(document.activeElement!==$('hosts'))$('hosts').value=S.hosts||'';try{freundeZeichnen()}catch(e){}$('vsicht').checked=!!S.volle_sicht;if($('glatt'))$('glatt').checked=S.glaetten!==false;if($('hoehlen'))$('hoehlen').checked=S.hoehlen!==false;hzZeichnen();if($('marken'))$('marken').value=String(S.marken===undefined?1:S.marken);if($('seqkamera'))$('seqkamera').checked=S.seqkamera!==false;if($('seqton')){$('seqton').checked=S.seqton!==false;$('seqton').disabled=S.seqkamera===false}if(S.turbo){$('tscroll').checked=!!S.turbo[0];if(S.laa&&$('laa')){const w=!!S.laa.windows;$('laa').checked=!!S.laa.an;$('laa').disabled=!w;$('laa_info').textContent=w?(S.laa.an?'':txt('Standard aus – nur nötig bei langen Partien')):txt('unter Linux (Proton) schon eingebaut');}if(S.mp_regeln&&$('mpause')){$('mpause').value=String(S.mp_regeln[0]);$('mturbo').checked=!!S.mp_regeln[1];}$('tmax').value=String(S.turbo[1]>=8?8:4)}$('abst').value=S.abstand||'1.0';
   $('spiel').textContent=S.spiel_ok?('Spiel: '+S.einstellungen.spielordner):'Spielordner nicht gesetzt';
   $('aktiv').textContent=S.aktiv&&S.aktiv.pack?(S.aktiv.pack+' · '+S.aktiv.pruefsumme):'–';
@@ -4461,7 +4504,7 @@ function zeichne(){autoFuellen();try{fremdZeichnen()}catch(e){}try{const ak=(S.a
    const altW=wahl.includes(m.id)?null:S.mods.find(o=>o.veraltet&&o.name==m.name&&wahl.includes(o.id));   // 06.12. (Nutzer): gewaehlte aeltere Fassung sichtbar machen
    return `<div class="mod${auf?' auf':''}"><input type="checkbox" ${wahl.includes(m.id)?'checked':''} ${altW?'data-teil="1" title="Gewählt ist die ältere Fassung '+esc(altW.version)+' (siehe Auswahl rechts). Klick wählt die neueste Fassung."':''} onchange="setze('${esc(m.id)}',this.checked)">
     <div><div class="modkopf" onclick="modToggle('${esc(m.id)}')" title="${auf?'Beschreibung einklappen':'Beschreibung zeigen'}"><span class="pfeil">▸</span><span class="name">${esc(m.name)}</span> <span class="klein">${esc(m.version)}</span>${altW?' <span class="klein" style="color:#d9822b" title="'+esc(altW.id)+'">gewählt: ältere Fassung '+esc(altW.version)+'</span>':''}${(m.anhaengsel||[]).length?' <span class="klein" title="Wird automatisch mit eingebaut">+ '+esc(m.anhaengsel.join(', '))+'</span>':''}${(m.einstellungen_def||[]).length?' <span class="klein" title="Hat Einstellungen">⚙</span>':''}</div>
-    ${auf?`<div>${esc(m.beschreibung)}</div>${einstHtml(m)}<div class="klein">${m.aenderungen} Änderungen${m.dateien?', '+m.dateien+' Dateien':''}${m.uebersprungen?', '+m.uebersprungen+' passen nicht auf Steam (übersprungen)':''} · ${esc(m.herkunft)}${m.lizenz?' · '+esc(m.lizenz):''}</div>`:''}</div>
+    ${auf?`<div>${esc(m.beschreibung)}</div>${einstHtml(m)}<div class="klein"><span>${esc(txt(m.aenderungen+' Änderungen'+(m.dateien?', '+m.dateien+' Dateien':'')+(m.uebersprungen?', '+m.uebersprungen+' passen nicht auf Steam (übersprungen)':'')))}</span> · <span>${esc(txt(m.herkunft))}</span>${m.lizenz?' · <span>'+esc(txt(m.lizenz))+'</span>':''}</div>`:''}</div>
     <span class="ampel ${esc(m.mp)}" title="${esc(m.mp_beleg)}">MP: ${esc(mpTxt(m.mp))}</span></div>`}).join('')+'</details>'}).join('');
   document.querySelectorAll('input[data-teil]').forEach(c=>{c.indeterminate=true});
   const dop=doppelte(),alt=wahl.filter(id=>{const m=S.mods.find(x=>x.id==id);return m&&m.veraltet});
@@ -4549,7 +4592,7 @@ async function anwendenJa0(){$('anwfrage').style.display='none';$('erg').innerHT
   try{r=await api('/api/anwenden',{mods:wahl,packname:aktuellerPackName(),einfach:ANSICHT=='einfach'?1:0})}
   catch(ex){$('erg').innerHTML='<span class="fehler">Keine Antwort vom Modmanager (läuft er noch?): '+esc(String(ex))+'</span>';return}
   const ng=r.ok?r.log.filter(l=>l.was!='schon richtig').length:0;
-  $('erg').innerHTML=r.ok?`<span class="ok">Fertig eingebaut</span> (${ng} Dateien geändert, ${r.log.length-ng} schon richtig) · Prüfsumme <span class="summe">${r.pruefsumme}</span>${(r.eigene&&r.eigene.length)?' · <span class="fehler">+ '+r.eigene.length+' eigene Mod(s)</span>':''}${(r.eigene_aus&&r.eigene_aus.length)?'<br><span class="fehler">Eigene Mods ausgelassen: '+esc(r.eigene_aus.map(x=>x.name+' ('+x.grund+')').join('; '))+'</span>':''}<pre>${r.log.map(l=>l.was+'  '+esc(l.datei)).join('\n')}</pre>`:'<span class="fehler">'+(r.spiel_laeuft?esc(txt(r.fehler)):esc(txt('Abbruch, nichts geändert:'))+' '+esc(r.fehler))+'</span>'+fremdFehler(r);
+  $('erg').innerHTML=r.ok?`<span class="ok">Fertig eingebaut</span> (${ng} ${esc(txt('Dateien geändert'))}, ${r.log.length-ng} ${esc(txt('schon richtig'))}) · ${esc(txt('Prüfsumme'))} <span class="summe">${r.pruefsumme}</span>${(r.eigene&&r.eigene.length)?' · <span class="fehler">+ '+r.eigene.length+' eigene Mod(s)</span>':''}${(r.eigene_aus&&r.eigene_aus.length)?'<br><span class="fehler">Eigene Mods ausgelassen: '+esc(r.eigene_aus.map(x=>x.name+' ('+x.grund+')').join('; '))+'</span>':''}<pre>${r.log.map(l=>l.was+'  '+esc(l.datei)).join('\n')}</pre>`:'<span class="fehler">'+(r.spiel_laeuft?esc(txt(r.fehler)):esc(txt('Abbruch, nichts geändert:'))+' '+esc(r.fehler))+'</span>'+fremdFehler(r);
   S=await api('/api/stand');zeichne()}
 new MutationObserver(()=>{const h=$('erg').innerHTML.split(/<br>|<pre>/)[0];if(h&&h!='–'&&!/fbalken/.test(h))toast(h,/class="fehler"/.test(h))}).observe($('erg'),{childList:true,subtree:true,characterData:true});
 spracheStart();
@@ -4557,7 +4600,7 @@ spracheStart();
 /* C2 v2 (Nutzer 10.12. 15:10, Testliste 13): „Fehlerbericht senden“ direkt im Hinweis (packen + senden in einem Schritt, Ergebnis im Hinweis);
    „Nur erstellen“ wie bisher. Die Prüfung läuft jetzt auch von selbst: wenn Wiggles endet (spielLaeuftPruefen) und alle 30 s. */
 async function absturzPruefen(){let a;try{a=await (await fetch('/api/absturz')).json()}catch(e){return}if(!a||!a.neu)return;const b=$('absturz');
- if(b.style.display!=='none'&&b.dataset.schl===a.schluessel)return;b.dataset.schl=a.schluessel;
+ if(b.style.display!=='none'&&b.dataset.schl===a.schluessel&&b.dataset.tx===txt('Fehlerbericht senden?'))return;b.dataset.schl=a.schluessel;b.dataset.tx=txt('Fehlerbericht senden?');   /* v1.1.6: neu zeichnen, wenn die Uebersetzung erst nach dem ersten Zeichnen geladen war */
  b.innerHTML='<b>'+esc(txt('Wiggles ist zuletzt abgestürzt'))+'</b> <span class="klein">('+esc(a.zeit)+(a.adresse?', '+esc(a.adresse):'')+')</span> – '+esc(txt('Fehlerbericht senden?'))+
   ' <button class="haupt" id="abssend">'+esc(txt('Fehlerbericht senden'))+'</button> <button id="absja">'+esc(txt('Nur erstellen'))+'</button> <button id="absnein">'+esc(txt('Nein danke'))+'</button>'+
   '<div class="klein" id="absinfo" style="margin-top:4px">'+esc(txt('Der Bericht enthält die Protokolle (IP-Adressen und Rechnernamen unkenntlich), den Pack-Stand und den neuesten Spielstand und geht an den Fehler-Kanal der Entwickler (Discord) – ein eigenes Discord-Konto brauchst du dafür nicht.'))+'</div>';b.style.display='';
@@ -5104,7 +5147,7 @@ function spracheAn(){if($('sprwahl'))$('sprwahl').value=SPR;document.documentEle
  uebersetzen(document.body);new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)uebersetzen(n)}).observe(document.body,{childList:true,subtree:true})}
 async function spracheStart(){if(SPR){spracheAn();return}   /* noch nie gewählt: Systemsprache des Browsers */
  const n=(navigator.language||'de').toLowerCase();SPR=n.startsWith('de')?'de':n.startsWith('pl')?'pl':'en';
- if(SPR!='de'){try{TX=await (await fetch('/api/texte?l='+SPR)).json()}catch(e){TX={}}}spracheAn()}
+ if(SPR!='de'){try{TX=await (await fetch('/api/texte?l='+SPR)).json()}catch(e){TX={}}}spracheAn();try{absturzPruefen()}catch(e){}}
 async function spracheSetzen(l){await api('/api/sprache',{sprache:l});location.href='/'}
 const $=id=>document.getElementById(id);
 // Hinweise zu Community-Einstellungen, die der Bereich „Parteien“ (Mehrspieler) je Platz übersteuert
@@ -5439,7 +5482,7 @@ function zeichne(){autoFuellen();try{const ak=(S.aktiv&&S.aktiv.mods)||[];/* W26
    const altW=wahl.includes(m.id)?null:S.mods.find(o=>o.veraltet&&o.name==m.name&&wahl.includes(o.id));   // 06.12. (Nutzer): gewaehlte aeltere Fassung sichtbar machen
    return `<div class="mod${auf?' auf':''}"><input type="checkbox" ${wahl.includes(m.id)?'checked':''} ${altW?'data-teil="1" title="Gewählt ist die ältere Fassung '+esc(altW.version)+' (siehe Auswahl rechts). Klick wählt die neueste Fassung."':''} onchange="setze('${esc(m.id)}',this.checked)">
     <div><div class="modkopf" onclick="modToggle('${esc(m.id)}')" title="${auf?'Beschreibung einklappen':'Beschreibung zeigen'}"><span class="pfeil">▸</span><span class="name">${esc(m.name)}</span> <span class="klein">${esc(m.version)}</span>${altW?' <span class="klein" style="color:#d9822b" title="'+esc(altW.id)+'">gewählt: ältere Fassung '+esc(altW.version)+'</span>':''}${(m.anhaengsel||[]).length?' <span class="klein" title="Wird automatisch mit eingebaut">+ '+esc(m.anhaengsel.join(', '))+'</span>':''}${(m.einstellungen_def||[]).length?' <span class="klein" title="Hat Einstellungen">⚙</span>':''}</div>
-    ${auf?`<div>${esc(m.beschreibung)}</div>${einstHtml(m)}<div class="klein">${m.aenderungen} Änderungen${m.dateien?', '+m.dateien+' Dateien':''}${m.uebersprungen?', '+m.uebersprungen+' passen nicht auf Steam (übersprungen)':''} · ${esc(m.herkunft)}${m.lizenz?' · '+esc(m.lizenz):''}</div>`:''}</div>
+    ${auf?`<div>${esc(m.beschreibung)}</div>${einstHtml(m)}<div class="klein"><span>${esc(txt(m.aenderungen+' Änderungen'+(m.dateien?', '+m.dateien+' Dateien':'')+(m.uebersprungen?', '+m.uebersprungen+' passen nicht auf Steam (übersprungen)':'')))}</span> · <span>${esc(txt(m.herkunft))}</span>${m.lizenz?' · <span>'+esc(txt(m.lizenz))+'</span>':''}</div>`:''}</div>
     <span class="ampel ${esc(m.mp)}" title="${esc(m.mp_beleg)}">MP: ${esc(mpTxt(m.mp))}</span></div>`}).join('')+'</details>'}).join('');
   document.querySelectorAll('input[data-teil]').forEach(c=>{c.indeterminate=true});
   const dop=doppelte(),alt=wahl.filter(id=>{const m=S.mods.find(x=>x.id==id);return m&&m.veraltet});
@@ -5512,7 +5555,7 @@ async function anwendenJa(){$('anwfrage').style.display='none';$('erg').innerHTM
   try{r=await api('/api/anwenden',{mods:wahl,packname:(ANSICHT=='einfach'&&einfachOK()&&einfachPasst())?einfachPackName(einfachAus(S.einfach,wahl)):($('packname').value||'eigene Auswahl')})}
   catch(ex){$('erg').innerHTML='<span class="fehler">Keine Antwort vom Modmanager (läuft er noch?): '+esc(String(ex))+'</span>';return}
   const ng=r.ok?r.log.filter(l=>l.was!='schon richtig').length:0;
-  $('erg').innerHTML=r.ok?`<span class="ok">Fertig eingebaut</span> (${ng} Dateien geändert, ${r.log.length-ng} schon richtig) · Prüfsumme <span class="summe">${r.pruefsumme}</span><pre>${r.log.map(l=>l.was+'  '+esc(l.datei)).join('\n')}</pre>`:'<span class="fehler">'+(r.spiel_laeuft?esc(txt(r.fehler)):'Abbruch, nichts geändert: '+esc(r.fehler))+'</span>';
+  $('erg').innerHTML=r.ok?`<span class="ok">Fertig eingebaut</span> (${ng} ${esc(txt('Dateien geändert'))}, ${r.log.length-ng} ${esc(txt('schon richtig'))}) · ${esc(txt('Prüfsumme'))} <span class="summe">${r.pruefsumme}</span><pre>${r.log.map(l=>l.was+'  '+esc(l.datei)).join('\n')}</pre>`:'<span class="fehler">'+(r.spiel_laeuft?esc(txt(r.fehler)):'Abbruch, nichts geändert: '+esc(r.fehler))+'</span>';
   S=await api('/api/stand');zeichne()}
 new MutationObserver(()=>{const h=$('erg').innerHTML.split(/<br>|<pre>/)[0];if(h&&h!='–')toast(h,/class="fehler"/.test(h))}).observe($('erg'),{childList:true,subtree:true,characterData:true});
 spracheStart();
@@ -5520,7 +5563,7 @@ spracheStart();
 /* C2 v2 (Nutzer 10.12. 15:10, Testliste 13): „Fehlerbericht senden“ direkt im Hinweis (packen + senden in einem Schritt, Ergebnis im Hinweis);
    „Nur erstellen“ wie bisher. Die Prüfung läuft jetzt auch von selbst: wenn Wiggles endet (spielLaeuftPruefen) und alle 30 s. */
 async function absturzPruefen(){let a;try{a=await (await fetch('/api/absturz')).json()}catch(e){return}if(!a||!a.neu)return;const b=$('absturz');
- if(b.style.display!=='none'&&b.dataset.schl===a.schluessel)return;b.dataset.schl=a.schluessel;
+ if(b.style.display!=='none'&&b.dataset.schl===a.schluessel&&b.dataset.tx===txt('Fehlerbericht senden?'))return;b.dataset.schl=a.schluessel;b.dataset.tx=txt('Fehlerbericht senden?');   /* v1.1.6: neu zeichnen, wenn die Uebersetzung erst nach dem ersten Zeichnen geladen war */
  b.innerHTML='<b>'+esc(txt('Wiggles ist zuletzt abgestürzt'))+'</b> <span class="klein">('+esc(a.zeit)+(a.adresse?', '+esc(a.adresse):'')+')</span> – '+esc(txt('Fehlerbericht senden?'))+
   ' <button class="haupt" id="abssend">'+esc(txt('Fehlerbericht senden'))+'</button> <button id="absja">'+esc(txt('Nur erstellen'))+'</button> <button id="absnein">'+esc(txt('Nein danke'))+'</button>'+
   '<div class="klein" id="absinfo" style="margin-top:4px">'+esc(txt('Der Bericht enthält die Protokolle (IP-Adressen und Rechnernamen unkenntlich), den Pack-Stand und den neuesten Spielstand und geht an den Fehler-Kanal der Entwickler (Discord) – ein eigenes Discord-Konto brauchst du dafür nicht.'))+'</div>';b.style.display='';

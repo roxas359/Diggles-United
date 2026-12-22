@@ -13,6 +13,8 @@ START
    "Run anyway". Some antivirus programs check the included Python first - that can take a moment.
 3. The mod manager opens in your browser (http://127.0.0.1:8765). The setup assistant finds the game folder
    and installs the mods ("Apply"). The first installation can take a few minutes on slow PCs - a progress bar shows it.
+   Windows: the mod manager runs in the background without a window - you may close the browser tab. To stop it, use
+   "Quit mod manager" in the menu on the left. Double-clicking the start file again restarts it and opens the browser.
 4. Start Wiggles/Diggles from the mod manager ("Start game") or as usual.
 
 PLAY WITH FRIENDS
@@ -59,6 +61,8 @@ START
    "Weitere Informationen" -> "Trotzdem ausfuehren". Manche Virenscanner pruefen zuerst das mitgelieferte Python - das dauert kurz.
 3. Der Modmanager oeffnet sich im Browser (http://127.0.0.1:8765). Der Einrichtungs-Assistent findet den Spielordner
    und baut die Mods ein ("Anwenden"). Das erste Einrichten kann auf langsamen PCs einige Minuten dauern - ein Balken zeigt den Fortschritt.
+   Windows: Der Modmanager laeuft ohne Fenster im Hintergrund - der Browser-Tab darf zu. Beenden: links im Menue "Modmanager beenden".
+   Ein erneuter Doppelklick startet ihn neu und oeffnet den Browser.
 4. Wiggles/Diggles aus dem Modmanager ("Spiel starten") oder wie gewohnt starten.
 
 MIT FREUNDEN SPIELEN
@@ -105,6 +109,8 @@ START
    "Wiecej informacji" -> "Uruchom mimo to". Niektore antywirusy najpierw sprawdzaja dolaczonego Pythona - to chwile trwa.
 3. Menedzer modow otworzy sie w przegladarce (http://127.0.0.1:8765). Asystent znajdzie folder gry i zainstaluje mody
    ("Zastosuj"). Pierwsza instalacja moze na wolnych komputerach potrwac kilka minut - pasek pokazuje postep.
+   Windows: menedzer dziala w tle bez okna - karte przegladarki mozna zamknac. Aby go zakonczyc: w menu po lewej
+   "Zamknij menedzer modow". Ponowne dwukrotne klikniecie uruchamia go od nowa i otwiera przegladarke.
 4. Uruchom Wiggles/Diggles z menedzera ("Uruchom gre") albo jak zwykle.
 
 GRA ZE ZNAJOMYMI

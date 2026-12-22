@@ -1,9 +1,9 @@
 {
- "name": "test_v304b",
- "version": "304b",
- "beschreibung": "TEST: test_v304a + Hülle nacht142 (Uhrzeiger-Schalter, #menue karte)",
+ "name": "test_v306c",
+ "version": "306c",
+ "beschreibung": "test_v306b mit Hülle nacht144d (Chat über Pause)",
  "mods": [
-  "mp_huelle_v304b",
+  "mp_huelle_v306c",
   "tuerfix_an_v2",
   "mp_playerlost",
   "mp_pflanzen",
@@ -286,6 +286,8 @@
   "fanim_fix_v1",
   "erob_abgleich_v2",
   "uhr_glatt_v1",
-  "uhrzeiger_eisen_v1"
+  "uhrzeiger_eisen_v1",
+  "alter_sync_v1",
+  "aggr_gast_v1"
  ]
 }

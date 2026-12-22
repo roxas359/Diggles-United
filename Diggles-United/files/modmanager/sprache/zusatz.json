@@ -123,6 +123,14 @@
  "muster": {
   "en": [
    [
+    "^(\\d+) Änderungen, (\\d+) Dateien, (\\d+) passen nicht auf Steam \\(übersprungen\\)$",
+    "$1 changes, $2 files, $3 do not fit the Steam version (skipped)"
+   ],
+   [
+    "^(\\d+) Änderungen, (\\d+) passen nicht auf Steam \\(übersprungen\\)$",
+    "$1 changes, $2 do not fit the Steam version (skipped)"
+   ],
+   [
     "^(\\d+) von (\\d+) Dateien noch nicht eingebaut · Prüfsumme$",
     "$1 of $2 files not installed yet · checksum"
    ],
@@ -595,10 +603,6 @@
     "MP: no effect"
    ],
    [
-    "^MP: .+$",
-    "MP: see note (German)"
-   ],
-   [
     "^Noch nicht im Mehrspieler getestet\\..*$",
     "Not tested in multiplayer yet."
    ],
@@ -1028,6 +1032,14 @@
    ]
   ],
   "pl": [
+   [
+    "^(\\d+) Änderungen, (\\d+) Dateien, (\\d+) passen nicht auf Steam \\(übersprungen\\)$",
+    "$1 {$1|zmiana|zmiany|zmian}, $2 {$2|plik|pliki|plików}, $3 nie pasuje do wersji Steam (pominięto)"
+   ],
+   [
+    "^(\\d+) Änderungen, (\\d+) passen nicht auf Steam \\(übersprungen\\)$",
+    "$1 {$1|zmiana|zmiany|zmian}, $2 nie pasuje do wersji Steam (pominięto)"
+   ],
    [
     "^(\\d+) von (\\d+) Dateien noch nicht eingebaut · Prüfsumme$",
     "jeszcze niezainstalowane pliki: $1 z $2 · suma kontrolna"
@@ -1507,10 +1519,6 @@
    [
     "^MP: egal.*$",
     "MP: bez wpływu"
-   ],
-   [
-    "^MP: .+$",
-    "MP: zob. uwagę (po niemiecku)"
    ],
    [
     "^Noch nicht im Mehrspieler getestet\\..*$",

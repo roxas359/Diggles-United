@@ -13,6 +13,16 @@ gelesen, nichts davon landet im Repo) und schreibt eigene Karten als data/GameSc
 (+ Editor-Fassung als JSON in decomp/karten/). „Im Spiel testen“ lässt den echten Generator über den Befehlskanal der
 Hülle (diggles_re_befehl.tcl) laufen – dafür muss Diggles mit der Hülle laufen (Hauptmenü oder Partie)."""
 import json, os, re, struct, subprocess, sys, threading, time, webbrowser
+# v1.1.6 (Plan 7e, Nutzer 21.12.): unter Windows startet "Diggles-United starten.bat" pythonw.exe (kein Konsolenfenster, das Unerfahrene
+# schliessen). Dort sind sys.stdout/sys.stderr None -> Ausgaben und unerwartete Fehler in eine Datei neben dem Skript (beim Start gekuerzt).
+if sys.stdout is None or sys.stderr is None:
+    try:
+        _ausg = os.path.join(os.path.dirname(os.path.abspath(__file__)), "karteneditor_ausgabe.log")
+        if os.path.exists(_ausg) and os.path.getsize(_ausg) > 1000000: os.remove(_ausg)
+        _ausg_f = open(_ausg, "a", encoding="utf-8", buffering=1)
+        if sys.stdout is None: sys.stdout = _ausg_f
+        if sys.stderr is None: sys.stderr = _ausg_f
+    except Exception: pass
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 HIER = os.path.dirname(os.path.abspath(__file__))

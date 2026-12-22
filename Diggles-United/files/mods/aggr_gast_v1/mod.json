@@ -1,0 +1,16 @@
+{
+ "name": "aggr_gast",
+ "version": "1",
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "getestet (zwei PCs, Koop-Kampagne)",
+ "beschreibung": "Mehrspieler: Kurz nach dem Erscheinen eines Monsters prüfte jeder PC dessen Angriffslust und wollte auch Monster löschen, die der andere PC steuert – das lehnt das Spiel ab (Fehlerzeile „illegal del“ im Protokoll, sonst passierte nichts). Jetzt prüft nur der PC, der das Monster steuert (meist der Host).",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/misc/aggr_events.tcl",
+   "alt": "\t\t\tif {$dre_pa<$playermin||$pa>$playermax} {",
+   "neu": "\t\t\tif {($dre_pa<$playermin||$pa>$playermax) && ([info commands dre_steuerung] == \"\" || [catch {expr {int([dre_steuerung [get_ref this]]) == [get_local_player]}} dre_st] || $dre_st)} {   ;# DRE aggr_gast v1: nur der steuernde PC loescht (sonst \"illegal del\" beim Mitspieler)",
+   "anzahl": 1
+  }
+ ]
+}

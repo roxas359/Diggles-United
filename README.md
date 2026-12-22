@@ -10,7 +10,7 @@ Playing over the internet needs a free virtual network such as <b>Tailscale</b> 
 </p>
 
 <p align="center">
-<a href="https://github.com/roxas359/Diggles-United/releases/download/v1.1.5/Diggles-United-v1.1.5.zip"><img src="https://img.shields.io/badge/Download-v1.1.5-2ea44f?style=for-the-badge" alt="Download v1.1.5"></a>
+<a href="https://github.com/roxas359/Diggles-United/releases/download/v1.1.6/Diggles-United-v1.1.6.zip"><img src="https://img.shields.io/badge/Download-v1.1.6-2ea44f?style=for-the-badge" alt="Download v1.1.6"></a>
 &nbsp; <a href="https://github.com/roxas359/Diggles-United/releases">all releases</a>
 </p>
 
@@ -114,8 +114,6 @@ this is an unofficial fan project.
 ## Known issues
 
 - **Co-op campaign:** for the second player (guest), cutscenes are sometimes not smooth.
-- **Co-op campaign:** water (e.g. the water puzzle in the jungle) is calculated by each PC itself; for the guest it can stand still or look
-  different from the host's (or be missing).
 - So far only a few full rounds have been played – further bugs cannot be ruled out. Please report them
   (mod manager → "Bug report" → "Send report").
 
@@ -131,9 +129,9 @@ Komfort-Funktionen, Modmanager (Deutsch/Englisch/Polnisch) und Karteneditor.
 wybór poziomu trudności kampanii, wszystkie klawisze w grze pod F1, ponad 70 własnych poprawek błędów,
 funkcje wygody, menedżer modów (niemiecki/angielski/polski) i edytor map.
 
-**Bekannte Probleme:** In der Koop-Kampagne laufen die Zwischensequenzen beim zweiten Spieler (Gast) teilweise nicht flüssig. Wasser (z. B. das Wasserrätsel im Urwald) rechnet jeder PC selbst – beim Gast kann es stillstehen, fehlen oder anders aussehen als beim Host.
+**Bekannte Probleme:** In der Koop-Kampagne laufen die Zwischensequenzen beim zweiten Spieler (Gast) teilweise nicht flüssig.
 Bisher wurden erst wenige ganze Runden gespielt – weitere Fehler sind nicht ausgeschlossen. Bitte melden (Modmanager → „Fehlerbericht“ → „Bericht senden“).
 
-**Znane problemy:** W kampanii kooperacyjnej przerywniki filmowe u drugiego gracza (gościa) czasem nie są płynne. Wodę (np. zagadkę wodną w puszczy) każdy komputer liczy sam – u gościa może stać w miejscu, nie być widoczna lub wyglądać inaczej niż u hosta.
+**Znane problemy:** W kampanii kooperacyjnej przerywniki filmowe u drugiego gracza (gościa) czasem nie są płynne.
 Do tej pory rozegrano tylko kilka pełnych rund – dalsze błędy nie są wykluczone. Prosimy je zgłaszać (menedżer → „Raport błędu” → „Wyślij raport”).
 </details>

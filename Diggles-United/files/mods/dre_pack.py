@@ -359,6 +359,34 @@ def altlasten_wegraeumen(spiel, dateien, log):
         except OSError as f: log.append(("WARNUNG", f"Altlast {d} nicht verschoben: {f}"))
 
 
+# Plan v1.1.6 Punkt 3 (Mitspieler-Test 21.12.): fremde Reste in data/Scripts - z. B. 37 "*.tcl_copy" (Sicherungen des alten Community-
+# Modmanagers). Das Spiel laedt nur *.tcl/*.txt; die Huelle zaehlt ab nacht143 auch nur diese. Der Modmanager zeigt die Reste an und verschiebt
+# sie auf Knopfdruck nach <Spielordner>/dre_altlasten/ (nie loeschen). Ausgenommen: Pack-Marken (.dre_orig/.dre_neu) und erzeugte gen_*.
+def fremde_reste(spiel, hoechstens=2000):
+    r = []
+    wurzel = os.path.join(spiel, "data", "Scripts")
+    for ordner, _, namen in os.walk(wurzel):
+        for n in namen:
+            l = n.lower()
+            if l.endswith((".tcl", ".txt", ".dre_orig", ".dre_neu")) or l.startswith("gen_"): continue
+            r.append(os.path.relpath(os.path.join(ordner, n), spiel).replace(os.sep, "/"))
+            if len(r) >= hoechstens: return sorted(r)
+    return sorted(r)
+
+
+def reste_wegraeumen(spiel):
+    import shutil
+    ok, fehler = [], []
+    for d in fremde_reste(spiel):
+        p = os.path.join(spiel, *d.split("/")); z = os.path.join(spiel, "dre_altlasten", *d.split("/"))
+        try:
+            os.makedirs(os.path.dirname(z), exist_ok=True)
+            if os.path.exists(z): os.remove(z)
+            shutil.move(p, z); ok.append(d)
+        except OSError as f: fehler.append(f"{d}: {f}")
+    return ok, fehler
+
+
 def anwenden(spiel, mods, packname="", melde=None):
     """melde(i, n): 16.12. (Plan 14, Nutzer: erster Einbau auf dem Laptop dauerte >5 min ohne Anzeige) - Fortschritt je Datei."""
     if melde: melde(0, 0)

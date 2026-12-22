@@ -1,7 +1,11 @@
 @echo off
 rem Diggles United: Modmanager starten. Danach oeffnet sich http://127.0.0.1:8765 im Browser.
-rem Dieses Fenster offen lassen, solange der Modmanager gebraucht wird (Schliessen beendet ihn).
+rem v1.1.6: ohne Konsolenfenster (pythonw) - beenden ueber den Knopf "Modmanager beenden" im Browser.
+rem Fehlersuche mit sichtbaren Ausgaben: files\Diggles-United mit Konsole.bat
 cd /d "%~dp0files\modmanager"
+if not exist "%~dp0files\python\pythonw.exe" goto ohnew
+start "" "%~dp0files\python\pythonw.exe" dre_modmanager.py & goto :eof
+:ohnew
 if not exist "%~dp0files\python\python.exe" goto ohne
 "%~dp0files\python\python.exe" dre_modmanager.py & goto :eof
 :ohne
