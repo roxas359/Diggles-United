@@ -8,7 +8,8 @@ START
 2. Windows: double-click "Diggles-United starten.bat" (Python is included, nothing to install).
    Linux/macOS: run "Diggles-United starten.sh" (needs Python 3). First start: open a terminal in this folder
    (right-click > "Open in terminal") and type:  bash "Diggles-United starten.sh"
-   Later: use the desktop shortcut (mod manager > Settings > "Create desktop shortcut").
+   Later: use the desktop shortcut (mod manager > Settings > "Create Diggles-United shortcut").
+   "Create game shortcut" there starts the game directly with all mods - the mod manager does not need to be running.
    Windows warning on first start ("Windows protected your PC")? The start file is not signed: click "More info" ->
    "Run anyway". Some antivirus programs check the included Python first - that can take a moment.
 3. The mod manager opens in your browser (http://127.0.0.1:8765). The setup assistant finds the game folder

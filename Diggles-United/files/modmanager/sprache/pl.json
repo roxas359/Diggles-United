@@ -1911,7 +1911,6 @@
  "Lobby-Wörter (bereit, Karte fest/generiert, Größe …) in der Spielsprache": "Słowa w lobby (gotowy, mapa stała/generowana, rozmiar …) w języku gry",
  "– Lobby-Wörter (bereit, Karte fest/generiert, Größe …) in der Spielsprache": "– Słowa w lobby (gotowy, mapa stała/generowana, rozmiar …) w języku gry",
  "– Original-Textfehler in Zwergen-Gesprächen (Skriptfehler, zerstückelte Sätze)": "– Oryginalne błędy tekstu w rozmowach krasnali (błąd skryptu, pocięte zdania)",
- "Verknüpfung auf dem Desktop anlegen": "Utwórz skrót na pulpicie",
  "Legt eine Verknüpfung „Diggles United“ mit Symbol auf dem Desktop und im Startmenü an – von dort lässt sie sich auch an die Taskleiste heften": "Tworzy skrót „Diggles United” z ikoną na pulpicie i w menu Start – stamtąd można go też przypiąć do paska zadań",
  "Lege die Verknüpfung an …": "Tworzę skrót …",
  "Verknüpfung angelegt:": "Skrót utworzony:",
@@ -3122,5 +3121,15 @@
  "Schneller speichern": "Szybsze zapisywanie",
  "Spielstände werden schneller gepackt: kürzeres Stocken beim (Auto-)Speichern, Datei etwas größer": "Zapisy są pakowane szybciej: krótsze przycięcie przy (auto)zapisie, plik nieco większy",
  "Essen fremder Vorräte in der Freizeit": "Jedzenie cudzych zapasów w czasie wolnym",
- "Isst ein Zwerg in der Freizeit etwas, das der andere PC steuert, löscht es jetzt dieser PC (vorher „illegal del“, Essen blieb unsichtbar liegen)": "Gdy krasnal w czasie wolnym zje coś, czym steruje drugi komputer, teraz usuwa to tamten komputer (wcześniej „illegal del“, jedzenie zostawało niewidoczne)"
+ "Isst ein Zwerg in der Freizeit etwas, das der andere PC steuert, löscht es jetzt dieser PC (vorher „illegal del“, Essen blieb unsichtbar liegen)": "Gdy krasnal w czasie wolnym zje coś, czym steruje drugi komputer, teraz usuwa to tamten komputer (wcześniej „illegal del“, jedzenie zostawało niewidoczne)",
+ "Windows: Die Engine wartet nach jedem Bild mindestens 2 ms. An = ohne diese Pause – unter Windows gemessen etwa 8 % mehr Bilder pro Sekunde, dafür etwas mehr Prozessorlast (ein Kern ~110 % statt ~97 %). Wirkt nach ~5 s, auch im laufenden Spiel. Aus = wie im Original.": "Windows: Silnik czeka po każdej klatce co najmniej 2 ms. Wł. = bez tej przerwy – zmierzono pod Windows ok. 8 % więcej klatek na sekundę, kosztem nieco większego obciążenia procesora (jeden rdzeń ~110 % zamiast ~97 %). Działa po ~5 s, także w trwającej grze. Wył. = jak w oryginale.",
+ "Mehr Bilder pro Sekunde (Windows)": "Więcej klatek na sekundę (Windows)",
+ "Mehr Bilder pro Sekunde an": "Więcej klatek na sekundę wł.",
+ "Mehr Bilder pro Sekunde aus": "Więcej klatek na sekundę wył.",
+ "Standard aus – mehr Prozessorlast": "domyślnie wył. – większe obciążenie procesora",
+ "nur für Windows gedacht": "przeznaczone tylko dla Windows",
+ "Diggles-United Verknüpfung anlegen": "Utwórz skrót Diggles-United",
+ "Spiel-Verknüpfung anlegen": "Utwórz skrót do gry",
+ "Legt eine Verknüpfung „Diggles United - Spiel“ auf dem Desktop und im Startmenü an: Sie startet Wiggles direkt mit allen eingebauten Mods – der Modmanager muss dafür nicht laufen": "Tworzy skrót „Diggles United - Gra” na pulpicie i w menu Start: uruchamia Diggles bezpośrednio ze wszystkimi zainstalowanymi modami – menedżer modów nie musi być uruchomiony",
+ "Startet Wiggles direkt mit allen eingebauten Mods – der Modmanager muss dafür nicht laufen.": "Uruchamia Diggles bezpośrednio ze wszystkimi zainstalowanymi modami – menedżer modów nie musi być uruchomiony."
 }

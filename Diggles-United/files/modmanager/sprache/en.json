@@ -1809,7 +1809,6 @@
  "Lobby-Wörter (bereit, Karte fest/generiert, Größe …) in der Spielsprache": "Lobby words (ready, map fixed/generated, size …) in the game language",
  "– Lobby-Wörter (bereit, Karte fest/generiert, Größe …) in der Spielsprache": "– Lobby words (ready, map fixed/generated, size …) in the game language",
  "– Original-Textfehler in Zwergen-Gesprächen (Skriptfehler, zerstückelte Sätze)": "– Original text errors in dwarf conversations (script error, sentences cut into pieces)",
- "Verknüpfung auf dem Desktop anlegen": "Create desktop shortcut",
  "Legt eine Verknüpfung „Diggles United“ mit Symbol auf dem Desktop und im Startmenü an – von dort lässt sie sich auch an die Taskleiste heften": "Creates a shortcut “Diggles United” with icon on the desktop and in the Start menu – from there it can also be pinned to the taskbar",
  "Lege die Verknüpfung an …": "Creating the shortcut …",
  "Verknüpfung angelegt:": "Shortcut created:",
@@ -3103,5 +3102,15 @@
  "Schneller speichern": "Faster saving",
  "Spielstände werden schneller gepackt: kürzeres Stocken beim (Auto-)Speichern, Datei etwas größer": "Savegames are packed faster: shorter stutter when (auto)saving, file slightly larger",
  "Essen fremder Vorräte in der Freizeit": "Eating the other player's food in free time",
- "Isst ein Zwerg in der Freizeit etwas, das der andere PC steuert, löscht es jetzt dieser PC (vorher „illegal del“, Essen blieb unsichtbar liegen)": "If a dwarf eats something in his free time that the other PC controls, that PC now deletes it (before: “illegal del”, the food stayed invisible)"
+ "Isst ein Zwerg in der Freizeit etwas, das der andere PC steuert, löscht es jetzt dieser PC (vorher „illegal del“, Essen blieb unsichtbar liegen)": "If a dwarf eats something in his free time that the other PC controls, that PC now deletes it (before: “illegal del”, the food stayed invisible)",
+ "Windows: Die Engine wartet nach jedem Bild mindestens 2 ms. An = ohne diese Pause – unter Windows gemessen etwa 8 % mehr Bilder pro Sekunde, dafür etwas mehr Prozessorlast (ein Kern ~110 % statt ~97 %). Wirkt nach ~5 s, auch im laufenden Spiel. Aus = wie im Original.": "Windows: The engine waits at least 2 ms after every frame. On = without this pause – measured on Windows about 8 % more frames per second, at the cost of a bit more CPU load (one core ~110 % instead of ~97 %). Takes effect after ~5 s, also in a running game. Off = as in the original.",
+ "Mehr Bilder pro Sekunde (Windows)": "More frames per second (Windows)",
+ "Mehr Bilder pro Sekunde an": "More frames per second on",
+ "Mehr Bilder pro Sekunde aus": "More frames per second off",
+ "Standard aus – mehr Prozessorlast": "off by default – more CPU load",
+ "nur für Windows gedacht": "meant for Windows only",
+ "Diggles-United Verknüpfung anlegen": "Create Diggles-United shortcut",
+ "Spiel-Verknüpfung anlegen": "Create game shortcut",
+ "Legt eine Verknüpfung „Diggles United - Spiel“ auf dem Desktop und im Startmenü an: Sie startet Wiggles direkt mit allen eingebauten Mods – der Modmanager muss dafür nicht laufen": "Creates a shortcut “Diggles United - Game” on the desktop and in the Start menu: it starts Diggles directly with all installed mods – the mod manager does not need to be running",
+ "Startet Wiggles direkt mit allen eingebauten Mods – der Modmanager muss dafür nicht laufen.": "Starts Diggles directly with all installed mods – the mod manager does not need to be running."
 }

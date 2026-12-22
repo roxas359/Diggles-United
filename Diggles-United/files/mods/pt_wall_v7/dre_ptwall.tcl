@@ -1,4 +1,4 @@
-# DRE pt_wall v2 (Diggles-RE, eigener Code, 04.12.2026): Friedenswand ("Peacetime-Wall") fuer eigene Mehrspieler-Karten.
+# DRE pt_wall v7 (Kopf aus v2) (Diggles-RE, eigener Code, 04.12.2026): Friedenswand ("Peacetime-Wall") fuer eigene Mehrspieler-Karten.
 # Bauplan: decomp/out/e_pakete/BAUPLAN_PT_WALL.md, Abgabe decomp/out/e_pakete/PT_WALL_V1.md.
 #
 # Kartendatei (Karteneditor):  set dre_ptwall {MINUTEN {{x y b h} ...}}  - dieselben Rechtecke stehen auch als {0 x y b h} in {mat ...}
@@ -129,6 +129,14 @@ proc dre_ptw_apply_level {level W H} {
 	set m [lindex $level [expr {$n - 1}]]
 	if {$n == 0 || [lindex $m 0] != "mat"} { apply_level $level; return }
 	apply_level [lrange $level 0 [expr {$n - 2}]]
+	;# v7 (Nutzer 22.12.): Zufallsfuellung dabei? = Generator lief (TempRatio > 0) und lieferte mehr Bausteine als die festen der Karte.
+	;# Nur dann kann eine Luecke von zufaelligen Hoehlen/Gaengen kommen - sonst gehoert sie zum Kartenentwurf (Troll Raid: 9 Zellen).
+	set ::dre_ptw_zufall 1
+	catch {
+		set nf 0; foreach t $::temp_list { if {[lindex $t 0] != "mat"} { incr nf } }
+		set tr 0; catch { set tr [expr {double($::TempRatio)}] }
+		if {$tr <= 0 || $n - 1 <= $nf} { set ::dre_ptw_zufall 0 }
+	}
 	if {[catch {dre_ptw_vor_fels $m $W $H} f]} { dre_ptw_log "FEHLER vor dem Fels: $f" }
 	apply_level [list $m]
 	if {[catch {dre_ptw_nach_fels} f]} { dre_ptw_log "FEHLER nach dem Fels: $f" }
@@ -265,7 +273,9 @@ proc dre_ptw_nach_fels {} {
 	if {!$nz} { dre_ptw_log "WARNUNG: keine Wand-Zelle gefunden (steht das Rechteck auch in {mat ...}?) - es wird nichts geoeffnet" }
 	set fh [open diggles_re_ptwall.txt w]
 	if {$quelle != "Lobby" && $quelle != "Karte"} { set quelle "Karte" }
-	puts $fh [list version 1 zeit [clock seconds] karte $karte min $min stuecke $st zellen $nz luecken $nl lpos $lpos fels $nf quelle $quelle]
+	set zf 1; catch { set zf $::dre_ptw_zufall }
+	if {$nl && $zf} { dre_ptw_log "Luecken-Meldung: ja (Zufallsfuellung)" } elseif {$nl} { dre_ptw_log "Luecken-Meldung: nein (nur feste Bausteine = Kartenentwurf)" }
+	puts $fh [list version 1 zeit [clock seconds] karte $karte min $min stuecke $st zellen $nz luecken $nl lpos $lpos fels $nf quelle $quelle zufall $zf]
 	close $fh
 	catch { unset dre_ptw_k }
 }
@@ -315,7 +325,9 @@ proc dre_ptw_takt {} {
 		dre_ptw_log "Host: Friedenszeit $w(min) min ab Spielzeit [format %.0f $t] s bis [format %.0f $dre_ptw_ende] s, [llength $w(stuecke)] Stueck(e), $w(zellen) Zelle(n)"
 		set q ""; if {[info exists w(quelle)]} { set q $w(quelle) }
 		dre_ptw_alle "dre_ptw_meldung start $w(min) $q"
-		if {$w(luecken) > 0} {
+		if {$w(luecken) > 0 && [info exists w(zufall)] && !$w(zufall)} {
+			dre_ptw_log "Host: $w(luecken) Luecke(n) nur aus festen Bausteinen (Kartenentwurf) - keine Meldung (v7), erste: $w(lpos)"
+		} elseif {$w(luecken) > 0} {
 			dre_ptw_log "Host: Achtung $w(luecken) Luecke(n), erste: $w(lpos)"
 			dre_ptw_alle "dre_ptw_meldung luecken $w(luecken)"
 		}

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "stand": "Basis-Pack test_v307f (22.12., v1.1.7: Hülle nacht145i – unter Windows deutlich sparsamer, Beitritt setzt Koop-Rest zurück; Mods pilz_start_bild_v1, speichern_schnell_v1, freizeit_essen_fern_v1)",
+ "stand": "Basis-Pack test_v308b (22.12., v1.1.8: Friedenswand-Lücken nur bei Zufallsfüllung, Hülle nacht145j – Mindest-Schlaf ohne Datei immer 2 ms, Schalter „Mehr Bilder pro Sekunde (Windows)“; Mods alter_sync_v2, aggr_gast_v2)",
  "hinweis": [
   "Zuordnung für die Einfach-Ansicht des Modmanagers. Ändern = diese Datei bearbeiten und die Seite neu laden (F5); der Modmanager muss nicht neu starten.",
   "basis_pack: Pack-Datei im Pack-Ordner (decomp/testmods). Seine Mods, Fassungen und REIHENFOLGE gelten in der Einfach-Ansicht immer – ein Haken nimmt einen Mod nur heraus oder setzt ihn an seinen festen Platz zurück, nie ans Ende (die Prüfsumme hängt an der Reihenfolge).",
@@ -9,7 +9,7 @@
   "Weitere Felder: gruppe (id aus gruppen), titel (Anzeigename, sonst Mod-Name), info (kurze Erklärung), mp_pflicht (ohne ihn laufen Mehrspieler/Koop fehlerhaft – nur Anzeige).",
   "Mods des Basis-Packs ohne Eintrag erscheinen im Kasten „Neu, noch nicht eingeordnet“ mit Haken. Prüfen: python3 decomp/tools/einfach_pruefen.py"
  ],
- "basis_pack": "test_v307f.json",
+ "basis_pack": "test_v308b.json",
  "gruppen": [
   {
    "id": "fehler",

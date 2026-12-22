@@ -1,4 +1,4 @@
-# DRE alter_sync v1 (Diggles-RE, eigener Code, Plan v1.1.6 Punkt 2, Mitspieler-Test 21.12.): Alter der Zwerge und Pilz-Bilder im Mehrspieler.
+# DRE alter_sync v2 (Diggles-RE, eigener Code, Plan v1.1.6 Punkt 2, Mitspieler-Test 21.12.): Alter der Zwerge und Pilz-Bilder im Mehrspieler.
 # Befund: Jeder PC legt die Zwerge des anderen als Kopie an; deren Anlege-Skript (zwerg.tcl / z_methods.tcl init) setzt ::birthtime und das
 # Attribut GnomeAge mit eigenen Werten (Startzwerge: Alter je nach Zahl der Zwerge von Spieler 0 auf DIESEM PC), und die Freizeit verschiebt
 # ::birthtime nur beim Besitzer (z_spare_main.tcl, fincr birthtime). Die F3-Liste las ::birthtime der Kopie -> auf jedem PC andere Alter.
@@ -9,9 +9,24 @@
 # (Bild wachsen01, Alter aber 3 - Ernte gab volle Beute). Jetzt setzt jeder PC fuer fremd gesteuerte Pilze das Bild nach dem Attribut
 # PilzAge (wie die Huelle beim Empfang, Fix Pilze 08.11.), nur wenn sich das Alter seit dem letzten Mal geaendert hat.
 # Aufruf: dre_mp_mat_takt (alle 3 s auf jedem PC im Netzspiel, Huelle).
+# v2 (Review Schicht 2412, Fund 6): Die Merklisten (::dre_as_psend, ::dre_as_pilz) liegen im festen Haupt-Interpreter und ueberlebten das Ende
+# einer Partie -> in der naechsten Partie (gleiche Objektnummer, gleiche Stufe) blieb ein falsches Pilzbild stehen. Jetzt geleert, wenn seit
+# dem letzten Aufruf mehr als 15 s vergangen sind (Lobby/Laden dazwischen) oder die Spielzeit zurueckspringt.
+
+proc dre_as_frisch {} {
+	set j [clock seconds]; set t ""; catch { set t [gettime] }
+	set neu 0
+	if {![info exists ::dre_as_wach] || $j - $::dre_as_wach > 15 || $j < $::dre_as_wach} { set neu 1 }
+	if {[string is double -strict $t] && [info exists ::dre_as_zeit] && $t + 5 < $::dre_as_zeit} { set neu 1 }
+	if {$neu} { catch { unset ::dre_as_psend }; catch { unset ::dre_as_pilz }; catch { unset ::dre_as_voll }; catch { unset ::dre_as_pvoll } }
+	set ::dre_as_wach $j
+	if {[string is double -strict $t]} { set ::dre_as_zeit $t }
+	return $neu
+}
 
 proc dre_alter_sync_takt {} {
 	if {[catch {get_local_player} ich] || ![string is integer -strict $ich] || $ich < 0} { return 0 }
+	catch { dre_as_frisch }
 	set st [expr {[info commands dre_steuerung] != ""}]
 	set jetzt [clock seconds]
 	set voll 0
@@ -48,13 +63,14 @@ proc dre_alter_sync_takt {} {
 	if {[llength $zeilen]} {
 		catch { set f [open diggles_re_netz_aus.txt a]; foreach z $zeilen { puts $f "dre_mp_pilzbild $z" }; close $f }
 	}
-	if {![info exists ::dre_as_log] && ($n || $pn)} { set ::dre_as_log 1; catch { dre_log "DRE alter_sync v1: $n Geburtszeit(en) gesendet, $pn Pilz-Stufe(n) gesendet (erstes Mal)" } }
+	if {![info exists ::dre_as_log] && ($n || $pn)} { set ::dre_as_log 1; catch { dre_log "DRE alter_sync v2: $n Geburtszeit(en) gesendet, $pn Pilz-Stufe(n) gesendet (erstes Mal)" } }
 	return [expr {$n + $pn}]
 }
 
 # Empfang (Aufruf ueber dre_mp_pilzbild in dre_mp_material.tcl): Paare "Nummer Stufe"; nur Pilze, die ein ANDERER PC steuert; Bild nur bei Aenderung.
 proc dre_as_pilzbild {l} {
 	if {[catch {get_local_player} ich] || ![string is integer -strict $ich] || $ich < 0} { return 0 }
+	catch { dre_as_frisch }
 	set st [expr {[info commands dre_steuerung] != ""}]
 	set bild {pilz.wachsen01 pilz.wachsen02 pilz.wachsen03 pilz.standard}
 	set n 0
@@ -67,6 +83,6 @@ proc dre_as_pilzbild {l} {
 		catch { set_anim $q [lindex $bild $a] 0 0; if {$a == 3} { set_lock $q 0 } }
 		incr n
 	}
-	if {$n && ![info exists ::dre_as_plog]} { set ::dre_as_plog 1; catch { dre_log "DRE alter_sync v1: $n Pilz-Bild(er) vom steuernden PC gesetzt (erstes Mal)" } }
+	if {$n && ![info exists ::dre_as_plog]} { set ::dre_as_plog 1; catch { dre_log "DRE alter_sync v2: $n Pilz-Bild(er) vom steuernden PC gesetzt (erstes Mal)" } }
 	return $n
 }

@@ -7,7 +7,8 @@ Diggles United – mods and multiplayer for Diggles / Wiggles (Steam / GOG)
    Linux, first start: open a terminal in the folder and run: bash "Diggles-United starten.sh"
    On the first start the mod manager looks for the game folder (Steam or GOG; the folder that contains "data").
    Language: tab "Settings" (English / Deutsch / Polski).
-   Tip: tab "Settings" -> "Create desktop shortcut" (with icon, also in the Start menu; right-click there -> "Pin to taskbar").
+   Tip: tab "Settings" -> "Create Diggles-United shortcut" (with icon, also in the Start menu; right-click there -> "Pin to taskbar").
+   "Create game shortcut" starts the game directly with all installed mods - the mod manager does not need to be running.
    Windows shows "Windows protected your PC"? The start file is not signed: "More info" -> "Run anyway".
 3. Tab "Mods": click "Release state", then "Apply". If you play with a host, take over the host's mods instead:
    tab "Multiplayer" -> the host's game card -> "Take over and apply" (or "Paste pack code from host" -> Check -> Import ->

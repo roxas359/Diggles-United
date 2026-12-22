@@ -7,7 +7,8 @@ Diggles United – Mods und Mehrspieler für Diggles / Wiggles (Steam / GOG)
    Linux, erster Start: im Ordner ein Terminal öffnen und eingeben: bash "Diggles-United starten.sh"
    Beim ersten Start nach dem Spielordner fragen lassen (der Ordner mit dem Unterordner "data").
    Sprache: Reiter "Einstellungen" (Deutsch / English / Polski).
-   Tipp: Reiter "Einstellungen" -> "Verknüpfung auf dem Desktop anlegen" (mit Symbol, auch im Startmenü; dort Rechtsklick -> "An Taskleiste anheften").
+   Tipp: Reiter "Einstellungen" -> "Diggles-United Verknüpfung anlegen" (mit Symbol, auch im Startmenü; dort Rechtsklick -> "An Taskleiste anheften").
+   "Spiel-Verknüpfung anlegen" startet Wiggles direkt mit allen eingebauten Mods - der Modmanager muss dafür nicht laufen.
    Windows meldet „Der Computer wurde durch Windows geschützt“? Die Startdatei ist nicht signiert: „Weitere Informationen“ -> „Trotzdem ausführen“.
 3. Reiter "Mods": "Release-Zustand" klicken, dann "Anwenden". Wer mit einem Host spielt, übernimmt stattdessen dessen Mods:
    Reiter "Mehrspieler" -> Spielkarte des Hosts -> "Übernehmen und anwenden" (oder "Pack-Code vom Host einfügen"

@@ -20,7 +20,7 @@ if sys.stdout is None or sys.stderr is None:
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 HIER = os.path.dirname(os.path.abspath(__file__))
-MM_VERSION = "1.1.7"   # B8/B10 (09.12.): Version des Modmanagers (Anzeige oben, 5 Klicks = Entwicklermodus; Update-Knopf vergleicht damit)
+MM_VERSION = "1.1.8"   # B8/B10 (09.12.): Version des Modmanagers (Anzeige oben, 5 Klicks = Entwicklermodus; Update-Knopf vergleicht damit)
 # 17.12. (Plan 13): Im Paket liegt alles ausser Startdateien/README/LICENSE in files/ (OBEN = Paketordner), und testmods heisst dort mods.
 WURZEL = os.path.normpath(os.path.join(HIER, ".."))
 OBEN = os.path.dirname(WURZEL) if os.path.basename(WURZEL).lower() == "files" else WURZEL   # 17.12. (Review): auch „Files“
@@ -213,6 +213,10 @@ def originalzustand(sp):
     aus dem Spielordner in eine Sicherung neben dem Modmanager verschoben. Spielstände (data/Gamesave) bleiben."""
     import shutil, time
     log, pz = dre_pack.anwenden(sp, [], "Originalzustand")
+    try: minsleep_registry_zurueck()   # Review 2412 Fund 1: 0 ms aus „Mehr Bilder pro Sekunde“ nicht in der Registry zurücklassen
+    except Exception: pass
+    try: kompression_registry_zurueck()   # Schicht 2412: speichern_schnell (gzip 3) bleibt sonst über PersistOptions in der Registry
+    except Exception: pass
     try: os.remove(dre_pack.stand_datei(sp))
     except OSError: pass
     ziel = os.path.join(HIER, "sicherung_originalzustand", time.strftime("%Y%m%d_%H%M%S"))
@@ -766,6 +770,92 @@ def verknuepfung_anlegen():
         return {"ok": True, "pfade": pfade, "hinweis": VK_HINWEIS_LINUX}
     return {"ok": False, "fehler": "Verknüpfungen gibt es nur unter Windows und Linux."}
 
+
+SPIEL_VK_NAME = {"de": "Diggles United - Spiel", "en": "Diggles United - Game", "pl": "Diggles United - Gra"}
+SPIEL_VK_HINWEIS = "Startet Wiggles direkt mit allen eingebauten Mods – der Modmanager muss dafür nicht laufen."
+
+
+def spiel_verknuepfung_anlegen(sp):
+    r"""22.12. (Nutzer): Zweite Verknuepfung „Diggles United - Spiel“ (Desktop + Startmenue/Anwendungsmenue): startet Wiggles direkt, ohne
+    Modmanager-Seite. Ziel ist der Starter „dre_modmanager.py --spiel-starten“ (pythonw, kein Fenster): dieselbe Logik wie der Knopf
+    „Spiel starten“ (Steam/GOG, Großer Speicher = Diggles_laa.exe, die nach einem Steam-Update erneuert wird), danach beendet er sich.
+    So bleibt die Verknuepfung richtig, auch wenn LAA spaeter ein- oder ausgeschaltet wird."""
+    import subprocess, base64
+    if not spielordner_ok(sp): return {"ok": False, "fehler": "Spielordner nicht gefunden (Diggles.exe fehlt)"}
+    steam = "steamapps" in sp.replace("\\", "/").lower()
+    l = einstellungen().get("sprache") or "de"
+    name = SPIEL_VK_NAME.get(l, SPIEL_VK_NAME["de"])
+    skript = os.path.join(HIER, "dre_modmanager.py")
+    if sys.platform.startswith("win"):
+        py = os.path.join(WURZEL, "python", "pythonw.exe")
+        if not os.path.isfile(py):   # Start aus dem Repo: pythonw neben dem laufenden Python
+            py = os.path.join(os.path.dirname(os.path.abspath(sys.executable)), "pythonw.exe")
+            if not os.path.isfile(py): py = sys.executable
+        ps = ("$ErrorActionPreference='Stop'; $s=New-Object -ComObject WScript.Shell; "
+              "foreach($o in @([Environment]::GetFolderPath('Desktop'),[Environment]::GetFolderPath('Programs'))){ if(-not $o){continue}; "
+              "$p=Join-Path $o ($env:DU_NAME+'.lnk'); $l=$s.CreateShortcut($p); $l.TargetPath=$env:DU_ZIEL; "
+              "$l.Arguments=$env:DU_ARG; $l.WorkingDirectory=$env:DU_DIR; $l.IconLocation=$env:DU_ICO+',0'; "
+              "$l.Description=$env:DU_NAME; $l.Save(); Write-Output $p }")
+        env = dict(os.environ, DU_NAME=name, DU_ZIEL=py, DU_ARG='"' + skript + '" --spiel-starten', DU_DIR=HIER, DU_ICO=os.path.join(HIER, "diggles_united.ico"))
+        try:
+            r = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-EncodedCommand",
+                                base64.b64encode(ps.encode("utf-16-le")).decode("ascii")], capture_output=True, timeout=60, env=env,
+                               creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        except (OSError, subprocess.TimeoutExpired) as e:
+            return {"ok": False, "fehler": f"Verknüpfung nicht angelegt (PowerShell): {e}"}
+        aus = r.stdout.decode("utf-8", "replace") if r.stdout else ""
+        pfade = [z.strip() for z in aus.splitlines() if z.strip().lower().endswith(".lnk")]
+        if r.returncode != 0 or not pfade:
+            f = (r.stderr or b"").decode("utf-8", "replace").strip().splitlines()
+            return {"ok": False, "fehler": "Verknüpfung nicht angelegt: " + (f[0] if f else f"PowerShell-Code {r.returncode}")}
+        return {"ok": True, "pfade": pfade, "hinweis": SPIEL_VK_HINWEIS}
+    if sys.platform.startswith("linux"):
+        if not steam: return {"ok": False, "fehler": "Die GOG-Fassung bitte unter Linux über Lutris, Heroic oder Wine starten."}
+        def q(x):
+            return '"' + "".join("\\" + c if c in '"`$\\' else c for c in x) + '"'
+        exe = "python3 " + q(skript) + " --spiel-starten"
+        inhalt = ("[Desktop Entry]\nType=Application\nName=" + name + "\nComment=Diggles United – Wiggles mit Mods starten\n"
+                  "Exec=" + exe.replace("\\", "\\\\").replace("%", "%%") + "\nPath=" + HIER + "\nIcon=" + os.path.join(HIER, "diggles_united.png") + "\nTerminal=false\nCategories=Game;\n")
+        ziele = [os.path.join(os.path.expanduser("~"), ".local", "share", "applications")]
+        try:
+            d = subprocess.run(["xdg-user-dir", "DESKTOP"], capture_output=True, text=True, timeout=5).stdout.strip()
+        except (OSError, subprocess.TimeoutExpired):
+            d = ""
+        if not d or d == os.path.expanduser("~"): d = os.path.join(os.path.expanduser("~"), "Desktop")
+        if os.path.isdir(d): ziele.insert(0, d)
+        pfade = []
+        for o in ziele:
+            try:
+                os.makedirs(o, exist_ok=True); p = os.path.join(o, "diggles-united-spiel.desktop")
+                open(p, "w", encoding="utf-8").write(inhalt); os.chmod(p, 0o755); pfade.append(p)
+            except OSError:
+                pass
+        if not pfade: return {"ok": False, "fehler": "Verknüpfung nicht angelegt (kein Schreibzugriff)."}
+        return {"ok": True, "pfade": pfade, "hinweis": SPIEL_VK_HINWEIS}
+    return {"ok": False, "fehler": "Verknüpfungen gibt es nur unter Windows und Linux."}
+
+
+def spiel_starten_allein():
+    """22.12.: Starter der Spiel-Verknuepfung (--spiel-starten): Wiggles starten wie der Knopf, Fehler als Meldungsfenster, dann Ende."""
+    sp = einstellungen().get("spielordner", "")
+    try: r = spiel_starten(sp)
+    except Exception as ex: r = {"ok": False, "fehler": f"{type(ex).__name__}: {ex}"}
+    if r.get("ok"):
+        vorschau_auffrischen(sp, warten=True)   # neue Editor-Karten bekommen ihr Lobby-Vorschaubild (wie beim Knopf), dauert meist < 1 s
+        return 0
+    t = "Diggles United: " + str(r.get("fehler") or "Start nicht möglich")
+    mm_fehler("Spiel-Verknüpfung: " + t)
+    if sys.platform.startswith("win"):
+        try:
+            import ctypes
+            ctypes.windll.user32.MessageBoxW(None, t, "Diggles United", 0x30)
+        except Exception: pass
+    else:
+        import subprocess
+        try: subprocess.run(["notify-send", "Diggles United", t], timeout=5)
+        except Exception: print(t)
+    return 1
+
 SPIEL_LAEUFT_TEXT = "Wiggles läuft noch – bitte Wiggles beenden und dann noch einmal klicken. Es wurde nichts geändert."   # W2740
 ZUGRIFF_TEXT = "Zugriff verweigert – der Spielordner ist schreibgeschützt oder eine Datei ist von einem anderen Programm geöffnet. Modmanager einmal als Administrator starten oder den Ordner freigeben."   # Review 12.12.
 
@@ -1302,7 +1392,8 @@ def netz_info():
     if prog:
         ts["da"] = True
         try:
-            r = subprocess.run([prog, "status", "--json"], capture_output=True, text=True, timeout=4)
+            r = subprocess.run([prog, "status", "--json"], capture_output=True, text=True, timeout=4,
+                               creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))   # Review 2412 Fund 4: unter pythonw sonst kurzes Konsolenfenster
             j = json.loads(r.stdout or "{}")
             se = j.get("Self") or {}
             ts["ich"] = next((x for x in se.get("TailscaleIPs", []) if "." in x), ""); ts["name"] = se.get("HostName", "")
@@ -1747,7 +1838,7 @@ def stand():
     try: einfach = einfach_daten(kat)   # 04.12.: Einfach-Ansicht (nur Anzeige)
     except Exception as ex: einfach = {"ok": False, "fehler": f"Einfach-Ansicht: {ex}"}
     return {"koop": koop, "hosts": hosts, "spielername": spname, "spielername_lobby": spielername_lobby(spname) if spname else "", "einstellungen": e, "spiel_ok": bool(sp) and os.path.isdir(os.path.join(sp, "data")),
-            "einfach": einfach, "laufzeitstufe": lauf_stufe(sp), "mods": kat, "buendel": [{"kategorie": k, "name": n, "text": t, "mitglieder": g} for k, n, t, g in BUENDEL], "kontakt": kontakt(), "sprache": einstellungen().get("sprache", ""), "packs": packs(), "aktiv": aktiv, "autosave": auto, "abstand": abstand, "volle_sicht": sicht, "turbo": turbo, "mp_regeln": mpr, "laa": laa_stand(sp) if sp else {}, "glaetten": stand_klein()["glaetten"], "hoehlen": stand_klein()["hoehlen"], "hoehlen_stufen": stand_klein()["hoehlen_stufen"],
+            "einfach": einfach, "laufzeitstufe": lauf_stufe(sp), "mods": kat, "buendel": [{"kategorie": k, "name": n, "text": t, "mitglieder": g} for k, n, t, g in BUENDEL], "kontakt": kontakt(), "sprache": einstellungen().get("sprache", ""), "packs": packs(), "aktiv": aktiv, "autosave": auto, "abstand": abstand, "volle_sicht": sicht, "turbo": turbo, "mp_regeln": mpr, "laa": laa_stand(sp) if sp else {}, "minsleep": minsleep_stand(sp) if sp else {}, "glaetten": stand_klein()["glaetten"], "hoehlen": stand_klein()["hoehlen"], "hoehlen_stufen": stand_klein()["hoehlen_stufen"],
             "cw_zeit": stand_klein()["cw_zeit"], "marken": stand_klein()["marken"], "seqkamera": stand_klein()["seqkamera"], "seqton": stand_klein()["seqton"],
             "lokal": lokal_schalter_lesen(sp), "parteien": parteien_lesen(sp) if sp else {}, "fremdreste": fremd_kurz(sp), "reste": reste_kurz(sp)}
 
@@ -2922,6 +3013,63 @@ def lokal_dateien():
             if isinstance(e, dict) and e.get("art") == "lokal" and re.match(r"^diggles_re_[a-z0-9_]+\.txt$", e.get("schalter_datei", ""))]
 
 
+# Plan 2412 (Nutzer 22.12.): „Mehr Bilder pro Sekunde (Windows)“ – die Engine schläft nach jedem Bild mindestens MinThreadSleep = 2 ms
+# (CGameThread::Cycle 0x6b3fc9). Hülle ab nacht145h liest diggles_re_minsleep.txt (0..2) alle 5 s und setzt 0x7683cc; ohne Datei bleibt 2.
+# An = Datei mit 0 (Windows-Host gemessen ~+8 % Bilder, ~+13 % CPU), aus = Datei weg. Standard aus. Nur pro PC, reist nicht im Pack-Code.
+MINSLEEP_DATEI = "diggles_re_minsleep.txt"
+
+
+def minsleep_stand(sp):
+    wert = None
+    try: wert = open(os.path.join(sp, MINSLEEP_DATEI)).read().split()[0]
+    except Exception: pass
+    return {"an": wert == "0", "wert": wert, "windows": sys.platform.startswith("win")}
+
+
+def minsleep_registry_zurueck():
+    """Review 2412 Fund 1: Mit PersistOptions speichert das Spiel beim Beenden MinThreadSleep in die Registry (HKCU\\Software\\SekOst\\Diggles\\Misc),
+    das Laden klemmt nicht. Werte unter 2 stammen nur von diesem Schalter -> beim Ausschalten/Originalzustand auf 2 (Original-Standard).
+    Die Hülle ab nacht145j setzt ohne Datei ebenfalls 2. Nur Windows (unter Linux liegt der Wert im Proton-Prefix und die Hülle genügt)."""
+    if not sys.platform.startswith("win"): return None
+    try:
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\SekOst\Diggles\Misc", 0, winreg.KEY_READ | winreg.KEY_SET_VALUE) as k:
+            w, typ = winreg.QueryValueEx(k, "MinThreadSleep")
+            try: zahl = int(str(w).strip())
+            except ValueError: return None
+            if 0 <= zahl < 2:
+                winreg.SetValueEx(k, "MinThreadSleep", 0, typ if typ in (winreg.REG_SZ, winreg.REG_DWORD) else winreg.REG_SZ, 2 if typ == winreg.REG_DWORD else "2")
+                return zahl
+    except OSError: pass
+    return None
+
+
+def kompression_registry_zurueck():
+    """Mod speichern_schnell setzt beim Start „perfoptions gamesavecompression 3“; mit PersistOptions schreibt das Spiel 3 beim Beenden in die
+    Registry. Beim Originalzustand (nur Windows) wieder auf den Original-Standard 7, aber nur wenn dort genau 3 steht."""
+    if not sys.platform.startswith("win"): return None
+    try:
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\SekOst\Diggles\Misc", 0, winreg.KEY_READ | winreg.KEY_SET_VALUE) as k:
+            w, typ = winreg.QueryValueEx(k, "GameSaveCompression")
+            if str(w).strip() == "3":
+                winreg.SetValueEx(k, "GameSaveCompression", 0, typ if typ in (winreg.REG_SZ, winreg.REG_DWORD) else winreg.REG_SZ, 7 if typ == winreg.REG_DWORD else "7")
+                return 3
+    except OSError: pass
+    return None
+
+
+def minsleep_schalten(sp, an):
+    if not sp or not os.path.isfile(os.path.join(sp, "Diggles.exe")): return {"ok": False, "fehler": "Spielordner nicht gefunden (Diggles.exe fehlt)"}
+    p = os.path.join(sp, MINSLEEP_DATEI)
+    if an: open(p, "w").write("0\n")
+    else:
+        if os.path.exists(p): os.remove(p)
+        try: minsleep_registry_zurueck()
+        except Exception as ex: mm_fehler(f"MinThreadSleep zurücksetzen: {ex}")
+    return {"ok": True}
+
+
 def lokal_schalter_lesen(sp):
     """21.12. (uhrzeiger_eisen): fehlt die Datei, gilt „standard_an“ aus einfach.json (die Hülle zeigt dann ebenfalls die neue Fassung),
     außer die alte Aus-Datei („alt_aus_datei“) liegt im Spielordner."""
@@ -3445,6 +3593,10 @@ class H(BaseHTTPRequestHandler):
                 open(os.path.join(sp, "diggles_re_hoehlen.txt"), "w").write("1\n" if d.get("an") else "0\n"); return self.antwort(stand())
             if self.path == "/api/glaetten":       # Plan 69: Glättung v2 beim Gast (Hülle ab nacht75 liest die Datei alle 3 s, Standard an)
                 open(os.path.join(sp, "diggles_re_glaetten.txt"), "w").write("1\n" if d.get("an") else "0\n"); return self.antwort(stand())
+            if self.path == "/api/minsleep":       # Plan 2412: Mehr Bilder pro Sekunde (Mindest-Schlaf 0 ms), Hülle ab nacht145h
+                r = minsleep_schalten(sp, bool(d.get("an")))
+                if not r.get("ok"): return self.antwort(r)
+                return self.antwort(stand())
             if self.path == "/api/laa":            # 18.12.: Großer Speicher (LAA), nur Windows
                 r = laa_schalten(sp, bool(d.get("an")))
                 if not r.get("ok"): return self.antwort(r)
@@ -3498,6 +3650,8 @@ class H(BaseHTTPRequestHandler):
                 return self.antwort(spielstaende_archivieren(sp, 20 if d.get("behalten") else 0))
             if self.path == "/api/verknuepfung":    # 16.12. (Nutzer): Desktop-Verknüpfung mit Symbol
                 return self.antwort(verknuepfung_anlegen())
+            if self.path == "/api/spiel_verknuepfung":    # 22.12. (Nutzer): Verknüpfung, die Wiggles direkt startet
+                return self.antwort(spiel_verknuepfung_anlegen(sp))
             if self.path == "/api/ordner":          # Nutzer 11.11.: Spielstände-/Karten-Ordner im Dateimanager öffnen
                 return self.antwort(ordner_oeffnen(d.get("was", "")))
             if self.path == "/api/karteneditor":   # Karteneditor (eigener Prozess, Port 8766) bei Bedarf starten
@@ -4060,7 +4214,7 @@ Pakete je Startzwerg – <b>Werkzeug</b>: <i>einfach</i> = Holzkiepe + Reithamst
 <div class="raster r2"><div class="spalte">
 <div class="karte"><h2>Sprache</h2><div class="reihe"><select id="sprwahl" title="Sprache / Language / Język" onchange="spracheSetzen(this.value)"><option value="de">Deutsch</option><option value="en">English</option><option value="pl">Polski (niesprawdzone)</option></select></div></div>
 <div class="karte"><h2>Spielordner</h2><p class="klein" id="st_ordner">lädt …</p><div class="reihe"><button class="klein" onclick="ordnerWahl()" title="Anderen Diggles-Ordner verwenden (z. B. zweite Installation). Jeder Spielordner hat seinen eigenen eingebauten Stand, seine Freunde-Liste und Schalter.">Ändern …</button></div><div id="ordnerwahl" class="klein" style="display:none"></div></div>
-<div class="karte"><h2>Diggles United</h2><div class="reihe"><button class="klein" id="updknopf"  title="Fragt bei GitHub nach einer neuen Version von Diggles United (schickt nichts von dir)" onclick="updatePruefen()">Nach Update suchen</button><button class="klein" title="Legt eine Verknüpfung „Diggles United“ mit Symbol auf dem Desktop und im Startmenü an – von dort lässt sie sich auch an die Taskleiste heften" onclick="verknuepfung()">Verknüpfung auf dem Desktop anlegen</button></div><div id="upderg" class="klein" style="margin-top:6px"></div><div id="vkerg" class="klein" style="margin-top:6px"></div></div>
+<div class="karte"><h2>Diggles United</h2><div class="reihe"><button class="klein" id="updknopf"  title="Fragt bei GitHub nach einer neuen Version von Diggles United (schickt nichts von dir)" onclick="updatePruefen()">Nach Update suchen</button><button class="klein" title="Legt eine Verknüpfung „Diggles United“ mit Symbol auf dem Desktop und im Startmenü an – von dort lässt sie sich auch an die Taskleiste heften" onclick="verknuepfung()">Diggles-United Verknüpfung anlegen</button><button class="klein" title="Legt eine Verknüpfung „Diggles United - Spiel“ auf dem Desktop und im Startmenü an: Sie startet Wiggles direkt mit allen eingebauten Mods – der Modmanager muss dafür nicht laufen" onclick="verknuepfung('vkerg',1)">Spiel-Verknüpfung anlegen</button></div><div id="upderg" class="klein" style="margin-top:6px"></div><div id="vkerg" class="klein" style="margin-top:6px"></div></div>
 <div class="karte"><h2>Speicherstände</h2>
 <p class="klein" id="spinfo">…</p>
 <div class="reihe"><button title="Ordner mit den Spielständen (data/Gamesave) im Dateimanager öffnen – zum Kopieren, Weitergeben, Löschen oder Zurückholen aus dem Archiv" onclick="ordner('spielstaende')">Speicherstände verwalten</button>
@@ -4086,6 +4240,7 @@ Pakete je Startzwerg – <b>Werkzeug</b>: <i>einfach</i> = Holzkiepe + Reithamst
 <label for="tmax" style="margin-left:12px">Turbo bis</label><select id="tmax" onchange="turbo()" title="Höchstes Tempo für Numpad + (verdoppelt je Druck: 2, 4, 8). Original ×4. Höhere Stufen rechnen mehr je Bild – bei vielen Zwergen kann das Spiel ruckeln."><option value="4">×4 (Original)</option><option value="8">×8</option></select></div>
 <div class="reihe" title="Gilt beim Host. Sofort (Standard): jeder pausiert und setzt direkt fort (P oder Pause-Taste), alle sehen „Pausiert von &lt;Name&gt;“. Abstimmung: das erste P fragt alle Spieler, pausiert wird erst, wenn alle mit P zugestimmt haben (sonst verfällt die Anfrage nach 30 s); fortsetzen kann jeder sofort."><label for="mpause">Pause im Mehrspieler</label><select id="mpause" onchange="mpRegeln()"><option value="0">Sofort</option><option value="1">Abstimmung</option></select></div>
 <div class="reihe" title="Gilt beim Host. An (Standard): im Mehrspieler stellt nur der Host das Tempo (Numpad +/−). Aus: auch der Host spielt im Mehrspieler ohne Turbo."><label><input type="checkbox" id="mturbo" onchange="mpRegeln()"> Turbo im Mehrspieler erlaubt (nur der Host)</label></div>
+<div class="reihe" id="minsleep_reihe" title="Windows: Die Engine wartet nach jedem Bild mindestens 2 ms. An = ohne diese Pause – unter Windows gemessen etwa 8 % mehr Bilder pro Sekunde, dafür etwas mehr Prozessorlast (ein Kern ~110 % statt ~97 %). Wirkt nach ~5 s, auch im laufenden Spiel. Aus = wie im Original."><label><input type="checkbox" id="minsleep" onchange="minsleepSchalten(this.checked)"> Mehr Bilder pro Sekunde (Windows)</label> <span class="klein" id="minsleep_info"></span></div>
 <div class="reihe" id="laa_reihe" title="Windows: Wiggles ist ein 32-Bit-Spiel und bekommt ohne diesen Schalter nur 2 GB Speicher – bei langen Partien kann es dann abstürzen. An = Diggles United legt eine Kopie „Diggles_laa.exe“ mit 4 GB an (die Original-exe bleibt unverändert) und „Spiel starten“ startet die Kopie. Unter Linux (Proton) sind die 4 GB schon eingebaut."><label><input type="checkbox" id="laa" onchange="laaSchalten(this.checked)"> Großer Speicher (LAA, 4 GB)</label> <span class="klein" id="laa_info"></span></div>
 <p class="klein fein">Startabstand gilt für „Map: generiert“ in der Lobby (Mod mp_karten), eingestellt beim Host.</p>
 <p class="klein">Speichert beim Host alle paar Minuten als „MP-Autosave“ (der vorige Stand bleibt als „MP-Autosave-vorher“). Laden im Spielmenü – die Mitspieler laden automatisch mit.</p><div class="reihe nur-einfach"><button class="nur-einfach klein" style="padding:2px 8px;font-size:12px;margin-top:8px" onclick="document.body.classList.toggle('fein-auf');this.textContent=document.body.classList.contains('fein-auf')?'Feineinstellungen ausblenden':'Feineinstellungen zeigen'">Feineinstellungen zeigen</button></div></div>
@@ -4315,6 +4470,7 @@ function hzZeichnen(){const st=S.hoehlen_stufen||[2,2,2,2];const el=$('hzst');if
  el.innerHTML=HZ_NAMEN.map((n,i)=>n+' <select class="hzsel" onchange="hzSetzen()">'+HZ_WAHL.map(([v,t])=>'<option value="'+v+'"'+(((st[i]>=1&&st[i]<=4)?2:st[i])==v?' selected':'')+'>'+t+'</option>').join('')+'</select>').join(' &nbsp; ')}
 async function hzSetzen(){const st=[...document.querySelectorAll('.hzsel')].map(e=>+e.value);S=await api('/api/hoehlen_stufen',{stufen:st});zeichne();$('erg').innerHTML='<span class="ok">Zufallshöhlen: '+st.map((v,i)=>txt(HZ_NAMEN[i])+' '+txt(HZ_STUFEN[v])).join(', ')+'</span>'}
 async function glaetten(an){S=await api('/api/glaetten',{an:an});zeichne();$('erg').innerHTML='<span class="ok">Glättung '+(an?'an':'aus')+'</span>'}
+async function minsleepSchalten(an){const r=await api('/api/minsleep',{an:an});if(r.ok===false){$('erg').innerHTML='<span class="fehler">'+esc(r.fehler||'')+'</span>';$('minsleep').checked=!an;return}S=r;zeichne();$('erg').innerHTML='<span class="ok">'+esc(txt(an?'Mehr Bilder pro Sekunde an':'Mehr Bilder pro Sekunde aus'))+'</span>'}
 async function laaSchalten(an){const r=await api('/api/laa',{an:an});if(r.ok===false){$('erg').innerHTML='<span class="fehler">'+esc(r.fehler||'')+'</span>';$('laa').checked=!an;return}S=r;zeichne();$('erg').innerHTML='<span class="ok">'+esc(txt(an?'Großer Speicher an – „Spiel starten“ startet Diggles_laa.exe':'Großer Speicher aus'))+'</span>'}
 async function mpRegeln(){S=await api('/api/mp_regeln',{pause:+$('mpause').value,turbo:$('mturbo').checked?1:0});zeichne();$('erg').innerHTML='<span class="ok">'+esc(txt('Pause/Turbo im Mehrspieler gespeichert'))+'</span>'}
 async function volleSicht(an){S=await api('/api/volle_sicht',{an:an});zeichne();$('erg').innerHTML='<span class="ok">Volle Sicht '+(an?'an':'aus')+'</span>'}
@@ -4419,7 +4575,7 @@ async function updStill(){let r;try{r=await api('/api/update',{aktion:'still'},{
 function updHinweisKlick(){reiterZeigen('einst');updatePruefen(false,true)}   /* 20.12. (Nutzer): danach zum Knopf „Jetzt aktualisieren“ scrollen */
 setTimeout(updStill,2500);setInterval(updStill,3600000);
 const UE=()=>$('upderg')||$('erg');   /* 12.12.: Update-Ergebnis in den Einstellungen (Ergebnis-Karte steht jetzt im Reiter Mods) */
-async function verknuepfung(id){id=id||'vkerg';$(id).textContent=txt('Lege die Verknüpfung an …');const r=await api('/api/verknuepfung',{});$(id).innerHTML=r.ok?'<span class="ok">'+esc(txt('Verknüpfung angelegt:'))+'</span><br>'+r.pfade.map(esc).join('<br>')+'<br>'+esc(txt(r.hinweis||'')):'<span class="fehler">'+esc(txt(r.fehler||'Fehler'))+'</span>'}   /* 16.12. (Nutzer) */
+async function verknuepfung(id,spiel){id=id||'vkerg';$(id).textContent=txt('Lege die Verknüpfung an …');const r=await api(spiel?'/api/spiel_verknuepfung':'/api/verknuepfung',{});$(id).innerHTML=r.ok?'<span class="ok">'+esc(txt('Verknüpfung angelegt:'))+'</span><br>'+r.pfade.map(esc).join('<br>')+'<br>'+esc(txt(r.hinweis||'')):'<span class="fehler">'+esc(txt(r.fehler||'Fehler'))+'</span>'}   /* 16.12. (Nutzer) */
 async function updatePruefen(erlaubt,zum){let r=await api('/api/update',{aktion:'pruefen',erlaubt:!!erlaubt});
  if(r.frage){if(confirm(txt('Darf der Modmanager im Internet nach einer neuen Version suchen? Er fragt nur GitHub und schickt nichts von dir.')))return updatePruefen(true,zum);return}
  if(r.hinweis){UE().innerHTML='<span class="klein">'+esc(txt(r.hinweis))+'</span>';return}
@@ -4490,7 +4646,7 @@ function resteHtml(r){if(!r||!r.anzahl)return '';return '<div class="klein" styl
 async function mmBeenden(){if(!confirm(txt('Modmanager beenden?\n\nDas Spiel und deine Einstellungen bleiben, wie sie sind. Neu starten: „Diggles-United starten“ doppelklicken.')))return;try{await fetch('/api/mm_beenden',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})}catch(e){}document.body.innerHTML='<div style="position:fixed;inset:0;box-sizing:border-box;padding:40px;font:16px sans-serif;color:#ddd;background:#111;max-width:none"><h2>'+esc(txt('Modmanager beendet'))+'</h2><p>'+esc(txt('Du kannst dieses Browserfenster schließen. Neu starten: „Diggles-United starten“ doppelklicken.'))+'</p></div>'}
 async function resteAufraeumen(b){b.disabled=true;let r;try{r=await api('/api/reste_aufraeumen',{})}catch(e){r={ok:false,fehler:[String(e)]}}if(r&&r.koop!==undefined){S=r;zeichne()}const t=r&&r.ok?txt('Aufgeräumt:')+' '+(r.verschoben||0)+' '+txt('Dateien nach dre_altlasten verschoben.'):txt('Aufräumen nicht ganz geklappt:')+' '+((r&&r.fehler)||[]).join('; ');alert(t)}
 function fremdZeichnen(){document.querySelectorAll('.fremdwarn').forEach(el=>{const f=S&&S.fremdreste;el.innerHTML=fremdWarnHtml(f)+resteHtml(S&&S.reste)})}   /* v1.1.6 (W3552): Reste-Kasten auch neben der Fremd-Warnung - Aufraeumen behebt beides */
-function zeichne(){autoFuellen();try{fremdZeichnen()}catch(e){}try{const ak=(S.aktiv&&S.aktiv.mods)||[];/* W2638 (10.12.): Sprachfassungen ohne Ordner (BugFixText_en auf einem deutschen PC) laesst dre_pack beim Anwenden aus -> beim Vergleich ebenso */const wn=wahl.filter(id=>!(/(^|\/)BugFixText_/.test(id)&&!(S.mods||[]).some(x=>x.id==id))).map(id=>{const m=(S.mods||[]).find(x=>x.id==id);return m?m.name:id});if($('ungespeichert'))$('ungespeichert').style.display=(ak.length&&wn.join('|')!=ak.join('|'))?'':'none'}catch(e){}/* M8 */if($('spname')&&document.activeElement!==$('spname'))$('spname').value=S.spielername||'';if($('lstufe')&&document.activeElement!==$('lstufe'))$('lstufe').value=S.laufzeitstufe||'';parteienZeichnen();$('koop').checked=!!S.koop;if(document.activeElement!==$('hosts'))$('hosts').value=S.hosts||'';try{freundeZeichnen()}catch(e){}$('vsicht').checked=!!S.volle_sicht;if($('glatt'))$('glatt').checked=S.glaetten!==false;if($('hoehlen'))$('hoehlen').checked=S.hoehlen!==false;hzZeichnen();if($('marken'))$('marken').value=String(S.marken===undefined?1:S.marken);if($('seqkamera'))$('seqkamera').checked=S.seqkamera!==false;if($('seqton')){$('seqton').checked=S.seqton!==false;$('seqton').disabled=S.seqkamera===false}if(S.turbo){$('tscroll').checked=!!S.turbo[0];if(S.laa&&$('laa')){const w=!!S.laa.windows;$('laa').checked=!!S.laa.an;$('laa').disabled=!w;$('laa_info').textContent=w?(S.laa.an?'':txt('Standard aus – nur nötig bei langen Partien')):txt('unter Linux (Proton) schon eingebaut');}if(S.mp_regeln&&$('mpause')){$('mpause').value=String(S.mp_regeln[0]);$('mturbo').checked=!!S.mp_regeln[1];}$('tmax').value=String(S.turbo[1]>=8?8:4)}$('abst').value=S.abstand||'1.0';
+function zeichne(){autoFuellen();try{fremdZeichnen()}catch(e){}try{const ak=(S.aktiv&&S.aktiv.mods)||[];/* W2638 (10.12.): Sprachfassungen ohne Ordner (BugFixText_en auf einem deutschen PC) laesst dre_pack beim Anwenden aus -> beim Vergleich ebenso */const wn=wahl.filter(id=>!(/(^|\/)BugFixText_/.test(id)&&!(S.mods||[]).some(x=>x.id==id))).map(id=>{const m=(S.mods||[]).find(x=>x.id==id);return m?m.name:id});if($('ungespeichert'))$('ungespeichert').style.display=(ak.length&&wn.join('|')!=ak.join('|'))?'':'none'}catch(e){}/* M8 */if($('spname')&&document.activeElement!==$('spname'))$('spname').value=S.spielername||'';if($('lstufe')&&document.activeElement!==$('lstufe'))$('lstufe').value=S.laufzeitstufe||'';parteienZeichnen();$('koop').checked=!!S.koop;if(document.activeElement!==$('hosts'))$('hosts').value=S.hosts||'';try{freundeZeichnen()}catch(e){}$('vsicht').checked=!!S.volle_sicht;if($('glatt'))$('glatt').checked=S.glaetten!==false;if($('hoehlen'))$('hoehlen').checked=S.hoehlen!==false;hzZeichnen();if($('marken'))$('marken').value=String(S.marken===undefined?1:S.marken);if($('seqkamera'))$('seqkamera').checked=S.seqkamera!==false;if($('seqton')){$('seqton').checked=S.seqton!==false;$('seqton').disabled=S.seqkamera===false}if(S.turbo){$('tscroll').checked=!!S.turbo[0];if(S.minsleep&&$('minsleep')){const w=!!S.minsleep.windows;$('minsleep').checked=!!S.minsleep.an;$('minsleep').disabled=!w&&!S.minsleep.an;$('minsleep_info').textContent=w?(S.minsleep.an?'':txt('Standard aus – mehr Prozessorlast')):txt('nur für Windows gedacht');}if(S.laa&&$('laa')){const w=!!S.laa.windows;$('laa').checked=!!S.laa.an;$('laa').disabled=!w;$('laa_info').textContent=w?(S.laa.an?'':txt('Standard aus – nur nötig bei langen Partien')):txt('unter Linux (Proton) schon eingebaut');}if(S.mp_regeln&&$('mpause')){$('mpause').value=String(S.mp_regeln[0]);$('mturbo').checked=!!S.mp_regeln[1];}$('tmax').value=String(S.turbo[1]>=8?8:4)}$('abst').value=S.abstand||'1.0';
   $('spiel').textContent=S.spiel_ok?('Spiel: '+S.einstellungen.spielordner):'Spielordner nicht gesetzt';
   $('aktiv').textContent=S.aktiv&&S.aktiv.pack?(S.aktiv.pack+' · '+S.aktiv.pruefsumme):'–';
   // 22.11. (Nutzer): aeltere Fassungen immer ausblenden (auch wenn gewaehlt - sie stehen dann markiert rechts in der Auswahl);
@@ -4793,7 +4949,7 @@ function assiZeigen(n){localStorage.setItem('dre_assi',String(n));const b=$('ass
   '<label class="reihe"><input type="radio" name="assisp" value=""'+(g.length?'':' checked')+'> '+esc(txt('anderer Ordner:'))+' <input id="assipfad" style="flex:1" placeholder="C:\\...\\Diggles"> <button type="button" class="klein" onclick="ordnerDialog(\'assipfad\',this)">'+esc(txt('Durchsuchen …'))+'</button></label><div id="assipfad_meld" class="klein"></div><p class="klein">'+esc(txt('Tipp: In Steam Rechtsklick auf das Spiel → Verwalten → „Lokale Dateien durchsuchen“, dann den Pfad aus der Adresszeile kopieren und hier einfügen. GOG Galaxy: beim Spiel Einstellungen (Zahnrad) → Installation verwalten → Ordner anzeigen.'))+'</p><div class="reihe"><button class="haupt" onclick="assiOrdner()">'+esc(txt('Weiter'))+'</button></div><div id="assimeld" class="klein"></div>'}
  else if(n==3){$('assititel').textContent=txt('Spielername');b.innerHTML='<p>'+esc(txt('So heißt du in der Mehrspieler-Lobby:'))+'</p><div class="reihe"><input id="assiname" style="flex:1" maxlength="20" value="'+esc((S&&S.spielername)||'')+'"><button class="haupt" onclick="assiName()">'+esc(txt('Weiter'))+'</button></div>'}
  else if(n==4){$('assititel').textContent=txt('Mods einbauen');b.innerHTML='<p>'+esc(txt('Diggles United baut jetzt den empfohlenen Stand (Release-Zustand) ins Spiel ein. Wiggles muss dafür beendet sein.'))+'</p><p class="klein">'+esc(txt('Wichtig: Wurden in diesem Spiel schon andere Mods oder ein anderer Modmanager (z. B. DigglesModManager) benutzt, das Spiel vorher in den Originalzustand setzen: in Steam Rechtsklick auf Wiggles → Eigenschaften → Installierte Dateien → „Spieldateien auf Fehler überprüfen“ (GOG Galaxy: Einstellungen → Installation verwalten → Überprüfen/Reparieren) – oder das Spiel neu installieren.'))+'</p><div class="fremdwarn">'+fremdWarnHtml(S&&S.fremdreste)+'</div><div class="reihe"><button class="haupt" id="assiein" onclick="assiEinbauen()">'+esc(txt('Einbauen'))+'</button></div><div id="assimeld" class="klein"></div>'}
- else{$('assititel').textContent=txt('Fertig');b.innerHTML='<p>'+esc(txt('Alles eingerichtet. Viel Spaß!'))+'</p><p class="klein">'+esc(txt('Tipp: Verknüpfung mit Symbol auf dem Desktop und im Startmenü – von dort auch an die Taskleiste heftbar.'))+'</p><div class="reihe"><button onclick="this.disabled=true;verknuepfung(\'assivk\')">'+esc(txt('Verknüpfung auf dem Desktop anlegen'))+'</button></div><div id="assivk" class="klein" style="margin-bottom:8px"></div><div class="reihe"><button class="haupt" onclick="assiFertig();spielStarten()">'+esc(txt('Spiel starten'))+'</button><button onclick="assiFertig()">'+esc(txt('Schließen'))+'</button></div>'}}
+ else{$('assititel').textContent=txt('Fertig');b.innerHTML='<p>'+esc(txt('Alles eingerichtet. Viel Spaß!'))+'</p><p class="klein">'+esc(txt('Tipp: Verknüpfung mit Symbol auf dem Desktop und im Startmenü – von dort auch an die Taskleiste heftbar.'))+'</p><div class="reihe"><button onclick="this.disabled=true;verknuepfung(\'assivk\')">'+esc(txt('Diggles-United Verknüpfung anlegen'))+'</button></div><div id="assivk" class="klein" style="margin-bottom:8px"></div><div class="reihe"><button class="haupt" onclick="assiFertig();spielStarten()">'+esc(txt('Spiel starten'))+'</button><button onclick="assiFertig()">'+esc(txt('Schließen'))+'</button></div>'}}
 async function assiSprache(l){await api('/api/sprache',{sprache:l});localStorage.setItem('dre_assi','2');location.href='/'}
 async function assiOrdner(){const w=document.querySelector('input[name=assisp]:checked');const p=(w&&w.value)||$('assipfad').value.trim();if(!p)return;
  S=await api('/api/einstellungen',{spielordner:p});if(!S.spiel_ok){$('assimeld').innerHTML='<span class="fehler">'+esc(txt('Dort ist kein Diggles (Unterordner data fehlt).'))+'</span>';return}zeichne();assiZeigen(3)}
@@ -5727,6 +5883,7 @@ PORT = 8765
 
 if __name__ == "__main__":
     a = sys.argv[1:]
+    if "--spiel-starten" in a: sys.exit(spiel_starten_allein())   # 22.12. (Nutzer): Spiel-Verknuepfung - nur Wiggles starten, kein Server
     # 17.12. (W3200): Nach dem Update aus v1.0.14 startet der alte Modmanager den neuen mit dem ALTEN python\ oben im Paket. Den raeumt der
     # Umzug nach alt\vor_files - danach fehlte dem laufenden Python seine Bibliothek (python312.zip, spaete Imports scheitern). Darum gleich
     # mit dem mitgelieferten files\python neu starten (dieser Prozess endet, bevor er den Anschluss belegt).

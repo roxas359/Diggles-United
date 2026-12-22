@@ -1,6 +1,6 @@
 {
  "name": "aggr_gast",
- "version": "1",
+ "version": "2",
  "kategorie": "Mehrspieler",
  "herkunft": "Diggles-RE (eigener Mod)",
  "mp": "getestet (zwei PCs, Koop-Kampagne)",
@@ -9,7 +9,7 @@
   {
    "datei": "data/Scripts/misc/aggr_events.tcl",
    "alt": "\t\t\tif {$dre_pa<$playermin||$pa>$playermax} {",
-   "neu": "\t\t\tif {($dre_pa<$playermin||$pa>$playermax) && ([info commands dre_steuerung] == \"\" || [catch {expr {int([dre_steuerung [get_ref this]]) == [get_local_player]}} dre_st] || $dre_st)} {   ;# DRE aggr_gast v1: nur der steuernde PC loescht (sonst \"illegal del\" beim Mitspieler)",
+   "neu": "\t\t\tif {($dre_pa<$playermin||$pa>$playermax) && ([info commands dre_steuerung] == \"\" || [catch {set dre_s [expr {int([dre_steuerung [get_ref this]])}]; set dre_i [get_local_player]; expr {$dre_s == $dre_i || ($dre_s < 0 && $dre_i == 0)}} dre_st] || $dre_st)} {   ;# DRE aggr_gast v2: nur der steuernde PC loescht (sonst \"illegal del\" beim Mitspieler); Steuerung -1 gilt beim Host als eigen",
    "anzahl": 1
   }
  ]

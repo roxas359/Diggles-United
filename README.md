@@ -10,7 +10,7 @@ Playing over the internet needs a free virtual network such as <b>Tailscale</b> 
 </p>
 
 <p align="center">
-<a href="https://github.com/roxas359/Diggles-United/releases/download/v1.1.7/Diggles-United-v1.1.7.zip"><img src="https://img.shields.io/badge/Download-v1.1.7-2ea44f?style=for-the-badge" alt="Download v1.1.7"></a>
+<a href="https://github.com/roxas359/Diggles-United/releases/download/v1.1.8/Diggles-United-v1.1.8.zip"><img src="https://img.shields.io/badge/Download-v1.1.8-2ea44f?style=for-the-badge" alt="Download v1.1.8"></a>
 &nbsp; <a href="https://github.com/roxas359/Diggles-United/releases">all releases</a>
 </p>
 
@@ -39,7 +39,8 @@ Playing over the internet needs a free virtual network such as <b>Tailscale</b> 
 2. **Start** `Diggles-United starten.bat` (Windows – Python is included, nothing to install) or `Diggles-United starten.sh` (Linux, needs Python 3).
    Linux, first start: open a terminal in the unpacked folder and run `bash "Diggles-United starten.sh"`.
    The mod manager opens in your browser and finds the game folder (Steam or GOG).
-   Tip: *Settings → Create desktop shortcut* gives you a shortcut with icon (also in the Start menu, can be pinned to the taskbar).
+   Tip: *Settings → Create Diggles-United shortcut* gives you a shortcut with icon (also in the Start menu, can be pinned to the taskbar);
+   *Create game shortcut* starts the game directly with all mods, without the mod manager.
 3. Press **Apply** – done. Start the game as usual.
 
 More: `GETTING_STARTED.txt` · online play: `PLAY_WITH_FRIENDS.txt` · map editor: `MAP_EDITOR.md`
@@ -59,6 +60,7 @@ The mod manager changes game files only when you press "Apply" and restores the 
 - Playable online games: Deathmatch, Capture the Flag, Counter Wiggles (incl. hostage mode); AI tribes as opponents
 - **Campaign in co-op** for two players (whole story, all worlds, cut-scenes for both); **difficulty selectable** (Standard, Brutal or
   your own values: monster strength, lifespan, starting equipment …)
+- **In-game chat:** press C to show the chat box, Enter to type and send; P pauses the game for everyone
 - **Improved AI:** not perfect, but clearly better than the original – it survives, develops its settlement, equips its dwarves
   and **attacks** (sends raiding squads); style, attitude and expansion can be set per AI slot
 - Random maps in several sizes and fillings, eight starter maps (1v1 to 3v3, among them “1v1 Troll” and the 2v2 map “Troll Raid”;
@@ -72,7 +74,6 @@ The mod manager changes game files only when you press "Apply" and restores the 
   lifespan, population target, minimum mood; AI style, attitude and expansion
 - Many synchronisation fixes (objects, buildings, storage, farms, doors, fights) and crash fixes for long games
 - Save and load multiplayer games together (load lobby)
-- **In-game chat:** key C shows a small chat box, Enter to type and send; P pauses the game for everyone
 - **All keys at a glance:** in the game press **F1** → "Key assignment"
 
 **Bug fixes**
