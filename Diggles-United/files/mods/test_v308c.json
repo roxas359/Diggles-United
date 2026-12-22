@@ -1,9 +1,9 @@
 {
- "name": "test_v308b",
- "version": "308b",
- "beschreibung": "v1.1.8 (22.12. mittags): test_v308a + pt_wall_v7 (Lücken-Meldung der Friedenswand nur noch bei Zufallsfüllung – Troll Raid ohne Meldung). test_v307f + Hülle nacht145j (Mindest-Schlaf ohne Datei immer 2 ms, Wasser-Folgenummer unter Sperre) + alter_sync_v2 (Merkliste je Partie) + aggr_gast_v2 (Steuerung −1 beim Host eigen).",
+ "name": "test_v308c",
+ "version": "308c",
+ "beschreibung": "Laptop-Test 22.12. abends: test_v308b + Hülle nacht146 (Spieleliste findet Heimnetz-Hosts ohne Ping-Antwort; Disconnect hält die alte Partie im Hintergrund an).",
  "mods": [
-  "mp_huelle_v308a",
+  "mp_huelle_v308c",
   "tuerfix_an_v2",
   "mp_playerlost",
   "mp_pflanzen",
