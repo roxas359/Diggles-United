@@ -1,0 +1,16 @@
+{
+ "name": "speichern_schnell",
+ "version": "1",
+ "kategorie": "Komfort",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "getestet (zwei PCs)",
+ "beschreibung": "Speichern geht schneller: Das Spiel packt Spielstände jetzt mit Stufe 3 statt 7 (gzip). Ein Spielstand ist dadurch nach ~0,24 s statt ~0,6 s gespeichert – das kurze Stocken beim (Auto-)Speichern wird deutlich kürzer. Die Datei wird etwa ein Fünftel größer. Alte und neue Spielstände laden wie gewohnt.",
+ "aenderungen": [
+  {
+   "datei": "data/systeminit.tcl",
+   "alt": "set aideflevel [perfoptions playeraidefault]\r\n",
+   "neu": "set aideflevel [perfoptions playeraidefault]\r\ncatch {perfoptions gamesavecompression 3} ;# DRE speichern_schnell v1 (Diggles-RE): Spielstaende mit gzip-Stufe 3 statt 7 packen - Speichern ~0,24 s statt ~0,6 s\r\n",
+   "anzahl": 1
+  }
+ ]
+}

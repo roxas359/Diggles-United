@@ -1,0 +1,19 @@
+{
+ "name": "freizeit_essen_fern",
+ "version": "1",
+ "kategorie": "Fehlerbehebung",
+ "herkunft": "Diggles-RE (eigener Code)",
+ "mp": "getestet (zwei PCs)",
+ "beschreibung": "Mehrspieler/Koop: Isst ein Zwerg in der Freizeit etwas, das der andere PC steuert (z. B. einen Grillpilz aus dessen Lager), scheiterte das Löschen mit „illegal del“ – das Essen blieb unsichtbar liegen und konnte noch einmal gegessen werden. Jetzt wird es ausgeblendet und der steuernde PC per Netzzeile gebeten, es zu löschen (wie del_fern).",
+ "braucht": [
+  "mp_material"
+ ],
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/zwerg/z_spare_procs.tcl",
+   "alt": "\tset_visibility $item 0\r\n\tdel $item\r\n",
+   "neu": "\tset_visibility $item 0\r\n\tif {[catch {del $item}]} { catch { set_hoverable $item 0 }; catch { if {[dre_sitzung]} { set dre_f [open diggles_re_netz_aus.txt a]; puts $dre_f \"dre_mp_del_bitte $item [get_objclass $item]\"; close $dre_f } } } ;# DRE freizeit_essen_fern v1: fremd gesteuertes Essen -> steuernder PC loescht (vorher illegal del)\r\n",
+   "anzahl": 1
+  }
+ ]
+}

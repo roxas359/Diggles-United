@@ -20,7 +20,7 @@ if sys.stdout is None or sys.stderr is None:
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 HIER = os.path.dirname(os.path.abspath(__file__))
-MM_VERSION = "1.1.6"   # B8/B10 (09.12.): Version des Modmanagers (Anzeige oben, 5 Klicks = Entwicklermodus; Update-Knopf vergleicht damit)
+MM_VERSION = "1.1.7"   # B8/B10 (09.12.): Version des Modmanagers (Anzeige oben, 5 Klicks = Entwicklermodus; Update-Knopf vergleicht damit)
 # 17.12. (Plan 13): Im Paket liegt alles ausser Startdateien/README/LICENSE in files/ (OBEN = Paketordner), und testmods heisst dort mods.
 WURZEL = os.path.normpath(os.path.join(HIER, ".."))
 OBEN = os.path.dirname(WURZEL) if os.path.basename(WURZEL).lower() == "files" else WURZEL   # 17.12. (Review): auch „Files“

@@ -1,0 +1,20 @@
+{
+ "name": "pilz_start_bild",
+ "version": "1",
+ "kategorie": "Mehrspieler",
+ "herkunft": "Diggles-RE (eigener Mod)",
+ "mp": "getestet (zwei PCs)",
+ "beschreibung": "Mehrspieler: Beim Gast zeigen die Pilze am Spielanfang sofort die richtige Größe. Vorher waren sie die ersten Sekunden klein und wuchsen erst nach der Nachricht des Hosts. Der Gast nimmt jetzt die Wuchs-Stufe direkt aus der Karte; Pilze ohne Angabe zeigt er groß (so werden sie beim Host fast immer), der Host korrigiert die seltenen Ausnahmen nach wenigen Sekunden. Nur das Bild, nur in den ersten 60 Sekunden einer neuen Partie.",
+ "aenderungen": [
+  {
+   "datei": "data/Scripts/classes/items/pilz.tcl",
+   "alt": "\t\t\tset_anim this pilz.wachsen01 0 $ANIM_STILL\r\n\t\t}\r\n",
+   "neu": "\t\t\tset_anim this pilz.wachsen01 0 $ANIM_STILL\r\n\t\t}\r\n\t\t;# DRE pilz_start_bild v1: Gast im Mehrspieler, Spielanfang - Start-Pilze sofort gross zeigen (der Host wuerfelt ohne Altersangabe zu 95 % gross;\r\n\t\t;# Editor_Set_Info setzt die genaue Stufe gleich danach, die Nachricht dre_mp_pilzbild des steuernden PCs korrigiert die seltenen mittleren). Nur Bild.\r\n\t\tif {![catch {net localid} dre_psb] && [string is integer -strict $dre_psb] && $dre_psb > 0 && [gettime] < 60} { set_anim this pilz.standard 0 $ANIM_STILL }\r\n"
+  },
+  {
+   "datei": "data/Scripts/classes/items/pilz.tcl",
+   "alt": "\t\t\t\t\t\tincr agephase -1\r\n\t\t\t\t\t\ttimer_event this evt_pilz_aging -userid 2 -repeat 0 -attime [expr {[gettime]+2}]\r\n",
+   "neu": "\t\t\t\t\t\tincr agephase -1\r\n\t\t\t\t\t\ttimer_event this evt_pilz_aging -userid 2 -repeat 0 -attime [expr {[gettime]+2}]\r\n\t\t\t\t\t\tif {![catch {net localid} dre_psb] && [string is integer -strict $dre_psb] && $dre_psb > 0 && [gettime] < 60} { set_anim this [lindex {pilz.wachsen01 pilz.wachsen02 pilz.wachsen03 pilz.standard} [expr {$agephase + 1}]] 0 $ANIM_STILL }   ;# DRE pilz_start_bild v1: Gast zeigt gleich die Endstufe aus der Karte\r\n"
+  }
+ ]
+}

@@ -1,9 +1,9 @@
 {
- "name": "test_v306c",
- "version": "306c",
- "beschreibung": "test_v306b mit Hülle nacht144d (Chat über Pause)",
+ "name": "test_v307f",
+ "version": "307f",
+ "beschreibung": "v1.1.7 (Schicht 22.12.): test_v307e + speichern_schnell_v1 (gzip-Stufe 3, Speichern ~0,24 s statt ~0,6 s) + freizeit_essen_fern_v1 (illegal del beim Essen fremder Grillpilze).",
  "mods": [
-  "mp_huelle_v306c",
+  "mp_huelle_v307b",
   "tuerfix_an_v2",
   "mp_playerlost",
   "mp_pflanzen",
@@ -288,6 +288,9 @@
   "uhr_glatt_v1",
   "uhrzeiger_eisen_v1",
   "alter_sync_v1",
-  "aggr_gast_v1"
+  "aggr_gast_v1",
+  "pilz_start_bild_v1",
+  "speichern_schnell_v1",
+  "freizeit_essen_fern_v1"
  ]
 }
